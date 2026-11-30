@@ -30,6 +30,13 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Background blur: very slight depth of field, background only. The character stays sharp so the eye goes straight to them.
 - Glow only on things that emit light (lamps, bulbs, lit windows, screens, the sun disc). Bright surfaces get no halo. No milky haze: any fog is far away only and never greys the colours. The sun is never pale or burnt.
 
+- Camera-proof geometry (every video, every object):
+  - "Build what the camera sees" means everything the camera can see at ANY moment of the video: every hold, every frame of every switch move (crane-ups, aerials, top-downs, whips, pull-outs), from every angle the camera passes through, plus a margin around the frame edges.
+  - Everything in that view is a complete, closed object from all sides it can be seen: buildings have all walls, full roofs that meet the walls, closed gable ends, eaves, ridges, chimneys sitting on the roof, no open tops or hollow backs. Props have bottoms if seen from below and backs if seen from behind.
+  - No gaps, floating or interpenetrating parts: neighbouring buildings touch or have a real alley between them; roofs, chimneys, signs, lamps and awnings are attached to something; nothing hovers, sinks into the ground or pokes through another object; no flickering where two surfaces overlap.
+  - Beyond what any camera sees, the world ends behind something solid: more rooftops, trees, hills, a wall, a skyline in haze. Never a visible edge of the world, a cut-off street, an empty ground plane or a void.
+  - Check before rendering: render stills at the start, middle and end of every shot AND at several frames inside every camera move, plus one look from above over each set. Look specifically at rooftops, building backs and tops, the frame edges, the ends of streets and the horizon. Fix every hole, open roof, missing wall, floating part or empty area, then check again.
+
 ## 3. Light and shadow (sun physics)
 - One physical sun. Every object casts and receives shadows, including the characters. A character's shadow comes from their real silhouette along the sun direction, and it changes length as they move. Never a fake blob under the feet (a small contact shadow at the feet is allowed).
 - Shadows cover the whole frame, not just near the character. Buildings and props throw long shadows across the street.
@@ -87,6 +94,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
 ## 8. Things the user has rejected (do not repeat)
+- Incomplete geometry: open or half-built roofs, missing gable ends, hollow building backs or tops, floating pieces, gaps between buildings, or any unbuilt area revealed when the camera rises or turns.
 - A full-frame paint or Kuwahara filter (looks like AI). Use painted textures instead.
 - Open countryside that is empty, or random clutter scattered everywhere. Build only what the shots see, and make it feel lived-in and unordered.
 - Grass as a strip down a path or on a road; grass placed in straight rows.
