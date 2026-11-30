@@ -21,7 +21,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 
 ## 2. The world (3D)
 - Real 3D geometry, traced with comic-book ink lines. Not photoreal: stylised and saturated, like the viral animated-short channels.
-- Very detailed. Never flat ground, never empty. Every part of the world on camera must be built. Do not build what the camera never sees (the user rejected open countryside that was empty and random scatter that looked fake).
+- Very detailed. Never flat ground, never empty. Everything that appears in the frame is built properly and completely: full detail, finished from every side the camera shows, never half-made, placeholder or cut corners. Build the sets the story needs (no huge empty open world, no random clutter scattered just to fill space).
 - Ground in three layers: painted base, pattern (seams, ruts, painted lines), and scattered pebbles/leaves. Grass is clumps (5-8 blades bunched, bright lime tips over dark green bases), never separate spikes and never a strip down a path.
 - Streets: real-feeling paving (cobbles, flagstones, dirt with ruts), gutters, kerbs, shopfronts with signs, awnings, bunting, lamps, cars, people.
 - Materials: wood planks, brick, plaster, weatherboard, slate and tile roofs, stone walls with dark mortar. Glossy only on hero props (brass, glass, reflective floors in interiors).
@@ -31,10 +31,10 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Glow only on things that emit light (lamps, bulbs, lit windows, screens, the sun disc). Bright surfaces get no halo. No milky haze: any fog is far away only and never greys the colours. The sun is never pale or burnt.
 
 - Camera-proof geometry (every video, every object):
-  - "Build what the camera sees" means everything the camera can see at ANY moment of the video: every hold, every frame of every switch move (crane-ups, aerials, top-downs, whips, pull-outs), from every angle the camera passes through, plus a margin around the frame edges.
+  - Everything that appears in the frame at ANY moment of the video must be built properly: every hold and every frame of every switch move (crane-ups, aerials, top-downs, whips, pull-outs), from every angle the camera passes through, plus a margin around the frame edges.
   - Everything in that view is a complete, closed object from all sides it can be seen: buildings have all walls, full roofs that meet the walls, closed gable ends, eaves, ridges, chimneys sitting on the roof, no open tops or hollow backs. Props have bottoms if seen from below and backs if seen from behind.
   - No gaps, floating or interpenetrating parts: neighbouring buildings touch or have a real alley between them; roofs, chimneys, signs, lamps and awnings are attached to something; nothing hovers, sinks into the ground or pokes through another object; no flickering where two surfaces overlap.
-  - Beyond what any camera sees, the world ends behind something solid: more rooftops, trees, hills, a wall, a skyline in haze. Never a visible edge of the world, a cut-off street, an empty ground plane or a void.
+  - Where a set ends, the world ends behind something solid: more rooftops, trees, hills, a wall, a skyline in haze. Never a visible edge of the world, a cut-off street, an empty ground plane or a void.
   - Check before rendering: render stills at the start, middle and end of every shot AND at several frames inside every camera move, plus one look from above over each set. Look specifically at rooftops, building backs and tops, the frame edges, the ends of streets and the horizon. Fix every hole, open roof, missing wall, floating part or empty area, then check again.
 
 ## 3. Light and shadow (sun physics)
