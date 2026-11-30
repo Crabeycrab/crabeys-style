@@ -1,0 +1,96 @@
+---
+name: crabeys-style
+description: Crabey's style - the user's own animation style for vertical story shorts (~50-70 s): 2D flat cutout characters lit and shadowed inside a detailed, saturated, comic-ink-outlined 3D world; a camera that holds and only moves to switch POV, scene or perspective; sun-physics shadows (about 23 % of the frame, bottom in shade, middle lit like a stage); sunset and night grades; blendable expressions, head bounce on reactions, wedge brows; no mirrored turns. Use for ANY animation, short, cartoon, explainer or story video the user asks for, unless they name another style. Design and style rules only, plus measured reference numbers. Every video gets a fresh setting, characters and shots: nothing repeats between videos.
+---
+
+# Crabey's style
+
+The look and design, from the user's own instructions plus measurements of the reference shorts they supplied. The user's rules win over any reference number that conflicts with them.
+
+## 0. Everything fresh, every video (never repeat)
+- Every new video gets its own new setting, built from scratch for that story. Never reuse a town, street, building layout, landmark (clock tower or church at the end of a street, lamp rows, bunting), room or landscape from an earlier video or session.
+- Every new video gets new characters: new head shapes within the style, new outfits, hats, colours, props and names. Never reuse a character design or outfit from an earlier video.
+- New props, vehicles, signs and text in the world. New colour palette and time of day chosen for that story.
+- New camera plan: new shot list, angles, switch moves and foreground props. Do not copy an earlier video's shot order or framing.
+- New sound: new music theme and new sound choices.
+- What stays the same is only the STYLE (sections 1-5): the look, the lighting rules, the camera rules and the character construction rules. The content is always new.
+- Before building, check: does anything in the plan look like a setting, character or shot from a previous video? If yes, change it.
+
+## 1. Core look (one line)
+Designed characters. A world full of detail. A camera that never stops, but only moves to switch. (The camera part was corrected: it HOLDS and only moves to switch POV, scene or perspective.)
+
+## 2. The world (3D)
+- Real 3D geometry, traced with comic-book ink lines. Not photoreal: stylised and saturated, like the viral animated-short channels.
+- Very detailed. Never flat ground, never empty. Every part of the world on camera must be built. Do not build what the camera never sees (the user rejected open countryside that was empty and random scatter that looked fake).
+- Ground in three layers: painted base, pattern (seams, ruts, painted lines), and scattered pebbles/leaves. Grass is clumps (5-8 blades bunched, bright lime tips over dark green bases), never separate spikes and never a strip down a path.
+- Streets: real-feeling paving (cobbles, flagstones, dirt with ruts), gutters, kerbs, shopfronts with signs, awnings, bunting, lamps, cars, people.
+- Materials: wood planks, brick, plaster, weatherboard, slate and tile roofs, stone walls with dark mortar. Glossy only on hero props (brass, glass, reflective floors in interiors).
+- Ink on the 3D: thin, dark tinted (maroon-brown #422a2d or navy-violet #494e6e), never pure black, thinner and lighter than the character lines. Far geometry thinner, or no lines.
+- Painted finish: hand-painted textures (soft gradients, 2-4 px strokes). No full-screen paint filter (tested and rejected: the references do not use one). No film grain.
+- Background blur: very slight depth of field, background only. The character stays sharp so the eye goes straight to them.
+- Glow only on things that emit light (lamps, bulbs, lit windows, screens, the sun disc). Bright surfaces get no halo. No milky haze: any fog is far away only and never greys the colours. The sun is never pale or burnt.
+
+## 3. Light and shadow (sun physics)
+- One physical sun. Every object casts and receives shadows, including the characters. A character's shadow comes from their real silhouette along the sun direction, and it changes length as they move. Never a fake blob under the feet (a small contact shadow at the feet is allowed).
+- Shadows cover the whole frame, not just near the character. Buildings and props throw long shadows across the street.
+- Composition: the bottom of the frame falls into shade; the middle is lit like a stage so the eye goes to the character.
+- **Target: about 23 % of each frame's area in cast shadow.** Measure it after every change (render the frame lit by the sun only, everything white, and count the shadowed pixels) and adjust until it reads about 23 %.
+- Shadows are coloured light, not black: they keep about 55 % of the lit brightness and shift blue-violet (#555d73 to #6172a0). Warm only under lamps or fire.
+- Sun placement: from front-left or back-right, 30-60 degrees off the camera axis, never straight from the front. Lower or raise it until the shadow meter reads about 23 %.
+- Sunset: rich deep orange sun and horizon, shifting up into dark violet. Energetic lit clouds. Never tired, never washed out, never a pink filter over everything. Objects keep their own colours; the warm light sits on the lit sides and shadows stay cool.
+- Night: cool moon key from behind (15-25 degrees), warm practical pools under characters, 40-60 % of pixels below L* 25.
+- Lighting changes follow the story (day, dusk, night) as 8-16 frame grade crossfades during a camera move.
+- Vignette: 0.8 by day, 0.5-0.6 at dusk and night. The bottom of the frame always darker than the centre (bottom row about 0.5-0.75 of centre brightness).
+
+## 4. Camera (the user's rule, measured in references)
+- It never wanders, drifts or follows for its own sake. Each shot HOLDS on the action with a barely visible creep (about +0.1 % per frame push, or a slow pull-out in about a quarter of holds). Never a static frozen frame: at least a small creep.
+- It MOVES only to switch: to a new POV, a new scene or location, a new perspective (wide to character POV; from eye level to worm's-eye up a wall; to top-down; to a ground-level object POV; to a tele shot of something far off).
+- Each switch is a physical move, not a cut: an ease-out burst (about 12-45 frames, peak around 11 frames, ease-out over about 10). Dissolves during moves (about 7 frames, the references use 6-9). The user's references use 0-1 hard cuts per video; avoid them.
+- Lens: wide, about 24-28 mm feel. Wider for establishing shots.
+- Reactions: a slow push (x1.14 to 1.9 over 12-34 frames) with roll creeping in 3-7 degrees; punchlines get a crash push (x1.6-7.4 in 8-23 frames), ending in a dissolve. Hold 10-20 frames after the reaction lands.
+- Impacts: a 2-frame zoom bump (+6-7 % per frame). No camera shake.
+- Foreground props: about a quarter of shots have a sharp, ink-outlined prop at the lens edge (pot, bars, a flower clump, a lamp post), covering 15-40 % of the frame.
+- Motion blur only on fast moves (above about 15-20 px per frame at 360 wide), mild, background only.
+
+## 5. Characters (flat 2D cutouts living in 3D)
+- Design: superellipse "bean" head (pointed crown, fuller jaw, chin taper), height-to-width about 0.94, 3.5 head-heights tall. Bean torso with buttons, belt, strap or satchel that wraps round the body. Single-stroke stick limbs (about 5.8 % of head width), ink-dot hands. Short pill feet. Outfits and hats are designed freely per character (no boring defaults).
+- Head shading: ball-shaped. The middle stays bright; edges and the chin fall off softly into shade. No hard light/dark split. The shade and highlight move with the sun each frame.
+- Outlines: warm brown-black brush ink (#2a1c14, #241726 for the kit), tapered, thin at the top-left and thick at the bottom-right (as if lit from the top-left). Organic brush pressure, not uniform vector lines. Characters are never outlined by the world ink.
+- Lighting on characters: they catch the key light, take on the scene colour (warm under lamps, blue under moon, neon at night), cast real shadows, receive shadows (walking into a building's shadow darkens them), and get a contact shadow at the feet. Heads stay near white; tint at most about 20 % toward a warm practical.
+- Expressions: a full set (happy, sad, angry, scared, surprised, suspicious, smug, determined, tired, confused, disgusted, delighted, neutral, plus a 1-2 frame "squeeze" anticipation). Expressions can be blended at any weights (for example 60 % worried + 40 % determined). Faces are swapped on the accent frame, not tweened.
+- Eyebrows: heavy filled wedges, thick at one end and sharp at the other. The angle carries the emotion (angry: inner ends down toward the nose; sad: inner ends up; surprised: both up and arched; suspicious or smug: one up and one flat or down).
+- Blinks: 2 frames closed (sometimes a half-lid first), every 2-4 seconds, often on a head move. Mouth: a new shape every 1-3 frames while talking.
+- Reactions, frame-timed (at 30 fps): a sweat drop or squeeze anticipation 2-4 frames before the face changes. On the accent frame the head pops to x1.07 and lifts 5 % of head width over 2 frames, then settles to x0.98 over 5 frames, then back to 1. Arms follow 0-14 frames later. Camera push starts about 2 frames after the pop.
+- Head bounce, by reaction: surprised, scared, delighted: pop and stretch. Sad or tired: a slow sag (about -8 %). Angry, stern, determined: a nod (small -8 % over 10 frames; emphatic -17 % over 9 frames, hold 6, return 6, rebound 50 %). Confused or suspicious: a tilt of about 8 degrees.
+- Turning: real 3D yaw (the drawing changes with the view). Never a horizontal mirror copy. Asymmetric details stay on the correct side. Text on clothing never reads backwards.
+- Walk: 11 frames per step, head bob about 23 % of head width (lowest at contact), body rock about plus or minus 9 degrees, sway about 6 px. Feet planted (IK). Left and right are never identical copies.
+- No idle breathing or swaying: the references hold still. Animate only on purpose.
+- Secondary motion: hats can fly off and fall back over about 25 frames; scarves, bags and hems swing with the gait and settle.
+- Props: a flag, notebook, bags, carts and bicycles are held and drawn with the figure.
+- Motion feel (borrowed from GSAP practice, so nothing moves like a robot):
+  1. Never one ease for everything. Vary the curve and duration per move; use overshoot (back-out style) for pops and landings, soft ease-out for settles, sharp ease-in for falls.
+  2. Overlapping action. Arms, hats, scarves, hair, bags and props start 2-6 frames after the body and settle 4-10 frames after it stops. Nothing starts or stops on the same frame as the body.
+  3. Arcs, not straight lines. Hands, heads, thrown props and the camera on big moves travel on curves.
+  4. Irregular secondary motion. Flags, hair, hats and cloth settle with a rough, uneven wiggle (varying amplitude and timing), never a clean sine wave.
+  5. Random stagger for groups. Crowds and repeated objects react and move with random offsets, never in sync or in even steps.
+
+## 6. Motion craft (how every movement is built)
+- Motion brief per shot, before animating: name the ONE main action, what supports it, and what must stay still. The main action is the clearest motion on screen; nothing else competes with it (no flapping bunting or drifting camera during a punchline).
+- Every major action has three phases: anticipation (opposite direction, about 15-30 % of the action's frames), the action (fast), and the settle (overshoot, then return). Jumps crouch first, throws draw back first, launches compress first, runs lean first.
+- Animate properties on separate tracks, each with its own timing and ease: position, rotation, scale and opacity never share one tween. A thrown object eases out in x while falling with gravity in y, which makes the arc. A pop scales with overshoot, rotation settles 2 frames later, opacity finishes first.
+- Weight sets the timing. Heavy things: longer anticipation, slower acceleration, smaller overshoot, a solid stop. Light things: quick starts, big overshoot, slow floaty settles (a falling hat drifts and rocks for about 25 frames; an iron ball drops in about 8).
+- Physics where it reads: falls accelerate with gravity; bounces lose about 30-40 % height and get shorter each time; squash on contact and stretch at peak speed, keeping the same area (scale x and y inversely); recoil is a sharp push back, then a slower drift forward; landings compress the knees 3-4 frames.
+- Before rendering, review strips at full frame rate for robotic tells and fix them: parts starting or stopping on the same frame, even spacing everywhere (secretly linear), straight paths, frozen frames, several things competing for attention, and identical timing on every move.
+
+## 7. Measured reference numbers (see `references/`)
+- `references/reference_analysis.md`: camera, lighting, world and character measurements from 15 reference videos (holds, moves, transitions, grade, shadows, glow, characters).
+- `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
+
+## 8. Things the user has rejected (do not repeat)
+- A full-frame paint or Kuwahara filter (looks like AI). Use painted textures instead.
+- Open countryside that is empty, or random clutter scattered everywhere. Build only what the shots see, and make it feel lived-in and unordered.
+- Grass as a strip down a path or on a road; grass placed in straight rows.
+- Mirrored characters; flat white discs for heads; hard light/dark halves on the face.
+- A static camera, or a camera that wanders. Motion only to switch.
+- Milky haze, burnt sun, pink filters, halos on bright things.
+- Captions on the video unless asked.
