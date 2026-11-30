@@ -37,6 +37,13 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Where a set ends, the world ends behind something solid: more rooftops, trees, hills, a wall, a skyline in haze. Never a visible edge of the world, a cut-off street, an empty ground plane or a void.
   - Check before rendering: render stills at the start, middle and end of every shot AND at several frames inside every camera move, plus one look from above over each set. Look specifically at rooftops, building backs and tops, the frame edges, the ends of streets and the horizon. Fix every hole, open roof, missing wall, floating part or empty area, then check again.
 
+- Every frame is a finished illustration (the freeze-frame test): pause the video on ANY frame, including frames in the middle of camera moves, and it must look like a complete, detailed picture. Never a frame of nothing.
+  - Every frame has a subject: a character, or the story object of that moment. A shot of empty ground, empty water or empty sky is not allowed.
+  - Dressing density: about 8-15 distinct props in a medium shot, 20-30 in a wide or aerial shot, and 3-6 within a few metres of the characters. Foreground, midground and background are all filled.
+  - No big flat areas: any single surface (ground, water, wall, floor, sky) covering more than about a third of the frame needs texture, pattern and objects on it. Water gets waves, highlights, reflections of lights, and things on and around it (boats, jetties, buoys, reeds, rocks, a shore). Skies get clouds, stars and moon or sun.
+  - Night and dark scenes are still fully dressed: darkness is shaped light, not an empty void. Lit windows, lamps and fires must reveal buildings, props and textures around them, and lights must belong to something (a lamp on a post, a window in a wall, a lantern on a boat), never float on their own.
+  - Check: before rendering, sample a frame every 0.5 s across the whole video and look at each one. Any frame that fails (no subject, sparse, a big empty surface, floating lights or parts) gets fixed before rendering.
+
 ## 3. Light and shadow (sun physics)
 - One physical sun. Every object casts and receives shadows, including the characters. A character's shadow comes from their real silhouette along the sun direction, and it changes length as they move. Never a fake blob under the feet (a small contact shadow at the feet is allowed).
 - Shadows cover the whole frame, not just near the character. Buildings and props throw long shadows across the street.
@@ -94,6 +101,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
 ## 8. Things the user has rejected (do not repeat)
+- Empty or near-empty frames: a flat plane or water with a few lonely props, floating sticks or lights hovering on nothing, shots with no subject.
 - Incomplete geometry: open or half-built roofs, missing gable ends, hollow building backs or tops, floating pieces, gaps between buildings, or any unbuilt area revealed when the camera rises or turns.
 - A full-frame paint or Kuwahara filter (looks like AI). Use painted textures instead.
 - Open countryside that is empty, or random clutter scattered everywhere. Build only what the shots see, and make it feel lived-in and unordered.
