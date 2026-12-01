@@ -149,6 +149,12 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Alive at rest, but subtle: every 2-4 s a small weight shift, a hand adjustment, a glance or a blink. No constant sine-wave swaying or bobbing, and no perfectly frozen statues during long holds.
   - No two characters move in sync, no robotic symmetry (both arms doing the same thing at the same time), and no hands frozen in one pose for a whole shot.
 - Secondary motion: hats can fly off and fall back over about 25 frames; scarves, bags and hems swing with the gait and settle.
+- Accessories are separate moving parts, never painted on: hats, caps, helmets, glasses, earrings, necklaces, ties, scarves, capes, bags, satchels, belts with pouches, feathers, pom-poms, ponytails, plaits, keys, badges on ribbons, swords, canes.
+  - Each one is attached at a point (the crown of the head, the bridge of the nose, an ear, the neck, a shoulder, the hip) and follows it with a little lag and overshoot, so it swings, bobs, tilts and settles on its own after the body moves.
+  - Weight decides the motion: light things (feathers, ribbons, earrings, ponytails, scarves) swing wide and settle slowly; heavy things (bags, swords, helmets) move less and stop with a thud and a small bounce.
+  - They react to forces: wind lifts scarves and capes, a run makes bags bounce against the hip, a jump makes a hat lift slightly and land back, a big reaction makes glasses slide down the nose.
+  - Characters can use them: tip or lift a hat, push glasses up, adjust a tie, hold a bag strap, take something off and put it down. Hats and loose things can fly off on a big moment and land with physics.
+  - They turn with the character (see the turning rule), get the same light, shadows and rim light, and never pass through the body or the head.
 - Props: a flag, notebook, bags, carts and bicycles are held and drawn with the figure.
 - Motion feel (borrowed from GSAP practice, so nothing moves like a robot):
   1. Never one ease for everything. Vary the curve and duration per move; use overshoot (back-out style) for pops and landings, soft ease-out for settles, sharp ease-in for falls.
