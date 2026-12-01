@@ -69,6 +69,13 @@ Designed characters. A world full of detail. A camera that never stops, but only
 
 ## 5. Characters (flat 2D cutouts living in 3D)
 - Design: superellipse "bean" head (pointed crown, fuller jaw, chin taper), height-to-width about 0.94, 3.5 head-heights tall. Bean torso with buttons, belt, strap or satchel that wraps round the body. Single-stroke stick limbs (about 5.8 % of head width), ink-dot hands. Short pill feet. Outfits and hats are designed freely per character (no boring defaults).
+- Joints (a full skeleton inside the cartoon body, so motion follows real anatomy):
+  - Neck, a spine in 2-3 parts (chest, waist, hips), shoulders, elbows, wrists, hips, knees, ankles and toes. Every limb moves by rotating at these joints, never by sliding or stretching whole.
+  - Real ranges: elbows and knees bend one way only and never past straight; the head turns and tilts within a natural range; the spine bends for leaning, bowing, slouching and twisting; ankles flex so feet stay flat on the ground and roll from heel to toe.
+  - The stick limbs keep their style but bend smoothly at the joint (a small rounded bend, never a sharp kink or a broken-looking angle), and the clothing (sleeves, trousers) bends with them.
+  - Feet and hands are pinned where they touch things: planted feet stay put while the body moves over them, hands stay on what they hold (a rope, a door handle, a railing) while the arm bends to follow (two-bone IK). Free swings (arms in a walk, a wave, a throw) rotate from the shoulder down.
+  - Hands have simple poses that change with the action: relaxed, fist, open palm, pointing, gripping, holding a small object. Never one fixed hand shape for the whole video.
+  - Because everything rotates at joints, hands, feet and the head travel on natural arcs.
 - Head shading: ball-shaped. The middle stays bright; edges and the chin fall off softly into shade. No hard light/dark split. The shade and highlight move with the sun each frame.
 - Outlines: warm brown-black brush ink (#2a1c14, #241726 for the kit), tapered, thin at the top-left and thick at the bottom-right (as if lit from the top-left). Organic brush pressure, not uniform vector lines. Characters are never outlined by the world ink.
 - Lighting on characters: they catch the key light, take on the scene colour (warm under lamps, blue under moon, neon at night), cast real shadows, receive shadows (walking into a building's shadow darkens them), and get a contact shadow at the feet. Heads stay near white; tint at most about 20 % toward a warm practical.
