@@ -19,9 +19,10 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
 - Loudness is set only in the final mix (-14 LUFS, true peak -1.5 dB). The file itself measures -20.9 LUFS, true peak -1.1 dB.
 - It is 52.61 s long: 150 words at 2.85 words/s. The voice starts at 0.00 s and its last word ends at 52.30 s.
 - `narration/narration.lines.json`: word times found with Whisper medium.en on the unmodified file, for shot timing and captions. Captions use the script's words, not Whisper's.
-- Heard vs the script: 0.893, differences [('and asks to be locked', 'lock me'), ('', 'please'), ('asks', 'laughs'), ('he offers to', "anything i'll"), ('tells him to', 'sighs sir'), ('instead', 'and refuses to leave'), ('the', 'sir our'), ('already', ''), ('wanted', 'want it')].
+- The take changes some wording from the first script and adds quoted lines ("Lock me up, please.", "The officer laughs. For what?", "Anything! I'll steal a pen!", "The officer sighs. Sir, go home.", "refuses to leave", "Sir, our cells are full..."). The shot list follows the take.
+- `narration_script.txt` now holds the take's words as heard, with "wanted out" where every Whisper model hears "want it out" (the two sound almost the same). The captions use this file. If the user shares the exact script they used, use theirs instead.
 - `narration/old_take/`: the earlier ElevenLabs take and its re-timed versions. Not used.
-- `narration_script.txt`: the script.
+- `narration/old_take/narration_script.txt`: the first script (the earlier take's prompt).
 
 ## Environment (checked Tue 1 Dec)
 - Reachable: huggingface.co and its CDN (needed for pace.py's Whisper model) and pypi.org. github.com is blocked, which is fine because nothing needs it.
@@ -125,11 +126,11 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
 | 1 | 0.00 | A man paid a police officer to arrest him, | Lobby. He slaps a fan of banknotes on the desk and holds his wrists out together. The officer looks up over her glasses. | Medium-wide side view at desk height; the brass bell in the foreground at the frame edge |
 | 2 | 3.40 | and the officer [refused] the money. | She slides the notes back with one finger, with a stern nod. | Switch to over his shoulder (reverse) |
 | 3 | 5.26 | It's [Tuesday morning]. He has one suitcase and zero crimes. | The steep wet street in gold light: the station, bakery steam, pigeons. He trudges up into frame and sets the suitcase down on the wet setts on "one suitcase" (6.58, impact bump). A puddle reflects him. | Switch out through the window to a wide exterior, low enough to feature the suitcase |
-| 4 | 9.22 | He [walks] into the station and asks to be locked up. | The door swings open, the bell jingles, and a sunbeam spills over the checker floor. He walks to the desk and holds out his wrists on "locked up" (10.73). | Wide from the far corner behind the bench |
-| 5 | 11.95 | The officer [asks] for what? | Her glasses slide down and one brow goes up (suspicious, 8° tilt). | Close-up of the officer |
-| 6 | 16.04 | He offers to [steal] a pen. | His fingers creep toward the chained pen while his eyes dart to her. | Object POV from low on the desk top |
-| 7 | 15.51 | The officer [tells] him to go home. | She points at the bright doorway on "go home" (20.00). He looks back, deflated. | Over her shoulder, with her arm in the foreground |
-| 8 | 21.34 | He [sits] on the floor instead. | He plops down cross-legged mid-lobby, with the suitcase beside him and his arms crossed. | Crane up to top-down |
+| 4 | 9.22 | He [walks] into the station. Lock me up, please. | The door swings open, the bell jingles, and a sunbeam spills over the checker floor. He walks to the desk and holds out his wrists on "Lock me up" (10.84). | Wide from the far corner behind the bench |
+| 5 | 12.72 | The officer [laughs]. For what? | She lets out one short laugh. Then her glasses slide down and one brow goes up on "For what?" (13.66) (suspicious, 8° tilt). | Close-up of the officer |
+| 6 | 15.06 | [Anything]! I'll steal a pen! | He leans in eagerly. His fingers creep toward the chained pen on "steal a pen" (16.04) while his eyes dart to her. | Object POV from low on the desk top |
+| 7 | 17.70 | The officer [sighs]. Sir, go home. | She sags with a sigh, then points at the bright doorway on "go home" (20.00). He looks back, deflated. | Over her shoulder, with her arm in the foreground |
+| 8 | 21.34 | He [sits] on the floor and refuses to leave. | He plops down cross-legged mid-lobby, with the suitcase beside him, and crosses his arms on "refuses to leave" (22.40). | Crane up to top-down |
 | 9 | 24.42 | The officer [brings] him a coffee, | She crouches and hands him a steaming mug on "coffee" (25.04). | Low side view at floor level |
 | 10 | 25.98 | then a [blanket], | The knitted blanket floats down onto his shoulders (light-object settle). | A slightly wider angle |
 | 11 | 27.12 | then a [chair]. | He now sits on a wooden chair mid-lobby, with the coffee and blanket, like a living room. She sags back to the desk. | Wide from the door |
@@ -140,7 +141,7 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
 | 16 | 39.38 | He [did] the math. | He scribbles on a napkin under the warm pendant lamp, with bills piled up and rain on the window. | Medium |
 | 17 | 40.52 | [Jail] is free, and it comes with three meals a day. | On the napkin, "RENT ↑↑↑" versus "JAIL = $0". He draws three little plates on "three meals" (42.42) and circles them. Delighted. | Top-down insert |
 | 18 | 43.92 | The [officer] finally points at the door. | Back to the present. She points firmly at the bright door on "points" (44.74), with an emphatic nod. | Switch with dissolve; wide from behind the desk |
-| 19 | 46.92 | The [cells] are already full of people who wanted out. | The cell lights flicker on, on "already" (40.44). All three cells are crammed with people reaching through the bars, with randomly staggered reactions. Ned pops in surprise at the frame edge. | Swing round to the cell block |
+| 19 | 46.92 | Sir, our [cells] are full of people who wanted out. | The cell lights flicker on, on "full" (47.42). All three cells are crammed with people reaching through the bars, with randomly staggered reactions. Ned pops in surprise at the frame edge. | Swing round to the cell block |
 | 20 | 49.56 | He [leaves], rents a smaller room, and keeps the pen. | The attic at sunset. On "rents a smaller room" he slides the suitcase under the narrow bed, where it fits exactly. He sits and clicks the station pen on "pen" (52.12), a bit of bead chain still dangling. A smug smile. | Switch with dissolve (time jump); hold about 2.5 s to the end |
 
 ## Grade by scene
@@ -200,5 +201,5 @@ Captions are on, as SKILL.md §8 says: one word at a time, with the text centred
 - Narration (Tue 1 Dec): the user's own take, used exactly as sent.
 - Script (Tue 1 Dec): the user's words as written, with 4 delivery tags.
 - Music and SFX (Tue 1 Dec): the ElevenLabs connector, one take each.
-  - The music is cut to 41.4 s. It drops out at "Wait" (27.96) and comes back lighter at 30.9 s.
+  - The music is cut to 52.6 s. It drops out at "Wait" (27.96) and comes back lighter at 30.9 s.
   - Generate the effects once the animatic fixes their lengths.
