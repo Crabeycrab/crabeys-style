@@ -12,6 +12,7 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
    - Treat the `five_hour` window the same way, so a turn never dies mid-step.
 4. Commit and push after every milestone. The container is reclaimed when the session is idle.
 5. The user is on IST (UTC+5:30).
+6. The user asked for high effort on the production (Tue 1 Dec): be thorough, check everything the skill lists, and never take shortcuts.
 
 ## Narration (the user's own take, Tue 1 Dec)
 - `narration/narration.mp3` is the take the user sent last: ElevenLabs "Crabey's voice 2" (their own voice clone, voice_id `eFpr42q1SdWHiMbf4G21`), stability 50, similarity 75, v4. It is a byte-for-byte copy of their file. Their earlier take ("Mike - Animation Explainers & Gaming") is `narration/old_take/user_take_1.mp3`.
