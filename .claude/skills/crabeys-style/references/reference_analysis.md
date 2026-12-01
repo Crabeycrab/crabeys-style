@@ -3,7 +3,7 @@ px at 360 wide unless noted (x3 for 1080).
 
 ## Camera / POV / transitions
 - Motion budget: static 25 %, drift 41 %, moving 31 %, fast 3 %; median 1.5 px/f. ~17 setups/video, 3-3.8 s each; something changes every 1-1.6 s.
-- Holds 15-44 f (median 22 f), always creep: +0.1 %/f push (0.03-0.32), 0.2-0.7 px/f drift; 1/4 of holds pull out (-0.02..-0.2 %/f). No handheld jitter.
+- Holds 15-44 f (median 22 f), always creep: +0.1 %/f push (0.03-0.32), 0.2-0.7 px/f drift; 1/4 of holds pull out (-0.02..-0.2 %/f). No handheld jitter. (User override: do NOT copy this creep. Holds are still unless the camera has a job; see SKILL.md section 4.)
 - Moves 12-45 f: ~11 f to peak, ~10 f ease-out; fast reveals peak in 2-9 f then 15-30 f ease-out. Zoom -4..+3 %/f, crash push +8..+18 %/f; roll 0.5-2.5 deg/f (7-41 deg total). Crane-outs to x0.07-0.3, push-ins x2-x7.
 - Transitions (70): cross-dissolve 52 (median 7 f, 6-9), usually DURING a camera move, 8 graphic matches; hard cuts 11 (0-8 per video); whip->dissolve (3->33 px/f over 9 f, dissolve at peak); crash push->dissolve (3->46 px/f in 8 f); whip pans 4-14 f; foreground wipe 2-4 f; push-through (pupil/porthole) 10-15 f; white-out 16-27 f.
 - Foreground props: 20-25 % of shots, 15-40 % of frame at an edge, SHARP and ink-outlined.

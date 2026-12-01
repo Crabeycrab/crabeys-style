@@ -17,7 +17,7 @@ The look and design, from the user's own instructions plus measurements of the r
 - Before building, check: does anything in the plan look like a setting, character or shot from a previous video? If yes, change it.
 
 ## 1. Core look (one line)
-Designed characters. A world full of detail. A camera that never stops, but only moves to switch. (The camera part was corrected: it HOLDS and only moves to switch POV, scene or perspective.)
+Designed characters. A world full of detail. A camera that holds still and only moves when it has a job (switching POV, scene or perspective, a reaction, an impact); never useless movement.
 
 ## 2. The world (3D)
 - Real 3D geometry, traced with comic-book ink lines. Stylised and saturated like the viral animated-short channels, but a bit realistic: grounded, believable places, not toy-like. Never photoreal, never flat toy blocks.
@@ -107,7 +107,8 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Local light on objects too: every light source (fire, furnace, lamp, lantern, window, screen, candle, neon) lights the objects around it in its own colour, not just the characters. Surfaces facing it get a warm (or cool) glow and bright edges, strongest close to the source and fading with distance; it reaches walls, floors, props, the edges of nearby objects, and even the backs of things the main light leaves dark. Objects near a fire flicker with it. A light that lights nothing around it is a bug.
 
 ## 4. Camera (the user's rule, measured in references)
-- It never wanders, drifts or follows for its own sake. Each shot HOLDS on the action with a barely visible creep (about +0.1 % per frame push, or a slow pull-out in about a quarter of holds). Never a static frozen frame: at least a small creep.
+- No useless camera movement. Every camera move needs a reason: switching POV, scene or perspective, a reaction or punchline push, an impact, or a scene shake. If the camera has no job in that moment, it does not move. It never wanders, drifts, floats, sways, orbits, pans around or follows for its own sake.
+- Holds are still: the camera locks on the action and stays put. The frame stays alive through the world and the characters (see Everything alive), not by moving the camera. A slow push is allowed only when it does a job, such as building tension or drawing the eye toward something that is about to matter, and then it is slow, steady and in one direction (never back and forth).
 - It MOVES only to switch: to a new POV, a new scene or location, a new perspective (wide to character POV; from eye level to worm's-eye up a wall; to top-down; to a ground-level object POV; to a tele shot of something far off).
 - Each switch is a physical move, not a cut: an ease-out burst (about 12-45 frames, peak around 11 frames, ease-out over about 10). Dissolves during moves (about 7 frames, the references use 6-9). The user's references use 0-1 hard cuts per video; avoid them.
 - Lens: wide, about 24-28 mm feel. Wider for establishing shots.
@@ -273,7 +274,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Easing curves (choose per move by its physics; never linear by default):
   - Ease-out (fast start, gentle arrival): things arriving or entering frame, a character stopping at a mark, a prop set down, the end of a camera switch.
   - Ease-in (slow start, speeding up): things leaving frame, falls under gravity, a heavy push getting going, a character dashing off.
-  - Ease-in-out: moves that start and end at rest inside the frame (a head turn, a lean, a gesture, a slow camera creep or push).
+  - Ease-in-out: moves that start and end at rest inside the frame (a head turn, a lean, a gesture, a purposeful slow camera push).
   - Spring (moves past the target, then settles in 1-2 shrinking wobbles): things snapping or popping into place, landings, a door banging open, emotion symbols popping in, heads bouncing, accessories settling. Use a damped spring with adjustable stiffness and damping; overshoot is subtle (5-15 %) on heavy or serious things and bigger on light, cartoony ones.
   - Linear only where real life is constant: a spinning wheel, gear, windmill or fan at steady speed, a conveyor, a car or boat cruising at a steady speed, clouds drifting. Even these ease in when they start and ease out when they stop.
   - Captions are the exception: hard pop on and off, no easing (see Captions).
@@ -374,5 +375,5 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Open countryside that is empty, or random clutter scattered everywhere. Build only what the shots see, and make it feel lived-in and unordered.
 - Grass as a strip down a path or on a road; grass placed in straight rows.
 - Mirrored characters; flat white discs for heads; hard light/dark halves on the face.
-- A static camera, or a camera that wanders. Motion only to switch.
+- A camera that moves uselessly: wandering, drifting, swaying, orbiting or creeping around with no reason. The camera holds still and moves only when it has a job (switch, reaction, impact, shake).
 - Milky haze, burnt sun, pink filters, halos on bright things.
