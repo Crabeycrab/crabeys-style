@@ -270,6 +270,12 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Characters: those standing near are bounced into a small hop, stumble or wobble to keep balance, hats pop up; they flinch, cover ears or shield the face, then react (shock, 😱, 💦, sweat drop).
   - Sound: a deep thud with a low boom and a crack, then rattling debris settling; a short moment of silence after the biggest hits.
   - Camera: the heavy-drop zoom bump and single downward jolt from section 4.
+- Heavy things leave a trail: when something heavy rolls, is dragged or slides (a stone ball, cannonball, boulder, barrel, log, cart wheel, a sack or crate pulled along), the ground keeps the path it took. The heavier it is and the softer the ground, the deeper the mark:
+  - Soft ground: a pressed groove or rut the width of the object in grass (flattened, bent blades that stay down), mud and sand (a sunken track with ridges pushed up on both sides), snow (a deep trench, and a rolling snowball grows bigger as it goes).
+  - Hard ground: cracks, scrapes, chipped stone and dents on stone or wood floors; small things in the way (pebbles, sticks, cups, flowers) get crushed flat or pushed aside, and loose ones scatter.
+  - Dirt and wet: it picks up dirt, mud or water and leaves wet or muddy marks after it, and kicks up a little dust or spray behind it.
+  - Motion: it starts slowly (it takes effort to push, the pusher leans hard and strains), gains speed downhill, is hard to stop, and keeps rolling after it is let go. Its weight shows in a slow, steady roll, not a bouncy one; small bumps barely move it. The ground shakes a little and it rumbles as it rolls.
+  - The trail stays in the world for the rest of the scene, so later shots show where it went and characters can follow it.
 
 ## 7. Narrator voice (permanent)
 - Every video uses the same narrator: **"Mike - 2D & 3D POV/Storytime"** from ElevenLabs (voice_id `zfc8CJQpe8Kqyl0vvCzo`): a male storyteller with a neutral American accent, built for POV and storytime animation. Never switch voices between videos unless the user asks.
