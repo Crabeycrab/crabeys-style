@@ -113,7 +113,15 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - The torso outline changes too: the near side gets fuller and a side seam or the sleeve shows on the far side as it turns.
   - Check (fails the frame if wrong): in any frame where the face looks left or right, the button line or the centre front of the clothes must be off-centre toward the same side. If the face points one way and the clothes are still centred, fix it before rendering.
 - Walk: 11 frames per step, head bob about 23 % of head width (lowest at contact), body rock about plus or minus 9 degrees, sway about 6 px. Feet planted (IK). Left and right are never identical copies.
-- No idle breathing or swaying: the references hold still. Animate only on purpose.
+- Move like real people (cartoon proportions, real body mechanics):
+  - Balance and weight: the body's weight sits over the feet. Standing, one leg usually carries more weight, hips tilt and shoulders counter-tilt (relaxed contrapposto), never stiff and perfectly symmetrical. Leaning, reaching or carrying shifts the hips the other way to stay balanced.
+  - Walking: heel lands, foot rolls, toes push off; hips and shoulders twist against each other; arms swing opposite the legs; the body dips on contact and rises on the pass. Every character walks differently by age, mood and build (an old man shuffles with short steps, a child bounces, a sad person drags, a proud one strides). Speed changes have a lean: forward to start, back to stop.
+  - Turning: the eyes lead, then the head, then the shoulders, then the hips, and the feet step around to follow for any turn bigger than about 45 degrees. Nobody spins on a fixed spot.
+  - Standing up and sitting down: lean forward over the feet first, push up, then straighten; sit by bending the knees and reaching back with the hips.
+  - Reaching and lifting: the whole body helps (lean, bend the knees for heavy things, step toward far things); heavy objects slow the character down and pull the posture.
+  - Talking and listening: hands gesture on the important words, the head nods and tilts with the meaning, the listener reacts (a blink, a small nod, a glance), the body angles toward whoever matters.
+  - Alive at rest, but subtle: every 2-4 s a small weight shift, a hand adjustment, a glance or a blink. No constant sine-wave swaying or bobbing, and no perfectly frozen statues during long holds.
+  - No two characters move in sync, no robotic symmetry (both arms doing the same thing at the same time), and no hands frozen in one pose for a whole shot.
 - Secondary motion: hats can fly off and fall back over about 25 frames; scarves, bags and hems swing with the gait and settle.
 - Props: a flag, notebook, bags, carts and bicycles are held and drawn with the figure.
 - Motion feel (borrowed from GSAP practice, so nothing moves like a robot):
