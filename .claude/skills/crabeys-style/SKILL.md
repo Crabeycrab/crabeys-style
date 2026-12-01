@@ -69,6 +69,16 @@ Designed characters. A world full of detail. A camera that never stops, but only
 
 ## 5. Characters (flat 2D cutouts living in 3D)
 - Design: superellipse "bean" head (pointed crown, fuller jaw, chin taper), height-to-width about 0.94, 3.5 head-heights tall. Bean torso with buttons, belt, strap or satchel that wraps round the body. Single-stroke stick limbs (about 5.8 % of head width), ink-dot hands. Short pill feet. Outfits and hats are designed freely per character (no boring defaults).
+- Every character has their own face (no two alike within a video or across videos). Mix and vary:
+  - Eyebrows: thick and bushy, thin and arched, short and straight, angled, unibrow, grey or coloured. (They still follow the brow rule: the angle carries the emotion; only thickness and shape change.)
+  - Eyes: size, spacing, round or narrow, heavy lids, bags under the eyes, lashes, glasses or a monocle.
+  - Nose: none, a small dot, a button, a hook, a long or round nose, a red tip.
+  - Mouth and teeth: wide or small, thin or full lips, a gap tooth, buck teeth, a missing tooth.
+  - Facial hair: moustaches (handlebar, walrus, pencil, curly), beards (full, goatee, chin strap, scruffy), stubble, sideburns, with their own colour and shape.
+  - Marks: moles, freckles, beauty marks, scars, dimples, blush, wrinkles and age lines, a crooked nose.
+  - Ears, hairlines and head shape: big or small ears, receding or thick hair, bald, a slightly wider jaw or a taller crown (within the bean-head style).
+  - Pick features that fit the character's personality and role (a stern officer, a sleepy grandpa, a cheeky kid), and make them readable at a glance in a wide shot.
+  - All features sit on the head like the others: they turn, bounce and react with the face (a moustache lifts with a smile, beards move with the jaw).
 - Joints (a full skeleton inside the cartoon body, so motion follows real anatomy):
   - Neck, a spine in 2-3 parts (chest, waist, hips), shoulders, elbows, wrists, hips, knees, ankles and toes. Every limb moves by rotating at these joints, never by sliding or stretching whole.
   - Real ranges: elbows and knees bend one way only and never past straight; the head turns and tilts within a natural range; the spine bends for leaning, bowing, slouching and twisting; ankles flex so feet stay flat on the ground and roll from heel to toe.
