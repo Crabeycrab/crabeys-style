@@ -226,6 +226,14 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Physics where it reads: falls accelerate with gravity; bounces lose about 30-40 % height and get shorter each time; squash on contact and stretch at peak speed, keeping the same area (scale x and y inversely); recoil is a sharp push back, then a slower drift forward; landings compress the knees 3-4 frames.
 - Before rendering, review strips at full frame rate for robotic tells and fix them: parts starting or stopping on the same frame, even spacing everywhere (secretly linear), straight paths, frozen frames, several things competing for attention, and identical timing on every move.
 
+- Common sense: every contact and action has the result it would have in real life (cartoon-exaggerated, never ignored). Before animating any touch, grab, hit or squeeze, ask "what would really happen to both things?" and show it:
+  - Soft things deform where they are touched and stay deformed while held: a grabbed shirt, sack or pillow bunches into wrinkles around the fingers; a cushion sinks under someone sitting; a poked cheek dents; a squeezed sponge squishes; bread squashes when bitten.
+  - Bodies too: a pinched nose squashes and narrows while it is pinched (a crab on the nose, fingers pinching), a pulled cheek or ear stretches, a hugged character gets squeezed narrower, a sat-on hat flattens. When released, it springs back with a small overshoot, or stays dented if the material would (clay, snow, a crushed can).
+  - Springy things stretch and rebound (rubber, ropes, branches, diving boards); rigid things do not bend but tilt, slide, topple or break; fragile things crack or shatter; liquids splash, spill and drip; powders puff up.
+  - Force goes both ways: pulling something heavy leans the puller back, pushing a door moves the pusher's arm and body, a hit knocks the hitter's hand back, catching something heavy bends the catcher's knees.
+  - Consequences stay: a bump on the head swells and stays for the scene, wet clothes drip and cling, a torn sleeve stays torn, a spilled drink leaves a puddle, mud on boots leaves prints.
+  - Pain and surprise react on time: a pinch makes the character flinch on contact, eyes squeeze, the face goes red where it hurts.
+
 ## 7. Narrator voice (permanent)
 - Every video uses the same narrator: a male storyteller voice (Kokoro voice `am_fenrir`), tuned to the reference delivery. Never switch voices between videos unless the user asks.
 - Settings (do not change): about 3.7 words per second, pitch centred near 202 Hz, lively intonation (pitch movement about 0.30), tight gaps of about 0.09 s between lines, loudness -14 LUFS, true peak -1.5 dB.
