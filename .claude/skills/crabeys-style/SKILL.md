@@ -83,6 +83,12 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Vertical only (plus a few degrees of tilt at most). No side-to-side jitter, no fast rotation wobble.
   - Other reactions use the same bouncy feel: sad or tired = one slow sag down (10-14 frames) with a soft small bob at the bottom; angry, stern, determined = one firm nod (down 8-10 frames, up 8-10 frames) with a single soft rebound; confused or suspicious = a slow head tilt (8-12 frames) with a tiny settle; smug = a slow side rock (16-20 frames per swing, 1-2 swings), never fast.
 - Turning: real 3D yaw (the drawing changes with the view). Never a horizontal mirror copy. Asymmetric details stay on the correct side. Text on clothing never reads backwards.
+- Face and clothes turn WITH the character (always show where they are looking):
+  - Eyes, brows, nose, mouth, ears and hair parting sit on the head as if it were a ball. When the head turns even slightly (any angle, continuously, not a few fixed views), every feature slides around the ball toward the turn: features shift toward the side being faced, the far eye and far half of the mouth get narrower, the near ones stay full, the nose leads and moves toward the edge, an ear appears on the far side of the face. In full profile only one eye shows; from behind the face is hidden and hair or the back of the head shows.
+  - Pupils point where the character is looking. Looking up or down tilts the features up or down on the ball too.
+  - Clothing details sit on the body the same way: buttons and the placket, pockets, collar, tie, straps, belt buckle, badges and patterns slide around the torso with the body's turn, foreshorten near the sides and disappear when they go round the back. Hats and their brims, bags and scarves turn with the body too.
+  - Order of a turn (overlap): eyes first, then the head 2-4 frames later, then the body 4-6 frames after that, then clothes and accessories settle.
+  - Never paste the face or clothing details flat in one fixed place on the head or body.
 - Walk: 11 frames per step, head bob about 23 % of head width (lowest at contact), body rock about plus or minus 9 degrees, sway about 6 px. Feet planted (IK). Left and right are never identical copies.
 - No idle breathing or swaying: the references hold still. Animate only on purpose.
 - Secondary motion: hats can fly off and fall back over about 25 frames; scarves, bags and hems swing with the gait and settle.
@@ -107,6 +113,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
 ## 8. Things the user has rejected (do not repeat)
+- Frozen faces and clothes: eyes, nose, mouth or clothing details fixed in one place while the character turns.
 - Shaky head reactions: fast small back-and-forth pops or rocks. Reactions must bounce (see Head bounce).
 - Empty or near-empty frames: a flat plane or water with a few lonely props, floating sticks or lights hovering on nothing, shots with no subject.
 - Incomplete geometry: open or half-built roofs, missing gable ends, hollow building backs or tops, floating pieces, gaps between buildings, or any unbuilt area revealed when the camera rises or turns.
