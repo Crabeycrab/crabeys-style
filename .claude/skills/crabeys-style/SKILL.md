@@ -112,6 +112,15 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - It MOVES only to switch: to a new POV, a new scene or location, a new perspective (wide to character POV; from eye level to worm's-eye up a wall; to top-down; to a ground-level object POV; to a tele shot of something far off).
 - Each switch is a physical move, not a cut: an ease-out burst (about 12-45 frames, peak around 11 frames, ease-out over about 10). Dissolves during moves (about 7 frames, the references use 6-9). The user's references use 0-1 hard cuts per video; avoid them.
 - Lens: wide, about 24-28 mm feel. Wider for establishing shots.
+- Shot pacing (measured in the reference shorts; the picture follows the narration):
+  - About 19-24 shots in a 55-75 s video: a new shot every 2.3 s on average (median), most between 1.5 and 4 s, never shorter than about 0.6 s, and only 1-2 long holds of 6-10 s per video for an emotional beat or a long dialogue moment.
+  - The first switch comes fast, 0.6-3 s in, right after the hook line starts paying off; the first shot shows the hook's strange image at once.
+  - Switch when the narration brings something new to show: a new place, a new character, a new object, a new action, a time jump, or a reveal. The picture changes to show what the words are about, as that word is being said (the move starts 0-2 words before the key word, so the new image lands on it). Never switch while the narration is still talking about the same thing in the same place.
+  - About 40 % of switches start on the first word of a new sentence, about 20 % on a clause after a comma, and about 40 % in the middle of a sentence, exactly on the new noun or verb ("There's a [shop] on every corner", "Landlords [take] rent in birthdays").
+  - Rhythm follows the story: explanations and fast chains of events switch fast (1-2 s per shot, one shot per new idea, showing each step); emotional moments, dialogue and the big reveal hold longer (4-10 s) on the character's face so the acting can land.
+  - About 2 shots per sentence on average, about 8 narration words per shot (5-15).
+  - The last shot holds 1.5-6 s on the payoff image and the video ends right after the final word.
+  - Each switch uses the switch move and dissolve below (not hard cuts), so fast pacing still feels like one continuous camera.
 - Reactions: a slow push (x1.14 to 1.9 over 12-34 frames) with roll creeping in 3-7 degrees; punchlines get a crash push (x1.6-7.4 in 8-23 frames), ending in a dissolve. Hold 10-20 frames after the reaction lands.
 - Impacts: a 2-frame zoom bump (+6-7 % per frame). A very heavy drop (see Heavy impacts in section 6) gets a bigger bump (+10-12 %) plus one short downward jolt that settles in 3-4 frames. Camera shake is a scene effect, used only when the scene itself shakes (see Scene effects in section 6); never on ordinary reactions, dialogue or calm shots.
 - Foreground props: about a quarter of shots have a sharp, ink-outlined prop at the lens edge (pot, bars, a flower clump, a lamp post), covering 15-40 % of the frame.

@@ -49,3 +49,10 @@ px at 360 wide unless noted (x3 for 1080).
 - Gaps between words: after "." median 0.20 s (p25 0.16, p75 0.26, p90 0.32); after "," median 0.18 s (p25 0.14, p75 0.24, p90 0.30); after "?"/"!" median 0.25 s (p90 0.40); inside phrases 0. Only 16 gaps over 0.35 s in all 9 videos, max 0.54 s, all before a time or scene jump or after a reveal.
 - Sentences: median 13 words, mean 15.5, p25 8, p75 20. Most common sentence/clause openers: and, but, he, so, you, then.
 - Structure: a one-line past-tense hook, "You see, ..." world explanation, the story in present tense, inline quoted dialogue, 0-3 questions, a one-line twist ending.
+
+## Shot pacing vs narration (9 unique reference shorts; shot changes from a colour-layout change detector, checked visually; word times from faster-whisper)
+- Shots per video 16-24 (mean about 21). Shot length median per video 1.8-3.2 s (overall about 2.3 s), mean 2.6-3.7 s, min 0.6-0.9 s, longest 7-10 s (one 16.6 s continuous take).
+- First switch at 0.6-4 s (one video 9 s). Last shot 1.4-6.4 s.
+- Where switches land: 40 % within 0.5 s of a sentence start (median 0.2 s after the first word), 19 % at a comma/clause, 41 % mid-sentence on the new noun or verb being introduced.
+- About 1.9 shots per sentence; words per shot median 8 (p25 5, p75 15).
+- Explanation passages switch every 1-2 s (one shot per new idea); emotional/dialogue beats hold 5-7 s.
