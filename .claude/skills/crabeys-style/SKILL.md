@@ -276,6 +276,16 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Dirt and wet: it picks up dirt, mud or water and leaves wet or muddy marks after it, and kicks up a little dust or spray behind it.
   - Motion: it starts slowly (it takes effort to push, the pusher leans hard and strains), gains speed downhill, is hard to stop, and keeps rolling after it is let go. Its weight shows in a slow, steady roll, not a bouncy one; small bumps barely move it. The ground shakes a little and it rumbles as it rolls.
   - The trail stays in the world for the rest of the scene, so later shots show where it went and characters can follow it.
+- Particles everywhere physics happens: every contact, force and movement throws off the particles it would in real life, scaled by weight and speed (small for a step, big for a crash). They are real 3D particles in the world: lit by the scene's light, catching rim light, casting tiny soft shadows, blurred by depth of field when far away, and pushed by the wind.
+  - Rolling and dragging: a steady stream of dust, grit, grass bits, dirt clods, snow or water spray thrown up behind and to the sides of the heavy thing, with small pebbles skittering away; sparks when metal scrapes stone.
+  - Footsteps and moves: dust puffs on running steps, skids and landings; kicked-up sand, mud splats, splashes in puddles, snow sprays; grass bits and leaves flicked up by a run.
+  - Hits and breaks: chips, splinters, shards, crumbs, feathers, paper scraps, stuffing or straw flying out of whatever breaks or gets hit; sparks from metal on metal or stone.
+  - Fire, heat and cold: embers and sparks rising from fires and torches, smoke and steam curling up, breath puffs in the cold, sizzle steam when water hits something hot.
+  - Water and liquids: droplets and spray on splashes, drips off wet things, bubbles in water, mist around waterfalls and waves.
+  - Ambient life: dust motes in light beams, pollen and petals drifting, falling leaves, snowflakes, rain, fireflies at night, sawdust in a workshop, flour in a kitchen, sand blowing in a desert.
+  - Behaviour: each particle has weight. Heavy bits (pebbles, chips, clods) fly in short arcs, bounce once and settle; light ones (dust, smoke, steam, petals, sparks) drift, rise or float, slow down, swirl in the air and fade. Bursts are uneven (random sizes, speeds and directions), never a neat circle or a looping pattern.
+  - Style: soft lit puffs and small chunky bits with the world's colours, thin ink outlines only on the larger debris. Never flat cartoon 'poof' clouds, drawn starbursts or glowing stickers (see the light rule).
+  - Some stay: settled dust, scattered debris, splinters, ash, spilled flour or puddles remain on the ground for the rest of the scene.
 
 ## 7. Narrator voice (permanent)
 - Every video uses the same narrator: **"Mike - 2D & 3D POV/Storytime"** from ElevenLabs (voice_id `zfc8CJQpe8Kqyl0vvCzo`): a male storyteller with a neutral American accent, built for POV and storytime animation. Never switch voices between videos unless the user asks.
