@@ -244,12 +244,13 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Camera: the heavy-drop zoom bump and single downward jolt from section 4.
 
 ## 7. Narrator voice (permanent)
-- Every video uses the same narrator: a male storyteller voice (Kokoro voice `am_fenrir`), tuned to the reference delivery. Never switch voices between videos unless the user asks.
-- Settings (do not change): about 3.7 words per second, pitch centred near 202 Hz, lively intonation (pitch movement about 0.30), tight gaps of about 0.09 s between lines, loudness -14 LUFS, true peak -1.5 dB.
-- Make it with `tools/narrator.py`: `python3 tools/narrator.py lines.json narration.mp3` (lines.json is a list of narration lines). It also writes `narration.lines.json` with the start and end time of every line; time the animation to it.
-- First use in a session (only if `~/.cache/kokoro/kokoro-v1.0.onnx` is missing), install it, then make the narration:
-  `pip install -q kokoro-onnx soundfile pyworld numpy`
-  `mkdir -p ~/.cache/kokoro && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s ~/.cache/kokoro/$f ] || curl -sSL -o ~/.cache/kokoro/$f https://huggingface.co/fastrtc/kokoro-onnx/resolve/main/$f; done`
+- Every video uses the same narrator: **"Mike - 2D & 3D POV/Storytime"** from ElevenLabs (voice_id `zfc8CJQpe8Kqyl0vvCzo`): a male storyteller with a neutral American accent, built for POV and storytime animation. Never switch voices between videos unless the user asks.
+- Make it with the ElevenLabs connector: `creative_generate_speech` with `voice_id` `zfc8CJQpe8Kqyl0vvCzo`, `model_id` `eleven_v4`, `generations_count` 1. Use one call for the whole script, so the voice and energy stay continuous. Poll `creative_get_flow_run_status` until it is done, then download the audio file. It spends the user's ElevenLabs credits, so never re-run a call to retry. If the take is wrong, fix the script and generate once more.
+- Find the voice again with `creative_list_voices` (search "Mike POV Storytime") if the id ever stops working. Never pick a different voice yourself.
+- Directing: eleven_v4 takes inline tags in square brackets for delivery, e.g. `[excited]`, `[whispering]`, `[laughs softly]`, `[nervous]`, `[shouting]`, `[sighs]`. Use them where the story's emotion changes, not on every line.
+- After download: loudness -14 LUFS, true peak -1.5 dB (`ffmpeg -af loudnorm=I=-14:TP=-1.5:LRA=11`). Keep the natural pace; trim silences longer than about 0.4 s between lines down to about 0.1-0.2 s.
+- Timing: get the start and end of every word by transcribing the final narration (`creative_transcribe_audio` on the same flow, or a local Whisper with word timestamps if installed). Save them as `narration.lines.json` (lines with start/end, and words with start/end). Time the animation and captions to it.
+- If the ElevenLabs connector is not available in the session, tell the user and ask before using anything else. The old fallback is `tools/narrator.py` (Kokoro `am_fenrir`, offline), but only with the user's OK.
 - Write the script for the voice: short punchy sentences, exclamation marks and question marks where the energy rises, "..." where a beat of suspense belongs.
 
 ## 8. Captions (like the reference shorts)
