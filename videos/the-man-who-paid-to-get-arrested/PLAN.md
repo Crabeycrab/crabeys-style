@@ -14,7 +14,7 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
 5. The user is on IST (UTC+5:30).
 
 ## Narration (the user's own take, Tue 1 Dec)
-- `narration/narration.mp3` is the take the user sent last: ElevenLabs "Crabeys voice 2" (their own instant voice clone), stability 50, similarity 75, v4. It is a byte-for-byte copy of their file. Their earlier take ("Mike - Animation Explainers & Gaming") is `narration/old_take/user_take_1.mp3`.
+- `narration/narration.mp3` is the take the user sent last: ElevenLabs "Crabey's voice 2" (their own voice clone, voice_id `eFpr42q1SdWHiMbf4G21`), stability 50, similarity 75, v4. It is a byte-for-byte copy of their file. Their earlier take ("Mike - Animation Explainers & Gaming") is `narration/old_take/user_take_1.mp3`.
 - **Use it exactly as it is.** The user said: "Just use the one I sent." Never re-time it with pace.py, cut it or regenerate it.
 - Loudness is set only in the final mix (-14 LUFS, true peak -1.5 dB). The file itself measures -18.9 LUFS, true peak -4.1 dB.
 - It is 51.07 s long: 150 words at 2.94 words/s. The voice starts at 0.00 s and its last word ends at 50.70 s.
@@ -198,6 +198,7 @@ Captions are on, as SKILL.md §8 says: one word at a time, with the text centred
 9. QC against every check in the skill. Send the video to the user with SendUserFile. Commit the sources and push.
 
 ## Decisions
+- Narrator voice (Tue 1 Dec): "Crabey's voice 2" replaces Mike for all Crabey's-style videos; SKILL.md §7 now points to it.
 - Narration (Tue 1 Dec): the user's own take in their "Crabeys voice 2" voice, used exactly as sent.
 - Script (Tue 1 Dec): the user's words as written, with 4 delivery tags.
 - Music and SFX (Tue 1 Dec): the ElevenLabs connector, one take each.
