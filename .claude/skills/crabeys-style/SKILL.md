@@ -112,7 +112,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Pick features that fit the character's personality and role (a stern officer, a sleepy grandpa, a cheeky kid), and make them readable at a glance in a wide shot.
   - All features sit on the head like the others: they turn, bounce and react with the face (a moustache lifts with a smile, beards move with the jaw).
 - Joints (a full skeleton inside the cartoon body, so motion follows real anatomy):
-  - Neck, a spine in 2-3 parts (chest, waist, hips), shoulders, elbows, wrists, hips, knees, ankles and toes. Every limb moves by rotating at these joints, never by sliding or stretching whole.
+  - Neck, a spine in 2-3 parts (chest, waist, hips), shoulders, elbows, wrists, hips, knees, ankles and toes. Every limb moves by rotating at these joints, never by sliding or stretching whole (except the cartoon body squash and stretch below, which comes on top of the joint motion).
   - Real ranges: elbows and knees bend one way only and never past straight; the head turns and tilts within a natural range; the spine bends for leaning, bowing, slouching and twisting; ankles flex so feet stay flat on the ground and roll from heel to toe.
   - The stick limbs keep their style but bend smoothly at the joint (a small rounded bend, never a sharp kink or a broken-looking angle), and the clothing (sleeves, trousers) bends with them.
   - Feet and hands are pinned where they touch things: planted feet stay put while the body moves over them, hands stay on what they hold (a rope, a door handle, a railing) while the arm bends to follow (two-bone IK). Free swings (arms in a walk, a wave, a throw) rotate from the shoulder down.
@@ -211,6 +211,15 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Characters can use them: tip or lift a hat, push glasses up, adjust a tie, hold a bag strap, take something off and put it down. Hats and loose things can fly off on a big moment and land with physics.
   - They turn with the character (see the turning rule), get the same light, shadows and rim light, and never pass through the body or the head.
 - Props: a flag, notebook, bags, carts and bicycles are held and drawn with the figure.
+- Cartoon body (squash and stretch): characters are cartoons, so their whole body (torso, limbs, head, clothes and accessories) can contract and expand like soft rubber on top of the joint motion. It is how the body shows force, speed and feeling:
+  - Volume stays the same: what gets shorter gets wider, what gets taller gets thinner (scale x times scale y stays about 1). The face, clothes and details squash with the body and are never left floating or cut off.
+  - Everyday moves (small, 3-8 %): squash a little before a jump, on landing, when sitting down hard or catching something heavy; stretch a little when reaching, jumping up, standing up fast or getting pulled.
+  - Big cartoon moments (15-40 %, sometimes more): crushed flat by a falling object or a door, squeezed through a gap or a crowd, stretched tall by a big scare, a long rubbery reach or a pull from both sides, puffed up big with pride, anger or a deep breath, shrunk small and scrunched with fear, shame or cold, sucked in thin to slip past something, a neck stretching to peek.
+  - Emotions show in the body too: joy and pride expand and lift the body; sadness, fear and embarrassment contract and lower it (shoulders up, body scrunched, a little smaller).
+  - Timing: squash or stretch fast (2-4 frames), hold while the force or feeling lasts, then spring back with an overshoot and 1-2 small wobbles (jelly settle) over 6-12 frames. Flattened characters pop back into shape, or peel up from the ground, with a small shake.
+  - Speed stretch: a very fast move (a dash, a fall, a zip off screen) stretches the body along the direction of travel for a frame or two, then it snaps back.
+  - It follows common sense: the part that takes the force squashes most (the cheek that gets slapped, the body under the weight), and the squash stays as long as the force is there.
+  - Keep the joints and the turning rules: a squashed or stretched character still bends at real joints and still shows which way they face.
 - Motion feel (borrowed from GSAP practice, so nothing moves like a robot):
   1. Never one ease for everything. Vary the curve and duration per move; use overshoot (back-out style) for pops and landings, soft ease-out for settles, sharp ease-in for falls.
   2. Overlapping action. Arms, hats, scarves, hair, bags and props start 2-6 frames after the body and settle 4-10 frames after it stops. Nothing starts or stops on the same frame as the body.
