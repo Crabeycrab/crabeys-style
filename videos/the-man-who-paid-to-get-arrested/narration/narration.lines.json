@@ -4,864 +4,864 @@
   {
    "text": "A man paid a police officer to arrest him, and the officer refused the money.",
    "start": 0.0,
-   "end": 4.42
+   "end": 4.68
   },
   {
    "text": "It's Tuesday morning.",
-   "start": 5.06,
-   "end": 5.96
+   "start": 5.16,
+   "end": 6.04
   },
   {
    "text": "He has one suitcase and zero crimes.",
-   "start": 6.34,
-   "end": 8.64
+   "start": 6.38,
+   "end": 8.78
   },
   {
    "text": "He walks into the station.",
-   "start": 9.12,
-   "end": 10.26
+   "start": 9.16,
+   "end": 10.28
   },
   {
    "text": "Lock me up, please.",
-   "start": 10.84,
-   "end": 11.64
+   "start": 10.68,
+   "end": 11.52
   },
   {
    "text": "The officer laughs.",
-   "start": 12.2,
-   "end": 13.22
+   "start": 11.96,
+   "end": 13.02
   },
   {
    "text": "For what?",
-   "start": 13.66,
-   "end": 14.54
+   "start": 13.44,
+   "end": 14.36
   },
   {
-   "text": "Anything!",
-   "start": 15.06,
-   "end": 15.48
+   "text": "Anything.",
+   "start": 14.74,
+   "end": 15.18
   },
   {
-   "text": "I'll steal a pen!",
-   "start": 15.76,
-   "end": 16.62
+   "text": "I'll steal a pen.",
+   "start": 15.48,
+   "end": 16.28
   },
   {
    "text": "The officer sighs.",
-   "start": 17.16,
-   "end": 18.64
+   "start": 16.72,
+   "end": 17.68
   },
   {
    "text": "Sir, go home.",
-   "start": 19.34,
-   "end": 20.66
+   "start": 18.82,
+   "end": 20.2
   },
   {
    "text": "He sits on the floor and refuses to leave.",
-   "start": 21.2,
-   "end": 23.44
+   "start": 20.64,
+   "end": 22.94
   },
   {
    "text": "The officer brings him a coffee, then a blanket, then a chair.",
-   "start": 23.92,
-   "end": 27.4
+   "start": 23.22,
+   "end": 26.5
   },
   {
    "text": "Wait, why does he want jail so badly?",
-   "start": 27.96,
-   "end": 30.32
+   "start": 26.96,
+   "end": 29.3
   },
   {
    "text": "You see, his landlord just raised the rent for the third time.",
-   "start": 30.9,
-   "end": 34.18
+   "start": 29.3,
+   "end": 33.14
   },
   {
    "text": "Think about your phone plan.",
-   "start": 34.6,
-   "end": 35.64
+   "start": 33.46,
+   "end": 34.48
   },
   {
-   "text": "You never read the fine print, and suddenly it costs double.",
-   "start": 35.96,
-   "end": 38.7
+   "text": "You never read the fine print, and suddenly, it costs double.",
+   "start": 34.74,
+   "end": 37.8
   },
   {
    "text": "He did the math.",
-   "start": 39.26,
-   "end": 39.98
+   "start": 38.2,
+   "end": 38.88
   },
   {
    "text": "Jail is free, and it comes with three meals a day.",
-   "start": 40.52,
-   "end": 43.28
+   "start": 39.3,
+   "end": 42.08
   },
   {
    "text": "The officer finally points at the door.",
-   "start": 43.76,
-   "end": 45.6
+   "start": 42.48,
+   "end": 44.36
   },
   {
    "text": "Sir, our cells are full of people who want it out.",
-   "start": 46.18,
-   "end": 48.94
+   "start": 44.8,
+   "end": 47.56
   },
   {
    "text": "He leaves, rents a smaller room, and keeps the pen.",
-   "start": 49.4,
-   "end": 52.3
+   "start": 47.9,
+   "end": 50.7
   }
  ],
  "words": [
   {
    "word": "A",
    "start": 0.0,
-   "end": 0.2
+   "end": 0.22
   },
   {
    "word": "man",
-   "start": 0.2,
-   "end": 0.52
+   "start": 0.22,
+   "end": 0.48
   },
   {
    "word": "paid",
-   "start": 0.52,
-   "end": 0.76
+   "start": 0.48,
+   "end": 0.74
   },
   {
    "word": "a",
-   "start": 0.76,
-   "end": 0.9
+   "start": 0.74,
+   "end": 0.88
   },
   {
    "word": "police",
-   "start": 0.9,
+   "start": 0.88,
    "end": 1.28
   },
   {
    "word": "officer",
    "start": 1.28,
-   "end": 1.7
+   "end": 1.68
   },
   {
    "word": "to",
-   "start": 1.7,
+   "start": 1.68,
    "end": 1.92
   },
   {
    "word": "arrest",
    "start": 1.92,
-   "end": 2.28
+   "end": 2.32
   },
   {
    "word": "him,",
-   "start": 2.28,
-   "end": 2.56
+   "start": 2.32,
+   "end": 2.62
   },
   {
    "word": "and",
-   "start": 2.66,
-   "end": 2.88
+   "start": 2.68,
+   "end": 2.94
   },
   {
    "word": "the",
-   "start": 2.88,
-   "end": 3.02
+   "start": 2.94,
+   "end": 3.06
   },
   {
    "word": "officer",
-   "start": 3.02,
-   "end": 3.4
+   "start": 3.06,
+   "end": 3.48
   },
   {
    "word": "refused",
-   "start": 3.4,
-   "end": 3.94
+   "start": 3.48,
+   "end": 4.12
   },
   {
    "word": "the",
-   "start": 3.94,
-   "end": 4.18
+   "start": 4.12,
+   "end": 4.4
   },
   {
    "word": "money.",
-   "start": 4.18,
-   "end": 4.42
+   "start": 4.4,
+   "end": 4.68
   },
   {
    "word": "It's",
-   "start": 5.06,
-   "end": 5.26
+   "start": 5.16,
+   "end": 5.36
   },
   {
    "word": "Tuesday",
-   "start": 5.26,
-   "end": 5.54
+   "start": 5.36,
+   "end": 5.66
   },
   {
    "word": "morning.",
-   "start": 5.54,
-   "end": 5.96
+   "start": 5.66,
+   "end": 6.04
   },
   {
    "word": "He",
-   "start": 6.34,
-   "end": 6.44
+   "start": 6.38,
+   "end": 6.5
   },
   {
    "word": "has",
-   "start": 6.44,
-   "end": 6.58
+   "start": 6.5,
+   "end": 6.7
   },
   {
    "word": "one",
-   "start": 6.58,
-   "end": 6.86
+   "start": 6.7,
+   "end": 6.98
   },
   {
    "word": "suitcase",
-   "start": 6.86,
-   "end": 7.32
+   "start": 6.98,
+   "end": 7.44
   },
   {
    "word": "and",
-   "start": 7.32,
-   "end": 7.76
+   "start": 7.44,
+   "end": 7.86
   },
   {
    "word": "zero",
-   "start": 7.76,
-   "end": 8.12
+   "start": 7.86,
+   "end": 8.24
   },
   {
    "word": "crimes.",
-   "start": 8.12,
-   "end": 8.64
+   "start": 8.24,
+   "end": 8.78
   },
   {
    "word": "He",
-   "start": 9.12,
-   "end": 9.22
+   "start": 9.16,
+   "end": 9.28
   },
   {
    "word": "walks",
-   "start": 9.22,
-   "end": 9.48
+   "start": 9.28,
+   "end": 9.52
   },
   {
    "word": "into",
-   "start": 9.48,
-   "end": 9.72
+   "start": 9.52,
+   "end": 9.74
   },
   {
    "word": "the",
-   "start": 9.72,
-   "end": 9.92
+   "start": 9.74,
+   "end": 9.94
   },
   {
    "word": "station.",
-   "start": 9.92,
-   "end": 10.26
+   "start": 9.94,
+   "end": 10.28
   },
   {
    "word": "Lock",
-   "start": 10.84,
-   "end": 10.98
+   "start": 10.68,
+   "end": 10.86
   },
   {
    "word": "me",
-   "start": 10.98,
-   "end": 11.16
+   "start": 10.86,
+   "end": 11.02
   },
   {
    "word": "up,",
-   "start": 11.16,
-   "end": 11.34
+   "start": 11.02,
+   "end": 11.22
   },
   {
    "word": "please.",
-   "start": 11.48,
-   "end": 11.64
+   "start": 11.32,
+   "end": 11.52
   },
   {
    "word": "The",
-   "start": 12.2,
-   "end": 12.32
+   "start": 11.96,
+   "end": 12.16
   },
   {
    "word": "officer",
-   "start": 12.32,
-   "end": 12.72
+   "start": 12.16,
+   "end": 12.52
   },
   {
    "word": "laughs.",
-   "start": 12.72,
-   "end": 13.22
+   "start": 12.52,
+   "end": 13.02
   },
   {
    "word": "For",
-   "start": 13.66,
-   "end": 14.12
+   "start": 13.44,
+   "end": 13.9
   },
   {
    "word": "what?",
-   "start": 14.12,
-   "end": 14.54
+   "start": 13.9,
+   "end": 14.36
   },
   {
-   "word": "Anything!",
-   "start": 15.06,
-   "end": 15.48
+   "word": "Anything.",
+   "start": 14.74,
+   "end": 15.18
   },
   {
    "word": "I'll",
-   "start": 15.76,
-   "end": 16.04
+   "start": 15.48,
+   "end": 15.7
   },
   {
    "word": "steal",
-   "start": 16.04,
-   "end": 16.18
+   "start": 15.7,
+   "end": 15.86
   },
   {
    "word": "a",
-   "start": 16.18,
-   "end": 16.44
-  },
-  {
-   "word": "pen!",
-   "start": 16.44,
-   "end": 16.62
-  },
-  {
-   "word": "The",
-   "start": 17.16,
-   "end": 17.32
-  },
-  {
-   "word": "officer",
-   "start": 17.32,
-   "end": 17.7
-  },
-  {
-   "word": "sighs.",
-   "start": 17.7,
-   "end": 18.64
-  },
-  {
-   "word": "Sir,",
-   "start": 19.34,
-   "end": 19.64
-  },
-  {
-   "word": "go",
-   "start": 20.0,
-   "end": 20.24
-  },
-  {
-   "word": "home.",
-   "start": 20.24,
-   "end": 20.66
-  },
-  {
-   "word": "He",
-   "start": 21.2,
-   "end": 21.34
-  },
-  {
-   "word": "sits",
-   "start": 21.34,
-   "end": 21.58
-  },
-  {
-   "word": "on",
-   "start": 21.58,
-   "end": 21.78
-  },
-  {
-   "word": "the",
-   "start": 21.78,
-   "end": 21.88
-  },
-  {
-   "word": "floor",
-   "start": 21.88,
-   "end": 22.16
-  },
-  {
-   "word": "and",
-   "start": 22.16,
-   "end": 22.4
-  },
-  {
-   "word": "refuses",
-   "start": 22.4,
-   "end": 22.88
-  },
-  {
-   "word": "to",
-   "start": 22.88,
-   "end": 23.2
-  },
-  {
-   "word": "leave.",
-   "start": 23.2,
-   "end": 23.44
-  },
-  {
-   "word": "The",
-   "start": 23.92,
-   "end": 24.1
-  },
-  {
-   "word": "officer",
-   "start": 24.1,
-   "end": 24.42
-  },
-  {
-   "word": "brings",
-   "start": 24.42,
-   "end": 24.72
-  },
-  {
-   "word": "him",
-   "start": 24.72,
-   "end": 24.84
-  },
-  {
-   "word": "a",
-   "start": 24.84,
-   "end": 25.04
-  },
-  {
-   "word": "coffee,",
-   "start": 25.04,
-   "end": 25.34
-  },
-  {
-   "word": "then",
-   "start": 25.64,
-   "end": 25.82
-  },
-  {
-   "word": "a",
-   "start": 25.82,
-   "end": 25.98
-  },
-  {
-   "word": "blanket,",
-   "start": 25.98,
-   "end": 26.3
-  },
-  {
-   "word": "then",
-   "start": 26.7,
-   "end": 26.86
-  },
-  {
-   "word": "a",
-   "start": 26.86,
-   "end": 27.12
-  },
-  {
-   "word": "chair.",
-   "start": 27.12,
-   "end": 27.4
-  },
-  {
-   "word": "Wait,",
-   "start": 27.96,
-   "end": 28.3
-  },
-  {
-   "word": "why",
-   "start": 28.74,
-   "end": 28.88
-  },
-  {
-   "word": "does",
-   "start": 28.88,
-   "end": 29.02
-  },
-  {
-   "word": "he",
-   "start": 29.02,
-   "end": 29.14
-  },
-  {
-   "word": "want",
-   "start": 29.14,
-   "end": 29.34
-  },
-  {
-   "word": "jail",
-   "start": 29.34,
-   "end": 29.66
-  },
-  {
-   "word": "so",
-   "start": 29.66,
-   "end": 29.9
-  },
-  {
-   "word": "badly?",
-   "start": 29.9,
-   "end": 30.32
-  },
-  {
-   "word": "You",
-   "start": 30.9,
-   "end": 30.98
-  },
-  {
-   "word": "see,",
-   "start": 30.98,
-   "end": 31.22
-  },
-  {
-   "word": "his",
-   "start": 31.48,
-   "end": 31.64
-  },
-  {
-   "word": "landlord",
-   "start": 31.64,
-   "end": 32.08
-  },
-  {
-   "word": "just",
-   "start": 32.08,
-   "end": 32.36
-  },
-  {
-   "word": "raised",
-   "start": 32.36,
-   "end": 32.68
-  },
-  {
-   "word": "the",
-   "start": 32.68,
-   "end": 32.86
-  },
-  {
-   "word": "rent",
-   "start": 32.86,
-   "end": 33.04
-  },
-  {
-   "word": "for",
-   "start": 33.04,
-   "end": 33.22
-  },
-  {
-   "word": "the",
-   "start": 33.22,
-   "end": 33.46
-  },
-  {
-   "word": "third",
-   "start": 33.46,
-   "end": 33.64
-  },
-  {
-   "word": "time.",
-   "start": 33.64,
-   "end": 34.18
-  },
-  {
-   "word": "Think",
-   "start": 34.6,
-   "end": 34.72
-  },
-  {
-   "word": "about",
-   "start": 34.72,
-   "end": 34.9
-  },
-  {
-   "word": "your",
-   "start": 34.9,
-   "end": 35.08
-  },
-  {
-   "word": "phone",
-   "start": 35.08,
-   "end": 35.3
-  },
-  {
-   "word": "plan.",
-   "start": 35.3,
-   "end": 35.64
-  },
-  {
-   "word": "You",
-   "start": 35.96,
-   "end": 36.08
-  },
-  {
-   "word": "never",
-   "start": 36.08,
-   "end": 36.38
-  },
-  {
-   "word": "read",
-   "start": 36.38,
-   "end": 36.6
-  },
-  {
-   "word": "the",
-   "start": 36.6,
-   "end": 36.8
-  },
-  {
-   "word": "fine",
-   "start": 36.8,
-   "end": 36.98
-  },
-  {
-   "word": "print,",
-   "start": 36.98,
-   "end": 37.24
-  },
-  {
-   "word": "and",
-   "start": 37.34,
-   "end": 37.44
-  },
-  {
-   "word": "suddenly",
-   "start": 37.44,
-   "end": 37.84
-  },
-  {
-   "word": "it",
-   "start": 37.84,
-   "end": 38.08
-  },
-  {
-   "word": "costs",
-   "start": 38.08,
-   "end": 38.3
-  },
-  {
-   "word": "double.",
-   "start": 38.3,
-   "end": 38.7
-  },
-  {
-   "word": "He",
-   "start": 39.26,
-   "end": 39.38
-  },
-  {
-   "word": "did",
-   "start": 39.38,
-   "end": 39.54
-  },
-  {
-   "word": "the",
-   "start": 39.54,
-   "end": 39.72
-  },
-  {
-   "word": "math.",
-   "start": 39.72,
-   "end": 39.98
-  },
-  {
-   "word": "Jail",
-   "start": 40.52,
-   "end": 40.7
-  },
-  {
-   "word": "is",
-   "start": 40.7,
-   "end": 40.94
-  },
-  {
-   "word": "free,",
-   "start": 40.94,
-   "end": 41.32
-  },
-  {
-   "word": "and",
-   "start": 41.48,
-   "end": 41.86
-  },
-  {
-   "word": "it",
-   "start": 41.86,
-   "end": 42.0
-  },
-  {
-   "word": "comes",
-   "start": 42.0,
-   "end": 42.2
-  },
-  {
-   "word": "with",
-   "start": 42.2,
-   "end": 42.42
-  },
-  {
-   "word": "three",
-   "start": 42.42,
-   "end": 42.62
-  },
-  {
-   "word": "meals",
-   "start": 42.62,
-   "end": 42.88
-  },
-  {
-   "word": "a",
-   "start": 42.88,
-   "end": 43.04
-  },
-  {
-   "word": "day.",
-   "start": 43.04,
-   "end": 43.28
-  },
-  {
-   "word": "The",
-   "start": 43.76,
-   "end": 43.92
-  },
-  {
-   "word": "officer",
-   "start": 43.92,
-   "end": 44.24
-  },
-  {
-   "word": "finally",
-   "start": 44.24,
-   "end": 44.74
-  },
-  {
-   "word": "points",
-   "start": 44.74,
-   "end": 45.06
-  },
-  {
-   "word": "at",
-   "start": 45.06,
-   "end": 45.24
-  },
-  {
-   "word": "the",
-   "start": 45.24,
-   "end": 45.34
-  },
-  {
-   "word": "door.",
-   "start": 45.34,
-   "end": 45.6
-  },
-  {
-   "word": "Sir,",
-   "start": 46.18,
-   "end": 46.44
-  },
-  {
-   "word": "our",
-   "start": 46.76,
-   "end": 46.92
-  },
-  {
-   "word": "cells",
-   "start": 46.92,
-   "end": 47.2
-  },
-  {
-   "word": "are",
-   "start": 47.2,
-   "end": 47.42
-  },
-  {
-   "word": "full",
-   "start": 47.42,
-   "end": 47.68
-  },
-  {
-   "word": "of",
-   "start": 47.68,
-   "end": 47.92
-  },
-  {
-   "word": "people",
-   "start": 47.92,
-   "end": 48.14
-  },
-  {
-   "word": "who",
-   "start": 48.14,
-   "end": 48.36
-  },
-  {
-   "word": "want",
-   "start": 48.36,
-   "end": 48.56
-  },
-  {
-   "word": "it",
-   "start": 48.56,
-   "end": 48.68
-  },
-  {
-   "word": "out.",
-   "start": 48.68,
-   "end": 48.94
-  },
-  {
-   "word": "He",
-   "start": 49.4,
-   "end": 49.56
-  },
-  {
-   "word": "leaves,",
-   "start": 49.56,
-   "end": 49.96
-  },
-  {
-   "word": "rents",
-   "start": 50.28,
-   "end": 50.46
-  },
-  {
-   "word": "a",
-   "start": 50.46,
-   "end": 50.64
-  },
-  {
-   "word": "smaller",
-   "start": 50.64,
-   "end": 50.92
-  },
-  {
-   "word": "room,",
-   "start": 50.92,
-   "end": 51.26
-  },
-  {
-   "word": "and",
-   "start": 51.56,
-   "end": 51.68
-  },
-  {
-   "word": "keeps",
-   "start": 51.68,
-   "end": 51.92
-  },
-  {
-   "word": "the",
-   "start": 51.92,
-   "end": 52.12
+   "start": 15.86,
+   "end": 16.1
   },
   {
    "word": "pen.",
-   "start": 52.12,
-   "end": 52.3
+   "start": 16.1,
+   "end": 16.28
+  },
+  {
+   "word": "The",
+   "start": 16.72,
+   "end": 16.86
+  },
+  {
+   "word": "officer",
+   "start": 16.86,
+   "end": 17.26
+  },
+  {
+   "word": "sighs.",
+   "start": 17.26,
+   "end": 17.68
+  },
+  {
+   "word": "Sir,",
+   "start": 18.82,
+   "end": 19.18
+  },
+  {
+   "word": "go",
+   "start": 19.52,
+   "end": 19.74
+  },
+  {
+   "word": "home.",
+   "start": 19.74,
+   "end": 20.2
+  },
+  {
+   "word": "He",
+   "start": 20.64,
+   "end": 20.76
+  },
+  {
+   "word": "sits",
+   "start": 20.76,
+   "end": 21.02
+  },
+  {
+   "word": "on",
+   "start": 21.02,
+   "end": 21.2
+  },
+  {
+   "word": "the",
+   "start": 21.2,
+   "end": 21.32
+  },
+  {
+   "word": "floor",
+   "start": 21.32,
+   "end": 21.58
+  },
+  {
+   "word": "and",
+   "start": 21.58,
+   "end": 21.82
+  },
+  {
+   "word": "refuses",
+   "start": 21.82,
+   "end": 22.34
+  },
+  {
+   "word": "to",
+   "start": 22.34,
+   "end": 22.68
+  },
+  {
+   "word": "leave.",
+   "start": 22.68,
+   "end": 22.94
+  },
+  {
+   "word": "The",
+   "start": 23.22,
+   "end": 23.44
+  },
+  {
+   "word": "officer",
+   "start": 23.44,
+   "end": 23.78
+  },
+  {
+   "word": "brings",
+   "start": 23.78,
+   "end": 24.08
+  },
+  {
+   "word": "him",
+   "start": 24.08,
+   "end": 24.2
+  },
+  {
+   "word": "a",
+   "start": 24.2,
+   "end": 24.38
+  },
+  {
+   "word": "coffee,",
+   "start": 24.38,
+   "end": 24.68
+  },
+  {
+   "word": "then",
+   "start": 24.94,
+   "end": 25.08
+  },
+  {
+   "word": "a",
+   "start": 25.08,
+   "end": 25.22
+  },
+  {
+   "word": "blanket,",
+   "start": 25.22,
+   "end": 25.52
+  },
+  {
+   "word": "then",
+   "start": 25.88,
+   "end": 26.04
+  },
+  {
+   "word": "a",
+   "start": 26.04,
+   "end": 26.24
+  },
+  {
+   "word": "chair.",
+   "start": 26.24,
+   "end": 26.5
+  },
+  {
+   "word": "Wait,",
+   "start": 26.96,
+   "end": 27.2
+  },
+  {
+   "word": "why",
+   "start": 27.48,
+   "end": 27.78
+  },
+  {
+   "word": "does",
+   "start": 27.78,
+   "end": 27.9
+  },
+  {
+   "word": "he",
+   "start": 27.9,
+   "end": 28.0
+  },
+  {
+   "word": "want",
+   "start": 28.0,
+   "end": 28.2
+  },
+  {
+   "word": "jail",
+   "start": 28.2,
+   "end": 28.54
+  },
+  {
+   "word": "so",
+   "start": 28.54,
+   "end": 28.86
+  },
+  {
+   "word": "badly?",
+   "start": 28.86,
+   "end": 29.3
+  },
+  {
+   "word": "You",
+   "start": 29.3,
+   "end": 29.9
+  },
+  {
+   "word": "see,",
+   "start": 29.9,
+   "end": 30.1
+  },
+  {
+   "word": "his",
+   "start": 30.4,
+   "end": 30.52
+  },
+  {
+   "word": "landlord",
+   "start": 30.52,
+   "end": 30.96
+  },
+  {
+   "word": "just",
+   "start": 30.96,
+   "end": 31.24
+  },
+  {
+   "word": "raised",
+   "start": 31.24,
+   "end": 31.62
+  },
+  {
+   "word": "the",
+   "start": 31.62,
+   "end": 31.82
+  },
+  {
+   "word": "rent",
+   "start": 31.82,
+   "end": 32.0
+  },
+  {
+   "word": "for",
+   "start": 32.0,
+   "end": 32.18
+  },
+  {
+   "word": "the",
+   "start": 32.18,
+   "end": 32.4
+  },
+  {
+   "word": "third",
+   "start": 32.4,
+   "end": 32.62
+  },
+  {
+   "word": "time.",
+   "start": 32.62,
+   "end": 33.14
+  },
+  {
+   "word": "Think",
+   "start": 33.46,
+   "end": 33.56
+  },
+  {
+   "word": "about",
+   "start": 33.56,
+   "end": 33.76
+  },
+  {
+   "word": "your",
+   "start": 33.76,
+   "end": 33.92
+  },
+  {
+   "word": "phone",
+   "start": 33.92,
+   "end": 34.14
+  },
+  {
+   "word": "plan.",
+   "start": 34.14,
+   "end": 34.48
+  },
+  {
+   "word": "You",
+   "start": 34.74,
+   "end": 34.86
+  },
+  {
+   "word": "never",
+   "start": 34.86,
+   "end": 35.24
+  },
+  {
+   "word": "read",
+   "start": 35.24,
+   "end": 35.48
+  },
+  {
+   "word": "the",
+   "start": 35.48,
+   "end": 35.68
+  },
+  {
+   "word": "fine",
+   "start": 35.68,
+   "end": 35.84
+  },
+  {
+   "word": "print,",
+   "start": 35.84,
+   "end": 36.18
+  },
+  {
+   "word": "and",
+   "start": 36.34,
+   "end": 36.44
+  },
+  {
+   "word": "suddenly,",
+   "start": 36.44,
+   "end": 36.86
+  },
+  {
+   "word": "it",
+   "start": 37.08,
+   "end": 37.16
+  },
+  {
+   "word": "costs",
+   "start": 37.16,
+   "end": 37.38
+  },
+  {
+   "word": "double.",
+   "start": 37.38,
+   "end": 37.8
+  },
+  {
+   "word": "He",
+   "start": 38.2,
+   "end": 38.3
+  },
+  {
+   "word": "did",
+   "start": 38.3,
+   "end": 38.44
+  },
+  {
+   "word": "the",
+   "start": 38.44,
+   "end": 38.62
+  },
+  {
+   "word": "math.",
+   "start": 38.62,
+   "end": 38.88
+  },
+  {
+   "word": "Jail",
+   "start": 39.3,
+   "end": 39.5
+  },
+  {
+   "word": "is",
+   "start": 39.5,
+   "end": 39.78
+  },
+  {
+   "word": "free,",
+   "start": 39.78,
+   "end": 40.18
+  },
+  {
+   "word": "and",
+   "start": 40.3,
+   "end": 40.66
+  },
+  {
+   "word": "it",
+   "start": 40.66,
+   "end": 40.8
+  },
+  {
+   "word": "comes",
+   "start": 40.8,
+   "end": 40.98
+  },
+  {
+   "word": "with",
+   "start": 40.98,
+   "end": 41.22
+  },
+  {
+   "word": "three",
+   "start": 41.22,
+   "end": 41.42
+  },
+  {
+   "word": "meals",
+   "start": 41.42,
+   "end": 41.66
+  },
+  {
+   "word": "a",
+   "start": 41.66,
+   "end": 41.82
+  },
+  {
+   "word": "day.",
+   "start": 41.82,
+   "end": 42.08
+  },
+  {
+   "word": "The",
+   "start": 42.48,
+   "end": 42.6
+  },
+  {
+   "word": "officer",
+   "start": 42.6,
+   "end": 42.94
+  },
+  {
+   "word": "finally",
+   "start": 42.94,
+   "end": 43.52
+  },
+  {
+   "word": "points",
+   "start": 43.52,
+   "end": 43.84
+  },
+  {
+   "word": "at",
+   "start": 43.84,
+   "end": 44.02
+  },
+  {
+   "word": "the",
+   "start": 44.02,
+   "end": 44.14
+  },
+  {
+   "word": "door.",
+   "start": 44.14,
+   "end": 44.36
+  },
+  {
+   "word": "Sir,",
+   "start": 44.8,
+   "end": 45.08
+  },
+  {
+   "word": "our",
+   "start": 45.36,
+   "end": 45.52
+  },
+  {
+   "word": "cells",
+   "start": 45.52,
+   "end": 45.8
+  },
+  {
+   "word": "are",
+   "start": 45.8,
+   "end": 46.02
+  },
+  {
+   "word": "full",
+   "start": 46.02,
+   "end": 46.32
+  },
+  {
+   "word": "of",
+   "start": 46.32,
+   "end": 46.54
+  },
+  {
+   "word": "people",
+   "start": 46.54,
+   "end": 46.78
+  },
+  {
+   "word": "who",
+   "start": 46.78,
+   "end": 47.0
+  },
+  {
+   "word": "want",
+   "start": 47.0,
+   "end": 47.18
+  },
+  {
+   "word": "it",
+   "start": 47.18,
+   "end": 47.3
+  },
+  {
+   "word": "out.",
+   "start": 47.3,
+   "end": 47.56
+  },
+  {
+   "word": "He",
+   "start": 47.9,
+   "end": 48.06
+  },
+  {
+   "word": "leaves,",
+   "start": 48.06,
+   "end": 48.42
+  },
+  {
+   "word": "rents",
+   "start": 48.7,
+   "end": 48.88
+  },
+  {
+   "word": "a",
+   "start": 48.88,
+   "end": 49.08
+  },
+  {
+   "word": "smaller",
+   "start": 49.08,
+   "end": 49.36
+  },
+  {
+   "word": "room,",
+   "start": 49.36,
+   "end": 49.72
+  },
+  {
+   "word": "and",
+   "start": 49.98,
+   "end": 50.1
+  },
+  {
+   "word": "keeps",
+   "start": 50.1,
+   "end": 50.3
+  },
+  {
+   "word": "the",
+   "start": 50.3,
+   "end": 50.5
+  },
+  {
+   "word": "pen.",
+   "start": 50.5,
+   "end": 50.7
   }
  ]
 }
