@@ -20,7 +20,14 @@ The look and design, from the user's own instructions plus measurements of the r
 Designed characters. A world full of detail. A camera that never stops, but only moves to switch. (The camera part was corrected: it HOLDS and only moves to switch POV, scene or perspective.)
 
 ## 2. The world (3D)
-- Real 3D geometry, traced with comic-book ink lines. Not photoreal: stylised and saturated, like the viral animated-short channels.
+- Real 3D geometry, traced with comic-book ink lines. Stylised and saturated like the viral animated-short channels, but a bit realistic: grounded, believable places, not toy-like. Never photoreal, never flat toy blocks.
+- How to make it a bit realistic (the world only; characters stay flat 2D cartoons):
+  - Real proportions and scale: doors about 2 m, steps about 18 cm, ceilings 2.5-3 m, streets and furniture at real sizes, so the world feels like a place you could walk into.
+  - Materials that behave like the real thing: rough matte stone, plaster and wood; slightly shiny painted metal and varnish; glossy glass, water and wet surfaces with reflections; every material with its own roughness, so light catches each one differently.
+  - Wear and age: dirt and grime gathered at the bottom of walls and in corners, chipped and faded paint, stains, rust streaks under metal, moss in damp cracks, worn paths where feet go, scuffs on doorsteps, dust on shelves.
+  - Imperfection: nothing perfectly straight or identical. Uneven cobbles and planks, slightly leaning posts and fences, sagging roofs and awnings, rotated and varied copies of repeated objects, random small clutter where people would leave it.
+  - Real light behaviour: soft shadows that get blurrier with distance from the object, ambient occlusion darkening every corner and contact point, bounce light (a red wall tints the ground next to it, the sky tints shadows blue), and distant things paler and bluer (atmospheric depth).
+  - Textures stay hand-painted (not photo textures) but with more surface detail: grain, cracks, seams, weathering.
 - Very detailed. Never flat ground, never empty. Everything that appears in the frame is built properly and completely: full detail, finished from every side the camera shows, never half-made, placeholder or cut corners. Build the sets the story needs (no huge empty open world, no random clutter scattered just to fill space).
 - Ground in three layers: painted base, pattern (seams, ruts, painted lines), and scattered pebbles/leaves. Grass is clumps (5-8 blades bunched, bright lime tips over dark green bases), never separate spikes and never a strip down a path.
 - Streets: real-feeling paving (cobbles, flagstones, dirt with ruts), gutters, kerbs, shopfronts with signs, awnings, bunting, lamps, cars, people.
