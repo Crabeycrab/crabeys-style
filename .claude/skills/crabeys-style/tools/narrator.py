@@ -2,7 +2,7 @@
 """Crabey's narrator: Kokoro voice am_fenrir, tuned to the reference delivery.
 Usage: python3 narrator.py lines.json out.mp3
   lines.json = ["First line.", "Second line.", ...]  (one narration line per entry)
-Writes out.mp3 (-14 LUFS) and out.lines.json (start/end seconds of every line, for timing the animation).
+Writes out.mp3 (-14 LUFS) and out.lines.json (start/end seconds of every line and estimated per-word times, for the animation and captions).
 Needs: pip install kokoro-onnx soundfile pyworld numpy ; model files in $KOKORO_DIR (default ~/.cache/kokoro):
   kokoro-v1.0.onnx, voices-v1.0.bin  from https://huggingface.co/fastrtc/kokoro-onnx
 """
@@ -43,5 +43,13 @@ z = pw.synthesize(f0, sp, ap, sr); z = z / np.max(np.abs(z)) * 0.9
 tmp = out + ".tmp.wav"; sf.write(tmp, z.astype(np.float32), sr)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "24000", out], check=True)
 os.remove(tmp)
-json.dump([{"text": l, "start": a, "end": b} for l, (a, b) in zip(lines, marks)], open(os.path.splitext(out)[0] + ".lines.json", "w"), indent=1)
+def word_times(line, a, b):
+    # estimate each word's start/end inside the line: longer words and words before punctuation take longer
+    ws = line.split(); wt = [len(w.strip(".,!?;:\"'")) + 2 + (3 if w[-1] in ".,!?;:" else 0) for w in ws]
+    tot = sum(wt); res, t = [], a
+    for w, x in zip(ws, wt):
+        d = (b - a) * x / tot; res.append({"word": w, "start": round(t, 3), "end": round(t + d, 3)}); t += d
+    return res
+json.dump([{"text": l, "start": a, "end": b, "words": word_times(l, a, b)} for l, (a, b) in zip(lines, marks)],
+          open(os.path.splitext(out)[0] + ".lines.json", "w"), indent=1)
 print(f"{out}: {len(z)/sr:.1f}s, speed {speed:.2f}, {words/(len(z)/sr):.2f} words/s")

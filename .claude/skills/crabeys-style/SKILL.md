@@ -217,11 +217,19 @@ Designed characters. A world full of detail. A camera that never stops, but only
   `mkdir -p ~/.cache/kokoro && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s ~/.cache/kokoro/$f ] || curl -sSL -o ~/.cache/kokoro/$f https://huggingface.co/fastrtc/kokoro-onnx/resolve/main/$f; done`
 - Write the script for the voice: short punchy sentences, exclamation marks and question marks where the energy rises, "..." where a beat of suspense belongs.
 
-## 8. Measured reference numbers (see `references/`)
+## 8. Captions (like the reference shorts)
+- One word at a time (sometimes 2-3 very short words together, like "in a" or "and the"), synced to the narration, about 3 changes per second (a caption lasts about 9 frames on average).
+- Hard pop on and off: the word appears and disappears on its frame with no fade, slide or bounce.
+- Look: white, very bold rounded sans (Montserrat ExtraBold, or Arial Black / Nunito Black if missing), a black outline about 6 px at 1080 wide plus a soft dark shadow, glyph height about 2.8 % of the frame height (about 54 px on a 1920-tall frame), centred horizontally.
+- Position: the centre of the text sits at about 70 % of the frame height (above the phone app's bottom buttons and title). If a character's face is there, nudge the caption up or down so it never covers a face.
+- Timing: each word appears on the frame its sound starts (from the narrator's word timings in `narration.lines.json`) and stays until the next word appears; it disappears in pauses longer than about 0.4 s and at the end.
+- Captions are a flat overlay on top of the finished frame (not in the 3D world): no lighting, blur, motion blur or camera zoom on them.
+
+## 9. Measured reference numbers (see `references/`)
 - `references/reference_analysis.md`: camera, lighting, world and character measurements from 15 reference videos (holds, moves, transitions, grade, shadows, glow, characters).
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
-## 9. Things the user has rejected (do not repeat)
+## 10. Things the user has rejected (do not repeat)
 - Drawn, cartoon-looking light: painted glow circles, flat light cones, outlined halos, starbursts, light that does not actually light anything.
 - Characters that float, slide, sink into the ground, pass through objects, or ignore the light, shadows and objects around them.
 - Characters that keep the same size while the camera zooms or moves (pasted on top instead of standing in the world).
@@ -235,4 +243,3 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Mirrored characters; flat white discs for heads; hard light/dark halves on the face.
 - A static camera, or a camera that wanders. Motion only to switch.
 - Milky haze, burnt sun, pink filters, halos on bright things.
-- Captions on the video unless asked.
