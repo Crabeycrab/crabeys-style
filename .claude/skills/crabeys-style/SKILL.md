@@ -128,6 +128,28 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Talking: mouth shapes show teeth for E, S and F/V (top teeth on the lower lip), the tongue tip for L and TH, and an open interior for A and O. Never a mouth that only opens and closes as a flat black shape.
   - Teeth and tongue move with the jaw and settle with the head bounce, and they mix into combined reactions like any other layer.
 - Combine whole reactions to fit exactly what the character feels. A reaction has layers: the face, the head motion, the body pose, the hands, and small extras (sweat drop, blush, a gulp, shaking knees). Each layer can come from a different feeling, mixed at any strength:
+- Emotion symbols and face extras (cartoon "stickers" that make feelings read instantly). Each is a face expression plus its symbol, drawn in the character style (flat colour, brush ink outline), attached to the head so it turns, bounces and gets lit like the face:
+  - 💢 anger vein: a red cross-shaped vein mark on the temple or floating beside the head, pulsing bigger and smaller.
+  - 😅 nervous laugh: a grin with one big sweat drop sliding down the side of the head.
+  - 😓 / 😥 cold sweat, worry: downcast or worried eyes, several small sweat drops, sometimes a pale blue tint over the upper face.
+  - 🥲 smiling through pain: a smile with one shiny tear rolling down a cheek.
+  - 🥹 holding back tears: big glossy eyes with tears welling at the lower lids, a wobbling mouth.
+  - 😭 crying hard: streams of tears flowing out (comic waterfall), mouth wide open.
+  - 😤 frustrated, proud: puffed cheeks and two small steam puffs from the nose or ears.
+  - 😡 furious: face flushes red from the chin up, steam from the head, anger veins.
+  - 😳 / ☺️ embarrassed, flattered: blush patches or diagonal blush lines on the cheeks.
+  - 😨 / 😱 fear, horror: blue gloom lines down the forehead, face turning pale, eyes tiny, shiver lines around the body.
+  - 😍 / 🤩 love, amazement: heart eyes or star eyes, small hearts or sparkles popping around the head.
+  - 🤔 / ❓ thinking, confused: a floating question mark, a hand on the chin.
+  - ❗ / 💡 surprise, idea: an exclamation mark or a light bulb popping above the head.
+  - 😵‍💫 dizzy, dazed: spiral eyes, stars or little birds circling the head.
+  - 😴 sleepy: droopy lids, a "Z" floating up, a snot bubble growing and shrinking.
+  - 😑 / 💀 deadpan, "I'm done": flat line eyes, a sweat drop, a tiny ghost floating out of the mouth for comic despair.
+  - 🤢 sick, disgusted: a green tint over the lower face, puffed cheeks, wobbly mouth.
+  - 🥶 / 🥵 cold, hot: blue face with icicles and chattering teeth; red face with sweat and heat waves.
+  - 🎵 whistling, carefree: a pursed mouth and music notes floating away.
+  - ✨ proud, clean, smug: sparkles twinkling around the character.
+  - Rules: they pop in with a quick overshoot 2-4 frames before or on the reaction frame, then live (drips slide, veins pulse, steam puffs rise and fade, sparkles twinkle, tears roll), and fade or pop out after 1-2 seconds. Use one or two at a time, never a pile. They can mix like the other reaction layers (for example 💢 on a smiling face for hidden anger).
   - Mixed feelings at once: nervous pride = a smug face 60 % + worried brows 40 %, chest puffed up while one hand fidgets. Embarrassed happiness = a big smile with blush, eyes looking away, shoulders up, a small bouncy head nod. Angry but scared = angry brows over a trembling mouth, leaning back while pointing forward.
   - Feelings in sequence (one turns into the next): shock -> realisation -> panic; surprise -> relief (a big bounce, then a slow sag and exhale); confidence -> doubt (the smile holds while the eyes drift and the shoulders drop).
   - A layer can contradict another when the story needs it (a fake smile with sad eyes, calm face with fidgeting hands) so the audience reads the hidden feeling.
