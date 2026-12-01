@@ -190,7 +190,9 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Every video uses the same narrator: a male storyteller voice (Kokoro voice `am_fenrir`), tuned to the reference delivery. Never switch voices between videos unless the user asks.
 - Settings (do not change): about 3.7 words per second, pitch centred near 202 Hz, lively intonation (pitch movement about 0.30), tight gaps of about 0.09 s between lines, loudness -14 LUFS, true peak -1.5 dB.
 - Make it with `tools/narrator.py`: `python3 tools/narrator.py lines.json narration.mp3` (lines.json is a list of narration lines). It also writes `narration.lines.json` with the start and end time of every line; time the animation to it.
-- Needs `pip install kokoro-onnx soundfile pyworld numpy` and the model files `kokoro-v1.0.onnx` and `voices-v1.0.bin` (from huggingface.co/fastrtc/kokoro-onnx) in `~/.cache/kokoro` (the setup script installs them).
+- First use in a session (only if `~/.cache/kokoro/kokoro-v1.0.onnx` is missing), install it, then make the narration:
+  `pip install -q kokoro-onnx soundfile pyworld numpy`
+  `mkdir -p ~/.cache/kokoro && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s ~/.cache/kokoro/$f ] || curl -sSL -o ~/.cache/kokoro/$f https://huggingface.co/fastrtc/kokoro-onnx/resolve/main/$f; done`
 - Write the script for the voice: short punchy sentences, exclamation marks and question marks where the energy rises, "..." where a beat of suspense belongs.
 
 ## 8. Measured reference numbers (see `references/`)
