@@ -95,7 +95,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Each switch is a physical move, not a cut: an ease-out burst (about 12-45 frames, peak around 11 frames, ease-out over about 10). Dissolves during moves (about 7 frames, the references use 6-9). The user's references use 0-1 hard cuts per video; avoid them.
 - Lens: wide, about 24-28 mm feel. Wider for establishing shots.
 - Reactions: a slow push (x1.14 to 1.9 over 12-34 frames) with roll creeping in 3-7 degrees; punchlines get a crash push (x1.6-7.4 in 8-23 frames), ending in a dissolve. Hold 10-20 frames after the reaction lands.
-- Impacts: a 2-frame zoom bump (+6-7 % per frame). No camera shake.
+- Impacts: a 2-frame zoom bump (+6-7 % per frame). No camera shake. Only exception: a very heavy drop (see Heavy impacts in section 6) gets a bigger bump (+10-12 %) plus one short downward jolt of the whole frame that settles in 3-4 frames, never a wobbly shake.
 - Foreground props: about a quarter of shots have a sharp, ink-outlined prop at the lens edge (pot, bars, a flower clump, a lamp post), covering 15-40 % of the frame.
 - Motion blur only on fast moves (above about 15-20 px per frame at 360 wide), mild, background only.
 
@@ -233,6 +233,15 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Force goes both ways: pulling something heavy leans the puller back, pushing a door moves the pusher's arm and body, a hit knocks the hitter's hand back, catching something heavy bends the catcher's knees.
   - Consequences stay: a bump on the head swells and stays for the scene, wet clothes drip and cling, a torn sleeve stays torn, a spilled drink leaves a puddle, mud on boots leaves prints.
   - Pain and surprise react on time: a pinch makes the character flinch on contact, eyes squeeze, the face goes red where it hurts.
+- Heavy impacts: when something very heavy hits the ground (a safe, anvil, boulder, piano, tree, giant, car, crate of bricks), the world shows it. The heavier the thing and the higher the drop, the bigger every effect:
+  - Before: a falling whistle and a growing shadow on the ground under it, so the hit is expected.
+  - The object: squashes a little on contact, then settles with one small bounce or a rock and a final thump. It sinks slightly into soft ground (sand, mud, grass, snow) and stays there.
+  - The ground: cracks spread out from the contact point on hard ground (stone, road, wood floor splinters), a dent or crater in soft ground, a hole if the floor is weak. The damage stays for the rest of the scene.
+  - Dust and debris: a ring of dust bursts out low along the ground, rises and drifts away slowly (real lit dust, catches the light and casts soft shadow); pebbles, chips, grass and leaves fly out in arcs and land. On water: a big splash, a crown of spray, rings spreading out.
+  - Shock wave: a quick ripple runs across the ground; loose things nearby jump (cups, pebbles, coins, fruit), light things topple, puddles splash up, windows rattle, hanging things (lamps, signs, leaves) swing, and dust or leaves fall from above.
+  - Characters: those standing near are bounced into a small hop, stumble or wobble to keep balance, hats pop up; they flinch, cover ears or shield the face, then react (shock, 😱, 💦, sweat drop).
+  - Sound: a deep thud with a low boom and a crack, then rattling debris settling; a short moment of silence after the biggest hits.
+  - Camera: the heavy-drop zoom bump and single downward jolt from section 4.
 
 ## 7. Narrator voice (permanent)
 - Every video uses the same narrator: a male storyteller voice (Kokoro voice `am_fenrir`), tuned to the reference delivery. Never switch voices between videos unless the user asks.
