@@ -66,6 +66,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - What it moves, by weight: grass and flowers sway in rolling waves; leaves flutter and branches sway, the treetops more than the trunk, lagging behind the gusts; flags, banners, laundry, awnings, sails and curtains flap; smoke, steam and dust drift and stretch downwind; flames lean and flicker; loose leaves, paper and petals blow along the ground; water ripples; rain and snow fall at an angle; clouds drift slowly.
   - Characters feel it too: hair, scarves, capes, coats and hats move with it; in strong wind they lean into it, squint, hold their hats and walk slower against it.
   - Air you can see, kept subtle: dust motes or pollen floating in light beams, breath vapour on cold days, heat shimmer over hot ground or fires, mist low over water at dawn. Never a milky haze that greys out the picture.
+  - Visible wind lines 🌬️ (sometimes, not always): on a strong gust or a key moment (a door blown open, a hat flying off, someone running past fast, a storm arriving), draw cartoon wind streaks: a few thin white curved strokes, some ending in a little curl, sweeping across in the wind direction over about 0.5-1 s, semi-transparent, fading at both ends, often carrying a few leaves, petals or dust with them. They pass in front of and behind objects at their real depth. Use them on 1-3 moments per video, never as constant decoration.
   - Indoors the air is almost still, except near open doors, windows and fires.
 
 ## 3. Light and shadow (sun physics)
