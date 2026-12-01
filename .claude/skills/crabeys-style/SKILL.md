@@ -74,8 +74,14 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Expressions: a full set (happy, sad, angry, scared, surprised, suspicious, smug, determined, tired, confused, disgusted, delighted, neutral, plus a 1-2 frame "squeeze" anticipation). Expressions can be blended at any weights (for example 60 % worried + 40 % determined). Faces are swapped on the accent frame, not tweened.
 - Eyebrows: heavy filled wedges, thick at one end and sharp at the other. The angle carries the emotion (angry: inner ends down toward the nose; sad: inner ends up; surprised: both up and arched; suspicious or smug: one up and one flat or down).
 - Blinks: 2 frames closed (sometimes a half-lid first), every 2-4 seconds, often on a head move. Mouth: a new shape every 1-3 frames while talking.
-- Reactions, frame-timed (at 30 fps): a sweat drop or squeeze anticipation 2-4 frames before the face changes. On the accent frame the head pops to x1.07 and lifts 5 % of head width over 2 frames, then settles to x0.98 over 5 frames, then back to 1. Arms follow 0-14 frames later. Camera push starts about 2 frames after the pop.
-- Head bounce, by reaction: surprised, scared, delighted: pop and stretch. Sad or tired: a slow sag (about -8 %). Angry, stern, determined: a nod (small -8 % over 10 frames; emphatic -17 % over 9 frames, hold 6, return 6, rebound 50 %). Confused or suspicious: a tilt of about 8 degrees.
+- Reactions, frame-timed (at 30 fps): a sweat drop or squeeze anticipation 2-4 frames before the face changes. The face swaps on the accent frame and the head BOUNCES (next rule). Arms follow 0-14 frames later. Camera push starts about 2 frames after the bounce begins.
+- Head bounce (BOUNCY, never a shake). A reaction makes the head hop like a rubber ball on the neck:
+  - Shape: anticipation dip (about 3 % down, 2-3 frames) -> hop up (ease-out, like throwing a ball up) -> fall back (ease-in, like gravity) -> land with a squash -> 1-2 smaller rebounds, each about half the height of the one before, then rest.
+  - Timing: the first hop takes 8-12 frames up and down; rebounds 6-8 frames each. The whole bounce lasts 20-30 frames. The head never changes direction faster than every 4 frames: anything quicker reads as shaking.
+  - Height: surprised, scared, delighted: first hop 12-18 % of head height. Happy, laughing: 8-12 %, with 2 rebounds. Smaller reactions: 5-8 %, one rebound.
+  - Squash and stretch: stretch 5-8 % tall on the way up and down, squash 6-10 % wide and short for 2-3 frames on each landing; keep the area the same.
+  - Vertical only (plus a few degrees of tilt at most). No side-to-side jitter, no fast rotation wobble.
+  - Other reactions use the same bouncy feel: sad or tired = one slow sag down (10-14 frames) with a soft small bob at the bottom; angry, stern, determined = one firm nod (down 8-10 frames, up 8-10 frames) with a single soft rebound; confused or suspicious = a slow head tilt (8-12 frames) with a tiny settle; smug = a slow side rock (16-20 frames per swing, 1-2 swings), never fast.
 - Turning: real 3D yaw (the drawing changes with the view). Never a horizontal mirror copy. Asymmetric details stay on the correct side. Text on clothing never reads backwards.
 - Walk: 11 frames per step, head bob about 23 % of head width (lowest at contact), body rock about plus or minus 9 degrees, sway about 6 px. Feet planted (IK). Left and right are never identical copies.
 - No idle breathing or swaying: the references hold still. Animate only on purpose.
@@ -101,6 +107,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
 ## 8. Things the user has rejected (do not repeat)
+- Shaky head reactions: fast small back-and-forth pops or rocks. Reactions must bounce (see Head bounce).
 - Empty or near-empty frames: a flat plane or water with a few lonely props, floating sticks or lights hovering on nothing, shots with no subject.
 - Incomplete geometry: open or half-built roofs, missing gable ends, hollow building backs or tops, floating pieces, gaps between buildings, or any unbuilt area revealed when the camera rises or turns.
 - A full-frame paint or Kuwahara filter (looks like AI). Use painted textures instead.

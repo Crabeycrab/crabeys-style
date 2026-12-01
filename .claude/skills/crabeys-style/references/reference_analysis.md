@@ -33,6 +33,7 @@ px at 360 wide unless noted (x3 for 1080).
 - 1-3 hero establishing shots per video with 100+ instanced elements in haze.
 
 ## Characters
+- NOTE: the user found these measured reaction/nod timings read as shaking. SKILL.md's 'Head bounce (BOUNCY)' rule overrides them.
 - Reaction at frame t: sweat drop at t-4; "squeeze" face t-2..t-1; new face at t with head scale x1.07 and lift 5 % of head width in 2 f; settle to x0.98 over 5 f; arm pose 2-4 f long, 0-14 f later; camera push from t+2.
 - Nods: small -8 % over 10 f; emphatic -17 % over 9 f, hold 6, up 6, rebound at 50 %. Smug rock +-7 %, 9.5 f period, 3 cycles decaying.
 - Walk: 11 f per step, head bob 23 % of head width p-p (lowest at contact), body rock +-9 deg, sway +-6 px, arm swing +-20 deg.
