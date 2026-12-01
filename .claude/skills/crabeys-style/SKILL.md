@@ -28,6 +28,15 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Imperfection: nothing perfectly straight or identical. Uneven cobbles and planks, slightly leaning posts and fences, sagging roofs and awnings, rotated and varied copies of repeated objects, random small clutter where people would leave it.
   - Real light behaviour: soft shadows that get blurrier with distance from the object, ambient occlusion darkening every corner and contact point, bounce light (a red wall tints the ground next to it, the sky tints shadows blue), and distant things paler and bluer (atmospheric depth).
   - Textures stay hand-painted (not photo textures) but with more surface detail: grain, cracks, seams, weathering.
+- Man-made things look hand-made and hand-painted:
+  - Wood planks, boards and beams: each plank its own slightly different width, tone and grain, painted grain lines and knots, nail or peg heads, saw marks, worn and darker edges, small gaps and uneven joints.
+  - Bricks, stone blocks and slabs: each brick or slab individually shaped and painted with its own colour shift, hand-drawn mortar lines that wobble a little, chipped corners, some cracked or missing pieces, darker grime in the joints.
+  - Paint, metal, fabric, tiles and signs: visible brush strokes, slightly uneven lettering, hand-cut shapes, rivets and stitching, nothing machine-perfect.
+- Natural things look natural:
+  - Organic shapes only: irregular silhouettes, no straight edges, no perfect circles or repeated copies; detail at every scale (big shape, then smaller lumps, then fine texture).
+  - Natural colour variation: never one flat green, brown or grey. Grass shifts between yellow-green, deep green and dry patches; rocks have streaks, lichen and moss; bark has darker cracks; soil has damp and dry areas.
+  - Natural placement: plants cluster and thin out in gradients (thicker near water, shade and walls, thinner on paths); moss grows on damp, shaded sides; fallen leaves gather in corners; stones settle half-buried in the ground.
+  - Trees branch unevenly with asymmetric crowns; rocks show layers, cracks and rounded weathering; terrain rolls gently instead of being flat; water moves, reflects and has foam where it meets things.
 - Very detailed. Never flat ground, never empty. Everything that appears in the frame is built properly and completely: full detail, finished from every side the camera shows, never half-made, placeholder or cut corners. Build the sets the story needs (no huge empty open world, no random clutter scattered just to fill space).
 - Ground in three layers: painted base, pattern (seams, ruts, painted lines), and scattered pebbles/leaves. Grass is clumps (5-8 blades bunched, bright lime tips over dark green bases), never separate spikes and never a strip down a path.
 - Streets: real-feeling paving (cobbles, flagstones, dirt with ruts), gutters, kerbs, shopfronts with signs, awnings, bunting, lamps, cars, people.
