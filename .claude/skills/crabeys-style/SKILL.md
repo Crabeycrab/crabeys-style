@@ -186,11 +186,18 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Physics where it reads: falls accelerate with gravity; bounces lose about 30-40 % height and get shorter each time; squash on contact and stretch at peak speed, keeping the same area (scale x and y inversely); recoil is a sharp push back, then a slower drift forward; landings compress the knees 3-4 frames.
 - Before rendering, review strips at full frame rate for robotic tells and fix them: parts starting or stopping on the same frame, even spacing everywhere (secretly linear), straight paths, frozen frames, several things competing for attention, and identical timing on every move.
 
-## 7. Measured reference numbers (see `references/`)
+## 7. Narrator voice (permanent)
+- Every video uses the same narrator: a male storyteller voice (Kokoro voice `am_fenrir`), tuned to the reference delivery. Never switch voices between videos unless the user asks.
+- Settings (do not change): about 3.7 words per second, pitch centred near 202 Hz, lively intonation (pitch movement about 0.30), tight gaps of about 0.09 s between lines, loudness -14 LUFS, true peak -1.5 dB.
+- Make it with `tools/narrator.py`: `python3 tools/narrator.py lines.json narration.mp3` (lines.json is a list of narration lines). It also writes `narration.lines.json` with the start and end time of every line; time the animation to it.
+- Needs `pip install kokoro-onnx soundfile pyworld numpy` and the model files `kokoro-v1.0.onnx` and `voices-v1.0.bin` (from huggingface.co/fastrtc/kokoro-onnx) in `~/.cache/kokoro` (the setup script installs them).
+- Write the script for the voice: short punchy sentences, exclamation marks and question marks where the energy rises, "..." where a beat of suspense belongs.
+
+## 8. Measured reference numbers (see `references/`)
 - `references/reference_analysis.md`: camera, lighting, world and character measurements from 15 reference videos (holds, moves, transitions, grade, shadows, glow, characters).
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
-## 8. Things the user has rejected (do not repeat)
+## 9. Things the user has rejected (do not repeat)
 - Drawn, cartoon-looking light: painted glow circles, flat light cones, outlined halos, starbursts, light that does not actually light anything.
 - Characters that float, slide, sink into the ground, pass through objects, or ignore the light, shadows and objects around them.
 - Characters that keep the same size while the camera zooms or moves (pasted on top instead of standing in the world).
