@@ -17,6 +17,8 @@ RES = int(argv[argv.index('--res') + 1]) if '--res' in argv else 720
 SAMPLES = int(argv[argv.index('--samples') + 1]) if '--samples' in argv else 10
 s = shot(SNAME)
 A, B = render_range(s)
+if '--range' in argv:
+    A, B = [int(x) for x in argv[argv.index('--range') + 1].split('-')]
 sc = bpy.context.scene
 sc.render.resolution_x, sc.render.resolution_y = RES, RES * 16 // 9
 sc.eevee.taa_render_samples = SAMPLES

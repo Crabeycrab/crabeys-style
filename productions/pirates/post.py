@@ -48,6 +48,10 @@ def scope_mask(w, h):
 
 def load(s, f):
     p = os.path.join(RD, s['name'], '%04d.png' % f)
+    for sub in ('redo', 'redo2'):        # re-rendered shots win over the first pass
+        alt = os.path.join(os.path.dirname(RD.rstrip('/')), sub, s['name'], '%04d.png' % f)
+        if os.path.exists(alt):
+            p = alt
     if not os.path.exists(p):
         return None
     im = Image.open(p).convert('RGB')
