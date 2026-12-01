@@ -60,6 +60,14 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Night and dark scenes are still fully dressed: darkness is shaped light, not an empty void. Lit windows, lamps and fires must reveal buildings, props and textures around them, and lights must belong to something (a lamp on a post, a window in a wall, a lantern on a boat), never float on their own.
   - Check: before rendering, sample a frame every 0.5 s across the whole video and look at each one. Any frame that fails (no subject, sparse, a big empty surface, floating lights or parts) gets fixed before rendering.
 
+- Air and wind (the world is never perfectly still):
+  - Each scene has one wind: a direction and a strength (still, light breeze, windy, storm). Everything outdoors obeys the same wind, so all moving things lean and flow the same way.
+  - Wind comes in gusts: its strength rises and falls irregularly every few seconds, and each gust travels across the scene as a wave (grass ripples roll across a field, trees bend one after another), never everything moving in sync.
+  - What it moves, by weight: grass and flowers sway in rolling waves; leaves flutter and branches sway, the treetops more than the trunk, lagging behind the gusts; flags, banners, laundry, awnings, sails and curtains flap; smoke, steam and dust drift and stretch downwind; flames lean and flicker; loose leaves, paper and petals blow along the ground; water ripples; rain and snow fall at an angle; clouds drift slowly.
+  - Characters feel it too: hair, scarves, capes, coats and hats move with it; in strong wind they lean into it, squint, hold their hats and walk slower against it.
+  - Air you can see, kept subtle: dust motes or pollen floating in light beams, breath vapour on cold days, heat shimmer over hot ground or fires, mist low over water at dawn. Never a milky haze that greys out the picture.
+  - Indoors the air is almost still, except near open doors, windows and fires.
+
 ## 3. Light and shadow (sun physics)
 - Real light, never drawn light (applies to the sun, moon and every light source: lamps, fires, candles, windows, screens, neon, headlights, lanterns, magic glows):
   - Every light is an actual light source in the 3D scene that lights the world, not a painted shape. Its glow on surfaces comes from the light itself: brightest near the source and falling off smoothly with distance (inverse-square for small lights), never a hard-edged circle or flat cone painted on the ground.
