@@ -196,8 +196,10 @@ Captions are on, as SKILL.md §8 says: one word at a time, with the text centred
    Fix and check again.
 8. Final render in the background, in chunks. Then the caption overlay, the music and SFX mix (voice at -14 LUFS, true peak -1.5 dB) and the mux.
 9. QC against every check in the skill. Send the video to the user with SendUserFile. Commit the sources and push.
+10. Pull request (the user asked for it on Tue 1 Dec): after the video is delivered, open a PR to main containing only the style changes (`.claude/skills/crabeys-style/SKILL.md` and `tools/pace.py`), not the video files. Pushing to any branch other than `claude/sleepy-hopper-5z8hr3` needs the user's OK first.
 
 ## Decisions
+- Pull request (Tue 1 Dec): style changes only, opened on Thursday after the video is delivered (build step 10).
 - Narrator voice (Tue 1 Dec): "Crabey's voice 2" replaces Mike for all Crabey's-style videos; SKILL.md §7 now points to it.
 - Narration (Tue 1 Dec): the user's own take in their "Crabeys voice 2" voice, used exactly as sent.
 - Script (Tue 1 Dec): the user's words as written, with 4 delivery tags.
