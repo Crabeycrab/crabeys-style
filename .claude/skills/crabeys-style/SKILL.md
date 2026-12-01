@@ -55,6 +55,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Night: cool moon key from behind (15-25 degrees), warm practical pools under characters, 40-60 % of pixels below L* 25.
 - Lighting changes follow the story (day, dusk, night) as 8-16 frame grade crossfades during a camera move.
 - Vignette: 0.8 by day, 0.5-0.6 at dusk and night. The bottom of the frame always darker than the centre (bottom row about 0.5-0.75 of centre brightness).
+- Local light on objects too: every light source (fire, furnace, lamp, lantern, window, screen, candle, neon) lights the objects around it in its own colour, not just the characters. Surfaces facing it get a warm (or cool) glow and bright edges, strongest close to the source and fading with distance; it reaches walls, floors, props, the edges of nearby objects, and even the backs of things the main light leaves dark. Objects near a fire flicker with it. A light that lights nothing around it is a bug.
 
 ## 4. Camera (the user's rule, measured in references)
 - It never wanders, drifts or follows for its own sake. Each shot HOLDS on the action with a barely visible creep (about +0.1 % per frame push, or a slow pull-out in about a quarter of holds). Never a static frozen frame: at least a small creep.
