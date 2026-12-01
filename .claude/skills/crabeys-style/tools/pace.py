@@ -74,8 +74,9 @@ def quiet_mask(audio):
     n = len(audio) // hop
     rms = np.sqrt((audio[:n * hop].reshape(n, hop) ** 2).mean(1) + 1e-12)
     db = 20 * np.log10(rms / (np.abs(audio).max() + 1e-9))
-    thr = min(-35.0, max(SILENCE_DB, float(np.percentile(db, 5)) + 12))
-    return db < thr, hop
+    floor = float(np.percentile(db, 5))
+    thr = min(-35.0, max(SILENCE_DB, floor + 12))
+    return db < thr, hop, db, floor
 
 
 def longest_quiet(quiet, hop, t0, t1):
@@ -115,7 +116,7 @@ def main(src, dst):
     W = words_of(audio)
     if not W:
         sys.exit("no speech found")
-    quiet, hop = quiet_mask(audio)
+    quiet, hop, db, floor = quiet_mask(audio)
     loud = np.flatnonzero(~quiet)
     last = (loud[-1] + 1) * hop
     start = max(0, loud[0] * hop - int(LEAD * SR))
@@ -140,7 +141,15 @@ def main(src, dst):
         if run is None:
             continue  # no real gap here: never cut through sound
         a, b = run
-        if a <= pos or b > end:
+        # Tighten to the true room tone: soft tails and onsets (above the noise floor + 6 dB)
+        # stay with their words, so the kept half-pauses are measured from real silence.
+        ia, ib = a // hop, b // hop
+        while ia < ib and db[ia] > floor + 6:
+            ia += 1
+        while ib > ia and db[ib - 1] > floor + 6:
+            ib -= 1
+        a, b = ia * hop, ib * hop
+        if b - a < MIN_GAP * SR or a <= pos or b > end:
             continue
         if b - a > g + xf:  # shorten: keep g/2 after the word and g/2 before the next one
             ka, kb = a + g // 2 + xf // 2, b - (g - g // 2) - xf // 2

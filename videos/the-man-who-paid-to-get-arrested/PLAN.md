@@ -17,12 +17,12 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
 - `narration/narration_raw.mp3`: the ElevenLabs take.
   - Mike, `eleven_v4`, 47.3 s, 814 credits, flow `Ugos5OykvUTlafyP4D2K`.
   - Don't regenerate it unless the user asks.
-- `narration/narration.wav` and `narration/narration.mp3`: re-timed with the fixed pace.py to 43.87 s, at 3.44 words/s.
-  - The mp3 is mastered to -14.4 LUFS, true peak -1.9 dB. Master the final mix to -14 LUFS, true peak -1.5 dB too.
+- `narration/narration.wav` and `narration/narration.mp3`: re-timed with the fixed pace.py to 45.83 s, at 3.30 words/s.
+  - The mp3 is mastered to -14.2 LUFS, true peak -1.9 dB. Master the final mix to -14 LUFS, true peak -1.5 dB too.
   - pace.py was fixed on Tue 1 Dec. The old version cut every word at Whisper's word ends, which run early, so it clipped the sound at 23 of 26 pauses (the user heard the voice cutting in between). It now cuts only inside real silence and crossfades within the take's own room tone.
 - `narration/narration.lines.json`: word and line times.
   - Captions must use the script's words, not Whisper's.
-  - All three Whisper models (small.en, medium.en, large-v3) hear "people who want it out" at 39.6 s. In American English, "wanted out" and "want it out" sound almost the same.
+  - All three Whisper models (small.en, medium.en, large-v3) hear "people who want it out" at 41.4 s. In American English, "wanted out" and "want it out" sound almost the same.
   - The user was asked to listen. Keep this take unless they ask for a retake.
 - `narration_script.txt`: the user's words, with 4 `eleven_v4` delivery tags.
 
@@ -119,32 +119,32 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
 - **Street extras.** A baker sweeping the step, a passing cyclist, pigeons, the cat.
 
 ## Shot list (20 shots, locked to the narration)
-- The video is 41.40 s long (1242 frames at 30 fps). The voice runs from 0.00 s to 43.51 s.
+- The video is 41.40 s long (1242 frames at 30 fps). The voice runs from 0.00 s to 45.47 s.
 - "Lands" is the start time of the word the switch lands on, marked [like this].
 - Each switch move starts 0-2 words before that word, as an ease-out burst with a dissolve of about 7 frames.
 
 | # | Lands | Narration | Picture | Camera |
 |---|---|---|---|---|
 | 1 | 0.00 | A man paid a police officer to arrest him, | Lobby. He slaps a fan of banknotes on the desk and holds his wrists out together. The officer looks up over her glasses. | Medium-wide side view at desk height; the brass bell in the foreground at the frame edge |
-| 2 | 3.34 | and the officer [refused] the money. | She slides the notes back with one finger, with a stern nod. | Switch to over his shoulder (reverse) |
-| 3 | 4.87 | It's [Tuesday morning]. He has one suitcase and zero crimes. | The steep wet street in gold light: the station, bakery steam, pigeons. He trudges up into frame and sets the suitcase down on the wet setts on "one suitcase" (6.03, impact bump). A puddle reflects him. | Switch out through the window to a wide exterior, low enough to feature the suitcase |
-| 4 | 8.49 | He [walks] into the station and asks to be locked up. | The door swings open, the bell jingles, and a sunbeam spills over the checker floor. He walks to the desk and holds out his wrists on "locked up" (10.35). | Wide from the far corner behind the bench |
-| 5 | 11.47 | The officer [asks] for what? | Her glasses slide down and one brow goes up (suspicious, 8° tilt). | Close-up of the officer |
-| 6 | 13.38 | He offers to [steal] a pen. | His fingers creep toward the chained pen while his eyes dart to her. | Object POV from low on the desk top |
-| 7 | 14.84 | The officer [tells] him to go home. | She points at the bright doorway on "go home" (15.46). He looks back, deflated. | Over her shoulder, with her arm in the foreground |
-| 8 | 16.30 | He [sits] on the floor instead. | He plops down cross-legged mid-lobby, with the suitcase beside him and his arms crossed. | Crane up to top-down |
-| 9 | 18.28 | The officer [brings] him a coffee, | She crouches and hands him a steaming mug on "coffee" (18.84). | Low side view at floor level |
-| 10 | 19.75 | then a [blanket], | The knitted blanket floats down onto his shoulders (light-object settle). | A slightly wider angle |
-| 11 | 20.77 | then a [chair]. | He now sits on a wooden chair mid-lobby, with the coffee and blanket, like a living room. She sags back to the desk. | Wide from the door |
-| 12 | 21.32 | [Wait], why does he want jail so badly? | He sips and gazes dreamily toward the cells. | POV from inside the dark cell block through the bars (bars as the foreground prop); a slow push that peaks on "jail" (22.47) |
-| 13 | 24.70 | You see, his [landlord] just raised the rent for the third time. | The flashback hallway. Crimp tapes a third notice over two old ones on door 3B, on "third" (26.43). Ned peeks through the door crack. | Switch with dissolve (time jump); cool and dim, with the bare bulb |
-| 14 | 28.00 | Think about your [phone] plan. You never read the fine print, | His kitchen table at night. The phone glows "$19.99/mo" beside the contract. On "fine print" (29.63) the contract unrolls off the table edge and across the floor. | Top-down over the table |
-| 15 | 31.07 | and suddenly it [costs] double. | The screen flips to "$39.98" on "double" (31.31, impact bump). His face, reflected in the screen, pops in shock. | Switch down to a close-up of the phone |
-| 16 | 32.13 | He [did] the math. | He scribbles on a napkin under the warm pendant lamp, with bills piled up and rain on the window. | Medium |
-| 17 | 33.16 | [Jail] is free, and it comes with three meals a day. | On the napkin, "RENT ↑↑↑" versus "JAIL = $0". He draws three little plates on "three meals" (34.67) and circles them. Delighted. | Top-down insert |
-| 18 | 35.88 | The [officer] finally points at the door. | Back to the present. She points firmly at the bright door on "points" (36.76), with an emphatic nod. | Switch with dissolve; wide from behind the desk |
-| 19 | 38.10 | The [cells] are already full of people who wanted out. | The cell lights flicker on, on "already" (38.59). All three cells are crammed with people reaching through the bars, with randomly staggered reactions. Ned pops in surprise at the frame edge. | Swing round to the cell block |
-| 20 | 40.91 | He [leaves], rents a smaller room, and keeps the pen. | The attic at sunset. On "rents a smaller room" he slides the suitcase under the narrow bed, where it fits exactly. He sits and clicks the station pen on "pen" (43.31), a bit of bead chain still dangling. A smug smile. | Switch with dissolve (time jump); hold about 2.5 s to the end |
+| 2 | 3.44 | and the officer [refused] the money. | She slides the notes back with one finger, with a stern nod. | Switch to over his shoulder (reverse) |
+| 3 | 5.07 | It's [Tuesday morning]. He has one suitcase and zero crimes. | The steep wet street in gold light: the station, bakery steam, pigeons. He trudges up into frame and sets the suitcase down on the wet setts on "one suitcase" (6.33, impact bump). A puddle reflects him. | Switch out through the window to a wide exterior, low enough to feature the suitcase |
+| 4 | 8.88 | He [walks] into the station and asks to be locked up. | The door swings open, the bell jingles, and a sunbeam spills over the checker floor. He walks to the desk and holds out his wrists on "locked up" (10.73). | Wide from the far corner behind the bench |
+| 5 | 11.95 | The officer [asks] for what? | Her glasses slide down and one brow goes up (suspicious, 8° tilt). | Close-up of the officer |
+| 6 | 13.97 | He offers to [steal] a pen. | His fingers creep toward the chained pen while his eyes dart to her. | Object POV from low on the desk top |
+| 7 | 15.51 | The officer [tells] him to go home. | She points at the bright doorway on "go home" (16.12). He looks back, deflated. | Over her shoulder, with her arm in the foreground |
+| 8 | 17.07 | He [sits] on the floor instead. | He plops down cross-legged mid-lobby, with the suitcase beside him and his arms crossed. | Crane up to top-down |
+| 9 | 19.14 | The officer [brings] him a coffee, | She crouches and hands him a steaming mug on "coffee" (19.70). | Low side view at floor level |
+| 10 | 20.70 | then a [blanket], | The knitted blanket floats down onto his shoulders (light-object settle). | A slightly wider angle |
+| 11 | 21.80 | then a [chair]. | He now sits on a wooden chair mid-lobby, with the coffee and blanket, like a living room. She sags back to the desk. | Wide from the door |
+| 12 | 22.45 | [Wait], why does he want jail so badly? | He sips and gazes dreamily toward the cells. | POV from inside the dark cell block through the bars (bars as the foreground prop); a slow push that peaks on "jail" (23.68) |
+| 13 | 26.00 | You see, his [landlord] just raised the rent for the third time. | The flashback hallway. Crimp tapes a third notice over two old ones on door 3B, on "third" (27.75). Ned peeks through the door crack. | Switch with dissolve (time jump); cool and dim, with the bare bulb |
+| 14 | 29.44 | Think about your [phone] plan. You never read the fine print, | His kitchen table at night. The phone glows "$19.99/mo" beside the contract. On "fine print" (31.16) the contract unrolls off the table edge and across the floor. | Top-down over the table |
+| 15 | 32.60 | and suddenly it [costs] double. | The screen flips to "$39.98" on "double" (32.84, impact bump). His face, reflected in the screen, pops in shock. | Switch down to a close-up of the phone |
+| 16 | 33.76 | He [did] the math. | He scribbles on a napkin under the warm pendant lamp, with bills piled up and rain on the window. | Medium |
+| 17 | 34.85 | [Jail] is free, and it comes with three meals a day. | On the napkin, "RENT ↑↑↑" versus "JAIL = $0". He draws three little plates on "three meals" (36.38) and circles them. Delighted. | Top-down insert |
+| 18 | 37.66 | The [officer] finally points at the door. | Back to the present. She points firmly at the bright door on "points" (38.55), with an emphatic nod. | Switch with dissolve; wide from behind the desk |
+| 19 | 39.96 | The [cells] are already full of people who wanted out. | The cell lights flicker on, on "already" (40.44). All three cells are crammed with people reaching through the bars, with randomly staggered reactions. Ned pops in surprise at the frame edge. | Swing round to the cell block |
+| 20 | 42.87 | He [leaves], rents a smaller room, and keeps the pen. | The attic at sunset. On "rents a smaller room" he slides the suitcase under the narrow bed, where it fits exactly. He sits and clicks the station pen on "pen" (45.27), a bit of bead chain still dangling. A smug smile. | Switch with dissolve (time jump); hold about 2.5 s to the end |
 
 ## Grade by scene
 - **Station and street:** Tuesday-morning gold. The sun comes from the front-left at about 40° through the door and blinds. Aim for about 23 % cast shadow.
@@ -206,5 +206,5 @@ Captions are on, as SKILL.md §8 says: one word at a time, with the text centred
 ## Decisions
 - Script (Tue 1 Dec): the user's words as written, with 4 delivery tags.
 - Music and SFX (Tue 1 Dec): the ElevenLabs connector, one take each.
-  - The music is cut to 41.4 s. It drops out at "Wait" (21.32) and comes back lighter at 28.9 s.
+  - The music is cut to 41.4 s. It drops out at "Wait" (22.45) and comes back lighter at 30.4 s.
   - Generate the effects once the animatic fixes their lengths.
