@@ -71,6 +71,11 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Head shading: ball-shaped. The middle stays bright; edges and the chin fall off softly into shade. No hard light/dark split. The shade and highlight move with the sun each frame.
 - Outlines: warm brown-black brush ink (#2a1c14, #241726 for the kit), tapered, thin at the top-left and thick at the bottom-right (as if lit from the top-left). Organic brush pressure, not uniform vector lines. Characters are never outlined by the world ink.
 - Lighting on characters: they catch the key light, take on the scene colour (warm under lamps, blue under moon, neon at night), cast real shadows, receive shadows (walking into a building's shadow darkens them), and get a contact shadow at the feet. Heads stay near white; tint at most about 20 % toward a warm practical.
+- Characters live IN the 3D world and are filmed by the same camera as everything else:
+  - Each character is a flat card standing in the scene at a real size (an adult about 1.7 m, a child about 1.2 m, beside doors, lamps and cars of matching scale), with feet planted on the ground. Never draw characters as a separate layer pasted over the video at a fixed screen size.
+  - Zooms and camera moves change the character exactly like the set around them: when the camera zooms in or pushes in, the character grows at the same rate as the background next to them; when it zooms out or pulls back, they shrink with it. Perspective, parallax, depth of field, fog, lighting and shadows all apply to them the same way.
+  - The card faces the camera but stays where it stands in the world, so moving the camera around a character also changes their angle (with the face and clothes turning, see above).
+  - Check: compare a frame at the start and end of every zoom or push. The character's height on screen must change by the same factor as a prop standing beside them, and their feet must stay on the same spot of ground.
 - Expressions: a full set (happy, sad, angry, scared, surprised, suspicious, smug, determined, tired, confused, disgusted, delighted, neutral, plus a 1-2 frame "squeeze" anticipation). Expressions can be blended at any weights (for example 60 % worried + 40 % determined). Faces are swapped on the accent frame, not tweened.
 - Eyebrows: heavy filled wedges, thick at one end and sharp at the other. The angle carries the emotion (angry: inner ends down toward the nose; sad: inner ends up; surprised: both up and arched; suspicious or smug: one up and one flat or down).
 - Blinks: 2 frames closed (sometimes a half-lid first), every 2-4 seconds, often on a head move. Mouth: a new shape every 1-3 frames while talking.
@@ -113,6 +118,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
 ## 8. Things the user has rejected (do not repeat)
+- Characters that keep the same size while the camera zooms or moves (pasted on top instead of standing in the world).
 - Frozen faces and clothes: eyes, nose, mouth or clothing details fixed in one place while the character turns.
 - Shaky head reactions: fast small back-and-forth pops or rocks. Reactions must bounce (see Head bounce).
 - Empty or near-empty frames: a flat plane or water with a few lonely props, floating sticks or lights hovering on nothing, shots with no subject.
