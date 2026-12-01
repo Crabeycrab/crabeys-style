@@ -52,6 +52,13 @@ Designed characters. A world full of detail. A camera that never stops, but only
   - Check: before rendering, sample a frame every 0.5 s across the whole video and look at each one. Any frame that fails (no subject, sparse, a big empty surface, floating lights or parts) gets fixed before rendering.
 
 ## 3. Light and shadow (sun physics)
+- Real light, never drawn light (applies to the sun, moon and every light source: lamps, fires, candles, windows, screens, neon, headlights, lanterns, magic glows):
+  - Every light is an actual light source in the 3D scene that lights the world, not a painted shape. Its glow on surfaces comes from the light itself: brightest near the source and falling off smoothly with distance (inverse-square for small lights), never a hard-edged circle or flat cone painted on the ground.
+  - Sunlight comes as a strong directional light plus soft light from the whole sky: lit sides warm, shadows filled with blue sky light, shadow edges sharp near the object and softer further away.
+  - Light has a colour temperature: candle and fire deep orange, tungsten lamps warm yellow, daylight neutral-warm, moonlight and screens cool blue, neon saturated. Where lights meet, the colours mix on surfaces.
+  - It behaves physically: light bounces (a lit wall brightens and tints the ground beside it), shiny and wet surfaces show real reflections and highlights of the light, light comes through windows and gaps as shapes that match the openings, and in dusty, foggy or smoky air it shows as soft volumetric beams.
+  - Glow and bloom only come from real brightness (the bulb, flame or sun disc being much brighter than everything around it), soft and subtle like a camera seeing a bright light. No cartoon starbursts, no outlined glow rings, no painted halos or beams.
+  - Fire and candles flicker in brightness and colour, and the light they cast on everything nearby flickers with them.
 - One physical sun. Every object casts and receives shadows, including the characters. A character's shadow comes from their real silhouette along the sun direction, and it changes length as they move. Never a fake blob under the feet (a small contact shadow at the feet is allowed).
 - Shadows cover the whole frame, not just near the character. Buildings and props throw long shadows across the street.
 - Composition: the bottom of the frame falls into shade; the middle is lit like a stage so the eye goes to the character.
@@ -184,6 +191,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
 ## 8. Things the user has rejected (do not repeat)
+- Drawn, cartoon-looking light: painted glow circles, flat light cones, outlined halos, starbursts, light that does not actually light anything.
 - Characters that float, slide, sink into the ground, pass through objects, or ignore the light, shadows and objects around them.
 - Characters that keep the same size while the camera zooms or moves (pasted on top instead of standing in the world).
 - Frozen faces and clothes: eyes, nose, mouth or clothing details fixed in one place while the character turns.
