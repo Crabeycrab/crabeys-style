@@ -71,6 +71,13 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - Head shading: ball-shaped. The middle stays bright; edges and the chin fall off softly into shade. No hard light/dark split. The shade and highlight move with the sun each frame.
 - Outlines: warm brown-black brush ink (#2a1c14, #241726 for the kit), tapered, thin at the top-left and thick at the bottom-right (as if lit from the top-left). Organic brush pressure, not uniform vector lines. Characters are never outlined by the world ink.
 - Lighting on characters: they catch the key light, take on the scene colour (warm under lamps, blue under moon, neon at night), cast real shadows, receive shadows (walking into a building's shadow darkens them), and get a contact shadow at the feet. Heads stay near white; tint at most about 20 % toward a warm practical.
+- Characters are PHYSICALLY in the world, like real objects in the set (not drawn on top of it):
+  - Ground contact: feet always touch the surface they stand on (ground, floor, stairs, deck, slope), at its real height. Nobody floats above it or sinks into it. Seated characters sit on a real seat; riders sit on a real saddle or bench.
+  - Occlusion: things in front of them hide them (a counter, a fence, a cart, a doorway, a crowd), and they hide things behind them. They can walk behind objects and come out the other side.
+  - No passing through anything: they walk around walls, furniture, vehicles and other characters, go through real doorways, and stop at obstacles.
+  - Interaction: they touch, hold, push, lean on and open real 3D things (a door, a bag, a rope, a table), and those things react (move, swing, slide, tip).
+  - Light and weather affect them like the set: key light, colour of nearby lamps and fires, shadows of buildings and props falling across them, their own cast shadow and contact shadow, reflections in water, glass and wet floors, rain and wind on them.
+  - They leave traces where it suits the scene: dust puffs on landings, footprints in snow, sand or mud, ripples in water.
 - Characters live IN the 3D world and are filmed by the same camera as everything else:
   - Each character is a flat card standing in the scene at a real size (an adult about 1.7 m, a child about 1.2 m, beside doors, lamps and cars of matching scale), with feet planted on the ground. Never draw characters as a separate layer pasted over the video at a fixed screen size.
   - Zooms and camera moves change the character exactly like the set around them: when the camera zooms in or pushes in, the character grows at the same rate as the background next to them; when it zooms out or pulls back, they shrink with it. Perspective, parallax, depth of field, fog, lighting and shadows all apply to them the same way.
@@ -120,6 +127,7 @@ Designed characters. A world full of detail. A camera that never stops, but only
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
 ## 8. Things the user has rejected (do not repeat)
+- Characters that float, slide, sink into the ground, pass through objects, or ignore the light, shadows and objects around them.
 - Characters that keep the same size while the camera zooms or moves (pasted on top instead of standing in the world).
 - Frozen faces and clothes: eyes, nose, mouth or clothing details fixed in one place while the character turns.
 - Shaky head reactions: fast small back-and-forth pops or rocks. Reactions must bounce (see Head bounce).
