@@ -41,3 +41,11 @@ px at 360 wide unless noted (x3 for 1080).
 - Faces swapped not tweened, back<->front 1-frame swap, mirrored cards (USER OVERRIDES: blended faces, real turns, never mirrored, ball-shaded heads).
 - Hats are the main secondary motion: fly off and fall back over 20-30 f. Falls: stiff pivot over 9 f, impact face on contact, ~25 f dust.
 - Characters: contact shadow + cast shadow along the key, occluded by props, DOF on far characters; heads near white, tint toward warm practicals only (x(1,.85,.75)).
+
+## Narration timing (9 unique reference shorts, faster-whisper small.en word timestamps)
+- Voice starts at 0.0 s in every video and runs to the end (last word 0.2-0.4 s before the end). No intro or outro.
+- Words: 204-295 per video (55.4-77.8 s). Overall 3.36-3.93 words/s (mean about 3.7); 3.80-4.37 words/s excluding pauses (mean about 4.2).
+- Rate per 10 s window (mean of all videos): 0-10 s 3.67, 10-20 s 3.91, 20-30 s 3.58, 30-40 s 3.72, 40-50 s 3.74, 50-60 s 3.36 words/s.
+- Gaps between words: after "." median 0.20 s (p25 0.16, p75 0.26, p90 0.32); after "," median 0.18 s (p25 0.14, p75 0.24, p90 0.30); after "?"/"!" median 0.25 s (p90 0.40); inside phrases 0. Only 16 gaps over 0.35 s in all 9 videos, max 0.54 s, all before a time or scene jump or after a reveal.
+- Sentences: median 13 words, mean 15.5, p25 8, p75 20. Most common sentence/clause openers: and, but, he, so, you, then.
+- Structure: a one-line past-tense hook, "You see, ..." world explanation, the story in present tense, inline quoted dialogue, 0-3 questions, a one-line twist ending.
