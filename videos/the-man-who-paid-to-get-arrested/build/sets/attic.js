@@ -60,11 +60,11 @@ export function buildAttic() {
       suit.position.set(lerp(-0.3, 0.55, sk), 0.0, 0.4); suit.rotation.y = 0;
       const sitK = E.inOutSine(clamp((f - slid) / 12));
       return {
-        cam: camera(f, land, next, { pos: [-0.3, 1.15, 1.5], tgt: [0.12, 1.05, -1.2], fov: 56 }, { pos: [-0.6, 0.6, 1.0], tgt: [0, 0.3, 0], fov: 8 }, {}, { push: [click - 6, click + 30, 0.14] }),
+        cam: camera(f, land, next, { pos: [-0.35, 1.15, 1.25], tgt: [0.28, 1.02, -0.65], fov: 58 }, { pos: [-0.2, 0.9, -0.1], tgt: [0, 0.6, 0], fov: 10 }, {}, { push: [click - 6, click + 30, 0.14] }),
         chars: { ned: { pos: [0.22, 0, -0.2], face: [-0.3, 1.5], pose: yaw => ({ sit: sitK > 0.5 ? 'chair' : undefined, seatH: 0.42, hipY: sitK > 0 && sitK <= 0.5 ? lerp(0.68, 0.48, sitK * 2) : undefined, lean: f < slid ? 0.3 : 0.05,
           expr: f > click - 2 ? { smug: 1 } : { happy: 0.5, neutral: 0.5 }, blink: blink(f, 11), headBounce: f > click ? bounce(f, click, { h: 0.07, rebounds: 1 }) : undefined,
           armR: f > slid ? { target: [0.2, 0.95 + (f > click - 6 ? 0.08 : 0)], hand: 'dot', holds: { type: 'pen', ang: -0.5, click: f > click && f < click + 4, chain: true } } : { target: [0.35, 0.35], hand: 'dot' }, armL: { target: [-0.2, 0.6] } }) } },
-        opts: { focus: 1.9, focusRange: 3, exposure: 1.05, grade: { vig: 0.55, bottom: 0.6, sat: 1.12 } },
+        opts: { focus: 1.6, focusRange: 3, exposure: 1.22, grade: { vig: 0.6, bottom: 0.62, sat: 1.1 } },
       };
     },
   };

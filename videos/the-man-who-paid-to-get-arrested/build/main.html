@@ -42,9 +42,12 @@ function renderShot(shot, f, target) {
     if (hp.z < 1) { const x = (hp.x + 1) / 2, y = (1 - hp.y) / 2, rx = Math.abs(ep.x - hp.x) / 2, ry = Math.abs(ep.y - hp.y) / 2; (window.FACES[f] = window.FACES[f] || []).push([+x.toFixed(3), +y.toFixed(3), +rx.toFixed(3), +ry.toFixed(3)]); }
   }
   if (st.after) st.after(w, cam, f);
+  if (FACES_ONLY) return;
   pipe.render(w.scene, cam, st.opts || {}, target);
 }
+const FACES_ONLY = new URLSearchParams(location.search).has('facesOnly');
 window.renderFrame = (f, jpg) => {
+  if (FACES_ONLY) { SHOTS.filter(s => f >= s.from && f <= s.to).forEach(s => renderShot(s, f, null)); return 'data:image/png;base64,'; }
   const act = SHOTS.filter(s => f >= s.from && f <= s.to);
   if (act.length <= 1) renderShot(act[0] || SHOTS[SHOTS.length - 1], f, null);
   else { const [a, b] = act; renderShot(a, f, finA); renderShot(b, f, finB); const k = (f - b.from + 1) / (a.to - b.from + 2); pipe.pass(pipe.mixMat, null, { a: finA.texture, b: finB.texture, k }); }

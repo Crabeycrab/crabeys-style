@@ -199,6 +199,13 @@ Captions are on, as SKILL.md §8 says: one word at a time, with the text centred
 9. QC against every check in the skill. Send the video to the user with SendUserFile. Commit the sources and push.
 10. Pull request (the user asked for it on Tue 1 Dec): after the video is delivered, open a PR to main containing only the style changes (`.claude/skills/crabeys-style/SKILL.md` and `tools/pace.py`), not the video files. Pushing to any branch other than `claude/sleepy-hopper-5z8hr3` needs the user's OK first.
 
+## Status (Thu 3 Dec, 00:00 UTC)
+- Delivered: `final/the-man-who-paid-to-get-arrested.mp4` — 51.0 s, 1080×1920, 30 fps, H.264 + AAC, mix -14.0 LUFS / true peak -1.7 dB, captions per §8.
+- Shot list as built: 21 shots (shot 1 split into 1 and 1b so the first switch lands at 0.9 s).
+- Sound: ElevenLabs flow `81jCF9SkGBxY7OC3XfE4` (music + 22 effects/ambiences, one take each), files in `audio/`.
+- Build: `build/` (three.js). Render: `node render.js main.html out/final 0 1529`; finish: `python3 finish.py out/final ../final/<name>.mp4`.
+- Still open: the style-only pull request (step 10) needs the user's OK to push a second branch.
+
 ## Decisions
 - Engine (Thu 3 Dec, measured): three.js in headless Chromium (SwiftShader WebGL2), not Blender. On a 40-cube test at 1080×1920, EEVEE took about 23 s a frame with Freestyle ink and Cycles about 31 s (noisy, no denoiser); real sets would put the 1,530 frames at 17-38 h. three.js rendered the same scene with 4096-px soft shadows, GTAO and bloom in about 1.5 s a frame. Light is built to the skill's rules with real light sources, soft shadows, AO, sky fill, bounce fills, bloom only on emitters, and a depth/normal ink pass on man-made things only.
 - Characters: 2D cut-outs drawn in code (`build/chars/`), placed as cards in the 3D scene; they cast and receive real shadows.

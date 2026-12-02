@@ -77,7 +77,7 @@ export function buildKitchen() {
   // pendant lamp (warm) over the table: the key light at night
   add(cyl(0.004, 0.004, 0.75, M('#222'), 0, 1.7, 0)); add(mesh(new THREE.ConeGeometry(0.22, 0.2, 24, 1, true), M('#2f6b4a', { rough: 0.4, side: THREE.DoubleSide }), 0, 1.72, 0));
   add(sph(0.045, M('#fff0c8', { emissive: '#ffd27a', ei: 7 }), 0, 1.66, 0, { cast: false }));
-  const lamp = new THREE.SpotLight('#ffc878', 5, 4, 1.05, 0.55, 2); lamp.position.set(0, 1.65, 0); lamp.target.position.set(0, 0, 0); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -0.0015; add(lamp, lamp.target);
+  const lamp = new THREE.SpotLight('#ffc878', 2.6, 4, 1.05, 0.7, 2); lamp.position.set(0, 1.65, 0); lamp.target.position.set(0, 0, 0); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -0.0015; add(lamp, lamp.target);
   add(new THREE.HemisphereLight('#3a4a7a', '#201820', 0.4));
   const winL = new THREE.RectAreaLight('#7f9fff', 1.6, 1.1, 1.0); winL.position.set(0, 1.55, -1.55); winL.lookAt(0, 1.2, 0); add(winL);
   const sunDir = new THREE.Vector3(0.0, 1, 0.1).normalize();
