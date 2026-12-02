@@ -22,7 +22,7 @@ export function buildStreet() {
   add(mesh(new THREE.PlaneGeometry(40, 2.3), M(pave, { rough: 0.35, physical: true, clearcoat: 0.6, ccr: 0.25 }), 0, 0.02, 4.4, { rot: [-Math.PI / 2, 0, 0], cast: false }));
   add(boxB(40, 0.14, 0.26, M(painted(3, '#8f8b86', { grimeAmt: 0.4 }), { rough: 0.5 }), 0, -0.12, 5.55));
   const road = setts(61, { n: 10 }); road.repeat.set(40 / 2.2, 8 / 2.2); const roadR = settsRough(61); roadR.repeat.copy(road.repeat);
-  const roadM = M(road, { rough: 0.3, rmap: roadR, physical: true, clearcoat: 0.8, ccr: 0.15 }); roadM.envMapIntensity = 1.2;
+  const roadM = M(road, { rough: 0.22, rmap: roadR, physical: true, clearcoat: 1.0, ccr: 0.06 }); roadM.envMapIntensity = 1.6;
   const roadMesh = add(mesh(new THREE.PlaneGeometry(40, 8), roadM, 0, -0.1, 9.7, { rot: [-Math.PI / 2, 0, 0], cast: false })); roadMesh.userData.ink = false;
   // gutter with running rainwater
   const gutter = add(mesh(new THREE.PlaneGeometry(40, 0.18), new THREE.MeshStandardMaterial({ color: '#2a3440', roughness: 0.05, metalness: 0.3 }), 0, -0.095, 5.78, { rot: [-Math.PI / 2, 0, 0], cast: false })); gutter.userData.ink = false;

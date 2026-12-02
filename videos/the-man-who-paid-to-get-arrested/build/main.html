@@ -37,6 +37,9 @@ function renderShot(shot, f, target) {
     const pose = { ...base, yaw: yawC };
     c.update(pose, cardLight(cam, w.sunDir, c.group.position, w.practicals, w.charLight || {}), cam, { tilt: cs.tilt || 0, contact: cs.contact !== false });
     if (cs.after) cs.after(c, w, f);
+    // face box on screen (for captions that must never cover a face)
+    const hc = c.last.headC; const hp = c.worldPoint(hc[0], hc[1]).project(cam); const ep = c.worldPoint(hc[0] + c.spec.head.w * 0.6, hc[1] + c.spec.head.h * 0.6).project(cam);
+    if (hp.z < 1) { const x = (hp.x + 1) / 2, y = (1 - hp.y) / 2, rx = Math.abs(ep.x - hp.x) / 2, ry = Math.abs(ep.y - hp.y) / 2; (window.FACES[f] = window.FACES[f] || []).push([+x.toFixed(3), +y.toFixed(3), +rx.toFixed(3), +ry.toFixed(3)]); }
   }
   if (st.after) st.after(w, cam, f);
   pipe.render(w.scene, cam, st.opts || {}, target);
@@ -48,6 +51,6 @@ window.renderFrame = (f, jpg) => {
   return canvas.toDataURL(jpg ? 'image/jpeg' : 'image/png', 0.92);
 };
 window.shotAt = f => SHOTS.filter(s => f >= s.from && f <= s.to).map(s => s.id).join('+');
-window.TOTAL = TOTAL;
+window.TOTAL = TOTAL; window.FACES = {};
 window.READY = true;
 </script></body></html>

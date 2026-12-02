@@ -53,13 +53,13 @@ const LIST = [
     const land = 0, next = L(1);
     const slap = F(2) + 1; // "paid"
     return {
-      cam: camera(f, land - 40, next, { pos: [3.35, 1.32, -0.62], tgt: [0.5, 1.28, -1.25], fov: 50 }, {}, { pos: [-0.25, 0, -0.35] }, { bumps: [slap] }),
+      cam: camera(f, land - 40, next, { pos: [3.45, 1.3, -1.5], tgt: [0.7, 1.3, -1.55], fov: 68 }, {}, { pos: [-0.6, 0.05, -0.1] }, { bumps: [slap] }),
       chars: {
-        ned: { pos: NED_DESK, face: [0.6, -2.0], pose: yaw => { const d = fx(yaw); const up = K(f, [[0, 0], [slap - 7, 1, 'outCubic'], [slap, 0, 'inCubic']]); const hit = f >= slap;
+        ned: { pos: [0.55, 0, -0.95], face: [0.6, -2.0], pose: yaw => { const d = fx(yaw); const up = K(f, [[0, 0], [slap - 7, 1, 'outCubic'], [slap, 0, 'inCubic']]); const hit = f >= slap;
           return nedBase(f, { lean: hit ? K(f, [[slap, 0.16], [slap + 8, 0.1, 'outCubic']]) : 0.04 + up * -0.06, expr: { determined: 0.6, hopeful: 0.4 },
             armR: { target: hit ? [d * 0.42, 1.08] : [d * (0.3 - up * 0.08), 1.12 + up * 0.38], hand: 'dot', holds: hit ? null : { type: 'notes', spread: 0 } },
             armL: { target: [d * 0.12, 0.78], hand: 'dot' }, squash: hit ? S(f, slap, 0.95, 1, { k: 300, c: 14 }) : 1 }); } },
-        mar: { pos: MAR_DESK, face: [0.5, 0.5], pose: () => marBase(f, { headPitch: -0.35, look: [0, -0.6], glassesSlide: 0.15, expr: { tired: 1 }, headBounce: f >= slap ? bounce(f, slap + 2, { h: 0.06, hopF: 8, rebounds: 1 }) : undefined }) },
+        mar: { pos: [0.98, 0.24, -2.1], face: [0.5, 0.5], pose: () => marBase(f, { headPitch: -0.35, look: [0, -0.6], glassesSlide: 0.15, expr: { tired: 1 }, headBounce: f >= slap ? bounce(f, slap + 2, { h: 0.06, hopF: 8, rebounds: 1 }) : undefined }) },
       },
       state: { door: 0 }, opts: { focus: 2.9, focusRange: 5 },
       after: (w) => { w.props.notes.visible = f >= slap; },
@@ -142,11 +142,11 @@ const LIST = [
     const land = L(7), next = L(8); const sigh = F(46), point = F(48) - 2;
     const pt = E.outBack(clamp((f - point) / 7));
     return {
-      cam: camera(f, land, next, { pos: [2.35, 1.9, -2.5], tgt: [-1.5, 1.05, 2.0], fov: 56 }, { pos: [0.4, 0.2, -0.2], tgt: [0.6, 0, 0] }, { pos: [0, 0.25, 0], tgt: [0.3, -0.6, 0.6] }),
+      cam: camera(f, land, next, { pos: [2.5, 2.05, -2.6], tgt: [-1.4, 0.95, 1.9], fov: 56 }, { pos: [0.4, 0.2, -0.2], tgt: [0.6, 0, 0] }, { pos: [0, 0.25, 0], tgt: [0.3, -0.6, 0.6] }),
       chars: {
-        mar: { pos: [1.7, 0.24, -2.1], face: [-0.4, 1.6], pose: yaw => marBase(f, { expr: f < point ? { tired: 1 } : { stern: 0.7, tired: 0.3 }, headBounce: addHead(sag(f, sigh, { depth: 0.14 }), f > point ? nod(f, point + 4, { depth: 0.08 }) : {}), viseme: viseme(f, words(47, 49)),
+        mar: { pos: [2.0, 0.24, -2.2], face: [-0.4, 1.6], pose: yaw => marBase(f, { expr: f < point ? { tired: 1 } : { stern: 0.7, tired: 0.3 }, headBounce: addHead(sag(f, sigh, { depth: 0.14 }), f > point ? nod(f, point + 4, { depth: 0.08 }) : {}), viseme: viseme(f, words(47, 49)),
           armR: f > point ? { target: [lerp(0.25, 0.62, pt) * fx(yaw), lerp(1.0, 1.45, pt)], hand: 'point', pointDir: [fx(yaw), 0.15] } : { sh: 0.12, el: 0.1 } }) },
-        ned: { pos: [0.45, 0, -0.75], face: [1.0, -2.2], pose: () => nedBase(f, { expr: f > point + 6 ? { sad: 0.7, hopeful: 0.3 } : { hopeful: 1 }, headYaw: f > point + 6 ? E.inOutSine(clamp((f - point - 6) / 10)) * -0.9 : 0, look: f > point + 6 ? [-0.6, 0] : [0, 0.2] }) },
+        ned: { pos: [0.15, 0, -0.62], face: [1.0, -2.2], pose: () => nedBase(f, { expr: f > point + 6 ? { sad: 0.7, hopeful: 0.3 } : { hopeful: 1 }, headYaw: f > point + 6 ? E.inOutSine(clamp((f - point - 6) / 10)) * -0.9 : 0, look: f > point + 6 ? [-0.6, 0] : [0, 0.2] }) },
       },
       state: { door: 0 }, opts: { focus: 2.6, focusRange: 5 },
     };
@@ -156,7 +156,7 @@ const LIST = [
     const land = L(8), next = L(9); const plop = F(51) + 6, cross = F(56);
     const down = E.inCubic(clamp((f - (plop - 8)) / 8));
     return {
-      cam: camera(f, land, next, { pos: [0.55, 3.75, -1.55], tgt: [0.3, 0, 0.65], fov: 52 }, { pos: [0.1, -1.9, 0.3], tgt: [0, 0.8, -0.2], fov: 4 }, { pos: [0.6, -2.4, 1.6], tgt: [0.5, 0.4, 0] }),
+      cam: camera(f, land, next, { pos: [0.55, 2.82, -1.5], tgt: [0.3, 0, 0.7], fov: 64 }, { pos: [0.1, -1.9, 0.3], tgt: [0, 0.8, -0.2], fov: 4 }, { pos: [0.6, -2.4, 1.6], tgt: [0.5, 0.4, 0] }),
       chars: {
         ned: { pos: [0.3, 0, 0.45], face: [0.4, -2], tilt: 0.55, pose: yaw => nedBase(f, { sit: f >= plop ? 'floor' : undefined, hipY: f < plop ? lerp(0.68, 0.2, down) : undefined, expr: f > cross ? { determined: 1 } : { determined: 0.5, hopeful: 0.5 },
           armL: f > cross ? { target: [0.08, 0.62], hand: 'dot' } : { sh: 0.5, el: 0.3 }, armR: f > cross ? { target: [-0.08, 0.6], hand: 'dot' } : { sh: 0.5, el: 0.3 }, squash: f >= plop ? S(f, plop, 0.9, 1, { k: 260, c: 12 }) : 1, headBounce: f > cross ? nod(f, cross, { depth: 0.14 }) : bounce(f, plop, { h: 0.08 }) }) },
@@ -227,7 +227,7 @@ const LIST = [
     const land = L(18), next = L(19); const point = F(125);
     const pt = E.outBack(clamp((f - point + 2) / 7));
     return {
-      cam: camera(f, land, next, { pos: [3.1, 1.55, 2.35], tgt: [0.0, 1.15, -1.4], fov: 58 }, { pos: [0.4, 0.3, 0.5], tgt: [0.2, 0.3, 0] }, { pos: [-1.6, 0, -1.8], tgt: [-3.5, 0, -4.4] }),
+      cam: camera(f, land, next, { pos: [2.55, 1.6, 2.6], tgt: [0.65, 1.15, -1.5], fov: 60 }, { pos: [0.4, 0.3, 0.5], tgt: [0.2, 0.3, 0] }, { pos: [-1.6, 0, -1.8], tgt: [-3.5, 0, -4.4] }),
       chars: {
         mar: { pos: [1.35, 0.24, -2.4], face: [-0.5, 1.5], pose: yaw => marBase(f, { expr: { stern: 1 }, headBounce: nod(f, point + 2, { depth: 0.17, down: 9, up: 6 }), armR: f > point - 2 ? { target: [lerp(0.2, 0.62, pt) * fx(yaw), lerp(1.0, 1.42, pt)], hand: 'point', pointDir: [fx(yaw), 0.1] } : { sh: 0.12, el: 0.1 } }) },
         ned: { pos: [0.3, 0, 0.45], face: [-2.3, -3.0], yawAdd: 0, pose: () => nedBase(f, { sit: 'chair', seatH: 0.46, headYaw: 0.6, expr: { sad: 0.6, surprised: 0.4 }, armR: { target: [0.22, 0.8], holds: { type: 'mug' } }, armL: { target: [-0.15, 0.62] }, blanket: 1 }) },

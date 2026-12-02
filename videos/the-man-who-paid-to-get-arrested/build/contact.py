@@ -1,7 +1,7 @@
 import sys, glob, os
 from PIL import Image, ImageDraw
 d = sys.argv[1]; out = sys.argv[2]; cols = int(sys.argv[3]) if len(sys.argv) > 3 else 6
-fs = sorted(glob.glob(os.path.join(d, 'f*.*')))
+fs = sorted(p for p in glob.glob(os.path.join(d, 'f*.*')) if p.endswith(('.jpg', '.png')))
 tw, th = 270, 480; rows = (len(fs) + cols - 1) // cols
 sheet = Image.new('RGB', (cols * tw, rows * (th + 22)), '#111')
 for i, f in enumerate(fs):

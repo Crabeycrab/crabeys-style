@@ -31,6 +31,7 @@ function serve() {
     const data = await page.evaluate(([f, jpg]) => window.renderFrame(f, jpg), [f, jpg]);
     fs.writeFileSync(path.join(outDir, `f${String(f).padStart(5, '0')}.${jpg ? 'jpg' : 'png'}`), Buffer.from(data.split(',')[1], 'base64'));
   }
+  const faces = await page.evaluate(() => window.FACES || null); if (faces) { const fp = path.join(outDir, 'faces.json'); let old = {}; try { old = JSON.parse(fs.readFileSync(fp)); } catch (e) {} fs.writeFileSync(fp, JSON.stringify({ ...old, ...faces })); }
   console.log(`rendered ${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   await browser.close(); srv.close();
 })();

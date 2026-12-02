@@ -96,7 +96,7 @@ export function buildLobby() {
   add(tbox(dx1 - dx0 + 0.6, platH, 1.0, planks(14, { base: '#6b4325', n: 5, varnish: true }), 1 / 1.6, (dx0 + dx1) / 2 + 0.3, 0, -2.45, { rough: 0.45 }));
   // props on the desk
   const brass = M('#d6ae4a', { rough: 0.22, metal: 0.9 });
-  const bellBase = cyl(0.055, 0.06, 0.02, M('#2b2b2e', { rough: 0.4 }), 1.9, TY, -1.4); add(bellBase); const deskBell = add(sph(0.05, brass, 1.9, TY + 0.025, -1.4)); deskBell.scale.y = 0.75; add(cyl(0.006, 0.006, 0.03, brass, 1.9, TY + 0.06, -1.4));
+  const bellBase = cyl(0.055, 0.06, 0.02, M('#2b2b2e', { rough: 0.4 }), 2.72, TY, -1.34); add(bellBase); const deskBell = add(sph(0.05, brass, 2.72, TY + 0.025, -1.34)); deskBell.scale.y = 0.75; add(cyl(0.006, 0.006, 0.03, brass, 2.72, TY + 0.06, -1.34));
   const penCup = add(cyl(0.035, 0.03, 0.1, M('#3d5c8a', { rough: 0.5 }), 0.25, TY, -1.38));
   const pen = add(cyl(0.006, 0.006, 0.15, M('#1f4fa8', { rough: 0.4 }), 0.25, TY + 0.06, -1.38)); pen.rotation.z = 0.25;
   const chainPts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; chainPts.push(new THREE.Vector3(0.25 + 0.03 * Math.sin(t * 3), TY + 0.13 - t * 0.12 + Math.sin(t * Math.PI) * -0.02, -1.38 + t * 0.07)); }
