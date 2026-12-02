@@ -87,7 +87,7 @@ for it in range(3):
     I, P = meas(mix if it == 0 else out + '.master.wav')
     if it: g += -14 - I
     else: g = -14 - I + 0.3
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mix, '-af', f'volume={g:.2f}dB,alimiter=limit=0.8:attack=4:release=60:level=false', '-ar', '48000', out + '.master.wav'], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mix, '-af', f'volume={g:.2f}dB,alimiter=limit=0.78:attack=4:release=60:level=false', '-ar', '48000', out + '.master.wav'], check=True)
 I, P = meas(out + '.master.wav'); print(f'mix: {I} LUFS, true peak {P} dBFS')
 fr = FPS / every
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fr), '-i', os.path.join(tmp, 'c%05d.jpg'), '-i', out + '.master.wav', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
