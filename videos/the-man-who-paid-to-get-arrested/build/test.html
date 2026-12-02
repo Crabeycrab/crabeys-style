@@ -1,0 +1,35 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { Pipeline, Card, cardLight, W, H } from './lib/engine.js';
+import { buildLobby } from './sets/lobby.js';
+import { NED, MARLOW } from './chars/cast.js';
+const q = new URLSearchParams(location.search);
+const pipe = new Pipeline(document.getElementById('c'));
+const L = buildLobby();
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 80);
+const ned = new Card(NED), mar = new Card(MARLOW);
+ned.group.position.set(0.9, 0, -0.75); mar.group.position.set(1.05, 0.24, -2.3);
+L.scene.add(ned.group, mar.group);
+const views = {
+  s1: { pos: [3.0, 1.25, 0.5], tgt: [0.6, 1.15, -1.5], fov: 50 },
+  wide: { pos: [-2.9, 1.6, 2.6], tgt: [0.8, 1.0, -1.6], fov: 62 },
+  cells: { pos: [-2.3, 1.5, -3.6], tgt: [-2.3, 1.1, -9], fov: 60 },
+  door: { pos: [1.5, 1.6, -2.6], tgt: [-1.8, 1.0, 2.8], fov: 55 },
+  outside: { pos: [0.5, 2.0, 9.0], tgt: [0.5, 1.2, 3.0], fov: 60 },
+  top: { pos: [0.3, 2.9, 0.2], tgt: [0.31, 0.0, 0.19], fov: 90 },
+};
+window.renderFrame = (f) => {
+  const v = views[q.get('v') || 's1'];
+  cam.fov = v.fov; cam.position.set(...v.pos); cam.lookAt(...v.tgt); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  L.state.cellLights = +(q.get('cl') || 0); if (q.get('noshadow')) L.sun.castShadow = false; if (q.get('sunI')) L.sun.intensity = +q.get('sunI'); L.sun.shadow.camera.updateProjectionMatrix(); if (q.get('nc')) { const [a, b] = q.get('nc').split('-').map(Number); L.scene.children.slice(a, b).forEach(c => c.traverse(o => (o.castShadow = false))); console.log('LOG n', L.scene.children.length); } if (q.get('dbgsun')) { L.scene.traverse(o => { if (o.isMesh && o.castShadow && o.geometry && o.geometry.boundingBox === null) o.geometry.computeBoundingBox(); }); const list = []; const ray = new THREE.Raycaster(new THREE.Vector3(1.5, 0.01, 0.2), L.sunDir.clone()); const hits = ray.intersectObjects(L.scene.children, true).filter(h => h.object.castShadow); hits.slice(0, 4).forEach(h => console.log('LOG hit', h.object.type, h.object.geometry.type, h.distance.toFixed(2), JSON.stringify(h.point.toArray().map(v => +v.toFixed(2))), h.object.parent && h.object.parent.type)); }
+  L.update(f / 30);
+  const wpN = ned.group.position, wpM = mar.group.position;
+  ned.update({ yaw: -0.5, expr: { hopeful: 1 }, armL: { target: [-0.05, 1.05], hand: 'dot' }, armR: { target: [0.12, 1.08], hand: 'dot', holds: { type: 'notes' } } }, cardLight(cam, L.sunDir, wpN, L.practicals), cam);
+  mar.update({ yaw: 0.35, expr: { suspicious: 1 }, look: [0.6, 0.1] }, cardLight(cam, L.sunDir, wpM, L.practicals), cam);
+  pipe.render(L.scene, cam, { focus: 3.0, focusRange: 6, exposure: 1.0, ao: q.get('ao') ? +q.get('ao') : 1 }, null);
+  return document.getElementById('c').toDataURL('image/jpeg', 0.92);
+};
+window.READY = true;
+</script></body></html>
