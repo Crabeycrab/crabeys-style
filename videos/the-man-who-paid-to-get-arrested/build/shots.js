@@ -84,7 +84,7 @@ const LIST = [
     const land = L(2), next = L(3); const slide = F(12), nodF = F(14);
     const slideK = E.inOutCubic(clamp((f - slide) / 18));
     return {
-      cam: camera(f, land, next, { pos: [0.05, 1.9, 0.35], tgt: [1.0, 1.4, -2.4], fov: 36 }, { pos: [-0.5, 0.1, 0.2], tgt: [-0.2, 0, 0] }, { pos: [0, 0.4, 0.6], tgt: [0, 0.6, 1.5] }),
+      cam: camera(f, land, next, { pos: [-0.35, 2.1, 1.0], tgt: [1.0, 1.35, -2.4], fov: 33 }, { pos: [-0.5, 0.1, 0.2], tgt: [-0.2, 0, 0] }, { pos: [0, 0.4, 0.6], tgt: [0, 0.6, 1.5] }),
       chars: {
         ned: { pos: [0.42, 0, -0.62], face: [0.9, -2.0], pose: () => nedBase(f, { expr: { hopeful: 0.5, sad: 0.5 } }) },
         mar: { pos: MAR_DESK, face: [0.5, 0.0], pose: () => marBase(f, { expr: { stern: 1 }, glassesSlide: 0.45, armR: { target: [lerp(-0.05, -0.3, slideK) * -1 + 0.15, 1.07 - 0.24 + 0.02], hand: 'point', pointDir: [0, -1] }, headBounce: nod(f, nodF, { depth: 0.12 }) }) },
@@ -145,7 +145,7 @@ const LIST = [
       cam: camera(f, land, next, { pos: [2.5, 2.05, -2.6], tgt: [-1.4, 0.95, 1.9], fov: 56 }, { pos: [0.4, 0.2, -0.2], tgt: [0.6, 0, 0] }, { pos: [0, 0.25, 0], tgt: [0.3, -0.6, 0.6] }),
       chars: {
         mar: { pos: [2.0, 0.24, -2.2], face: [-0.4, 1.6], pose: yaw => marBase(f, { expr: f < point ? { tired: 1 } : { stern: 0.7, tired: 0.3 }, headBounce: addHead(sag(f, sigh, { depth: 0.14 }), f > point ? nod(f, point + 4, { depth: 0.08 }) : {}), viseme: viseme(f, words(47, 49)),
-          armR: f > point ? { target: [lerp(0.25, 0.62, pt) * fx(yaw), lerp(1.0, 1.45, pt)], hand: 'point', pointDir: [fx(yaw), 0.15] } : { sh: 0.12, el: 0.1 } }) },
+          armL: f > point ? { target: [lerp(-0.25, -0.74, pt), lerp(1.0, 1.62, pt)], hand: 'point', pointDir: [-1, 0.2] } : { sh: 0.12, el: 0.1 } }) },
         ned: { pos: [0.15, 0, -0.62], face: [1.0, -2.2], pose: () => nedBase(f, { expr: f > point + 6 ? { sad: 0.7, hopeful: 0.3 } : { hopeful: 1 }, headYaw: f > point + 6 ? E.inOutSine(clamp((f - point - 6) / 10)) * -0.9 : 0, look: f > point + 6 ? [-0.6, 0] : [0, 0.2] }) },
       },
       state: { door: 0 }, opts: { focus: 2.6, focusRange: 5 },
@@ -227,7 +227,7 @@ const LIST = [
     const land = L(18), next = L(19); const point = F(125);
     const pt = E.outBack(clamp((f - point + 2) / 7));
     return {
-      cam: camera(f, land, next, { pos: [2.55, 1.6, 2.6], tgt: [0.65, 1.15, -1.5], fov: 60 }, { pos: [0.4, 0.3, 0.5], tgt: [0.2, 0.3, 0] }, { pos: [-1.6, 0, -1.8], tgt: [-3.5, 0, -4.4] }),
+      cam: camera(f, land, next, { pos: [0.95, 1.4, 1.5], tgt: [1.25, 1.45, -2.4], fov: 50 }, { pos: [0.4, 0.3, 0.5], tgt: [0.2, 0.3, 0] }, { pos: [-1.6, 0, -1.8], tgt: [-3.5, 0, -4.4] }),
       chars: {
         mar: { pos: [1.35, 0.24, -2.4], face: [-0.5, 1.5], pose: yaw => marBase(f, { expr: { stern: 1 }, headBounce: nod(f, point + 2, { depth: 0.17, down: 9, up: 6 }), armR: f > point - 2 ? { target: [lerp(0.2, 0.62, pt) * fx(yaw), lerp(1.0, 1.42, pt)], hand: 'point', pointDir: [fx(yaw), 0.1] } : { sh: 0.12, el: 0.1 } }) },
         ned: { pos: [0.3, 0, 0.45], face: [-2.3, -3.0], yawAdd: 0, pose: () => nedBase(f, { sit: 'chair', seatH: 0.46, headYaw: 0.6, expr: { sad: 0.6, surprised: 0.4 }, armR: { target: [0.22, 0.8], holds: { type: 'mug' } }, armL: { target: [-0.15, 0.62] }, blanket: 1 }) },
@@ -240,7 +240,7 @@ const LIST = [
   shot('19', 'lobby', 131, (f, w) => {
     const land = L(19), next = L(20); const on = F(132), full = F(133);
     return {
-      cam: camera(f, land, next, { pos: [-2.55, 1.45, -3.55], tgt: [-0.7, 1.15, -7.2], fov: 62 }, { pos: [1.6, 0.1, 2.6], tgt: [6, 0, 6] }, {}, { push: [full, full + 60, 0.12] }),
+      cam: camera(f, land, next, { pos: [-2.65, 1.5, -3.85], tgt: [-0.95, 1.3, -5.7], fov: 60 }, { pos: [1.6, 0.1, 2.6], tgt: [6, 0, 6] }, {}, { push: [full, full + 60, 0.12] }),
       chars: { ned: { pos: [-2.2, 0, -2.45], face: [-1.2, -6], pose: () => nedBase(f, { expr: f > full + 3 ? { surprised: 1 } : { hopeful: 1 }, headBounce: bounce(f, full + 3, { h: 0.16 }), look: [-0.4, 0] }) } },
       state: { door: 0, cellLights: clamp((f - on) / 14) }, opts: { focus: 4, focusRange: 6 },
       after: (w, cam) => { w.crowd(f, on, full, cam); },

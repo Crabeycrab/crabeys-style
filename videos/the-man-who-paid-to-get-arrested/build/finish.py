@@ -49,7 +49,7 @@ def draw(im, f):
     ImageDraw.Draw(im).text((x, y), text, font=fnt, fill=(255, 255, 255, 255), stroke_width=int(6 * sc), stroke_fill=(0, 0, 0, 255))
     return im.convert('RGB')
 tmp = out + '.capframes'; os.makedirs(tmp, exist_ok=True)
-files = {int(re.findall(r'f(\d+)', os.path.basename(p))[0]): p for p in glob.glob(os.path.join(frames_dir, 'f*.*'))}
+files = {int(re.findall(r'f(\d+)', os.path.basename(p))[0]): p for p in glob.glob(os.path.join(frames_dir, 'f*.*')) if p.endswith(('.jpg', '.png'))}
 n = 0
 for f in range(0, TOTAL, every):
     src = files.get(f) or files.get(max([k for k in files if k <= f], default=min(files)))

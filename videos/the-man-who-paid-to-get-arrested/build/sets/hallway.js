@@ -65,7 +65,7 @@ export function buildHallway() {
       return {
         cam: camera(f, land, next, { pos: [-0.45, 1.5, 0.9], tgt: [0.35, 1.25, -2.4], fov: 52 }, { pos: [0.0, -0.5, 1.2], tgt: [0, 0, 0], fov: 10 }, { pos: [0.1, 0, -0.8] }),
         chars: {
-          crimp: { pos: [0.12, 0, -1.55], face: [0.9, -1.75], pose: yaw => { const d = Math.sin(yaw) >= 0 ? 1 : -1; return { expr: f > third ? { smug: 1 } : { smug: 0.6, neutral: 0.4 }, blink: blink(f, 41), headBounce: f > third ? nod(f, third + 2, { depth: 0.1 }) : undefined,
+          crimp: { pos: [0.12, 0, -1.55], face: [0.55, 0.2], pose: yaw => { const d = Math.sin(yaw) >= 0 ? 1 : -1; return { expr: f > third ? { smug: 1 } : { smug: 0.6, neutral: 0.4 }, blink: blink(f, 41), headBounce: f > third ? nod(f, third + 2, { depth: 0.1 }) : undefined,
             armR: { target: [d * lerp(0.2, 0.45, reach), lerp(1.0, 1.32, reach)], hand: f > third - 2 ? 'open' : 'dot' }, armL: { target: [d * 0.22, 1.12], hand: 'dot', holds: { type: 'custom', draw: (ctx, h) => { ctx.save(); ctx.strokeStyle = '#2a1c14'; ctx.lineWidth = 0.008; ctx.fillStyle = '#e8e0c8'; ctx.beginPath(); ctx.arc(h[0], -h[1], 0.045, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#7a6a4a'; ctx.beginPath(); ctx.arc(h[0], -h[1], 0.02, 0, 7); ctx.fill(); ctx.restore(); } } }, look: [d * 0.5, 0.1] }; } },
           ned: { pos: [0.93, 0, -2.02], face: [0.0, -1.2], pose: () => ({ expr: f > third + 3 ? { scared: 0.8, sad: 0.2 } : { scared: 0.4, sad: 0.6 }, blink: blink(f, 11), sweat: f > third ? clamp((f - third) / 40) : 0, headBounce: bounce(f, third + 3, { h: 0.1, rebounds: 1 }), armL: { target: [-0.2, 1.3], hand: 'open' }, look: [-0.5, -0.1] }) },
         },

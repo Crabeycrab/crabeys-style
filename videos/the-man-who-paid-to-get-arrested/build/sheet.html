@@ -13,6 +13,9 @@ if (mode === 'turn') {
 } else if (mode === 'expr') {
   const ex = ['neutral', 'happy', 'delighted', 'sad', 'angry', 'stern', 'surprised', 'scared', 'suspicious', 'smug', 'determined', 'tired', 'laugh', 'hopeful', 'dreamy'];
   ex.forEach((e, i) => { const s = i % 2 ? MARLOW : NED; ctx.save(); ctx.translate(160 + (i % 8) * 290, 640 + Math.floor(i / 8) * 720); ctx.scale(ppm * 1.4, ppm * 1.4); drawCharacter(ctx, s, { yaw: 0.35, expr: { [e]: 1 } }); ctx.restore(); ctx.fillStyle = '#000'; ctx.font = '28px sans-serif'; ctx.fillText(e, 100 + (i % 8) * 290, 690 + Math.floor(i / 8) * 720); });
+} else if (mode === 'dbg') {
+  put(MARLOW, 600, 1200, { yaw: 0.1, expr: { stern: 1 }, armL: { sh: 0.12, el: 0.1 }, armR: { target: [0.62, 1.42], hand: 'point', pointDir: [1, 0.1] } });
+  put(MARLOW, 1500, 1200, { yaw: -0.1, expr: { stern: 1 }, armL: { sh: 0.12, el: 0.1 }, armR: { target: [-0.62, 1.42], hand: 'point', pointDir: [-1, 0.1] } });
 } else if (mode === 'extras') {
   for (let i = 0; i < 12; i++) put(makeExtra(i + 1), 130 + (i % 6) * 390, 650 + Math.floor(i / 6) * 700, { yaw: (i % 3 - 1) * 0.5, expr: { [['neutral', 'scared', 'angry', 'tired', 'sad', 'surprised'][i % 6]]: 1 }, armL: { sh: 0.3 + i * 0.1, el: 0.6 }, armR: { sh: 1.9, el: 0.5, hand: 'open' } });
 }

@@ -130,7 +130,11 @@ export const VIS = { A: { mOpen: 0.75, mWide: 1.0, teeth: 0.6, tongue: 0.4 }, E:
 // ---------- the character ----------
 // spec: design; pose: per-frame state; L: light; returns nothing (draws on ctx in metres).
 export function drawCharacter(ctx, spec, pose = {}, L = DEFAULT_LIGHT) {
-  const s = spec, p = pose;
+  const s = spec; let p = pose;
+  // never reach across the body: a target on the far side is taken by the arm on that side
+  { const r = p.armR, l = p.armL; const free = a => !a || !a.target;
+    if (r && r.target && r.target[0] < -0.06 && free(l)) p = { ...p, armL: r, armR: l || { sh: 0.12, el: 0.1 } };
+    else if (l && l.target && l.target[0] > 0.06 && free(r)) p = { ...p, armR: l, armL: r || { sh: 0.12, el: 0.1 } }; }
   const yaw = p.yaw || 0, hy = yaw + (p.headYaw || 0);
   const H = s.height, hw = s.head.w, hh = s.head.h;
   const sq = p.squash || 1; // body squash: sy = sq, sx = 1/sq

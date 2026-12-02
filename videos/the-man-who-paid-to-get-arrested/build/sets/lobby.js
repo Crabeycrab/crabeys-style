@@ -215,6 +215,7 @@ export function buildLobby() {
   cellG.add(boxB(0.6, 0.45, 0.1, M('#f6e6b8', { emissive: '#ffe2a0', ei: 2.5 }), -2.3, 2.1, -10.05, { cast: false }));
   for (let x = -2.5; x <= -2.1; x += 0.1) cellG.add(cyl(0.01, 0.01, 0.45, iron, x, 2.1, -10.0));
   const cells = []; // [side, z0]
+  function cells_fill_lights() { return cells.map(c => { const p = new THREE.PointLight('#e8f0ff', 0, 3.2, 2); p.position.set((c.xBars + c.xBack) / 2, 2.4, c.zc); cellG.add(p); return p; }); }
   for (const side of [-1, 1]) for (const zc of [-4.5, -7.6]) {
     const xBars = side < 0 ? -3.3 : -1.3, xBack = side < 0 ? -5.6 : 1.0; const g = new THREE.Group(); cellG.add(g);
     // floor, side walls
@@ -232,6 +233,7 @@ export function buildLobby() {
   const tubes = []; const tubeLights = [];
   for (const z of [-4.2, -6.6, -8.9]) { const t = boxB(0.12, 0.05, 1.2, M('#e8ecef', { emissive: '#dff2ff', ei: 0 }), -2.3, 2.72, z, { cast: false }); cellG.add(t); cellG.add(boxB(0.2, 0.03, 1.3, M('#cfcfcf'), -2.3, 2.77, z)); tubes.push(t);
     const rl = new THREE.RectAreaLight('#e6f2ff', 0, 0.3, 1.3); rl.position.set(-2.3, 2.69, z); rl.lookAt(-2.3, 0, z); cellG.add(rl); tubeLights.push(rl); }
+  const cellFills = cells_fill_lights();
   const cellDim = new THREE.PointLight('#8aa0c8', 0.5, 9, 2); cellDim.position.set(-2.3, 2.2, -9.3); cellG.add(cellDim);
   // ---------- exterior seen through the window and door ----------
   const ext = new THREE.Group(); add(ext);
@@ -332,7 +334,7 @@ export function buildLobby() {
     motes.instanceMatrix.needsUpdate = true;
     beamMat.uniforms.t.value = t; beam2.material.uniforms.t.value = t; beam2.visible = state.door > 0.05; beam2.material.uniforms.k.value = 0.07 * Math.min(1, state.door * 1.5);
     // cell lights: flicker-on
-    const L = state.cellLights; tubes.forEach((tb, i) => { const on = L <= 0 ? 0 : (L >= 1 ? 1 : (Math.sin(L * 60 + i * 3) > 0.2 - L ? 1 : 0.05)); tb.material.emissiveIntensity = on * 3; tubeLights[i].intensity = on * 14; });
+    const L = state.cellLights; tubes.forEach((tb, i) => { const on = L <= 0 ? 0 : (L >= 1 ? 1 : (Math.sin(L * 60 + i * 3) > 0.2 - L ? 1 : 0.05)); tb.material.emissiveIntensity = on * 3; tubeLights[i].intensity = on * 22; cellFills.forEach(c => (c.intensity = (L >= 1 ? 1 : (on ? 0.8 : 0)) * 2.2)); });
   });
   function crowdUpdate(f, on, full, cam) {
     for (const p of crowdCards) { const { c, spec, cell, delay, seed } = p; c.group.visible = true;

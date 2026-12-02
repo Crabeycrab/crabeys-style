@@ -36,23 +36,23 @@ export function buildKitchen() {
   chair(0, -0.55, 0); chair(0.75, 0, -Math.PI / 2);
   for (let i = 0; i < 7; i++) add(boxB(0.2, 0.004, 0.28, M(['#f6f2e6', '#f0dcd8', '#e8eef6'][i % 3], { rough: 0.8 }), -0.32 + (r() - 0.5) * 0.04, TY + i * 0.005, -0.2 + (r() - 0.5) * 0.04, { rot: [0, (r() - 0.5) * 0.4, 0] }));
   add(boxB(0.08, 0.015, 0.13, M('#2a2a2e', { rough: 0.4 }), 0.36, TY, 0.18)); add(boxB(0.065, 0.002, 0.03, M('#9ad06a', { emissive: '#8ac85a', ei: 0.6 }), 0.36, TY + 0.016, 0.15, { cast: false }));
-  add(cyl(0.04, 0.04, 0.09, M('#3a72c8', { rough: 0.4 }), -0.02, TY, -0.26));
+  add(cyl(0.04, 0.04, 0.09, M('#3a72c8', { rough: 0.4 }), -0.36, TY, 0.05));
   // the phone: screen texture changes from $19.99 to $39.98 (a flip on "double")
   const phoneCanvas = document.createElement('canvas'); phoneCanvas.width = 360; phoneCanvas.height = 720; const pctx = phoneCanvas.getContext('2d'); const phoneTex = new THREE.CanvasTexture(phoneCanvas); phoneTex.colorSpace = THREE.SRGBColorSpace;
   const drawPhone = (price, flip) => { const c = pctx, w = 360, h = 720; const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1f3b8a'); g.addColorStop(1, '#3a1f6a'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,0.85)'; c.font = 'bold 30px DejaVu Sans'; c.textAlign = 'center'; c.fillText('MY PLAN', w / 2, 90); c.fillStyle = '#fff'; c.font = 'bold 34px DejaVu Sans'; c.fillText('Monthly bill', w / 2, 260);
     c.save(); c.translate(w / 2, 360); c.scale(1, Math.max(0.05, Math.abs(Math.cos(flip * Math.PI)))); c.fillStyle = price > 30 ? '#ff6b6b' : '#7fffb0'; c.font = 'bold 92px DejaVu Sans'; c.fillText('$' + price.toFixed(2), 0, 32); c.restore(); c.fillStyle = 'rgba(255,255,255,0.6)'; c.font = '22px DejaVu Sans'; c.fillText('/month', w / 2, 430); c.fillStyle = 'rgba(255,255,255,0.15)'; for (let i = 0; i < 4; i++) c.fillRect(40, 500 + i * 40, w - 80, 22); phoneTex.needsUpdate = true; };
   drawPhone(19.99, 0);
-  const phone = new THREE.Group(); phone.position.set(0.25, TY, -0.08); phone.rotation.y = -0.25; add(phone);
+  const phone = new THREE.Group(); phone.position.set(0.12, TY, -0.04); phone.rotation.y = -0.2; add(phone);
   phone.add(boxB(0.085, 0.01, 0.17, M('#1a1a1e', { rough: 0.25, metal: 0.3 }), 0, 0, 0)); phone.add(plane(0.075, 0.15, M(phoneTex, { emissive: '#ffffff', emissiveMap: phoneTex, ei: 1.6, rough: 0.2 }), 0, 0.0105, 0, { rot: [-Math.PI / 2, 0, 0] }));
   phone.children[1].material.emissiveMap = phoneTex; phone.children[1].userData.ink = false;
-  const phoneLight = new THREE.PointLight('#8aa8ff', 0.6, 1.2, 2); phoneLight.position.set(0.25, TY + 0.15, -0.08); add(phoneLight);
+  const phoneLight = new THREE.PointLight('#8aa8ff', 0.6, 1.2, 2); phoneLight.position.set(0.12, TY + 0.15, -0.04); add(phoneLight);
   // the contract: a sheet of tiny unreadable fine print that unrolls off the table and across the floor
   const fineT = canvasTex('fineprint', 256, 2048, (c, w, h) => { const rr = rng(9); c.fillStyle = '#f6f2e6'; c.fillRect(0, 0, w, h); c.fillStyle = '#2a2a3a'; c.font = 'bold 22px DejaVu Sans'; c.textAlign = 'center'; c.fillText('AGREEMENT', w / 2, 40); for (let y = 70; y < h - 10; y += 7) { let x = 14; while (x < w - 14) { const lw = 4 + rr() * 16; c.fillStyle = `rgba(40,40,60,${0.4 + rr() * 0.4})`; c.fillRect(x, y, lw, 3); x += lw + 3; } } c.fillStyle = '#2a2a3a'; c.font = 'italic 14px DejaVu Serif'; c.fillText('sign here ________', w / 2, h - 16); }, { repeat: [1, 1] });
   const contract = new THREE.Group(); add(contract);
   const flatSheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), M(fineT, { rough: 0.85, side: THREE.DoubleSide })); flatSheet.castShadow = true; flatSheet.receiveShadow = true; contract.add(flatSheet);
   const roll = cyl(0.025, 0.025, 0.21, M(fineT, { rough: 0.85 }), 0, 0, 0, { rot: [0, 0, Math.PI / 2] }); contract.add(roll);
   const setContract = (u) => { // u 0..1: unrolled length from 0.18 (on table) to 2.0 m (across the floor)
-    const L = 0.2 + u * 2.6; const onTable = Math.min(L, 0.47); const x0 = -0.3, z0 = -0.12; // table part runs toward +z (edge at z=0.35)
+    const L = 0.2 + u * 2.6; const onTable = Math.min(L, 0.47); const x0 = -0.12, z0 = -0.12; // table part runs toward +z (edge at z=0.35)
     flatSheet.geometry.dispose(); const pts = []; const segs = 40; const tex = []; for (let i = 0; i <= segs; i++) { const s = i / segs * L; let p; if (s <= onTable) p = [x0, TY + 0.004, z0 + s]; else if (s <= onTable + 0.74) { const k = (s - onTable) / 0.74; p = [x0, TY + 0.004 - k * (TY - 0.002) - 0.02 * Math.sin(k * Math.PI), z0 + onTable + 0.06 * Math.sin(k * Math.PI / 2)]; } else p = [x0, 0.003, z0 + onTable + 0.06 + (s - onTable - 0.74)]; pts.push(p); }
     const pos = [], uv = [], idx = []; pts.forEach((p, i) => { pos.push(p[0] - 0.105, p[1], p[2], p[0] + 0.105, p[1], p[2]); uv.push(0, 1 - i / segs * L / 2.8, 1, 1 - i / segs * L / 2.8); if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); flatSheet.geometry = g;
@@ -69,7 +69,7 @@ export function buildKitchen() {
     const ck = clamp((p - 0.88) / 0.1); if (ck > 0) { c.strokeStyle = '#c8323a'; c.lineWidth = 9; c.beginPath(); c.ellipse(250, 300, 230, 150, -0.05, -1.4, -1.4 + Math.PI * 2 * ck); c.stroke(); }
     napTex.needsUpdate = true; };
   drawNapkin(0);
-  const napkin = add(plane(0.26, 0.26, M(napTex, { rough: 0.9 }), 0.03, TY + 0.003, 0.12, { rot: [-Math.PI / 2, 0, 0.08] })); napkin.receiveShadow = true;
+  const napkin = add(plane(0.26, 0.26, M(napTex, { rough: 0.9 }), 0.19, TY + 0.003, 0.14, { rot: [-Math.PI / 2, 0, 0.08] })); napkin.receiveShadow = true;
   const pencil = add(cyl(0.005, 0.005, 0.16, M('#e8b33c', { rough: 0.5 }), 0, 0, 0)); pencil.castShadow = true;
   // his hand holding the pencil, a flat cut-out lying over the napkin (seen from above)
   const handT = canvasTex('handTop', 256, 256, (c, w) => { c.clearRect(0, 0, w, w); c.lineJoin = 'round'; const sk = '#fbf1e8', ink = '#2a1c14'; c.fillStyle = '#d9a42e'; c.strokeStyle = ink; c.lineWidth = 7; c.beginPath(); c.moveTo(200, 256); c.lineTo(250, 150); c.lineTo(256, 256); c.closePath(); c.fill(); c.beginPath(); c.roundRect(150, 150, 110, 120, 30); c.fill(); c.stroke(); c.fillStyle = sk; c.beginPath(); c.ellipse(140, 130, 62, 52, -0.5, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(92, 92, 26, 16, -0.7, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(108, 160, 22, 14, 0.3, 0, 7); c.fill(); c.stroke(); });
@@ -91,7 +91,7 @@ export function buildKitchen() {
     update(t) { kettle.rotation.z = Math.sin(t * 25) * 0.004; steam.forEach(({ sp, ph }, i) => { const u = (t * 0.25 + ph) % 1; sp.position.set(1.18 + u * 0.15, 1.15 + u * 0.6, -1.1); const s = 0.08 + u * 0.3; sp.scale.set(s, s, 1); sp.material.opacity = 0.45 * Math.sin(u * Math.PI); }); },
     // 14: top-down over the table: phone glowing beside the contract; on "fine print" the contract unrolls off the edge
     shot14(f, land, next, camera) { hand.visible = false; const fine = Math.round(35.68 * 30); drawPhone(19.99, 0); setContract(E.inOutCubic(clamp((f - fine + 4) / 40))); drawNapkin(0); napkin.visible = false; pencil.visible = false;
-      return { cam: camera(f, land, next, { pos: [-0.04, 1.32, 0.62], tgt: [-0.04, TY - 0.06, 0.02], fov: 52 }, { pos: [0, 0.5, 0.6], tgt: [0, 0, 0], fov: 8 }, { pos: [0.15, -0.6, -0.4], tgt: [0.25, 0, -0.15] }),
+      return { cam: camera(f, land, next, { pos: [0.0, 1.3, 0.55], tgt: [0.0, TY - 0.05, 0.05], fov: 52 }, { pos: [0, 0.5, 0.6], tgt: [0, 0, 0], fov: 8 }, { pos: [0.15, -0.6, -0.4], tgt: [0.25, 0, -0.15] }),
         chars: {}, opts: { focus: 1.4, focusRange: 3, exposure: 1.1, grade: { vig: 0.55, bottom: 0.62 } } }; },
     // 15: close on the phone; the price flips to $39.98 on "double"; he pops in shock behind it
     shot15(f, land, next, camera) { hand.visible = false; const dbl = Math.round(37.38 * 30); const flip = clamp((f - dbl + 3) / 6); drawPhone(flip > 0.5 ? 39.98 : 19.99, flip < 1 ? flip : 0); setContract(1); napkin.visible = false; pencil.visible = false;
@@ -106,8 +106,8 @@ export function buildKitchen() {
     // 17: top-down insert on the napkin: RENT up up up vs JAIL = $0, three plates on "three meals", circled; delighted
     shot17(f, land, next, camera) { const three = Math.round(41.22 * 30); const p = f < three ? lerp(0.25, 0.53, clamp((f - land) / (three - land))) : lerp(0.55, 1.0, clamp((f - three) / 38)); drawNapkin(p); setContract(1); napkin.visible = true;
       // pencil tip follows the current stroke
-      const tipX = 0.03 + (p < 0.55 ? (p - 0.25) * 0.3 - 0.06 : -0.08 + ((p - 0.55) / 0.33) * 0.16), tipZ = 0.12 + (p < 0.55 ? -0.05 : 0.04); pencil.visible = true; pencil.position.set(tipX + 0.03, TY + 0.06, tipZ + 0.05); pencil.rotation.set(0.9, 0.4, 0.3); hand.visible = true; hand.position.set(tipX + 0.07, TY + 0.05, tipZ + 0.1); hand.rotation.set(-Math.PI / 2, 0, 0.3);
-      return { cam: camera(f, land, next, { pos: [0.03, TY + 0.62, 0.24], tgt: [0.03, TY, 0.12], fov: 42 }, { pos: [0.4, 0.6, 0.6], tgt: [0, 0, 0], fov: 10 }, { pos: [0, 0.5, 0.4] }),
+      const tipX = 0.19 + (p < 0.55 ? (p - 0.25) * 0.3 - 0.06 : -0.08 + ((p - 0.55) / 0.33) * 0.16), tipZ = 0.14 + (p < 0.55 ? -0.05 : 0.04); pencil.visible = true; pencil.position.set(tipX + 0.03, TY + 0.06, tipZ + 0.05); pencil.rotation.set(0.9, 0.4, 0.3); hand.visible = true; hand.position.set(tipX + 0.07, TY + 0.05, tipZ + 0.1); hand.rotation.set(-Math.PI / 2, 0, 0.3);
+      return { cam: camera(f, land, next, { pos: [0.19, TY + 0.62, 0.26], tgt: [0.19, TY, 0.14], fov: 42 }, { pos: [0.4, 0.6, 0.6], tgt: [0, 0, 0], fov: 10 }, { pos: [0, 0.5, 0.4] }),
         chars: {}, opts: { focus: 0.55, focusRange: 1, exposure: 1.1, grade: { vig: 0.6, bottom: 0.65 } } }; },
   };
   return world;
