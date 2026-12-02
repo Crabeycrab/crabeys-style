@@ -130,3 +130,30 @@ export function makeExtra(seed, o = {}) {
   if (spec.hair.color === '#d8d4cc' || spec.hair.color === '#8e8a86') spec.eyes.bags = true;
   return Object.assign(spec, o.override || {});
 }
+
+// The cell crowd: people who wanted out. Each gets a role, an outfit detail and a reaction.
+export function makeCrowd() {
+  const hat = (fn) => fn;
+  const chefHat = (ctx, k) => { const { a, b } = k; k.inked(ctx, () => { ctx.beginPath(); ctx.roundRect(-a * 0.7, -b * 1.05, a * 1.4, b * 0.25, 0.01); }, '#f6f4ee', 0.01); k.inked(ctx, () => { ctx.beginPath(); ctx.ellipse(0, -b * 1.35, a * 0.85, b * 0.4, 0, 0, 7); }, '#ffffff', 0.01); };
+  const headphones = (ctx, k) => { const { a, b, yaw } = k; ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 0.035; ctx.beginPath(); ctx.arc(0, -b * 0.05, a * 1.02, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); ctx.strokeStyle = '#d33a6a'; ctx.lineWidth = 0.022; ctx.stroke(); ctx.restore(); for (const sd of [-1, 1]) { const x = sd * a * 0.98 * Math.cos(yaw * 0.5); k.inked(ctx, () => { ctx.beginPath(); ctx.ellipse(x, 0.0, 0.045, 0.065, 0, 0, 7); }, '#d33a6a', 0.008); } };
+  const bowler = (ctx, k) => { const { a, b } = k; k.inked(ctx, () => { ctx.beginPath(); ctx.ellipse(0, -b * 0.82, a * 1.05, b * 0.09, 0, 0, 7); }, '#2a2a2e', 0.01); k.inked(ctx, () => { ctx.beginPath(); ctx.arc(0, -b * 0.85, a * 0.62, Math.PI, 0); ctx.closePath(); }, '#2f2f35', 0.01); };
+  const sign = { type: 'custom', draw: (ctx, h, L) => { const [x, y] = h; ctx.save(); ctx.translate(x, -y - 0.12); ctx.rotate(-0.08); ctx.fillStyle = '#c8a46a'; ctx.strokeStyle = INK; ctx.lineWidth = 0.008; ctx.fillRect(-0.2, -0.13, 0.4, 0.26); ctx.strokeRect(-0.2, -0.13, 0.4, 0.26); ctx.fillStyle = '#2a1c14'; ctx.font = 'bold 0.075px DejaVu Sans'; ctx.textAlign = 'center'; ctx.fillText('LET US', 0, -0.02); ctx.fillText('OUT!', 0, 0.075); ctx.restore(); } };
+  const cup = { type: 'custom', draw: (ctx, h) => { const [x, y] = h; ctx.save(); ctx.fillStyle = '#b8bcc4'; ctx.strokeStyle = INK; ctx.lineWidth = 0.007; ctx.beginPath(); ctx.roundRect(x - 0.04, -y - 0.09, 0.08, 0.09, 0.01); ctx.fill(); ctx.stroke(); ctx.restore(); } };
+  const briefcase = { type: 'custom', draw: (ctx, h) => { const [x, y] = h; ctx.save(); ctx.fillStyle = '#3a2418'; ctx.strokeStyle = INK; ctx.lineWidth = 0.008; ctx.fillRect(x - 0.15, -y + 0.02, 0.3, 0.22); ctx.strokeRect(x - 0.15, -y + 0.02, 0.3, 0.22); ctx.fillStyle = '#d6ae4a'; ctx.fillRect(x - 0.02, -y + 0.06, 0.04, 0.025); ctx.restore(); } };
+  const needles = { type: 'custom', draw: (ctx, h) => { const [x, y] = h; ctx.save(); ctx.strokeStyle = '#9a9aa2'; ctx.lineWidth = 0.008; ctx.beginPath(); ctx.moveTo(x - 0.1, -y - 0.1); ctx.lineTo(x + 0.08, -y + 0.06); ctx.moveTo(x + 0.1, -y - 0.1); ctx.lineTo(x - 0.06, -y + 0.06); ctx.stroke(); ctx.fillStyle = '#c8323a'; ctx.beginPath(); ctx.ellipse(x, -y + 0.05, 0.07, 0.04, 0, 0, 7); ctx.fill(); ctx.restore(); } };
+  const roles = [
+    { seed: 31, o: { color: '#2f3442', override: { hat: bowler } }, react: { angry: 0.6, determined: 0.4 }, holdR: briefcase },
+    { seed: 32, o: { color: '#8a6a9e', hair: { color: '#d8d4cc', style: 'pulled', cover: 0.28, bun: 0.07, strands: 4 } }, react: { scared: 0.5, sad: 0.5 }, holdL: needles },
+    { seed: 33, o: { color: '#d33a6a' , override: { hat: headphones } }, react: { tired: 0.4, angry: 0.6 } },
+    { seed: 34, o: { color: '#f2f0ea', override: { hat: chefHat, sleeve: '#f2f0ea', trousers: '#3a3a44' } }, react: { surprised: 0.6, scared: 0.4 } },
+    { seed: 35, o: { color: '#6b8a3a' }, react: { sad: 0.7, scared: 0.3 }, holdR: cup },
+    { seed: 36, o: { color: '#c4563a' }, react: { angry: 0.8, scared: 0.2 }, holdL: sign, holdR: null, handR: 'dot' },
+    { seed: 37, o: { color: '#4a6fb0' }, react: { scared: 1 } },
+    { seed: 38, o: { color: '#d39a3a' }, react: { sad: 0.6, tired: 0.4 } },
+    { seed: 39, o: { color: '#2f8f9a' }, react: { surprised: 0.7, angry: 0.3 } },
+    { seed: 40, o: { color: '#b8434f' }, react: { angry: 1 } },
+    { seed: 41, o: { color: '#5c5c66' }, react: { scared: 0.6, surprised: 0.4 } },
+    { seed: 42, o: { color: '#3f7d5a' }, react: { sad: 1 } },
+  ];
+  return roles.map(r => ({ spec: makeExtra(r.seed, r.o), react: r.react, holdL: r.holdL, holdR: r.holdR, handR: r.handR }));
+}

@@ -1,0 +1,53 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { Pipeline, Card, cardLight, W, H } from './lib/engine.js';
+import { SHOTS, SETS, CAST, TOTAL } from './shots.js';
+const canvas = document.getElementById('c');
+const pipe = new Pipeline(canvas);
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.03, 400);
+const worlds = {};
+function world(name) {
+  if (!worlds[name]) {
+    const w = SETS[name](); w.cards = {};
+    for (const [k, spec] of Object.entries(CAST)) { const c = new Card(spec.spec, spec.card || {}); c.group.visible = false; w.scene.add(c.group); w.cards[k] = c; }
+    worlds[name] = w;
+  }
+  return worlds[name];
+}
+const v3 = a => new THREE.Vector3(...a);
+const finA = new THREE.WebGLRenderTarget(W, H), finB = new THREE.WebGLRenderTarget(W, H);
+function renderShot(shot, f, target) {
+  const w = world(shot.set);
+  const st = shot.at(f, w);                       // camera, characters, set state, render options
+  cam.fov = st.cam.fov; cam.position.copy(v3(st.cam.pos)); cam.up.set(0, 1, 0); cam.lookAt(v3(st.cam.tgt));
+  if (st.cam.roll) cam.rotateZ(st.cam.roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  Object.assign(w.state, st.state || {});
+  w.update(f / 30, f, st);
+  for (const [k, c] of Object.entries(w.cards)) {
+    const cs = st.chars && st.chars[k]; c.group.visible = !!cs; if (!cs) continue;
+    c.group.position.copy(v3(cs.pos)); c.group.rotation.set(0, 0, 0); c.group.updateMatrixWorld();
+    // body yaw relative to the camera, from the direction the character faces in the world
+    const toCam = new THREE.Vector3().subVectors(cam.position, c.group.position); toCam.y = 0; toCam.normalize();
+    const th = Math.atan2(toCam.x, toCam.z); const right = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
+    let fdir = cs.face; if (Array.isArray(fdir)) fdir = new THREE.Vector3(fdir[0] - cs.pos[0], 0, fdir[1] - cs.pos[2]).normalize(); else fdir = new THREE.Vector3(Math.sin(fdir || 0), 0, Math.cos(fdir || 0));
+    const yaw = Math.atan2(fdir.dot(right), fdir.dot(toCam)) + (cs.yawAdd || 0);
+    const yawC = Math.max(-2.9, Math.min(2.9, yaw)); const base = typeof cs.pose === 'function' ? cs.pose(yawC) : (cs.pose || {});
+    const pose = { ...base, yaw: yawC };
+    c.update(pose, cardLight(cam, w.sunDir, c.group.position, w.practicals, w.charLight || {}), cam, { tilt: cs.tilt || 0, contact: cs.contact !== false });
+    if (cs.after) cs.after(c, w, f);
+  }
+  if (st.after) st.after(w, cam, f);
+  pipe.render(w.scene, cam, st.opts || {}, target);
+}
+window.renderFrame = (f, jpg) => {
+  const act = SHOTS.filter(s => f >= s.from && f <= s.to);
+  if (act.length <= 1) renderShot(act[0] || SHOTS[SHOTS.length - 1], f, null);
+  else { const [a, b] = act; renderShot(a, f, finA); renderShot(b, f, finB); const k = (f - b.from + 1) / (a.to - b.from + 2); pipe.pass(pipe.mixMat, null, { a: finA.texture, b: finB.texture, k }); }
+  return canvas.toDataURL(jpg ? 'image/jpeg' : 'image/png', 0.92);
+};
+window.shotAt = f => SHOTS.filter(s => f >= s.from && f <= s.to).map(s => s.id).join('+');
+window.TOTAL = TOTAL;
+window.READY = true;
+</script></body></html>

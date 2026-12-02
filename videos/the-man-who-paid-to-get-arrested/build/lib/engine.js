@@ -4,7 +4,8 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { drawCharacter } from '../chars/chars.js';
 
-export const W = 1080, H = 1920;
+const SC = +(new URLSearchParams(location.search).get('scale') || 1);
+export const W = Math.round(1080 * SC), H = Math.round(1920 * SC);
 // ink codes written to the G-buffer alpha: 1 = man-made (gets ink), 0.5 = natural (no ink), 0 = character
 export const INKABLE = 1, NATURAL = 0.5, CHAR = 0;
 
@@ -120,7 +121,7 @@ export class Pipeline {
 // ---------- character cards ----------
 // A flat cut-out standing in the world at real size; faces the camera (yaw), feet planted.
 export class Card {
-  constructor(spec, { w = 1.8, h = 2.5, emissive = 0.3, maxPx = 2048 } = {}) {
+  constructor(spec, { w = 1.8, h = 2.5, emissive = 0.42, maxPx = 2048 } = {}) {
     this.spec = spec; this.w = w; this.h = h; this.maxPx = maxPx;
     this.canvas = document.createElement('canvas'); this.ctx = this.canvas.getContext('2d');
     this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;

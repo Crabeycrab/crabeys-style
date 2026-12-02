@@ -26,10 +26,11 @@ function serve() {
   await page.goto(`http://localhost:${srv.address().port}/${pageName}?${query}`);
   await page.waitForFunction(() => window.READY === true, null, { timeout: 600000 });
   const t0 = Date.now();
-  for (let f = +from; f <= +to; f++) {
+  const list = from.includes(',') ? from.split(',').map(Number) : Array.from({ length: +to - +from + 1 }, (_, i) => +from + i);
+  for (const f of list) {
     const data = await page.evaluate(([f, jpg]) => window.renderFrame(f, jpg), [f, jpg]);
     fs.writeFileSync(path.join(outDir, `f${String(f).padStart(5, '0')}.${jpg ? 'jpg' : 'png'}`), Buffer.from(data.split(',')[1], 'base64'));
   }
-  console.log(`rendered ${+to - +from + 1} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  console.log(`rendered ${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   await browser.close(); srv.close();
 })();

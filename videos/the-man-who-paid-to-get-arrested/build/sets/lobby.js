@@ -4,7 +4,10 @@
 import * as THREE from 'three';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { M, mesh, box, boxB, cyl, sph, tbox, wallWithHoles, signTex, plane } from '../lib/build.js';
-import { brick, paintedWall, planks, checker, setts, settsRough, roofTiles, painted, canvasTex, rng, strokes, grime } from '../lib/paint.js';
+import { brick, paintedWall, planks, checker, setts, settsRough, roofTiles, painted, canvasTex, rng, strokes, grime, knit, leatherTex } from '../lib/paint.js';
+import { Card, cardLight } from '../lib/engine.js';
+import { makeCrowd } from '../chars/cast.js';
+import { E, clamp, bounce as hop, blink, rng as arng } from '../lib/anim.js';
 
 RectAreaLightUniformsLib.init();
 const r0 = rng(4242);
@@ -259,7 +262,7 @@ export function buildLobby() {
       hb.add(boxB(0.9, 1.3, 0.12, M('#2e3a4a', { rough: 0.15, metal: 0.3, envI: 1 }), wxx, wy, -2.0)); hb.add(boxB(1.04, 0.1, 0.18, M('#f0ead8'), wxx, wy - 0.08, -2.03)); hb.add(boxB(1.0, 0.08, 0.14, M('#f0ead8'), wxx, wy + 1.3, -2.03));
       if ((i + fl + k) % 3 === 0) hb.add(boxB(0.85, 0.25, 0.25, M('#c8323a'), wxx, wy - 0.05, -2.1)); // window box
     }
-    if (i === 3) { hb.add(boxB(3.0, 0.5, 0.12, M(signTex('HUMBLE BAKERY', { w: 1024, h: 170, bg: '#7a2a2a', fg: '#f3ead2', seed: 30, font: 'bold 96px DejaVu Serif' })), 0, 2.5, -2.05)); }
+    if (i === 3) { hb.add(boxB(3.0, 0.5, 0.12, M(signTex('NEWSAGENT', { w: 1024, h: 170, bg: '#1f5e4a', fg: '#f3ead2', seed: 31, font: 'bold 96px DejaVu Serif' })), 0, 2.5, -2.05)); }
   }
   // ---------- lights ----------
   const sunDir = new THREE.Vector3(-0.36, 0.47, 0.81).normalize(); // toward the sun: front-left, morning
@@ -290,6 +293,28 @@ export function buildLobby() {
   const motes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.004, 6, 4), new THREE.MeshBasicMaterial({ color: '#fff3d0', transparent: true, opacity: 0.85 }), 260); motes.userData.fx = true; add(motes);
   const moteSeed = []; for (let i = 0; i < 260; i++) moteSeed.push([r0(), r0(), r0(), r0()]);
   const dm = new THREE.Matrix4(), dv = new THREE.Vector3();
+  // ---------- story props ----------
+  const props = {};
+  const noteTex = canvasTex('banknote', 256, 120, (c, w, h) => { c.fillStyle = '#9fcf8f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#3d6b3a'; c.lineWidth = 6; c.strokeRect(6, 6, w - 12, h - 12); c.fillStyle = '#3d6b3a'; c.beginPath(); c.arc(w / 2, h / 2, 30, 0, 7); c.fill(); c.fillStyle = '#9fcf8f'; c.font = 'bold 40px DejaVu Serif'; c.textAlign = 'center'; c.fillText('20', w / 2, h / 2 + 14); c.fillStyle = '#3d6b3a'; c.font = 'bold 26px DejaVu Serif'; c.fillText('20', 34, 36); c.fillText('20', w - 34, h - 18); });
+  props.notes = new THREE.Group(); for (let i = 0; i < 6; i++) { const n = plane(0.15, 0.07, M(noteTex, { rough: 0.8, side: THREE.DoubleSide }), 0, 0.003 + i * 0.0015, 0, { rot: [-Math.PI / 2, 0, -0.45 + i * 0.17] }); n.castShadow = true; props.notes.add(n); }
+  props.notes.position.set(0.5, TY + 0.001, -1.35); props.notes.visible = false; add(props.notes);
+  // the suitcase: battered tan leather, straps, brass corners, faded stickers, luggage tag
+  const leather = leatherTex();
+  props.suitcase = new THREE.Group(); add(props.suitcase); props.suitcase.visible = false;
+  props.suitcase.add(tbox(0.62, 0.42, 0.2, leather, 1.6, 0, 0, 0, { rough: 0.6 }));
+  for (const x of [-0.18, 0.18]) props.suitcase.add(boxB(0.04, 0.425, 0.205, M('#6b4321', { rough: 0.5 }), x, -0.002, 0));
+  for (const [x, y] of [[-0.3, 0], [0.3, 0], [-0.3, 0.4], [0.3, 0.4]]) props.suitcase.add(boxB(0.035, 0.035, 0.21, brass, x, y - 0.01, 0));
+  props.suitcase.add(mesh(new THREE.TorusGeometry(0.06, 0.012, 8, 16, Math.PI), M('#5a3518', { rough: 0.4 }), 0, 0.42, 0));
+  props.suitcase.add(boxB(0.05, 0.07, 0.004, M('#f4e8c8'), 0.08, 0.36, 0.11, { rot: [0, 0, 0.3] }));
+  // the plain wooden chair she brings (seat 0.46)
+  props.chair = new THREE.Group(); add(props.chair); props.chair.visible = false; props.chair.position.set(0.3, 0, 0.45); props.chair.rotation.y = Math.atan2(-2.6, -3.45);
+  const cw = M(planks(111, { base: '#a26a36', n: 2, nails: false }), { rough: 0.5 });
+  props.chair.add(boxB(0.46, 0.04, 0.44, cw, 0, 0.44, 0)); for (const [x, z] of [[-0.2, -0.19], [0.2, -0.19], [-0.2, 0.19], [0.2, 0.19]]) props.chair.add(boxB(0.04, 0.44, 0.04, cw, x, 0, z));
+  for (const x of [-0.2, 0.2]) props.chair.add(boxB(0.04, 0.5, 0.04, cw, x, 0.48, -0.2)); for (const y of [0.62, 0.78, 0.94]) props.chair.add(boxB(0.42, 0.06, 0.025, cw, 0, y, -0.2));
+  // ---------- the cell crowd: cut-out extras pressed against the bars (hidden until the reveal) ----------
+  const crowd = makeCrowd(); const crowdCards = []; const cr = arng(808);
+  cells.forEach((cell, ci) => { [-1.0, -0.35, 0.3, 0.95].forEach((dz, k) => { const spec = crowd[(ci * 4 + k) % crowd.length]; if (!spec) return; const c = new Card(spec.spec, { w: 1.9, h: 2.4 }); const inward = cell.side < 0 ? -1 : 1;
+    c.group.position.set(cell.xBars + inward * (0.14 + cr() * 0.08), 0, cell.zc + dz + (cr() - 0.5) * 0.15); c.group.visible = false; add(c.group); crowdCards.push({ c, spec, cell, delay: Math.floor(cr() * 12), seed: Math.floor(cr() * 999) }); }); });
   // ---------- state + per-frame life ----------
   const state = { door: 0, cellLights: 0, fanSpeed: 0.9, clockT: 8 * 3600 + 40 * 60 };
   life.push(t => {
@@ -309,5 +334,19 @@ export function buildLobby() {
     // cell lights: flicker-on
     const L = state.cellLights; tubes.forEach((tb, i) => { const on = L <= 0 ? 0 : (L >= 1 ? 1 : (Math.sin(L * 60 + i * 3) > 0.2 - L ? 1 : 0.05)); tb.material.emissiveIntensity = on * 3; tubeLights[i].intensity = on * 14; });
   });
-  return { scene: S, sun, sunDir, practicals, life, state, anchors: { platH, deskTop: TY, pen, penCup, desk: { x0: dx0, x1: dx1, z0: dz0, z1: dz1 }, cells, gate, doorPivot }, update(t) { life.forEach(f => f(t)); } };
+  function crowdUpdate(f, on, full, cam) {
+    for (const p of crowdCards) { const { c, spec, cell, delay, seed } = p; c.group.visible = true;
+      const toCorr = new THREE.Vector3(-2.3, 0, c.group.position.z).sub(c.group.position).normalize();
+      const toCam = new THREE.Vector3().subVectors(cam.position, c.group.position); toCam.y = 0; toCam.normalize(); const th = Math.atan2(toCam.x, toCam.z); const right = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
+      const yaw = Math.atan2(toCorr.dot(right), toCorr.dot(toCam)) * 0.75; const d = Math.sin(yaw) >= 0 ? 1 : -1;
+      const react = full + delay; const lit = f > on + delay * 0.5;
+      const reach = E.outBack(clamp((f - react) / 8)); const sway = Math.sin((f + seed) / (9 + seed % 5)) * 0.04;
+      const pose = { yaw, expr: lit ? spec.react : { tired: 1 }, blink: blink(f, seed), look: [d * 0.4, 0.1],
+        armL: { target: [d * (0.3 + 0.25 * reach) , 1.15 + 0.2 * reach + sway], hand: spec.handL || 'open', holds: spec.holdL }, armR: { target: [d * (0.38 + 0.22 * reach), 1.3 + 0.15 * reach - sway], hand: spec.handR || 'open', holds: spec.holdR },
+        headBounce: hop(f, react, { h: 0.1 + (seed % 5) * 0.02, rebounds: 1 }), lean: 0.12 * reach, viseme: lit && (f + seed) % 40 < 18 ? ['A', 'O', 'E'][Math.floor((f + seed) / 3) % 3] : null };
+      c.update(pose, cardLight(cam, sunDir, c.group.position, [{ pos: new THREE.Vector3(-2.3, 2.7, c.group.position.z), color: '#dff2ff', range: 3, amt: 0.4 * state.cellLights }], {}), cam);
+    }
+  }
+  function crowdHide() { crowdCards.forEach(p => (p.c.group.visible = false)); }
+  return { scene: S, sun, sunDir, practicals, life, state, props, crowd: crowdUpdate, crowdHide, anchors: { platH, deskTop: TY, pen, penCup, desk: { x0: dx0, x1: dx1, z0: dz0, z1: dz1 }, cells, gate, doorPivot }, update(t, f, st) { life.forEach(fn => fn(t)); crowdHide(); for (const k of ['notes', 'suitcase', 'chair']) props[k].visible = false; } };
 }
