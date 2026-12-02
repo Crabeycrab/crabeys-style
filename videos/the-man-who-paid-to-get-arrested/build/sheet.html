@@ -1,0 +1,21 @@
+<!doctype html><html><body style="margin:0;background:#e8e2d6"><canvas id="c"></canvas>
+<script type="module">
+import { drawCharacter, DEFAULT_LIGHT } from './chars/chars.js';
+import { NED, MARLOW, CRIMP, makeExtra } from './chars/cast.js';
+const c = document.getElementById('c'); const W = 2400, H = 1500; c.width = W; c.height = H; const ctx = c.getContext('2d');
+ctx.fillStyle = '#e8e2d6'; ctx.fillRect(0, 0, W, H);
+const ppm = 230;
+function put(spec, x, y, pose, L = DEFAULT_LIGHT) { ctx.save(); ctx.translate(x, y); ctx.scale(ppm, ppm); drawCharacter(ctx, spec, pose, L); ctx.restore(); }
+const q = new URLSearchParams(location.search); const mode = q.get('m') || 'turn';
+if (mode === 'turn') {
+  const yaws = [-1.2, -0.6, 0, 0.6, 1.2];
+  [NED, MARLOW, CRIMP].forEach((s, row) => yaws.forEach((y, i) => put(s, 220 + i * 470, 480 + row * 500 - 20, { yaw: y, expr: { neutral: 1 }, armL: { sh: 0.25, el: 0.2 }, armR: { sh: 0.25, el: 0.2 } })));
+} else if (mode === 'expr') {
+  const ex = ['neutral', 'happy', 'delighted', 'sad', 'angry', 'stern', 'surprised', 'scared', 'suspicious', 'smug', 'determined', 'tired', 'laugh', 'hopeful', 'dreamy'];
+  ex.forEach((e, i) => { const s = i % 2 ? MARLOW : NED; ctx.save(); ctx.translate(160 + (i % 8) * 290, 640 + Math.floor(i / 8) * 720); ctx.scale(ppm * 1.4, ppm * 1.4); drawCharacter(ctx, s, { yaw: 0.35, expr: { [e]: 1 } }); ctx.restore(); ctx.fillStyle = '#000'; ctx.font = '28px sans-serif'; ctx.fillText(e, 100 + (i % 8) * 290, 690 + Math.floor(i / 8) * 720); });
+} else if (mode === 'extras') {
+  for (let i = 0; i < 12; i++) put(makeExtra(i + 1), 130 + (i % 6) * 390, 650 + Math.floor(i / 6) * 700, { yaw: (i % 3 - 1) * 0.5, expr: { [['neutral', 'scared', 'angry', 'tired', 'sad', 'surprised'][i % 6]]: 1 }, armL: { sh: 0.3 + i * 0.1, el: 0.6 }, armR: { sh: 1.9, el: 0.5, hand: 'open' } });
+}
+window.renderFrame = () => c.toDataURL('image/png');
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const W = 1080, H = 1920;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(0x7fa0e0);
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 100); cam.position.set(0, 2.5, 8); cam.lookAt(0, 0.5, 0);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x999988 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; s.add(g);
+let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 40; i++) { const k = 0.3 + rnd() * 1.2; const m = new THREE.Mesh(new THREE.BoxGeometry(k, k, k), new THREE.MeshStandardMaterial({ color: new THREE.Color(rnd(), rnd(), rnd()), roughness: 0.7 })); m.position.set(-6 + rnd() * 12, k / 2, -10 + rnd() * 12); m.castShadow = m.receiveShadow = true; s.add(m); }
+const sun = new THREE.DirectionalLight(0xfff4e0, 3); sun.position.set(-5, 8, 4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); s.add(sun);
+s.add(new THREE.HemisphereLight(0x9fb4e8, 0x6b5a70, 1));
+const comp = new EffectComposer(r); comp.addPass(new RenderPass(s, cam)); const ao = new GTAOPass(s, cam, W, H); comp.addPass(ao);
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.3, 0.4, 0.95)); comp.addPass(new OutputPass());
+window.renderFrame = (f, jpg) => { cam.position.x = f * 0.02; cam.lookAt(0, 0.5, 0); comp.render(); return r.domElement.toDataURL(jpg ? 'image/jpeg' : 'image/png', 0.92); };
+window.READY = true;
+</script></body></html>

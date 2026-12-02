@@ -118,7 +118,7 @@ Prep was done on Tue 1 Dec 2026 with what was left of the week's usage. Producti
 - **Street extras.** A baker sweeping the step, a passing cyclist, pigeons, the cat.
 
 ## Shot list (20 shots, locked to the narration)
-- The video is 41.40 s long (1242 frames at 30 fps). The voice runs from 0.00 s to 50.70 s.
+- The video is 51.00 s long (1530 frames at 30 fps). The voice runs from 0.00 s to 50.70 s.
 - "Lands" is the start time of the word the switch lands on, marked [like this].
 - Each switch move starts 0-2 words before that word, as an ease-out burst with a dissolve of about 7 frames.
 
@@ -200,6 +200,8 @@ Captions are on, as SKILL.md §8 says: one word at a time, with the text centred
 10. Pull request (the user asked for it on Tue 1 Dec): after the video is delivered, open a PR to main containing only the style changes (`.claude/skills/crabeys-style/SKILL.md` and `tools/pace.py`), not the video files. Pushing to any branch other than `claude/sleepy-hopper-5z8hr3` needs the user's OK first.
 
 ## Decisions
+- Engine (Thu 3 Dec, measured): three.js in headless Chromium (SwiftShader WebGL2), not Blender. On a 40-cube test at 1080×1920, EEVEE took about 23 s a frame with Freestyle ink and Cycles about 31 s (noisy, no denoiser); real sets would put the 1,530 frames at 17-38 h. three.js rendered the same scene with 4096-px soft shadows, GTAO and bloom in about 1.5 s a frame. Light is built to the skill's rules with real light sources, soft shadows, AO, sky fill, bounce fills, bloom only on emitters, and a depth/normal ink pass on man-made things only.
+- Characters: 2D cut-outs drawn in code (`build/chars/`), placed as cards in the 3D scene; they cast and receive real shadows.
 - Pull request (Tue 1 Dec): style changes only, opened on Thursday after the video is delivered (build step 10).
 - Narrator voice (Tue 1 Dec): "Crabey's voice 2" replaces Mike for all Crabey's-style videos; SKILL.md §7 now points to it.
 - Narration (Tue 1 Dec): the user's own take in their "Crabeys voice 2" voice, used exactly as sent.
