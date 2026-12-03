@@ -6,10 +6,10 @@
 //        (default)   -> window.renderFrame(f): the frame
 import * as THREE from 'three';
 import { Pipeline, loadSprite, SpriteCard, W, H } from './lib/engine.js';
-import { SHOTS, TOTAL, words } from './shots.js';
+import { SHOTS as SHOTS0, THUMB, TOTAL, words } from './shots.js';
 import { buildWorld } from './sets/world.js';
 import { blink, viseme, clamp } from './lib/anim.js';
-const Q = new URLSearchParams(location.search); const MODE = Q.get('mode') || 'render';
+const Q = new URLSearchParams(location.search); const MODE = Q.get('mode') || 'render'; const SHOTS = Q.has('thumb') ? [THUMB] : SHOTS0;
 const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
 const pipe = MODE === 'render' ? new Pipeline(canvas) : null;
 const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 1500);

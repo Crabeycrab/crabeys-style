@@ -4,7 +4,8 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const SC = +(new URLSearchParams(location.search).get('scale') || 1);
-export const W = Math.round(1080 * SC), H = Math.round(1920 * SC);
+const QQ = new URLSearchParams(location.search);
+export const W = Math.round((+QQ.get('w') || 1080) * SC), H = Math.round((+QQ.get('h') || 1920) * SC);
 // ink codes written to the G-buffer alpha: 1 = man-made (gets ink), 0.5 = natural (no ink), 0 = character
 export const INKABLE = 1, NATURAL = 0.5, CHAR = 0;
 

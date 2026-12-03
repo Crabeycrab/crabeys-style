@@ -392,3 +392,20 @@ const LIST = [
 ];
 export const SHOTS = LIST.map((s, i) => ({ ...s, land: LANDS[i], from: i === 0 ? 0 : LANDS[i] - 9, to: i === LIST.length - 1 ? TOTAL - 1 : LANDS[i + 1] - 2 }));
 export { WS, WE_, TEXT, words };
+
+// ---------- thumbnail: Bram grinning at the viewer with a torn railing overhead; the bare bridge and a terrified cart behind ----------
+export const THUMB = { id: 'thumb', land: 0, from: 0, to: 0, at: (f, w) => {
+  const wide = (+new URLSearchParams(location.search).get('w') || 1080) > 1500;
+  const p = cartAt(w, w.carts[0], 1.5, 0.0, PI / 2, 0.6);
+  const pos = wide ? [15.6, 1.35, 3.0] : [16.0, 1.5, 3.3];
+  return {
+    cam: { pos, tgt: aim([11.8, 1.42, 0.9], pos, wide ? 40 : 50, wide ? 0.68 : 0.66, wide ? 0.42 : 0.5), fov: wide ? 40 : 50, roll: 0 },
+    state: { rails: NONE, pile: 24 },
+    chars: {
+      bram: ch('bram', [11.8, 0, 0.9], [15, 3.5], { e: { smug: 0.5, delighted: 0.5 }, wink: true, faceCam: 1, look: [0, 0], a: ['hip', 'present'], ln: -3, blink: 0 }),
+      d1: ch('driver1', p(-0.36, BED, 0.55), PI / 2, { e: { scared: 1 }, grit: true, a: ['fists', 'fists'], look: [0.2, 0.6], reins: { cart: 0, taut: 1 }, blink: 0, small: true }),
+      d2: ch('driver2', p(0.36, BED, 0.45), PI / 2, { e: { scared: 0.75, surprised: 0.25 }, vis: 'O', a: ['cheeks', 'cheeks'], look: [0.3, 0.7], blink: 0, small: true }),
+    },
+    after: (w2) => { const lo = w2.loose; lo.visible = true; lo.position.set(10.6, 0.8, 1.25); lo.rotation.set(0, 0.35, 0.12); },
+    opts: { focus: 3.6, focusRange: 8, dof: 0.6 }, sun: [8, 0, 0, 24],
+  }; } };
