@@ -103,7 +103,7 @@ export function buildWorld() {
     for (let k = 1; k < 4; k++) g.add(boxB(0.07, 1.4, 0.06, railM, -(x1 - x0) / 2 + k * (x1 - x0) / 4, 0.05, 0));
     if (i === 15) g.add(boxB(0.24, 1.62, 0.24, railM, (x1 - x0) / 2 - 0.12, 0, 0));
     railings.push({ g, x: (x0 + x1) / 2, z, side: z > 0 ? 1 : -1 }); }
-  const pile = new THREE.Group(); add(pile); pile.position.set(23.4, 0, 4.4); pile.rotation.y = 0.3; // pulled-off railing pieces stack up here
+  const pile = new THREE.Group(); add(pile); pile.position.set(22.8, 0, 3.2); pile.rotation.y = 0.3; // pulled-off railing pieces stack up here
   const pileParts = []; for (let i = 0; i < 24; i++) { const p = boxB(2.0, 0.14, 0.12, railM, (r() - 0.5) * 0.3, i * 0.13, (r() - 0.5) * 0.6, { rot: [0, (r() - 0.5) * 0.5, 0] }); p.visible = false; pile.add(p); pileParts.push(p); }
   // the "torn" section in Bram's hands (shot 1): a loose railing piece
   function looseSection() { const g = new THREE.Group(); const i = new THREE.Group(); i.position.y = -0.8; g.add(i); // pivot at the middle of the section
@@ -164,8 +164,8 @@ export function buildWorld() {
   const lamp = new THREE.Group(); lamp.position.set(20.3, 0, 2.7); add(lamp); lamp.add(cyl(0.06, 0.09, 3.2, M('#1f2a24', { metal: 0.5 }), 0, 0, 0)); lamp.add(boxB(0.34, 0.45, 0.34, M('#ffe0a0', { emissive: '#ffc070', ei: 2.5 }), 0, 3.2, 0, { cast: false })); lamp.add(boxB(0.42, 0.08, 0.42, M('#1f2a24'), 0, 3.65, 0));
   const lampL = new THREE.PointLight('#ffc070', 2.0, 7, 2); lampL.position.set(20.3, 3.4, 2.7); add(lampL);
   // signs (shot 31) and the merchant's cart
-  const safeSign = new THREE.Group(); safeSign.position.set(21.6, 0, -2.8); safeSign.rotation.y = 2.13; add(safeSign);
-  safeSign.add(boxB(2.4, 0.9, 0.08, M(signTex('SAFEST BRIDGE', { w: 900, h: 340, bg: '#f3e8cc', fg: '#2a3a6a', seed: 8, font: 'bold 110px DejaVu Serif', sub: 'IN THE WORLD', border: '#c93a32' })), 0, 1.4, 0)); for (const x of [-1, 1]) safeSign.add(boxB(0.1, 1.9, 0.1, M('#5a3a22'), x, 0, -0.06)); safeSign.visible = false;
+  const safeSign = new THREE.Group(); safeSign.position.set(20.8, 0, -2.3); safeSign.rotation.y = 2.13; safeSign.scale.setScalar(0.8); add(safeSign);
+  safeSign.add(boxB(2.4, 0.9, 0.08, M(signTex('SAFEST BRIDGE', { w: 900, h: 340, bg: '#f3e8cc', fg: '#2a3a6a', seed: 8, font: 'bold 78px DejaVu Serif', sub: 'IN THE WORLD', border: '#c93a32' })), 0, 1.4, 0)); for (const x of [-1, 1]) safeSign.add(boxB(0.1, 1.9, 0.1, M('#5a3a22'), x, 0, -0.06)); safeSign.visible = false;
   // ---------- carts and mules (3D props) ----------
   function makeCart(color, seed) {
     const g = new THREE.Group(); const rr = rng(seed); const wood = M(planks(700 + seed, { base: color, n: 4 }), { rough: 0.7 });
@@ -239,7 +239,7 @@ export function buildWorld() {
     for (let i = 0; i < 60; i++) { const x = rr() * w, y = rr() * w, rad = 30 + rr() * 120; const gg = c.createRadialGradient(x, y, 2, x, y, rad); gg.addColorStop(0, 'rgba(235,245,250,0.55)'); gg.addColorStop(1, 'rgba(235,245,250,0)'); c.fillStyle = gg; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
     for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(255,255,255,${0.25 + rr() * 0.5})`; c.beginPath(); c.arc(rr() * w, rr() * w, 0.8 + rr() * 2.2, 0, 7); c.fill(); }
     c.lineCap = 'round'; for (let i = 0; i < 26; i++) { let x = rr() * w, y = rr() * w, a = rr() * 6.28; c.strokeStyle = `rgba(255,255,255,${0.35 + rr() * 0.4})`; c.lineWidth = 1 + rr() * 1.6; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 12; k++) { a += (rr() - 0.5) * 0.9; x += Math.cos(a) * 18; y += Math.sin(a) * 18; c.lineTo(x, y); } c.stroke(); } });
-  ice.material.map = iceT; ice.material.color.set('#ffffff'); ice.material.needsUpdate = true;
+  ice.material.map = iceT; ice.material.color.set('#ffffff'); ice.material.roughness = 0.3; ice.material.clearcoat = 0.5; ice.material.clearcoatRoughness = 0.15; ice.material.envMapIntensity = 0.45; ice.material.needsUpdate = true;
   const crackT = canvasTex('crack', 512, 512, (c, w) => { const rr = rng(23); c.clearRect(0, 0, w, w); c.lineCap = 'round'; for (let i = 0; i < 9; i++) { let x = w / 2, y = w / 2, a = i / 9 * 6.28 + rr() * 0.4; c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 9; k++) { a += (rr() - 0.5) * 0.7; x += Math.cos(a) * 26; y += Math.sin(a) * 26; c.lineTo(x, y); } c.stroke(); } }, { repeat: [1, 1] });
   const crack = add(plane(1.6, 1.6, new THREE.MeshBasicMaterial({ map: crackT, transparent: true, depthWrite: false, opacity: 0 }), 0, 0.21, 0, { rot: [-Math.PI / 2, 0, 0] })); crack.userData.fx = true; crack.visible = false;
   const rail0 = railings.map(rl => ({ p: rl.g.position.clone() }));

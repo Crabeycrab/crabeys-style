@@ -27,6 +27,10 @@ function camera(f, land, next, hold, inn = {}, out = {}, extra = {}) {
   const roll = (inn.roll || 0) * ein + (extra.roll ? extra.roll(f) : 0);
   return { pos, tgt, fov, roll, up: hold.up };
 }
+// aim: the camera target that puts world point `sub` at screen (sx, sy) (0..1, y down) seen from `pos`
+function aim(sub, pos, fov, sx = 0.5, sy = 0.38) { const S = new THREE.Vector3(...sub), P = new THREE.Vector3(...pos); const d = S.clone().sub(P); const dist = d.length(); const fwd = d.normalize();
+  const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize(); const up = new THREE.Vector3().crossVectors(right, fwd); const th = Math.tan(fov * Math.PI / 360), tw = th * 1080 / 1920;
+  return S.sub(right.multiplyScalar((2 * sx - 1) * tw * dist)).sub(up.multiplyScalar((1 - 2 * sy) * th * dist)).toArray(); }
 // characters: c = cast name, pos = feet in the world, face = heading (0 = +z) or a point [x, z] to face
 // pose: e expression (+ look, blink, mouth), a = [far arm, near arm], l legs, ln lean, tl head tilt, hl head lift, p props
 const ch = (c, pos, face, o = {}) => ({ c, pos, face, ...o });
@@ -52,14 +56,14 @@ const LIST = [
     const rip = F(1) + 2, fling = F(7) + 4, k = 13; // section 13 on the north side
     const held = f >= rip && f < fling + 6;
     return {
-      cam: camera(f, -40, L(1), { pos: [RX(k) - 0.5, 1.05, -4.6], tgt: [RX(k) + 0.25, 1.15, 0.4], fov: 56 }, {}, { pos: [0.6, 0.6, -1.2], tgt: [0, -0.6, 0] }, { bumps: [rip] }),
+      cam: camera(f, -40, L(1), { pos: [RX(k) + 1.7, 1.75, -4.5], tgt: aim([RX(k) + 0.1, 1.42, -1.1], [RX(k) + 1.7, 1.75, -4.5], 54, 0.45, 0.36), fov: 54 }, {}, { pos: [0.6, 0.6, -1.2], tgt: [0, -0.6, 0] }, { bumps: [rip] }),
       state: { rails: (s, kk) => !(s < 0 && kk === k && f >= rip) },
       chars: { bram: ch('bram', [RX(k) + 0.1, 0, -0.75 - (f >= rip ? S(f, rip, 0, 0.35, { k: 120, c: 12 }) : 0)], [RX(k) - 0.3, -6], {
         e: f < rip ? { squeeze: 0.6, determined: 0.4 } : f < fling ? { determined: 0.7, delighted: 0.3 } : { smug: 0.6, happy: 0.4 },
         a: f < rip ? ['hold', 'hold'] : f < fling - 8 ? ['up', 'up'] : f < fling ? ['up', 'up'] : ['hip', 'hip'],
         ln: f < rip ? K(f, [[0, 2], [rip - 1, 9]]) : f < fling ? K(f, [[rip, -7, 'outBack'], [rip + 8, -3], [fling - 6, -6], [fling, 10, 'inCubic']]) : K(f, [[fling, 10], [fling + 12, 2]]),
         hl: f >= rip ? hop(f, rip + 1, 0.14) : 0, p: {}, l: f >= rip && f < rip + 12 ? 'apart' : 'stand',
-        holds: f < rip ? { obj: 'railSec', k } : held && f < fling ? { obj: 'loose', y: -0.62 } : null }) },
+        holds: f < rip ? { obj: 'railSec', k } : held && f < fling ? { obj: 'loose', y: 0.85 } : null }) },
       after: (w2, cards) => { // the torn section flies off over his shoulder after the fling
         if (f >= fling) { const t = (f - fling) / 30; const lo = w2.loose; lo.visible = t < 1.2; lo.position.set(RX(k) + 1.4 + t * 7, 2.6 + t * 4 - 9.8 * t * t * 0.5, -0.5 + t * 2); lo.rotation.set(t * 4, 0.4, t * 7); }
       },
@@ -68,14 +72,13 @@ const LIST = [
   // 2 — "and [nobody] fell off it again." : the bare bridge; two carts creep over it, the drivers wide-eyed and careful
   { id: '02', land: L(1), at: (f, w) => {
     const t = (f - L(1)) / 30;
-    const p1 = cartAt(w, w.carts[0], 7.0 + t * 0.55, 0.15, PI / 2, t * 0.55), p2 = cartAt(w, w.carts[1], 0.4 + t * 0.55, -0.1, PI / 2, t * 0.55 + 1);
+    const p1 = cartAt(w, w.carts[0], 11.4 + t * 0.55, 0.15, PI / 2, t * 0.55), p2 = cartAt(w, w.carts[1], 7.4 + t * 0.55, -0.1, PI / 2, t * 0.55 + 1);
     return {
-      cam: camera(f, L(1), L(2), { pos: [20.8, 2.5, -5.6], tgt: [7.5, 1.0, 0.4], fov: 50 }, { pos: [-1.2, -0.6, -0.4], tgt: [3, -0.5, 0], fov: 4 }, { pos: [0, 14, 8], tgt: [0, 6, -2] }),
+      cam: camera(f, L(1), L(2), { pos: [18.8, 2.6, -4.6], tgt: aim([12.0, 1.9, 0.0], [18.8, 2.6, -4.6], 50, 0.45, 0.4), fov: 50 }, { pos: [-1.2, -0.6, -0.4], tgt: [3, -0.5, 0], fov: 4 }, { pos: [0, 14, 8], tgt: [0, 6, -2] }),
       state: { rails: NONE, pile: 24 },
       chars: {
         d1: ch('driver1', p1(0, BED, 0.6), PI / 2, { e: { scared: 0.5, determined: 0.5 }, a: ['fists', 'fists'], look: [0.4, 0.45], reins: { cart: 0, taut: 1 }, tl: Math.sin(f / 7) * 2 }),
-        d2: ch('driver3', p2(0, BED, 0.6), PI / 2, { e: { scared: 0.7, hopeful: 0.3 }, a: ['fists', 'fists'], look: [0.3, 0.5], reins: { cart: 1, taut: 1 } }),
-        bram: ch('bram', [19.2, 0, 1.3], [7, 0], { e: { smug: 0.7, happy: 0.3 }, a: ['cross', 'cross'], blinkSeed: 3 }),
+        d2: ch('driver3', p2(0, BED, 0.6), PI / 2, { small: true, e: { scared: 0.7, hopeful: 0.3 }, a: ['fists', 'fists'], look: [0.3, 0.5], reins: { cart: 1, taut: 1 } }),
       },
       opts: { focus: 9, focusRange: 10 }, sun: [10, 0, 0, 16],
     }; } },
@@ -98,22 +101,22 @@ const LIST = [
   { id: '05', land: L(4), at: (f, w) => {
     const hit = F(31) + 4, over = F(32) + 6, k = 7; const c = w.carts[2];
     let x, z, hd, fall = null, parts = {};
-    if (f < hit) { x = 7 - (f - (L(4) - 9)) * 0.14; z = 0.1 + Math.max(0, (f - (hit - 10))) * 0.07; hd = -PI / 2 + Math.max(0, f - (hit - 10)) * -0.06; }
-    else { const t = (f - hit) / 30; const vx = -2.6, vz = 3.2; x = RX(k) + 0.4 + vx * t; z = 1.0 + vz * t; hd = -PI / 2 - 0.6 - t * 0.4;
-      const tf = Math.max(0, (f - over) / 30); fall = { y: -0.5 * 9.8 * tf * tf - (z > 1.6 ? (z - 1.6) * 0.4 : 0), rx: -Math.min(2.6, tf * 3.2 + (z > 1.7 ? 0.5 : 0)), rz: tf * 1.4 }; parts = { mule: false, shafts: f < over, reins: false }; }
+    if (f < hit) { x = RX(k) + 0.4 + (hit - f) * 0.14; z = 0.1 + Math.max(0, (f - (hit - 10))) * 0.07; hd = -PI / 2 + Math.max(0, f - (hit - 10)) * 0.06; }
+    else { const t = (f - hit) / 30; const vx = -2.2, vz = 3.4; x = RX(k) + 0.4 + vx * t; z = 0.8 + vz * t; hd = -PI / 2 + 0.6 + t * 0.4;
+      const tf = Math.max(0, (f - over) / 30); fall = { y: -0.5 * 9.8 * tf * tf - (z > 1.6 ? (z - 1.6) * 0.4 : 0), rx: Math.min(2.6, tf * 3.2 + (z > 1.7 ? 0.5 : 0)), rz: tf * 1.4 }; parts = { mule: false, shafts: f < over, reins: false }; }
     const pc = cartAt(w, c, x, z, hd, (f - 260) * 0.14, fall, parts);
     const mule = f >= hit ? cartAt(w, w.carts[3], RX(k) + 1.3, 0.2 + Math.min(0.9, (f - hit) * 0.05), -PI / 2 - 0.5, 3, null, { body: false, shafts: false, reins: false }) : null;
     const leap = hit + 2; const lt = (f - leap) / 30;
-    const dpos = f < leap ? pc(0.2, BED, 0.6) : [RX(k) + 1.0 + Math.min(1, lt) * 1.2, Math.max(0, 1.2 + 4.2 * lt - 9.8 * lt * lt), 0.9 - Math.min(1, lt) * 1.5];
+    const dpos = f < leap ? pc(0.2, BED, 0.6) : [RX(k) + 0.9 + Math.min(1, lt) * 0.9, Math.max(0, 1.2 + 4.2 * lt - 9.8 * lt * lt), 0.9 - Math.min(1, lt) * 1.3];
     return {
-      cam: camera(f, L(4), L(5), { pos: [RX(k) + 0.3, -0.4, 8.0], tgt: [RX(k) + 0.6, 0.5, 0], fov: 60 }, { pos: [-8, 6, 4], tgt: [0, 10, -3], fov: 6 }, { pos: [0, 0.4, -2] }, { bumps: [hit, over + 8], tilt: [over, over + 28, [0, -5, 1.5], 'inOutCubic'] }),
+      cam: camera(f, L(4), L(5), { pos: [RX(k) + 0.3, 2.2, 7.5], tgt: [RX(k) + 0.3, 0.6, 0.2], fov: 56 }, { pos: [-8, 6, 4], tgt: [0, 10, -3], fov: 6 }, { pos: [0, 0.4, -2] }, { bumps: [hit, over + 8], tilt: [over, over + 20, [0, -2.2, 1.2], 'inOutCubic'] }),
       state: { rails: ALL, railFx: f >= hit ? { idx: w.railIndex(1, k), t: (f - hit) / 30 } : null },
       chars: { d: ch('driver4', dpos, f < hit ? -PI / 2 : [RX(k) + 3, -3], { e: f < hit - 6 ? { happy: 0.7, smug: 0.3 } : f < hit ? { surprised: 1 } : { scared: 1 }, a: f < hit - 6 ? ['wave', 'hold'] : ['up', 'up'], l: f >= leap && lt < 0.7 ? 'apart' : 'stand', reins: f < hit ? { cart: 2, taut: 0.3 } : null, hl: f >= hit ? hop(f, hit, 0.18) : 0 }) },
       opts: { focus: 8, focusRange: 10 }, sun: [RX(k), -3, 2, 16],
     }; } },
   // 6 — "The [railings] are thick, tall, and brand new." : low along the new railings; posts tower, fresh wood, a red ribbon
   { id: '06', land: L(5), at: (f, w) => ({
-    cam: camera(f, L(5), L(6), { pos: [16.4, 0.35, -0.9], tgt: [6, 1.6, -1.6], fov: 58 }, { pos: [-3, 2, 6], tgt: [-2, -3, 0], fov: 8 }, { pos: [3, 0.9, 2.4], tgt: [8, 0, 2] }, { push: [F(39), F(42) + 10, 0.16], bumps: [F(38) + 1, F(39) + 1] }),
+    cam: camera(f, L(5), L(6), { pos: [17.6, 0.6, -0.5], tgt: [8, 1.4, -1.9], fov: 58 }, { pos: [-3, 2, 6], tgt: [-2, -3, 0], fov: 8 }, { pos: [3, 0.9, 2.4], tgt: [8, 0, 2] }, { push: [F(39), F(42) + 10, 0.16], bumps: [F(38) + 1, F(39) + 1] }),
     state: { rails: ALL, ribbon: true }, opts: { focus: 2.5, focusRange: 6 }, sun: [10, 0, -1, 12],
     chars: {},
   }) },
@@ -121,11 +124,11 @@ const LIST = [
   { id: '07', land: L(6), at: (f, w) => {
     const jab = F(48) + 2;
     return {
-      cam: camera(f, L(6), L(7), { pos: [23.9, 1.55, 2.2], tgt: [20.4, 1.45, -0.9], fov: 50 }, { pos: [3, 1.2, 4], tgt: [3, -0.8, 2], fov: 6 }, { pos: [0.8, 0, -1.6] }, { bumps: [jab] }),
+      cam: camera(f, L(6), L(7), { pos: [25.5, 1.8, -0.6], tgt: aim([20.85, 1.42, -0.9], [25.5, 1.8, -0.6], 46, 0.5, 0.36), fov: 46 }, { pos: [3, 1.2, 4], tgt: [3, -0.8, 2], fov: 6 }, { pos: [0.8, 0, -1.6] }, { bumps: [jab] }),
       state: { rails: (s, k) => k < 12 || s > 0, pile: 6 },
       chars: {
-        mayor: ch('mayor', [21.4, 0, -0.9], [19.2, 1.2], { e: f < jab ? { stern: 0.7, angry: 0.3 } : { angry: 0.8, stern: 0.2 }, a: f < jab - 4 ? ['hold', 'hip'] : ['hold', 'point'], talk: [45, 50], hl: hop(f, jab, 0.1), ln: f > jab ? 5 : 0 }),
-        bram: ch('bram', [19.3, 0, 1.25], [21.6, -1], { e: { determined: 0.8, stern: 0.2 }, a: ['cross', 'cross'], blinkSeed: 5 }),
+        mayor: ch('mayor', [21.45, 0, -1.35], [20.25, -0.45], { e: f < jab ? { stern: 0.7, angry: 0.3 } : { angry: 0.8, stern: 0.2 }, a: f < jab - 4 ? ['hold', 'hip'] : ['hold', 'point'], talk: [45, 50], hl: hop(f, jab, 0.1), ln: f > jab ? 5 : 0 }),
+        bram: ch('bram', [20.25, 0, -0.45], [21.45, -1.35], { e: { determined: 0.8, stern: 0.2 }, a: ['cross', 'cross'], blinkSeed: 5 }),
       },
       opts: { focus: 3.8, focusRange: 5 }, sun: [20.5, 0, 0, 10],
     }; } },
@@ -149,7 +152,7 @@ const LIST = [
     }; } },
   // 10 — "[But] it gets weirder." : push on Bram's determined face on the half-stripped bridge
   { id: '10', land: L(9), at: (f, w) => ({
-    cam: camera(f, L(9), L(10), { pos: [14.6, 1.5, 2.2], tgt: [12.4, 1.48, -0.1], fov: 46 }, { pos: [8, 1, 3], tgt: [6, 0, 2] }, { pos: [-0.4, 0, 0.8] }, { push: [L(9), L(10), 0.3, 'inOutCubic'], roll: ff => clamp((ff - L(9)) / 40) * 0.05 }),
+    cam: camera(f, L(9), L(10), { pos: [14.9, 1.6, 1.15], tgt: aim([12.4, 1.43, -0.1], [14.9, 1.6, 1.15], 46, 0.5, 0.36), fov: 46 }, { pos: [8, 1, 3], tgt: [6, 0, 2] }, { pos: [-0.4, 0, 0.8] }, { push: [L(9), L(10), 0.24, 'inOutCubic'], roll: ff => clamp((ff - L(9)) / 40) * 0.05 }),
     state: { rails: (s, k) => k < 12 || s > 0, pile: 6 },
     chars: { bram: ch('bram', [12.4, 0, -0.1], [15.5, 3.2], { e: f < F(74) ? { determined: 1 } : { determined: 0.6, smug: 0.4 }, a: ['down', 'hold'], hl: hop(f, F(74), 0.08) }) },
     opts: { focus: 2.6, focusRange: 5 }, sun: [12.4, 0, 0, 10],
@@ -158,11 +161,11 @@ const LIST = [
   { id: '11', land: L(10), at: (f, w) => {
     const no = F(77);
     return {
-      cam: camera(f, L(10), L(11), { pos: [17.1, 1.45, -4.6], tgt: [19.6, 1.3, 0.3], fov: 52 }, { pos: [-2, 0.5, -2], tgt: [-3, 0, 0] }, { pos: [2, 0, -0.5], tgt: [2.5, 0, -3] }),
+      cam: camera(f, L(10), L(11), { pos: [24.6, 1.7, -3.9], tgt: aim([19.95, 1.42, -0.05], [24.6, 1.7, -3.9], 46, 0.5, 0.36), fov: 46 }, { pos: [-2, 0.5, -2], tgt: [-3, 0, 0] }, { pos: [2, 0, -0.5], tgt: [2.5, 0, -3] }),
       state: { rails: (s, k) => k < 12 || s > 0, pile: 6 },
       chars: {
-        guard: ch('guard', [18.7, 0, -0.2], [21, 1.6], { e: f < no + 8 ? { hopeful: 0.6, determined: 0.4 } : { sad: 0.6, surprised: 0.4 }, a: f < no + 8 ? ['down', 'wave'] : ['down', 'down'], hl: f > no + 10 ? -0.04 : hop(f, L(10) + 4, 0.1) }),
-        bram: ch('bram', [20.6, 0, 1.4], [18, -1], { e: { stern: 0.6, determined: 0.4 }, a: ['cross', 'cross'], tl: shake(f, no, 3, 4, 10) }),
+        guard: ch('guard', [19.6, 0, -0.4], [20.3, 0.3], { e: f < no + 8 ? { hopeful: 0.6, determined: 0.4 } : { sad: 0.6, surprised: 0.4 }, a: f < no + 8 ? ['down', 'wave'] : ['down', 'down'], hl: f > no + 10 ? -0.04 : hop(f, L(10) + 4, 0.1) }),
+        bram: ch('bram', [20.3, 0, 0.3], [19.6, -0.4], { e: { stern: 0.6, determined: 0.4 }, a: ['cross', 'cross'], tl: shake(f, no, 3, 4, 10) }),
       },
       opts: { focus: 5, focusRange: 6 }, sun: [19.5, 0, 0.5, 10],
     }; } },
@@ -170,33 +173,33 @@ const LIST = [
   { id: '12', land: L(11), at: (f, w) => {
     const wave = F(82);
     return {
-      cam: camera(f, L(11), L(12), { pos: [25.2, 1.45, -1.0], tgt: [21.6, 1.35, -4.0], fov: 50 }, { pos: [-2.5, 0.2, -1.5], tgt: [-2, 0, 2] }, { pos: [-4, 0.6, 1], tgt: [-12, -0.4, 4] }),
+      cam: camera(f, L(11), L(12), { pos: [26.0, 1.65, -2.4], tgt: aim([21.9, 1.4, -3.8], [26.0, 1.65, -2.4], 46, 0.5, 0.36), fov: 46 }, { pos: [-2.5, 0.2, -1.5], tgt: [-2, 0, 2] }, { pos: [-4, 0.6, 1], tgt: [-12, -0.4, 4] }),
       state: { rails: (s, k) => k < 12 || s > 0, pile: 6 },
       chars: {
-        painter: ch('painter', [22.6, 0, -4.9], [24, -1], { e: f < wave + 4 ? { hopeful: 0.7, happy: 0.3 } : { sad: 0.5, confused: 0.5 }, a: ['down', 'present'], hl: f < wave ? hop(f, L(11), 0.08) : -0.03 }),
-        bram: ch('bram', [21.1, 0, -2.6], [23, -5], { e: { stern: 0.5, smug: 0.5 }, a: f < wave ? ['cross', 'cross'] : ['down', 'wave'], tl: shake(f, wave, 2, 4, 8) }),
+        painter: ch('painter', [22.2, 0, -4.2], [21.6, -3.4], { e: f < wave + 4 ? { hopeful: 0.7, happy: 0.3 } : { sad: 0.5, confused: 0.5 }, a: ['down', 'present'], hl: f < wave ? hop(f, L(11), 0.08) : -0.03 }),
+        bram: ch('bram', [21.6, 0, -3.4], [22.2, -4.2], { e: { stern: 0.5, smug: 0.5 }, a: f < wave ? ['cross', 'cross'] : ['down', 'wave'], tl: shake(f, wave, 2, 4, 8) }),
       },
       opts: { focus: 4.4, focusRange: 6 }, sun: [22, 0, -3.5, 10],
     }; } },
   // 13 — "He [pulls] off the railings one by one" : Bram works along the north side; sections pop off one after another
   { id: '13', land: L(12), at: (f, w) => {
-    const t0 = F(84) - 2, per = 13; const n = clamp(Math.floor((f - t0) / per) + 1, 0, 6); // sections removed so far (from k = 9 down to 4)
-    const cur = 9 - Math.min(5, Math.max(0, Math.floor((f - t0) / per))); const ph = ((f - t0) % per + per) % per;
+    const t0 = F(84) - 2, per = 16; const n = clamp(Math.floor((f - t0) / per) + 1, 0, 4); // sections removed so far (from k = 6 down to 3)
+    const cur = 6 - Math.min(3, Math.max(0, Math.floor((f - t0) / per))); const ph = ((f - t0) % per + per) % per;
     const bx = RX(cur) + 0.3;
     return {
-      cam: camera(f, L(12), L(13), { pos: [-1.0, 2.0, 3.9], tgt: [5.0, 0.95, -1.0], fov: 54 }, { pos: [6, 1, 4], tgt: [4, 0, 0] }, { pos: [-6, 6, 18], tgt: [-4, -3, 0] }),
-      state: { rails: (s, k) => s > 0 || (k < 12 && !(k <= 9 && k > 9 - n)), pile: 6 },
+      cam: camera(f, L(12), L(13), { pos: [-14, 2.0, 1.0], tgt: aim([-6.5, 1.2, -0.8], [-14, 2.0, 1.0], 50, 0.5, 0.42), fov: 50 }, { pos: [6, 1, 4], tgt: [4, 0, 0] }, { pos: [-6, 6, 18], tgt: [-4, -3, 0] }),
+      state: { rails: (s, k) => s > 0 || (k < 7 && !(k <= 6 && k > 6 - n)), pile: 6 },
       chars: { bram: ch('bram', [bx, 0, -0.75], [bx - 3, -4], { e: ph < 6 ? { squeeze: 0.5, determined: 0.5 } : { determined: 0.6, happy: 0.4 }, a: ph < 6 ? ['hold', 'hold'] : ['up', 'down'], ln: ph < 6 ? 8 : -5, l: ph < 6 ? 'apart' : 'stand', hl: ph === 6 ? 0.04 : 0 }) },
-      after: (w2) => { for (let i = 0; i < 6; i++) { const pf = t0 + i * per + 6; const tt = (f - pf) / 30; const l = w2.loosePool[i]; if (tt < 0) continue; const k = 9 - i;
+      after: (w2) => { for (let i = 0; i < 4; i++) { const pf = t0 + i * per + 6; const tt = (f - pf) / 30; const l = w2.loosePool[i]; if (tt < 0) continue; const k = 6 - i;
         if (tt < 0.9) { l.visible = true; l.position.set(RX(k) + 0.5 + tt * 3.5, 1.0 + tt * 3.2 - 4.9 * tt * tt, -1.55 + tt * 1.6); l.rotation.set(tt * 2, -tt * 1.5, tt * 4); }
         else { l.visible = true; l.position.set(RX(k) + 3.65, 0.08 + i * 0.0, 0.0 + (i % 3) * 0.25); l.rotation.set(PI / 2, 0.2 * i, 0); } } },
       opts: { focus: 5.5, focusRange: 8 }, sun: [5, 0, 0, 14],
     }; } },
   // 14 — "and leaves the [bridge] as bare as a plank." : wide from the north rim: the bare deck across the canyon, Bram by his pile of railings
   { id: '14', land: L(13), at: (f, w) => ({
-    cam: camera(f, L(13), L(14), { pos: [27.6, 1.7, -8.6], tgt: [8, -1.5, 2.4], fov: 54 }, { pos: [-18, 3, 10], tgt: [-8, 0, 0] }, { pos: [-24, 0, 4], tgt: [-24, 0, 0] }),
+    cam: camera(f, L(13), L(14), { pos: [23.8, 1.7, 0.6], tgt: [0.08, -0.61, -1.09], fov: 54 }, { pos: [-18, 3, 10], tgt: [-8, 0, 0] }, { pos: [-24, 0, 4], tgt: [-24, 0, 0] }),
     state: { rails: NONE, pile: 24 },
-    chars: { bram: ch('bram', [22.2, 0, 3.0], [12, 0], { e: { happy: 0.6, smug: 0.4 }, a: ['hip', 'hip'], hl: hop(f, F(96) + 2, 0.08) }) },
+    chars: { bram: ch('bram', [17.6, 0, -0.6], [10, 0], { e: { happy: 0.6, smug: 0.4 }, a: ['hip', 'hip'], hl: hop(f, F(96) + 2, 0.08) }) },
     opts: { focus: 9, focusRange: 14 }, sun: [12, 0, 0, 20],
   }) },
   // 15 — "[Travelers] stop at the edge." : a mule cart pulls up at the west end of the bare bridge and halts
@@ -205,7 +208,7 @@ const LIST = [
     const p = cartAt(w, w.carts[0], x, 0.0, PI / 2, tt * 0.11, null);
     w.carts[0].rotation.x = -jolt * 0.15;
     return {
-      cam: camera(f, L(14), L(15), { pos: [-15.4, 1.9, -5.4], tgt: [-21.5, 1.25, 0.7], fov: 52 }, { pos: [20, 6, -6], tgt: [10, 0, 0] }, { pos: [-1.4, 0.4, 3.8], tgt: [0, 0.6, 0] }, { bumps: [stop] }),
+      cam: camera(f, L(14), L(15), { pos: [-17.4, 2.5, -1.7], tgt: aim([-21.3, 2.3, 0.0], [-17.4, 2.5, -1.7], 50, 0.45, 0.38), fov: 50 }, { pos: [20, 6, -6], tgt: [10, 0, 0] }, { pos: [-1.4, 0.4, 3.8], tgt: [0, 0.6, 0] }, { bumps: [stop] }),
       state: { rails: NONE, pile: 24 },
       chars: {
         d1: ch('driver1', p(-0.36, BED, 0.55), PI / 2, { e: f < stop ? { neutral: 0.5, happy: 0.5 } : { surprised: 1 }, a: ['hold', 'hold'], reins: { cart: 0, taut: f >= stop ? 1 : 0.2 }, hl: hop(f, stop, 0.14), ln: f >= stop ? -6 : 0 }),
@@ -230,7 +233,7 @@ const LIST = [
     const p = cartAt(w, w.carts[0], -19.25, 0.0, PI / 2, 0.0); const white = F(114);
     const tr = f >= L(16) ? Math.sin(f * 2.3) * 0.006 : 0;
     return {
-      cam: camera(f, L(16), L(17), { pos: [-17.2, 1.92, 1.25], tgt: [-19.0, 1.78, 0.1], fov: 44 }, { pos: [0.6, 0.3, 0.8], tgt: [0, 0.2, 0] }, { pos: [3, 1.2, 2], tgt: [6, -0.6, 2] }, { push: [F(110), white + 6, 0.32, 'inOutCubic'] }),
+      cam: camera(f, L(16), L(17), { pos: [-16.9, 2.2, 1.9], tgt: aim([-18.7, 2.3, 0.38], [-16.9, 2.2, 1.9], 56, 0.42, 0.36), fov: 56 }, { pos: [0.6, 0.3, 0.8], tgt: [0, 0.2, 0] }, { pos: [3, 1.2, 2], tgt: [6, -0.6, 2] }, { push: [F(110), white + 6, 0.12, 'inOutCubic'] }),
       state: { rails: NONE, pile: 24 },
       chars: {
         d1: ch('driver1', p(-0.38 + tr, BED, 0.55), PI / 2 + 0.25, { e: f < white ? { squeeze: 0.4, scared: 0.6 } : { squeeze: 0.8, scared: 0.2 }, a: ['fists', 'fists'], reins: { cart: 0, taut: 1 }, knuckles: clamp((f - (white - 14)) / 16), ln: -3 }),
@@ -243,7 +246,7 @@ const LIST = [
     const t = (f - (L(17) - 9)) / 30; const x = -17.5 + t * 0.7;
     const p = cartAt(w, w.carts[0], x, 0.0, PI / 2, t * 0.7);
     return {
-      cam: camera(f, L(17), L(18), { pos: [-9.2, 4.6, 8.6], tgt: [-15.2, 0.2, -0.4], fov: 52 }, { pos: [-6, -2, -8], tgt: [-2, 1, 0] }, { pos: [10, 0, -6], tgt: [16, 0, -2] }),
+      cam: camera(f, L(17), L(18), { pos: [-13.0, 3.0, 4.6], tgt: aim([-16.4, 2.2, 0], [-13.0, 3.0, 4.6], 50, 0.45, 0.4), fov: 50 }, { pos: [-6, -2, -8], tgt: [-2, 1, 0] }, { pos: [10, 0, -6], tgt: [16, 0, -2] }),
       state: { rails: NONE, pile: 24 },
       chars: {
         d1: ch('driver1', p(-0.36, BED, 0.55), PI / 2, { e: { scared: 0.6, determined: 0.4 }, a: ['fists', 'fists'], look: [0.3, 0.6], reins: { cart: 0, taut: 1 }, ln: -4 }),
@@ -257,14 +260,14 @@ const LIST = [
     const lines = [{ t: 'BEFORE: 1 A WEEK', strike: true, color: '#c8c0b0', size: 46 }, { t: 'WEEK 1:', zero: f >= F(123) ? zk(z1) : 0 }]; if (f >= F(128) - 3) lines.push({ t: 'WEEK 2:', zero: zk(z2) }); if (f >= F(132) - 3) lines.push({ t: 'WEEK 3:', zero: zk(z3) });
     const writing = [z1, z2, z3].some(z => f >= z - 4 && f < z + 6); const at = f < z2 - 10 ? 0 : f < z3 - 10 ? 1 : 2;
     return {
-      cam: camera(f, L(18), L(19), { pos: [19.0, 1.55, -2.7], tgt: [21.35, 1.3, -6.3], fov: 50 }, { pos: [-5, 2.5, 4], tgt: [-4, 0, 3], fov: 6 }, { pos: [0, 0.2, 1.2] }, { bumps: [z1 + 4, z2 + 4, z3 + 4] }),
+      cam: camera(f, L(18), L(19), { pos: [19.5, 1.6, -3.3], tgt: aim([21.2, 1.45, -6.2], [19.5, 1.6, -3.3], 50, 0.67, 0.4), fov: 50 }, { pos: [-5, 2.5, 4], tgt: [-4, 0, 3], fov: 6 }, { pos: [0, 0.2, 1.2] }, { bumps: [z1 + 4, z2 + 4, z3 + 4] }),
       state: { rails: NONE, pile: 24, board: lines, boardTitle: 'CARTS LOST' },
-      chars: { bram: ch('bram', [20.05, 0, -5.0], [21.6, -6.2], { e: writing ? { determined: 0.6, happy: 0.4 } : { smug: 0.6, happy: 0.4 }, a: writing ? ['down', 'point'] : ['down', 'hip'], p: {}, hl: hop(f, z1 + 6, 0.08) + hop(f, z2 + 6, 0.08) + hop(f, z3 + 6, 0.12), look: writing ? [0.6, 0.1] : [-0.2, 0] }) },
+      chars: { bram: ch('bram', [19.95, 0, -5.15], [21.6, -6.2], { e: writing ? { determined: 0.6, happy: 0.4 } : { smug: 0.6, happy: 0.4 }, a: writing ? ['down', 'point'] : ['down', 'hip'], p: {}, hl: hop(f, z1 + 6, 0.08) + hop(f, z2 + 6, 0.08) + hop(f, z3 + 6, 0.12), look: writing ? [0.6, 0.1] : [-0.2, 0] }) },
       opts: { focus: 3.6, focusRange: 5 }, sun: [21, 0, -5.5, 8],
     }; } },
   // 20 — "[Wait], how does removing the safety make it safer?" : push on the puzzled mayor, chin in hand
   { id: '20', land: L(19), at: (f, w) => ({
-    cam: camera(f, L(19), L(20), { pos: [21.2, 1.55, 0.9], tgt: [23.6, 1.5, -2.2], fov: 48 }, { pos: [-2, 0, 3.5], tgt: [-2, 0, 0] }, { pos: [-2, 0.3, 2], tgt: [-6, -0.6, 2] }, { push: [L(19) + 6, F(142) + 6, 0.36], roll: ff => clamp((ff - L(19) - 6) / 90) * 0.06 }),
+    cam: camera(f, L(19), L(20), { pos: [20.9, 1.6, 1.3], tgt: aim([23.7, 1.45, -2.4], [20.9, 1.6, 1.3], 48, 0.5, 0.36), fov: 48 }, { pos: [-2, 0, 3.5], tgt: [-2, 0, 0] }, { pos: [-2, 0.3, 2], tgt: [-6, -0.6, 2] }, { push: [L(19) + 6, F(142) + 6, 0.36], roll: ff => clamp((ff - L(19) - 6) / 90) * 0.06 }),
     state: { rails: NONE, pile: 24, board: [{ t: 'BEFORE: 1 A WEEK', strike: true, color: '#c8c0b0', size: 46 }, { t: 'WEEK 1:', zero: 1 }, { t: 'WEEK 2:', zero: 1 }, { t: 'WEEK 3:', zero: 1 }] },
     chars: { mayor: ch('mayor', [23.7, 0, -2.4], [20, -6], { e: { confused: 1 }, a: ['hold', 'chin'], hl: hop(f, L(19) + 1, 0.16), tl: K(f, [[L(19), 0], [L(19) + 20, -9], [F(142), -12]]), look: [-0.4, -0.2] }) },
     opts: { focus: 2.8, focusRange: 5 }, sun: [23, 0, -2, 10],
@@ -282,7 +285,7 @@ const LIST = [
   { id: '22', land: L(21), at: (f, w) => {
     const t = (f - (L(21) - 9)) / 30; const x = 54.3 + Math.min(t, 1.2) * 0.5;
     return {
-      cam: camera(f, L(21), L(22), { pos: [55.6, 0.95, 52.0], tgt: [55.0, 0.75, 47.3], fov: 52 }, { pos: [-30, 20, -40], tgt: [-20, -2, -30], fov: 10 }, { pos: [0, -0.4, -1.8], tgt: [0, -0.5, 0] }),
+      cam: camera(f, L(21), L(22), { pos: [55.3, 1.0, 50.0], tgt: aim([54.6, 1.14, 47.6], [55.3, 1.0, 50.0], 50, 0.5, 0.36), fov: 50 }, { pos: [-30, 20, -40], tgt: [-20, -2, -30], fov: 10 }, { pos: [0, -0.4, -1.8], tgt: [0, -0.5, 0] }),
       state: { rails: NONE },
       chars: { kid: ch('kid', [x, stepBob(f, 12, 0, 0.015) + (x > 54.8 ? 0.17 : 0.05), 47.6], PI / 2, { e: { scared: 0.4, hopeful: 0.6 }, a: ['shrug', 'shrug'], l: steps(f, 12), look: [0.2, 0.5] }) },
       opts: { focus: 4.5, focusRange: 6 }, sun: [56, 0, 48, 10],
@@ -291,25 +294,25 @@ const LIST = [
   { id: '23', land: L(22), at: (f, w) => {
     const lift = K(f, [[L(22) - 9, 0], [L(22) + 2, 0.09, 'outCubic'], [L(22) + 20, 0.07], [L(23) - 2, 0.02]]);
     return {
-      cam: camera(f, L(22), L(23), { pos: [56.4, 0.32, 49.2], tgt: [55.2, 0.42, 47.6], fov: 50 }, { pos: [0, 0.6, 2.8], tgt: [0, 0.4, 0] }, { pos: [0.8, 0.5, 1.2] }),
+      cam: camera(f, L(22), L(23), { pos: [56.2, 0.26, 49.0], tgt: aim([54.95, 0.36, 47.6], [56.2, 0.26, 49.0], 26, 0.5, 0.56), fov: 26 }, { pos: [0, 0.6, 2.8], tgt: [0, 0.4, 0] }, { pos: [0.8, 0.5, 1.2] }),
       state: { rails: NONE, crack: [55.45, 47.8, 0.4 + 0.5 * clamp((f - L(22)) / 12)] },
-      chars: { kid: ch('kid', [54.95, 0.19 + lift, 47.6], PI / 2, { e: { scared: 0.8, surprised: 0.2 }, a: ['shrug', 'shrug'], l: 'walk', look: [0.2, 0.7], ln: -4 }) },
+      chars: { kid: ch('kid', [54.95, 0.19 + lift, 47.6], PI / 2, { detail: true, e: { scared: 0.8, surprised: 0.2 }, a: ['shrug', 'shrug'], l: 'walk', look: [0.2, 0.7], ln: -4 }) },
       opts: { focus: 1.9, focusRange: 3 }, sun: [55, 0, 47.6, 5],
     }; } },
   // 24 — "You take [tiny] steps and watch your feet." : the kid shuffles across the ice in tiny steps, eyes on the feet
   { id: '24', land: L(23), at: (f, w) => {
     const t = (f - (L(23) - 9)) / 30; const x = 55.1 + t * 0.28;
     return {
-      cam: camera(f, L(23), L(24), { pos: [57.4, 0.9, 51.4], tgt: [56.2, 0.75, 47.6], fov: 50 }, { pos: [-1, 0.5, -2], tgt: [-1, 0.2, 0] }, { pos: [-30, 30, -48], tgt: [-50, -10, -48], fov: 6 }, { push: [F(166), F(168) + 8, 0.12] }),
+      cam: camera(f, L(23), L(24), { pos: [58.6, 1.4, 51.5], tgt: aim([55.5, 0.9, 47.6], [58.6, 1.4, 51.5], 48, 0.45, 0.45), fov: 48 }, { pos: [-1, 0.5, -2], tgt: [-1, 0.2, 0] }, { pos: [-30, 30, -48], tgt: [-50, -10, -48], fov: 6 }, { push: [F(166), F(168) + 8, 0.12] }),
       state: { rails: NONE },
       chars: { kid: ch('kid', [x, 0.19 + stepBob(f, 7, 0, 0.012), 47.6], PI / 2, { e: { scared: 0.3, determined: 0.7 }, a: ['shrug', 'shrug'], l: steps(f, 7), look: [0.15, 0.75], ln: -3, tl: Math.sin(f / 9) * 3 }) },
       opts: { focus: 4.0, focusRange: 6 }, sun: [56, 0, 47.6, 8],
     }; } },
   // 25 — "The [railings] did the opposite." : flashback: the bridge in its railed days, wide from the bridgehead
   { id: '25', land: L(24), at: (f, w) => ({
-    cam: camera(f, L(24), L(25), { pos: [24.8, 2.4, 4.6], tgt: [4, 0.6, -1.2], fov: 52 }, { pos: [30, 26, 40], tgt: [40, 0, 40], fov: 8 }, { pos: [-6, -0.8, -2], tgt: [-6, 0.4, 0] }, { push: [F(172), F(173) + 12, 0.08] }),
+    cam: camera(f, L(24), L(25), { pos: [24.8, 2.2, 4.6], tgt: aim([21.7, 1.45, 4.1], [24.8, 2.2, 4.6], 52, 0.4, 0.38), fov: 52 }, { pos: [30, 26, 40], tgt: [40, 0, 40], fov: 8 }, { pos: [-6, -0.8, -2], tgt: [-6, 0.4, 0] }, { push: [F(172), F(173) + 12, 0.08] }),
     state: { rails: ALL, ribbon: true, board: OLD_BOARD }, opts: { focus: 10, focusRange: 14, grade: FLASH }, sun: [8, 0, 0, 18],
-    chars: { mayor: ch('mayor', [21.0, 0, 1.6], [12, -1], { e: { smug: 0.7, happy: 0.3 }, a: ['hold', 'present'], tl: 4 }) },
+    chars: { mayor: ch('mayor', [21.7, 0, 4.1], [12, -1], { e: { smug: 0.7, happy: 0.3 }, a: ['hold', 'present'], tl: 4 }) },
   }) },
   // 26 — "They told every [driver] it was safe," : flashback: a carefree driver trots onto the railed bridge, waving
   { id: '26', land: L(25), at: (f, w) => {
@@ -338,9 +341,9 @@ const LIST = [
   { id: '28', land: L(27), at: (f, w) => {
     const pay = F(194) - 2;
     return {
-      cam: camera(f, L(27), L(28), { pos: [6.8, 0.42, 2.05], tgt: [-6, -0.9, 1.35], fov: 58 }, { pos: [6, 2, -3], tgt: [0, 0, 0] }, { pos: [-1, 0, 0] }, { push: [[F(191), pay, 0.06], [pay, pay + 12, 0.5, 'outCubic']], tilt: [pay, pay + 14, [0, -4.5, 1.6], 'outCubic'] }),
-      state: { rails: NONE, pile: 24 }, opts: { focus: 6, focusRange: 10 }, sun: [0, -4, 0, 18],
-      chars: {},
+      cam: camera(f, L(27), L(28), { pos: [4.5, 0.5, 2.0], tgt: aim([-4.5, 1.2, 1.0], [4.5, 0.5, 2.0], 54, 0.45, 0.42), fov: 54 }, { pos: [6, 2, -3], tgt: [0, 0, 0] }, { pos: [-1, 0, 0] }, { push: [[F(191), pay, 0.06], [pay, pay + 12, 0.35, 'outCubic']], tilt: [pay, pay + 14, [0, -2.6, 2.2], 'outCubic'] }),
+      state: { rails: NONE, pile: 24 }, opts: { focus: 8, focusRange: 30, dof: 0.3 }, sun: [0, -4, 0, 18],
+      chars: { t: ch('driver3', [-5.0 + (f - L(27)) / 30 * 0.35, stepBob(f, 13), 1.0], PI / 2, { e: { scared: 0.5, determined: 0.5 }, a: ['shrug', 'shrug'], l: steps(f, 13), look: [0.3, 0.6], small: true, detail: f > F(194) }) },
     }; } },
   // 29 — "A [year] later, his bridge still has zero accidents." : the same board a year on (autumn leaves blowing): 365 days, 0
   { id: '29', land: L(28), at: (f, w) => ({
@@ -364,14 +367,14 @@ const LIST = [
   // 31 — "[Travelers] now call it the safest bridge in the world," : wide at dawn: travelers crossing slowly; SAFEST BRIDGE sign at the bridgehead
   { id: '31', land: L(30), at: (f, w) => {
     const t = (f - (L(30) - 9)) / 30;
-    const p1 = cartAt(w, w.carts[0], 8.5 - t * 0.55, -0.1, -PI / 2, t * 0.55), p2 = cartAt(w, w.carts[1], -3.5 - t * 0.5, 0.1, -PI / 2, t * 0.5 + 2);
+    const p1 = cartAt(w, w.carts[0], 18.4 - t * 0.5, -0.1, -PI / 2, t * 0.5), p2 = cartAt(w, w.carts[1], 9.0 - t * 0.5, 0.1, -PI / 2, t * 0.5 + 2);
     return {
-      cam: camera(f, L(30), L(31), { pos: [26.4, 2.1, -6.6], tgt: [11, 0.6, 1.6], fov: 52 }, { pos: [-26, 30, -20], tgt: [-20, -20, 0], fov: 8 }, { pos: [-10, -0.4, 3.5], tgt: [-6, 0.4, 0] }, { push: [F(220), F(224), 0.08] }),
+      cam: camera(f, L(30), L(31), { pos: [25.5, 2.1, -5.2], tgt: aim([17.0, 1.7, 0.0], [25.5, 2.1, -5.2], 52, 0.62, 0.4), fov: 52 }, { pos: [-26, 30, -20], tgt: [-20, -20, 0], fov: 8 }, { pos: [-10, -0.4, 3.5], tgt: [-6, 0.4, 0] }, { push: [F(220), F(224), 0.08] }),
       state: { rails: NONE, pile: 0, sign: true, board: [{ t: 'DAY 365:', zero: 1 }] }, opts: { focus: 9, focusRange: 12 }, sun: [12, 0, 0, 18],
       chars: {
         d1: ch('driver1', p1(0, BED, 0.6), -PI / 2, { e: { determined: 0.6, scared: 0.4 }, a: ['fists', 'fists'], reins: { cart: 0, taut: 1 }, look: [-0.3, 0.5] }),
-        d2: ch('driver4', p2(0, BED, 0.6), -PI / 2, { e: { determined: 0.7, scared: 0.3 }, a: ['fists', 'fists'], reins: { cart: 1, taut: 1 }, look: [-0.3, 0.55] }),
-        w1: ch('driver3', [14.5 - t * 0.6, stepBob(f, 13), 1.05], -PI / 2, { e: { determined: 0.5, scared: 0.5 }, a: ['shrug', 'shrug'], l: steps(f, 13), look: [-0.2, 0.6] }),
+        d2: ch('driver4', p2(0, BED, 0.6), -PI / 2, { small: true, e: { determined: 0.7, scared: 0.3 }, a: ['fists', 'fists'], reins: { cart: 1, taut: 1 }, look: [-0.3, 0.55] }),
+        w1: ch('driver3', [15.8 - t * 0.6, stepBob(f, 13), 1.05], -PI / 2, { e: { determined: 0.5, scared: 0.5 }, a: ['shrug', 'shrug'], l: steps(f, 13), look: [-0.2, 0.6] }),
       },
     }; } },
   // 32 — "and the [only] one they cross while holding their breath." : close on a traveler crossing with cheeks puffed, holding breath; hold to the end
@@ -379,7 +382,7 @@ const LIST = [
     const t = (f - (L(31) - 9)) / 30; const x = 2.6 - t * 0.42; const breath = F(232);
     const puff = clamp((f - (breath - 14)) / 10);
     return {
-      cam: camera(f, L(31), TOTAL + 40, { pos: [x - 2.2, 1.62, 1.25], tgt: [x, 1.58, 0.05], fov: 46 }, { pos: [-14, -1, -8], tgt: [-10, 0, 0], fov: 6 }, {}, { push: [breath - 16, breath + 14, 0.14] }),
+      cam: camera(f, L(31), TOTAL + 40, { pos: [x - 1.6, 1.62, 0.95], tgt: aim([x, 1.4, 0.05], [x - 1.6, 1.62, 0.95], 46, 0.5, 0.36), fov: 46 }, { pos: [-14, -1, -8], tgt: [-10, 0, 0], fov: 6 }, {}, { push: [breath - 16, breath + 14, 0.14] }),
       state: { rails: NONE, pile: 0 }, opts: { focus: 2.5, focusRange: 5 }, sun: [x, 0, 0, 8],
       chars: { t: ch('driver2', [x, stepBob(f, 14, 0, 0.015), 0.05], -PI / 2, { e: puff > 0.3 ? { determined: 0.5, scared: 0.5 } : { scared: 0.6, determined: 0.4 }, a: ['shrug', 'shrug'], l: steps(f, 14), look: [-0.3, 0.55], puff, hs: 1 + puff * 0.04 }) },
     }; } },

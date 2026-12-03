@@ -83,13 +83,13 @@ function frameCheck(placed, f) {
     const ty = (1 - top.y) / 2, fy = (1 - feet.y) / 2, size = fy - ty;
     faces.push([+x.toFixed(3), +y.toFixed(3), +rx.toFixed(3), +ry.toFixed(3)]);
     const bad = [];
-    if (x - rx < 0.05 || x + rx > 0.95) bad.push('face at side edge');
+    if ((x - rx < 0.05 || x + rx > 0.95) && !cs.detail) bad.push('face at side edge');
     if (x + rx > 0.88 && y > 0.45 && y < 0.85) bad.push('face under app buttons');
     if (y + ry > 0.6 && y - ry < 0.8) bad.push('face in caption band');
     if (y > 0.8) bad.push('face in bottom 20%');
-    if (ty < -0.01 && size < 1.6) bad.push('head cut');
+    if (ty < -0.01 && size < 1.6 && !cs.detail) bad.push('head cut');
     if (fy > 0.985 && fy < 1.1) bad.push('feet cut at ankles');
-    if (size > 0.9 && (y < 0.22 || y > 0.48)) bad.push(`eyes at ${y.toFixed(2)}`);
+    if (size > 0.9 && (y < 0.22 || y > 0.48) && !cs.detail) bad.push(`eyes at ${y.toFixed(2)}`);
     if (size < 0.2 && !cs.small) bad.push(`small (${size.toFixed(2)})`);
     if (bad.length) out.push(key + ': ' + bad.join(', '));
   }

@@ -24,7 +24,7 @@ export function terrainMaterial(depth) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP = (modelMatrix*vec4(position,1.)).xyz; vWN = normalize(mat3(modelMatrix)*normal);');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform float uDepth;' + NOISE + `
       vec3 rockCol(vec3 p, float slope){
-        float warp = 5.*fbm3(p.xz/38.) + 1.6*fbm3(p.xz/7.);
+        float warp = 2.2*fbm3(p.xz/70.) + 0.5*fbm3(p.xz/9.);
         float yy = p.y + warp; float band = floor(yy/3.3); float fb = fract(yy/3.3);
         float hb = h21(vec2(band, 3.1));
         vec3 c = mix(vec3(.66,.40,.25), vec3(.80,.60,.40), hb);
@@ -38,6 +38,8 @@ export function terrainMaterial(depth) {
         float joint = abs(fract((p.x*.7+p.z*.7)/4.3 + fbm3(p.xy/9.)*.6) - .5);          // vertical joints
         c *= mix(.7, 1., smoothstep(.0, .03, joint));
         c *= .85 + .3*fbm5(p.xz*1.3 + p.y*.9);                                         // grain
+        float gully = smoothstep(.58, .78, fbm3(vec2((p.x - p.z)*.12, p.y*.012)));                    // erosion gullies streaking down the walls
+        c *= mix(1., .72, gully); c = mix(c, c*vec3(1.05,.95,.9), smoothstep(.4,.7,fbm3(p.xz/14. + p.y/20.)));
         float lichen = smoothstep(.62, .75, fbm3(p.xz/2.2 + p.y/3.));
         c = mix(c, vec3(.55,.58,.32), lichen*.45*smoothstep(-.2,.4,vWN.y));
         return c; }
