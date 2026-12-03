@@ -11,6 +11,8 @@ def build(name):
         return Crabey(body='#d8462e', hair='#4a2e1c', hair_style='side', part=1, hat='beanie', hat_color='#f2c23a', beard='stubble',
                       outfit=[('plaid', '#2a1c14'), ('overalls', '#3a5fa0'), ('toolbelt',)], props={'R': 'hammer'}, shoes='#4a2e1c',
                       head_w=470, crown=0.14, jaw=0.08, chin=0.14, seed=301), 1.7
+    if name == 'bram_autumn':  # a year later: the same keeper with a knitted scarf
+        c, h = build('bram'); c.outfit = c.outfit + [('scarf', '#c8402a')]; return c, h
     if name == 'mayor':     # proud official: purple, black jacket, gold sash and medal, top hat, handlebar moustache; prop: clipboard
         return Crabey(body='#7a3fd0', hair='#9a9aa4', hair_style='side', hat='tophat', hat_color='#22222a', mustache='handlebar', beard_color='#9a9aa4',
                       outfit=[('jacket', '#22222a'), ('sash', '#e3b23c'), ('medal',)], props={'L': 'clipboard'}, shoes='#18181c',
