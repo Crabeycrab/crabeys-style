@@ -41,7 +41,8 @@ function request(name, cs, f) {
   // expression + overrides
   let e = typeof cs.e === 'string' ? { [cs.e]: 1 } : { ...(cs.e || { neutral: 1 }) }; const tot = Object.values(e).reduce((a, b) => a + b, 0) || 1; for (const k in e) { e[k] = q(e[k] / tot, 0.25); if (!e[k]) delete e[k]; } if (!Object.keys(e).length) e = { neutral: 1 };
   const bl = cs.blink !== undefined ? cs.blink : blink(f, SEED(name) + (cs.blinkSeed || 0)); if (bl) e._blink = q(bl, 0.5);
-  if (cs.talk) { const v = viseme(f, words(cs.talk[0], cs.talk[1])); const mo = { A: 0.6, O: 0.55, E: 0.35, L: 0.25, M: 0, F: 0.12 }[v]; if (mo) e._mouth = mo; }
+  if (cs.talk) { const rs = Array.isArray(cs.talk[0]) ? cs.talk : [cs.talk]; for (const [a0, b0] of rs) { const v = viseme(f, words(a0, b0)); if (v) { e._vis = v; break; } } }
+  if (cs.vis && !e._vis) e._vis = cs.vis;
   if (cs.look) e._look = cs.look.map(x => q(x, 0.05));
   if (cs.puff) e._puff = q(cs.puff, 0.25);
   // size on screen -> sprite height

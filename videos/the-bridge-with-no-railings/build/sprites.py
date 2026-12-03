@@ -16,6 +16,9 @@ def _blend(expr):  # extra controls on top of the user's expressions: blink and 
     if '_blink' in ov: out['ol'] *= (1 - ov['_blink']); out['orr'] *= (1 - ov['_blink'])
     if '_mouth' in ov: out['mo'] = max(out['mo'], ov['_mouth']); out['mw'] = out['mw'] * (1 - 0.3 * ov['_mouth'])
     if '_puff' in ov: k = ov['_puff']; out['mo'] = out['mo'] * (1 - k); out['mw'] = out['mw'] * (1 - 0.55 * k); out['mc'] = out['mc'] * (1 - k); out['teeth'] = 0
+    if '_vis' in ov:  # mouth shape for the sound being spoken (open, width), keeping the expression's curve
+        mo, mw = {'A': (0.62, 0.32), 'O': (0.5, 0.16), 'E': (0.3, 0.42), 'L': (0.32, 0.28), 'F': (0.14, 0.3), 'M': (0.0, 0.22), 'U': (0.28, 0.13)}[ov['_vis']]
+        out['mo'] = mo; out['mw'] = mw; out['teeth'] = max(out.get('teeth', 0), 0.5 if ov['_vis'] in 'EF' else 0.0)
     if '_look' in ov: out['px'], out['py'] = ov['_look']
     return out
 cc.blend = _blend
