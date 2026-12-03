@@ -9,6 +9,7 @@ import { M, mesh, box, boxB, cyl, sph, tbox, signTex } from '../lib/build.js';
 import { canvasTex, rng, painted, planks, brick } from '../lib/paint.js';
 import { uTime } from './nature.js';
 import { facadeMaterial, FU } from './facade.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildInteriors } from './interiors.js';
 
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -33,7 +34,7 @@ const SE = 5; // superellipse exponent: a square with soft corners
 export function profile(hs, n = 96) { const P = []; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, c = Math.cos(t), s = Math.sin(t); P.push([hs * Math.sign(c) * Math.pow(Math.abs(c), 2 / SE), hs * Math.sign(s) * Math.pow(Math.abs(s), 2 / SE)]); } return P; }
 export function loft(ys, n = 96, hsF = towerHS) { // a closed tube through rings at heights ys; uv = (metres around, metres up)
   const P = [], UV = [], I = []; for (const y of ys) { const pr = profile(hsF(y), n); let acc = 0; for (let i = 0; i <= n; i++) { const p = pr[i % n]; if (i) { const q = pr[i - 1]; acc += Math.hypot(p[0] - q[0], p[1] - q[1]); } P.push(p[0], y, p[1]); UV.push(acc, y); } }
-  for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; I.push(a, b, c, b, d, c); }
+  for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; I.push(a, c, b, b, c, d); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); g.computeVertexNormals(); return g; }
 function capShape(hs, n = 96) { const sh = new THREE.Shape(); profile(hs, n).forEach(([x, z], i) => (i ? sh.lineTo(x, -z) : sh.moveTo(x, -z))); return sh; }
 export function slab(hs, th, mat, y) { const g = new THREE.ExtrudeGeometry(capShape(hs), { depth: th, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return mesh(g, mat, 0, y, 0); }
@@ -171,7 +172,7 @@ export function buildWorld() {
     list.forEach((b, i) => { for (let k = 0; k < 2; k++) { const w = 3 + hash(i, k) * 7; mm.makeScale(w, 2 + hash(k, i) * 3, w * 0.8); mm.setPosition(b.x + (hash(i, k + 3) - 0.5) * b.w * 0.6, b.h, b.z + (hash(k + 5, i) - 0.5) * b.d * 0.6); pr.setMatrixAt(i * 2 + k, mm); } });
     pr.castShadow = true; add(pr); }
   // street trees and cars along the streets near the plaza
-  const trunkG = new THREE.CylinderGeometry(0.18, 0.28, 4, 7).translate(0, 2, 0); const crownG = new THREE.IcosahedronGeometry(2.4, 1); { const p = crownG.attributes.position; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); v.multiplyScalar(0.8 + 0.4 * vnoise(v.x * 1.1 + 3, v.y + v.z)); p.setXYZ(i, v.x, v.y * 0.85, v.z); } crownG.computeVertexNormals(); }
+  const trunkG = new THREE.CylinderGeometry(0.18, 0.28, 4, 7).translate(0, 2, 0); let crownG = mergeVertices(new THREE.IcosahedronGeometry(2.4, 3).deleteAttribute('normal').deleteAttribute('uv')); { const p = crownG.attributes.position; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); v.multiplyScalar(0.78 + 0.32 * vnoise(v.x * 1.1 + 3, v.y + v.z) + 0.1 * vnoise(v.x * 3.1, v.z * 3.1 + v.y)); p.setXYZ(i, v.x, v.y * 0.85, v.z); } crownG.computeVertexNormals(); }
   const treeLeaf = new THREE.MeshStandardMaterial({ color: '#4f8a3a', roughness: 0.85 }); const treeBark = M('#5a4430', { rough: 0.95 });
   treeLeaf.onBeforeCompile = sh => { sh.uniforms.uTime = uTime; sh.uniforms.uWindK = WINDK; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTime, uWindK;').replace('#include <begin_vertex>', `#include <begin_vertex>
     { vec4 ip = vec4(0.,0.,0.,1.);
@@ -186,6 +187,13 @@ export function buildWorld() {
     treePts.forEach(([x, z], i) => { const s = 0.85 + hash(x, z) * 0.5; mm.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(s, s, s)); tr.setMatrixAt(i, mm);
       for (let k = 0; k < 2; k++) { q.setFromEuler(new THREE.Euler(0, hash(z, x + k) * 6, 0)); mm.compose(new THREE.Vector3(x + (k - 0.5) * 1.2 * s, (4.6 + k * 1.1) * s, z + (hash(x + k, z) - 0.5) * s), q, new THREE.Vector3(s * (1 - k * 0.2), s, s)); tc.setMatrixAt(i * 2 + k, mm); } q.identity(); }); }
   tr.castShadow = tc.castShadow = true; tc.receiveShadow = true; tc.userData.ink = false; add(tr, tc);
+  const lampM0 = () => M('#3a3e44', { rough: 0.5, metal: 0.5 }); let treeLamp, rivalFlood;
+  // one big old plane tree at the plaza's east edge (the tree the narrator compares the tower to)
+  const bigTree = new THREE.Group(); bigTree.position.set(124, 0, 9); add(bigTree); bigTree.add(cyl(0.32, 0.62, 7.5, treeBark, 0, 0, 0, { seg: 12 }));
+  for (let k = 0; k < 4; k++) { const bg = new THREE.CylinderGeometry(0.12, 0.26, 3.2, 8); bg.translate(0, 1.6, 0); const b = mesh(bg, treeBark, 0, 6.4, 0); b.rotation.set(0.7 * Math.cos(k * 1.7), 0, 0.7 * Math.sin(k * 1.7)); bigTree.add(b); }
+  { const lp = add(cyl(0.12, 0.16, 6.5, lampM0(), 129, 0, 13)); const hd = add(boxB(0.7, 0.25, 0.4, lampM0(), 129, 6.5, 12.7)); const bl = add(sph(0.22, M('#fff0d0', { emissive: '#ffd8a0', ei: 0 }), 129, 6.4, 12.6)); bl.userData.lamp = true;
+    treeLamp = new THREE.PointLight('#ffd49a', 0, 26, 1.5); treeLamp.position.set(127.4, 7.2, 11.2); add(treeLamp); }
+  for (let k = 0; k < 9; k++) { const a = k * 0.8, rr = k ? 2.6 : 0; const c = mesh(crownG, treeLeaf, Math.cos(a) * rr, 9.2 + (k % 3) * 1.1, Math.sin(a) * rr); c.scale.setScalar(1.25 + (k % 2) * 0.3); c.userData.ink = false; bigTree.add(c); }
   const carG = new THREE.BoxGeometry(4.3, 1.3, 1.8).translate(0, 0.75, 0); const carTop = new THREE.BoxGeometry(2.3, 0.8, 1.6).translate(-0.2, 1.75, 0);
   const cars = []; for (let i = 0; i < 160; i++) { const ax = r() < 0.5; const line = (Math.floor(r() * 30) - 15) * 80 + 40 + (r() < 0.5 ? -5 : 5); const along = (r() - 0.5) * 2400; const x = ax ? along : line, z = ax ? line : along;
     if (Math.max(Math.abs(x), Math.abs(z)) < 112 || x > COAST - 30 || Math.hypot(x, z) > 1500) continue; cars.push({ x, z, ax, c: ['#c83a2a', '#e8e4da', '#2a4a8a', '#202226', '#e8b23a', '#8a9aa8'][i % 6] }); }
@@ -236,6 +244,8 @@ export function buildWorld() {
   { const H = 64; for (const [x, z, w, d] of [[0, -26, 56, 6], [0, 26, 56, 6], [-26, 0, 6, 46], [26, 0, 6, 46]]) rivalG.add(boxB(w, H, d, conc, x, 0, z));
     for (let y = 8; y < H; y += 8) rivalG.add(boxB(46, 0.8, 46, conc, 0, y, 0));
     const rebar = M('#7a4a32', { rough: 0.7, metal: 0.3 }); for (let k = 0; k < 120; k++) { const side = k % 4; const t = (Math.floor(k / 4) / 30 - 0.5) * 52; const [x, z] = side === 0 ? [t, -26] : side === 1 ? [t, 26] : side === 2 ? [-26, t] : [26, t]; rivalG.add(boxB(0.05, 3 + hash(k, 1) * 2, 0.05, rebar, x + (hash(k, 2) - 0.5) * 4, H, z + (hash(k, 3) - 0.5) * 4)); }
+    const mast = M('#e8b23a', { rough: 0.6 }); rivalG.add(boxB(0.3, 9, 0.3, mast, 10, 0, 40)); rivalG.add(boxB(1.8, 0.8, 0.5, M('#2a2c30'), 10, 9, 39.6)); rivalG.add(boxB(1.6, 0.6, 0.06, M('#fff6e0', { emissive: '#fff0d0', ei: 3 }), 10, 9.1, 39.32));
+    rivalFlood = new THREE.SpotLight('#fff0d8', 160, 60, 0.6, 0.7, 1.5); rivalFlood.position.set(10, 9.2, 39); rivalFlood.target.position.set(4, 0, 36); rivalG.add(rivalFlood, rivalFlood.target); rivalFlood.visible = false;
     rivalG.add(boxB(3, 4, 1, M(signTex('IRONWALL', { w: 512, h: 160, bg: '#565b64', fg: '#f2e6c8', border: '#d2452a', font: 'bold 84px DejaVu Sans', seed: 3 })), 0, 6, 29.3));
     const fence = M('#c8ccd0', { metal: 0.5, rough: 0.5 }); for (let k = 0; k < 28; k++) rivalG.add(boxB(5, 2.2, 0.08, M(signTex(k % 7 === 3 ? 'MORE CONCRETE' : '', { w: 512, h: 220, bg: '#e8e4da', fg: '#d2452a', border: null, font: 'bold 70px DejaVu Sans', seed: k })), -67 + k * 5, 0, 68));
     // steel beams, rebar bundles, a cement mixer, pallets of money
@@ -284,14 +294,15 @@ export function buildWorld() {
       if (st.flash) { flashL.intensity = st.flash * 6; FU.uFlash.value = st.flash; hemi.intensity += st.flash * 1.5; }
       swing.L.rotation.x = st.swingL || 0; swing.R.rotation.x = st.swingR || 0;
       arrowT.visible = arrowB.visible = false; if (st.arrows) { const [kt, kb, side] = st.arrows; const s0 = side || 1;   // side: +1 = tower leans to +x (screen left/right decided by the camera)
-        arrowT.visible = kt > 0.02; arrowT.scale.setScalar(Math.max(0.01, kt)); arrowT.position.set(-s0 * 30, 485, 0); arrowT.rotation.set(0, s0 > 0 ? 0 : Math.PI, 0); arrowT.position.x += s0 * 0;
-        arrowB.visible = kb > 0.02; arrowB.scale.setScalar(Math.max(0.01, kb)); arrowB.position.set(s0 * 30, 437, 0); arrowB.rotation.set(0, s0 > 0 ? Math.PI : 0, 0); }
+        arrowT.visible = kt > 0.02; arrowT.scale.setScalar(Math.max(0.01, kt)); arrowT.position.set(-s0 * 3, 462, 24); arrowT.rotation.set(0, s0 > 0 ? 0 : Math.PI, 0);
+        arrowB.visible = kb > 0.02; arrowB.scale.setScalar(Math.max(0.01, kb)); arrowB.position.set(s0 * 3, 427, 24); arrowB.rotation.set(0, s0 > 0 ? Math.PI : 0, 0); }
       winds.forEach(m => (m.visible = false)); if (st.wind) { const [cx, cy, cz, k, span] = st.wind; winds.forEach((m, i) => { const { a, b, c } = m.userData; const life = 1.2, tt = ((t + a * life) % life) / life; m.visible = true;
           m.position.set(cx - span * 0.6 + tt * span * 1.2, cy + (b - 0.5) * span * 0.6, cz + (c - 0.5) * span * 0.5); m.scale.set(span * 0.35, span * 0.35, 1); m.material.opacity = Math.sin(tt * Math.PI) * 0.7 * k; }); }
       if (st.opening) opening.visible = true; if (st.glass !== undefined) glassM.opacity = st.glass;
       for (const fl of flags) { const p = fl.geometry.attributes.position; if (!fl.userData.p0) fl.userData.p0 = p.array.slice(); const p0 = fl.userData.p0; for (let i = 0; i < p.count; i++) { const x = p0[i * 3]; p.setZ(i, Math.sin(x * 1.6 - t * (5 + WINDK.value * 6) + fl.position.x) * x * (0.08 + WINDK.value * 0.15)); } p.needsUpdate = true; }
       for (const c of clouds) { const a = c.userData.a + t * 0.0016 * c.userData.sp * (1 + STORM.value * 8); c.position.x = Math.sin(a) * c.userData.d; c.position.z = Math.cos(a) * c.userData.d; c.position.y = c.userData.h - STORM.value * 350; }
       outside.traverse(o => { if (o.userData.lamp) o.material.emissiveIntensity = FU.uNight.value * 4; });
+      treeLamp.intensity = FU.uNight.value * 140; rivalFlood.visible = !!st.rivalLight;
       if (st.fog) { S.fog.near = st.fog[0]; S.fog.far = st.fog[1]; } },
     // rain falls in a box around the camera, slanted by the wind; indoors it stays outside the glass
     onCam(cam, f) { winds.forEach(m => m.quaternion.copy(cam.quaternion)); if (!(STORM.value > 0.05)) return; rain.visible = true; const t = f / 30; const mm = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.35 * WINDK.value)); const c = cam.position; const box = 36;

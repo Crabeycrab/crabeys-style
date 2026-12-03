@@ -5,9 +5,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 V = os.path.dirname(os.path.abspath(__file__)) + '/..'
 frames_dir, out = sys.argv[1], sys.argv[2]
 every = int(sys.argv[sys.argv.index('--every') + 1]) if '--every' in sys.argv else 1
-FPS, TOTAL = 30, 2305
+FPS, TOTAL = 30, 2711
 # ---- caption words: the script's words, timed by the take's word starts ----
-script = open(V + '/narration_script.txt').read().split()
+script = open(V + '/narration_script.txt').read().split('\n', 1)[1].split()   # the first line is the title
 wt = json.load(open(V + '/narration/narration.lines.json'))['words']
 key = lambda s: re.sub(r"[^a-z']", '', s.lower())
 sm = difflib.SequenceMatcher(None, [key(w) for w in script], [key(w['word']) for w in wt])
@@ -60,19 +60,17 @@ A = V + '/audio/'; mix = out + '.mix.wav'
 def T(s): return int(s * 1000)
 # every file is first levelled: hits to a -3 dBFS peak, ambiences to a -30 dBFS rms bed; cue gains are relative to that
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
-cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — a few calm effects on the story's beats; no wind, no whooshes
-  ('sfx_steps', 0.0, -16, 0, 3.6, 0.6), ('sfx_assemble', 2.3, -12, 0, 2.6, 0.4),
-  ('sfx_laugh', 16.25, -8, 0, 1.4, 0.2), ('sfx_steps', 19.6, -18, 0, 3.0, 0.6),
-  ('sfx_assemble', 23.4, -12, 0, 2.6, 0.4), ('sfx_assemble', 27.5, -10, 0, 3.0, 0.4),
-  ('sfx_crumble', 32.8, -10, 0, 2.6, 0.4), ('sfx_crumble', 36.8, -12, 0, 2.4, 0.4), ('sfx_crumble', 38.3, -11, 0, 2.6, 0.4),
-  ('sfx_bite', 41.0, -8, 0, 1.8, 0.2), ('sfx_rocks', 48.3, -12, 0, 3.8, 0.5),
-  ('sfx_flat_slide', 59.6, -10, 0, 2.4, 0.3), ('sfx_flat_slide', 62.2, -11, 0, 2.4, 0.3),
-  ('sfx_run', 64.1, -12, 0, 2.6, 0.4), ('sfx_crumble', 69.6, -11, 0, 2.6, 0.4),
+cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — calm effects on the story's beats; soft rain under the storm, no loud wind
+  ('sfx_chuckle', 4.7, -11, 0, 2.2, 0.4), ('sfx_hammer', 13.66, -7, 0, 1.0, 0.2), ('sfx_applause', 32.7, -13, 0, 3.0, 0.6), ('sfx_pages', 33.98, -9, 0, 2.2, 0.3),
+  ('amb_rain', 37.9, -2, 0, 24.2, 1.2), ('sfx_thunder', 39.1, -10, 0, 6.0, 1.5), ('sfx_creak', 40.9, -13, 0, 5.0, 1.0), ('sfx_cups', 43.15, -8, 0, 2.4, 0.4),
+  ('sfx_creak', 47.7, -11, 3, 5.0, 1.0), ('sfx_thunder', 48.9, -14, 2, 5.0, 1.5), ('sfx_pendulum', 52.8, -10, 0, 6.0, 1.0), ('sfx_thunder', 60.1, -15, 0, 2.0, 0.8),
+  ('amb_swing', 61.9, 0, 0, 5.8, 0.6), ('amb_rain', 67.4, -2, 0, 23.0, 1.5), ('sfx_pendulum', 67.6, -12, 2, 5.0, 1.0), ('sfx_thunder', 74.0, -15, 0, 5.0, 1.5),
+  ('sfx_pendulum', 75.0, -13, 4, 4.0, 1.0), ('sfx_pendulum', 86.6, -12, 0, 3.6, 1.0), ('sfx_thunder', 88.0, -13, 1, 2.4, 0.8),
 ]
 inputs, filt = [], []
-inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_wonder.mp3']
+inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_swing.mp3']
 # music: the final chord rings out at the last frame; ducks a little on "Wait," then returns
-filt.append("[1:a]asetpts=PTS-STARTPTS,volume='0.062*if(lt(t,51.6),1,if(lt(t,54.4),1-0.4*min(1,(t-51.6)/0.3),0.6+0.4*min(1,(t-54.4)/1.5)))':eval=frame,afade=t=out:st=75.4:d=1.43[mus]")
+filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,56.2),1,if(lt(t,58.8),1-0.4*min(1,(t-56.2)/0.3),0.6+0.4*min(1,(t-58.8)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
 labels = ['[0:a]', '[mus]']
 def lvl_gain(name):
     kind, tgt = LEVEL['amb' if name.startswith('amb') else 'sfx']

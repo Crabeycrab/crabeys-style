@@ -62,7 +62,7 @@ export function buildInteriors(T) {
   H.add(cyl(2.4, 2.4, 0.9, steel, 0, BALL.pivot.y - 0.9, 0, { seg: 32 }));
   // the ball: 41 steel plates welded into a sphere, painted gold
   const plateT = canvasTex('plates', 256, 1024, (c, w, h) => { c.fillStyle = '#d8a83a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 41; i++) { const y = i * h / 41; c.fillStyle = i % 2 ? '#d0a034' : '#ddb046'; c.fillRect(0, y, w, h / 41); c.fillStyle = 'rgba(80,50,10,0.55)'; c.fillRect(0, y, w, 3); c.fillStyle = 'rgba(255,240,190,0.25)'; c.fillRect(0, y + 3, w, 2); } }, { repeat: [1, 1] });
-  const ballG = new THREE.Group(); H.add(ballG); const ball = mesh(new THREE.SphereGeometry(BALL.R, 64, 48), M(plateT, { metal: 0.85, rough: 0.28 }), 0, 0, 0); ballG.add(ball);
+  const ballG = new THREE.Group(); H.add(ballG); const ball = mesh(new THREE.SphereGeometry(BALL.R, 64, 48), M(plateT, { metal: 0.65, rough: 0.36 }), 0, 0, 0); ballG.add(ball);
   ballG.add(mesh(new THREE.TorusGeometry(BALL.R * 0.98, 0.12, 8, 64), M('#8a6a2a', { metal: 0.8, rough: 0.4 }), 0, 0, 0, { rot: [Math.PI / 2, 0, 0] }));
   const cables = [], dampers = []; const cableM = M('#2a2c30', { metal: 0.7, rough: 0.4 }); const barrelM = M('#3a3e44', { metal: 0.5, rough: 0.4 }), rodM = M('#d8dce2', { metal: 0.9, rough: 0.2 });
   for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + Math.PI / 8; const c = mesh(new THREE.CylinderGeometry(0.11, 0.11, 1, 8), cableM, 0, 0, 0); H.add(c); cables.push({ m: c, top: new THREE.Vector3(Math.cos(a) * 1.7, BALL.pivot.y - 1.2, Math.sin(a) * 1.7), att: new THREE.Vector3(Math.cos(a) * 1.3, BALL.R * 0.83, Math.sin(a) * 1.3) });
@@ -85,7 +85,7 @@ export function buildInteriors(T) {
   const flyG = new THREE.PlaneGeometry(1.2, 1.5); flyG.translate(0, -0.75, 0); const fly = mesh(flyG, pageMs[0], 0, 1.55, 0.02, { cast: false }); cal.add(fly);
   for (const [x, z, a] of [[-6, 12, 0.3], [6, 12, -0.3], [-6, -12, -0.3 + Math.PI], [9, -10, Math.PI + 0.5]]) H.add(boxB(2.4, 0.45, 0.6, M(planks(7430 + x, { base: '#8a5a32', n: 3, varnish: true })), x, hy, z, { rot: [0, a, 0] }));
   const plaque = new THREE.Group(); plaque.position.set(8.5, hy, 3); plaque.rotation.y = -1.1; H.add(plaque); plaque.add(boxB(0.08, 1.0, 0.08, steel, 0, 0, 0)); plaque.add(box(1.4, 0.9, 0.06, M(signTex('660 t', { w: 512, h: 330, bg: '#1e2228', fg: '#e8c870', border: '#c8a24a', font: 'bold 150px DejaVu Sans', seed: 5, sub: '5.5 m  ·  41 PLATES' })), 0, 1.35, 0, { rot: [-0.3, 0, 0] }));
-  const hallLights = []; for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2 + 0.4; const s = new THREE.SpotLight('#ffd8a0', 38, 18, 0.55, 0.7, 1.4); s.position.set(Math.cos(a) * 4.8, hy + 1.6, Math.sin(a) * 4.8); s.target.position.set(0, 437, 0); H.add(s, s.target); hallLights.push(s);
+  const hallLights = []; for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2 + 0.4; const s = new THREE.SpotLight('#ffd8a0', 16, 18, 0.6, 0.8, 1.4); s.position.set(Math.cos(a) * 4.8, hy + 1.6, Math.sin(a) * 4.8); s.target.position.set(0, 437, 0); H.add(s, s.target); hallLights.push(s);
     H.add(cyl(0.18, 0.24, 0.22, M('#2a2c30', { metal: 0.6 }), Math.cos(a) * 4.8, hy + 1.4, Math.sin(a) * 4.8)); }
   const hallFill = new THREE.PointLight('#fff0dc', 140, 34, 1.3); hallFill.position.set(0, LV.roof - 2, 9); H.add(hallFill);
   // ---------- the site office cabin (built into the given group, local frame: x 0..9 long, z -2..2, window wall at z = -2) ----------

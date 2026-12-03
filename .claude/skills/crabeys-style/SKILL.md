@@ -468,6 +468,15 @@ Designed characters. A world full of detail. A camera that holds still and only 
   - Camera: nearly every hold has a slow, smooth push-in (about 10-30 % over the shot). No shakes. Switches fly through things in the world (down into a hole and through the floor, through cell bars, through a doorway) with a dissolve during the move.
   - Explanations get a cutaway: a clean cross-section view (the tunnel under the street between the prison and the bank) shown in the middle of the story and returned to when the explanation continues.
   - Tools: `crabey_character.py` expression `grit` (clenched-teeth grid); sprite overrides `_wink`, `_grit`, `_vis` (mouth shape per sound) in the video's sprites.py.
+- Lessons from the user's reference "Why He Bent A Pipeline Into 1000 Loops" (123.8 s, studied frame by frame; how a fact-and-rival story is turned into pictures):
+  - Hook: a close-up of the hero (smug, half-lidded) in front of the strange object, then a fly-back to a high aerial that shows its full scale.
+  - Colour-code the sides: the hero wears the colour of his solution (teal man, teal pipe), the rival wears the colour of his (orange hi-vis, orange straight pipe). Each has a strong silhouette (hat, glasses, hair).
+  - Every fact gets a prop in the world: a gauge with a DAY / LEAKS counter, the rival's motto painted on his truck, a NO TURNS road sign, a newspaper cartoon, a race chart in the site office.
+  - Time jumps are tear-off calendar cutaways (month and day pages flipping), then the story continues.
+  - Idioms are shown literally ("his face goes purple" turns the boss's head purple; "a giant python" is the wiggly line from the air).
+  - Explanations happen inside the 3D world with simple overlays: thermometers rise and fall, glowing red arrow for "grows in heat", blue arrows and frost for "shrinks in cold", labelled anchors that crack.
+  - The disaster shows the rival frozen with his mouth open, still holding his speech; the ending returns to the aerial of the hero's solution with everyone cheering on it.
+  - Measured: about 198 words per minute, 35 hard cuts plus fly-through switches, median shot 2.9 s; the camera keeps a slow drift even in short pauses and makes bigger moves on the spoken phrases.
 
 ## 10. Things the user has rejected (do not repeat)
 - Drawn, cartoon-looking light: painted glow circles, flat light cones, outlined halos, starbursts, light that does not actually light anything.
