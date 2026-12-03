@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { Pipeline, W, H } from './lib/engine.js';
+import { buildWorld } from './sets/world.js';
+const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
+const pipe = new Pipeline(canvas); const cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 2500); const w = buildWorld();
+const V = [[[380, 20, 80], [548, 30, 0], 45, 1], [[380, 20, 80], [548, 30, 0], 45, 0.5], [[405, 7.5, 18], [548, 30, 0], 42, 1], [[300, 170, 150], [445, 0, 0], 46, 1]];
+window.renderFrame = (f) => { const v = V[f]; w.reset(); w.apply({ time: 'afternoon', band: [355, 1e4], mountain: v[3] }, 30); w.update(1);
+  cam.fov = v[2]; cam.position.set(...v[0]); cam.lookAt(...v[1]); cam.updateProjectionMatrix(); w.aimSun(v[1], 120);
+  pipe.render(w.scene, cam, { focus: 100, focusRange: 200, dof: 0 }, null); return canvas.toDataURL('image/jpeg', 0.9); };
+window.READY = true;
+</script></body></html>

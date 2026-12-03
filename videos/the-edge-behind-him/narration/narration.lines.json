@@ -1,0 +1,1235 @@
+{
+ "source": "the user's take, unmodified; word times from Whisper medium.en",
+ "words": [
+  {
+   "word": "He",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "word": "walks",
+   "start": 0.2,
+   "end": 0.5
+  },
+  {
+   "word": "for",
+   "start": 0.5,
+   "end": 0.76
+  },
+  {
+   "word": "40",
+   "start": 0.76,
+   "end": 1.16
+  },
+  {
+   "word": "days",
+   "start": 1.16,
+   "end": 1.58
+  },
+  {
+   "word": "and",
+   "start": 1.58,
+   "end": 1.92
+  },
+  {
+   "word": "the",
+   "start": 1.92,
+   "end": 2.1
+  },
+  {
+   "word": "road",
+   "start": 2.1,
+   "end": 2.3
+  },
+  {
+   "word": "is",
+   "start": 2.3,
+   "end": 2.48
+  },
+  {
+   "word": "built",
+   "start": 2.48,
+   "end": 2.74
+  },
+  {
+   "word": "one",
+   "start": 2.74,
+   "end": 3.12
+  },
+  {
+   "word": "step",
+   "start": 3.12,
+   "end": 3.48
+  },
+  {
+   "word": "ahead",
+   "start": 3.48,
+   "end": 3.72
+  },
+  {
+   "word": "of",
+   "start": 3.72,
+   "end": 3.88
+  },
+  {
+   "word": "him.",
+   "start": 3.88,
+   "end": 4.08
+  },
+  {
+   "word": "It",
+   "start": 4.34,
+   "end": 4.4
+  },
+  {
+   "word": "starts",
+   "start": 4.4,
+   "end": 4.72
+  },
+  {
+   "word": "in",
+   "start": 4.72,
+   "end": 4.86
+  },
+  {
+   "word": "a",
+   "start": 4.86,
+   "end": 5.0
+  },
+  {
+   "word": "small",
+   "start": 5.0,
+   "end": 5.32
+  },
+  {
+   "word": "village",
+   "start": 5.32,
+   "end": 5.74
+  },
+  {
+   "word": "where",
+   "start": 5.74,
+   "end": 6.02
+  },
+  {
+   "word": "the",
+   "start": 6.02,
+   "end": 6.22
+  },
+  {
+   "word": "elder",
+   "start": 6.22,
+   "end": 6.44
+  },
+  {
+   "word": "says",
+   "start": 6.44,
+   "end": 6.82
+  },
+  {
+   "word": "the",
+   "start": 6.82,
+   "end": 7.04
+  },
+  {
+   "word": "world",
+   "start": 7.04,
+   "end": 7.34
+  },
+  {
+   "word": "has",
+   "start": 7.34,
+   "end": 7.6
+  },
+  {
+   "word": "no",
+   "start": 7.6,
+   "end": 7.92
+  },
+  {
+   "word": "end.",
+   "start": 7.92,
+   "end": 8.38
+  },
+  {
+   "word": "Everyone",
+   "start": 8.76,
+   "end": 8.96
+  },
+  {
+   "word": "nods.",
+   "start": 8.96,
+   "end": 9.4
+  },
+  {
+   "word": "Nobody",
+   "start": 9.86,
+   "end": 10.12
+  },
+  {
+   "word": "has",
+   "start": 10.12,
+   "end": 10.38
+  },
+  {
+   "word": "ever",
+   "start": 10.38,
+   "end": 10.76
+  },
+  {
+   "word": "left.",
+   "start": 10.76,
+   "end": 11.16
+  },
+  {
+   "word": "He",
+   "start": 11.56,
+   "end": 11.58
+  },
+  {
+   "word": "packs",
+   "start": 11.58,
+   "end": 11.86
+  },
+  {
+   "word": "40",
+   "start": 11.86,
+   "end": 12.3
+  },
+  {
+   "word": "loaves",
+   "start": 12.3,
+   "end": 12.62
+  },
+  {
+   "word": "of",
+   "start": 12.62,
+   "end": 12.8
+  },
+  {
+   "word": "bread,",
+   "start": 12.8,
+   "end": 13.08
+  },
+  {
+   "word": "one",
+   "start": 13.32,
+   "end": 13.52
+  },
+  {
+   "word": "for",
+   "start": 13.52,
+   "end": 13.7
+  },
+  {
+   "word": "each",
+   "start": 13.7,
+   "end": 13.94
+  },
+  {
+   "word": "day,",
+   "start": 13.94,
+   "end": 14.24
+  },
+  {
+   "word": "and",
+   "start": 14.42,
+   "end": 14.52
+  },
+  {
+   "word": "heads",
+   "start": 14.52,
+   "end": 14.78
+  },
+  {
+   "word": "for",
+   "start": 14.78,
+   "end": 15.0
+  },
+  {
+   "word": "the",
+   "start": 15.0,
+   "end": 15.12
+  },
+  {
+   "word": "horizon.",
+   "start": 15.12,
+   "end": 15.54
+  },
+  {
+   "word": "A",
+   "start": 15.92,
+   "end": 16.06
+  },
+  {
+   "word": "neighbor",
+   "start": 16.06,
+   "end": 16.3
+  },
+  {
+   "word": "laughs.",
+   "start": 16.3,
+   "end": 16.78
+  },
+  {
+   "word": "Are",
+   "start": 17.18,
+   "end": 17.26
+  },
+  {
+   "word": "you",
+   "start": 17.26,
+   "end": 17.46
+  },
+  {
+   "word": "exploring",
+   "start": 17.46,
+   "end": 18.06
+  },
+  {
+   "word": "or",
+   "start": 18.06,
+   "end": 18.42
+  },
+  {
+   "word": "just",
+   "start": 18.42,
+   "end": 18.64
+  },
+  {
+   "word": "lost?",
+   "start": 18.64,
+   "end": 19.08
+  },
+  {
+   "word": "Day",
+   "start": 19.6,
+   "end": 19.72
+  },
+  {
+   "word": "one,",
+   "start": 19.72,
+   "end": 20.06
+  },
+  {
+   "word": "he",
+   "start": 20.34,
+   "end": 20.44
+  },
+  {
+   "word": "crosses",
+   "start": 20.44,
+   "end": 20.78
+  },
+  {
+   "word": "a",
+   "start": 20.78,
+   "end": 21.02
+  },
+  {
+   "word": "field.",
+   "start": 21.02,
+   "end": 21.34
+  },
+  {
+   "word": "Day",
+   "start": 21.66,
+   "end": 21.8
+  },
+  {
+   "word": "two,",
+   "start": 21.8,
+   "end": 22.16
+  },
+  {
+   "word": "a",
+   "start": 22.42,
+   "end": 22.56
+  },
+  {
+   "word": "forest.",
+   "start": 22.56,
+   "end": 23.0
+  },
+  {
+   "word": "Each",
+   "start": 23.32,
+   "end": 23.52
+  },
+  {
+   "word": "one",
+   "start": 23.52,
+   "end": 23.76
+  },
+  {
+   "word": "appears",
+   "start": 23.76,
+   "end": 24.12
+  },
+  {
+   "word": "just",
+   "start": 24.12,
+   "end": 24.56
+  },
+  {
+   "word": "as",
+   "start": 24.56,
+   "end": 24.74
+  },
+  {
+   "word": "he",
+   "start": 24.74,
+   "end": 24.88
+  },
+  {
+   "word": "reaches",
+   "start": 24.88,
+   "end": 25.16
+  },
+  {
+   "word": "it,",
+   "start": 25.16,
+   "end": 25.46
+  },
+  {
+   "word": "but",
+   "start": 25.58,
+   "end": 25.86
+  },
+  {
+   "word": "it",
+   "start": 25.86,
+   "end": 26.2
+  },
+  {
+   "word": "gets",
+   "start": 26.2,
+   "end": 26.46
+  },
+  {
+   "word": "weirder.",
+   "start": 26.46,
+   "end": 26.98
+  },
+  {
+   "word": "A",
+   "start": 26.98,
+   "end": 27.36
+  },
+  {
+   "word": "bridge",
+   "start": 27.36,
+   "end": 27.76
+  },
+  {
+   "word": "assembles",
+   "start": 27.76,
+   "end": 28.36
+  },
+  {
+   "word": "itself",
+   "start": 28.36,
+   "end": 28.76
+  },
+  {
+   "word": "the",
+   "start": 28.76,
+   "end": 28.96
+  },
+  {
+   "word": "second",
+   "start": 28.96,
+   "end": 29.36
+  },
+  {
+   "word": "he",
+   "start": 29.36,
+   "end": 29.56
+  },
+  {
+   "word": "steps",
+   "start": 29.56,
+   "end": 29.84
+  },
+  {
+   "word": "toward",
+   "start": 29.84,
+   "end": 30.14
+  },
+  {
+   "word": "the",
+   "start": 30.14,
+   "end": 30.34
+  },
+  {
+   "word": "river.",
+   "start": 30.34,
+   "end": 30.6
+  },
+  {
+   "word": "He",
+   "start": 30.86,
+   "end": 30.96
+  },
+  {
+   "word": "turns",
+   "start": 30.96,
+   "end": 31.2
+  },
+  {
+   "word": "to",
+   "start": 31.2,
+   "end": 31.4
+  },
+  {
+   "word": "look",
+   "start": 31.4,
+   "end": 31.52
+  },
+  {
+   "word": "at",
+   "start": 31.52,
+   "end": 31.64
+  },
+  {
+   "word": "the",
+   "start": 31.64,
+   "end": 31.82
+  },
+  {
+   "word": "forest",
+   "start": 31.82,
+   "end": 32.06
+  },
+  {
+   "word": "he",
+   "start": 32.06,
+   "end": 32.3
+  },
+  {
+   "word": "crossed",
+   "start": 32.3,
+   "end": 32.56
+  },
+  {
+   "word": "and",
+   "start": 32.56,
+   "end": 32.88
+  },
+  {
+   "word": "half",
+   "start": 32.88,
+   "end": 33.18
+  },
+  {
+   "word": "the",
+   "start": 33.18,
+   "end": 33.4
+  },
+  {
+   "word": "trees",
+   "start": 33.4,
+   "end": 33.72
+  },
+  {
+   "word": "are",
+   "start": 33.72,
+   "end": 33.9
+  },
+  {
+   "word": "gone.",
+   "start": 33.9,
+   "end": 34.16
+  },
+  {
+   "word": "On",
+   "start": 34.44,
+   "end": 34.62
+  },
+  {
+   "word": "day",
+   "start": 34.62,
+   "end": 34.76
+  },
+  {
+   "word": "12,",
+   "start": 34.76,
+   "end": 35.16
+  },
+  {
+   "word": "he",
+   "start": 35.42,
+   "end": 35.54
+  },
+  {
+   "word": "looks",
+   "start": 35.54,
+   "end": 35.72
+  },
+  {
+   "word": "back",
+   "start": 35.72,
+   "end": 35.98
+  },
+  {
+   "word": "again.",
+   "start": 35.98,
+   "end": 36.42
+  },
+  {
+   "word": "The",
+   "start": 36.7,
+   "end": 36.82
+  },
+  {
+   "word": "field",
+   "start": 36.82,
+   "end": 37.2
+  },
+  {
+   "word": "is",
+   "start": 37.2,
+   "end": 37.4
+  },
+  {
+   "word": "gone",
+   "start": 37.4,
+   "end": 37.58
+  },
+  {
+   "word": "too.",
+   "start": 37.58,
+   "end": 37.98
+  },
+  {
+   "word": "Then",
+   "start": 38.26,
+   "end": 38.54
+  },
+  {
+   "word": "the",
+   "start": 38.54,
+   "end": 38.82
+  },
+  {
+   "word": "hills.",
+   "start": 38.82,
+   "end": 39.2
+  },
+  {
+   "word": "On",
+   "start": 39.58,
+   "end": 39.78
+  },
+  {
+   "word": "day",
+   "start": 39.78,
+   "end": 39.98
+  },
+  {
+   "word": "39,",
+   "start": 39.98,
+   "end": 40.52
+  },
+  {
+   "word": "he",
+   "start": 40.82,
+   "end": 40.9
+  },
+  {
+   "word": "eats",
+   "start": 40.9,
+   "end": 41.14
+  },
+  {
+   "word": "his",
+   "start": 41.14,
+   "end": 41.32
+  },
+  {
+   "word": "last",
+   "start": 41.32,
+   "end": 41.76
+  },
+  {
+   "word": "loaf",
+   "start": 41.76,
+   "end": 42.04
+  },
+  {
+   "word": "as",
+   "start": 42.04,
+   "end": 42.24
+  },
+  {
+   "word": "the",
+   "start": 42.24,
+   "end": 42.46
+  },
+  {
+   "word": "sun",
+   "start": 42.46,
+   "end": 42.6
+  },
+  {
+   "word": "drops.",
+   "start": 42.6,
+   "end": 43.0
+  },
+  {
+   "word": "One",
+   "start": 43.38,
+   "end": 43.62
+  },
+  {
+   "word": "night",
+   "start": 43.62,
+   "end": 43.84
+  },
+  {
+   "word": "left",
+   "start": 43.84,
+   "end": 44.22
+  },
+  {
+   "word": "to",
+   "start": 44.22,
+   "end": 44.54
+  },
+  {
+   "word": "find",
+   "start": 44.54,
+   "end": 44.86
+  },
+  {
+   "word": "food",
+   "start": 44.86,
+   "end": 45.22
+  },
+  {
+   "word": "or",
+   "start": 45.22,
+   "end": 45.52
+  },
+  {
+   "word": "turn",
+   "start": 45.52,
+   "end": 45.8
+  },
+  {
+   "word": "back.",
+   "start": 45.8,
+   "end": 46.16
+  },
+  {
+   "word": "He",
+   "start": 46.46,
+   "end": 46.58
+  },
+  {
+   "word": "sits",
+   "start": 46.58,
+   "end": 46.82
+  },
+  {
+   "word": "on",
+   "start": 46.82,
+   "end": 47.0
+  },
+  {
+   "word": "a",
+   "start": 47.0,
+   "end": 47.18
+  },
+  {
+   "word": "rock",
+   "start": 47.18,
+   "end": 47.38
+  },
+  {
+   "word": "and",
+   "start": 47.38,
+   "end": 47.64
+  },
+  {
+   "word": "watches",
+   "start": 47.64,
+   "end": 47.9
+  },
+  {
+   "word": "a",
+   "start": 47.9,
+   "end": 48.22
+  },
+  {
+   "word": "mountain",
+   "start": 48.22,
+   "end": 48.5
+  },
+  {
+   "word": "snap",
+   "start": 48.5,
+   "end": 48.98
+  },
+  {
+   "word": "into",
+   "start": 48.98,
+   "end": 49.26
+  },
+  {
+   "word": "place",
+   "start": 49.26,
+   "end": 49.54
+  },
+  {
+   "word": "in",
+   "start": 49.54,
+   "end": 49.76
+  },
+  {
+   "word": "front",
+   "start": 49.76,
+   "end": 49.92
+  },
+  {
+   "word": "of",
+   "start": 49.92,
+   "end": 50.06
+  },
+  {
+   "word": "him,",
+   "start": 50.06,
+   "end": 50.28
+  },
+  {
+   "word": "piece",
+   "start": 50.36,
+   "end": 50.68
+  },
+  {
+   "word": "by",
+   "start": 50.68,
+   "end": 50.92
+  },
+  {
+   "word": "piece.",
+   "start": 50.92,
+   "end": 51.44
+  },
+  {
+   "word": "Wait,",
+   "start": 51.72,
+   "end": 51.94
+  },
+  {
+   "word": "why",
+   "start": 52.24,
+   "end": 52.54
+  },
+  {
+   "word": "is",
+   "start": 52.54,
+   "end": 52.7
+  },
+  {
+   "word": "the",
+   "start": 52.7,
+   "end": 52.94
+  },
+  {
+   "word": "world",
+   "start": 52.94,
+   "end": 53.18
+  },
+  {
+   "word": "disappearing",
+   "start": 53.18,
+   "end": 53.72
+  },
+  {
+   "word": "behind",
+   "start": 53.72,
+   "end": 54.16
+  },
+  {
+   "word": "him?",
+   "start": 54.16,
+   "end": 54.46
+  },
+  {
+   "word": "You",
+   "start": 54.46,
+   "end": 54.82
+  },
+  {
+   "word": "see,",
+   "start": 54.82,
+   "end": 55.02
+  },
+  {
+   "word": "nothing",
+   "start": 55.38,
+   "end": 55.6
+  },
+  {
+   "word": "can",
+   "start": 55.6,
+   "end": 55.84
+  },
+  {
+   "word": "hold",
+   "start": 55.84,
+   "end": 56.18
+  },
+  {
+   "word": "an",
+   "start": 56.18,
+   "end": 56.36
+  },
+  {
+   "word": "endless",
+   "start": 56.36,
+   "end": 56.76
+  },
+  {
+   "word": "world",
+   "start": 56.76,
+   "end": 57.18
+  },
+  {
+   "word": "all",
+   "start": 57.18,
+   "end": 57.4
+  },
+  {
+   "word": "at",
+   "start": 57.4,
+   "end": 57.54
+  },
+  {
+   "word": "once.",
+   "start": 57.54,
+   "end": 57.92
+  },
+  {
+   "word": "Think",
+   "start": 58.24,
+   "end": 58.36
+  },
+  {
+   "word": "of",
+   "start": 58.36,
+   "end": 58.48
+  },
+  {
+   "word": "a",
+   "start": 58.48,
+   "end": 58.64
+  },
+  {
+   "word": "theater",
+   "start": 58.64,
+   "end": 58.84
+  },
+  {
+   "word": "crew.",
+   "start": 58.84,
+   "end": 59.16
+  },
+  {
+   "word": "They",
+   "start": 59.4,
+   "end": 59.56
+  },
+  {
+   "word": "only",
+   "start": 59.56,
+   "end": 59.96
+  },
+  {
+   "word": "build",
+   "start": 59.96,
+   "end": 60.2
+  },
+  {
+   "word": "the",
+   "start": 60.2,
+   "end": 60.42
+  },
+  {
+   "word": "scenery",
+   "start": 60.42,
+   "end": 60.68
+  },
+  {
+   "word": "the",
+   "start": 60.68,
+   "end": 60.92
+  },
+  {
+   "word": "actor",
+   "start": 60.92,
+   "end": 61.2
+  },
+  {
+   "word": "can",
+   "start": 61.2,
+   "end": 61.4
+  },
+  {
+   "word": "see,",
+   "start": 61.4,
+   "end": 61.76
+  },
+  {
+   "word": "and",
+   "start": 62.0,
+   "end": 62.06
+  },
+  {
+   "word": "they",
+   "start": 62.06,
+   "end": 62.16
+  },
+  {
+   "word": "tear",
+   "start": 62.16,
+   "end": 62.44
+  },
+  {
+   "word": "down",
+   "start": 62.44,
+   "end": 62.66
+  },
+  {
+   "word": "the",
+   "start": 62.66,
+   "end": 62.84
+  },
+  {
+   "word": "rest",
+   "start": 62.84,
+   "end": 63.06
+  },
+  {
+   "word": "to",
+   "start": 63.06,
+   "end": 63.26
+  },
+  {
+   "word": "make",
+   "start": 63.26,
+   "end": 63.42
+  },
+  {
+   "word": "room.",
+   "start": 63.42,
+   "end": 63.74
+  },
+  {
+   "word": "He",
+   "start": 64.02,
+   "end": 64.14
+  },
+  {
+   "word": "runs",
+   "start": 64.14,
+   "end": 64.46
+  },
+  {
+   "word": "back",
+   "start": 64.46,
+   "end": 64.72
+  },
+  {
+   "word": "the",
+   "start": 64.72,
+   "end": 64.88
+  },
+  {
+   "word": "way",
+   "start": 64.88,
+   "end": 65.02
+  },
+  {
+   "word": "he",
+   "start": 65.02,
+   "end": 65.16
+  },
+  {
+   "word": "came.",
+   "start": 65.16,
+   "end": 65.48
+  },
+  {
+   "word": "Just",
+   "start": 65.82,
+   "end": 65.96
+  },
+  {
+   "word": "dust",
+   "start": 65.96,
+   "end": 66.44
+  },
+  {
+   "word": "and",
+   "start": 66.44,
+   "end": 66.7
+  },
+  {
+   "word": "flat",
+   "start": 66.7,
+   "end": 67.1
+  },
+  {
+   "word": "gray",
+   "start": 67.1,
+   "end": 67.38
+  },
+  {
+   "word": "ground.",
+   "start": 67.38,
+   "end": 67.84
+  },
+  {
+   "word": "The",
+   "start": 68.18,
+   "end": 68.36
+  },
+  {
+   "word": "village",
+   "start": 68.36,
+   "end": 68.62
+  },
+  {
+   "word": "is",
+   "start": 68.62,
+   "end": 68.82
+  },
+  {
+   "word": "gone.",
+   "start": 68.82,
+   "end": 69.2
+  },
+  {
+   "word": "It",
+   "start": 69.52,
+   "end": 69.62
+  },
+  {
+   "word": "vanished",
+   "start": 69.62,
+   "end": 70.06
+  },
+  {
+   "word": "on",
+   "start": 70.06,
+   "end": 70.38
+  },
+  {
+   "word": "day",
+   "start": 70.38,
+   "end": 70.5
+  },
+  {
+   "word": "three.",
+   "start": 70.5,
+   "end": 70.92
+  },
+  {
+   "word": "He",
+   "start": 71.22,
+   "end": 71.36
+  },
+  {
+   "word": "spent",
+   "start": 71.36,
+   "end": 71.62
+  },
+  {
+   "word": "40",
+   "start": 71.62,
+   "end": 72.12
+  },
+  {
+   "word": "days",
+   "start": 72.12,
+   "end": 72.5
+  },
+  {
+   "word": "looking",
+   "start": 72.5,
+   "end": 72.82
+  },
+  {
+   "word": "for",
+   "start": 72.82,
+   "end": 73.02
+  },
+  {
+   "word": "the",
+   "start": 73.02,
+   "end": 73.18
+  },
+  {
+   "word": "edge",
+   "start": 73.18,
+   "end": 73.4
+  },
+  {
+   "word": "of",
+   "start": 73.4,
+   "end": 73.56
+  },
+  {
+   "word": "the",
+   "start": 73.56,
+   "end": 73.68
+  },
+  {
+   "word": "world.",
+   "start": 73.68,
+   "end": 74.02
+  },
+  {
+   "word": "It",
+   "start": 74.3,
+   "end": 74.4
+  },
+  {
+   "word": "was",
+   "start": 74.4,
+   "end": 74.58
+  },
+  {
+   "word": "right",
+   "start": 74.58,
+   "end": 74.86
+  },
+  {
+   "word": "behind",
+   "start": 74.86,
+   "end": 75.32
+  },
+  {
+   "word": "him",
+   "start": 75.32,
+   "end": 75.54
+  },
+  {
+   "word": "the",
+   "start": 75.54,
+   "end": 75.72
+  },
+  {
+   "word": "whole",
+   "start": 75.72,
+   "end": 76.02
+  },
+  {
+   "word": "time.",
+   "start": 76.02,
+   "end": 76.52
+  }
+ ]
+}

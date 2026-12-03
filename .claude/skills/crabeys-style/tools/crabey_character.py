@@ -1012,7 +1012,8 @@ class Crabey:
         Lg = fy - hipy
         P = {'stand': [[(-0.22, 0), (-0.27, 0.5), (-0.25, 1)], [(0.22, 0), (0.25, 0.5), (0.27, 1)]],
              'walk': [[(-0.2, 0), (-0.42, 0.5), (-0.6, 1)], [(0.2, 0), (0.3, 0.48), (0.42, 1)]],
-             'apart': [[(-0.22, 0), (-0.38, 0.5), (-0.5, 1)], [(0.22, 0), (0.38, 0.5), (0.5, 1)]]}[pose]
+             'apart': [[(-0.22, 0), (-0.38, 0.5), (-0.5, 1)], [(0.22, 0), (0.38, 0.5), (0.5, 1)]],
+             'sit': [[(-0.22, 0), (-0.46, 0.1), (-0.42, 0.52)], [(0.22, 0), (0.46, 0.1), (0.42, 0.52)]]}[pose]   # seated, seen from the front: thighs come toward us
         lr = math.radians(getattr(self, '_lean', 0.0))
         for j, leg in enumerate(P):
             pts = [(self.hx + a * x, hipy + Lg * y) for x, y in leg]
@@ -1101,9 +1102,10 @@ class Crabey:
         e = blend(expr)
         img = Image.new('RGBA', (self.W, self.H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
         # contact shadow at the feet (only the small one; the real cast shadow comes from the 3D scene)
-        cs = Image.new('L', img.size, 0)
-        ImageDraw.Draw(cs).ellipse((self.hx - self.a * 0.95, self.fy - self.a * 0.12, self.hx + self.a * 0.95, self.fy + self.a * 0.12), fill=90)
-        img.paste(Image.new('RGBA', img.size, (60, 50, 70, 255)), (0, 0), cs.filter(ImageFilter.GaussianBlur(self.a * 0.05)))
+        if legs != 'sit':
+            cs = Image.new('L', img.size, 0)
+            ImageDraw.Draw(cs).ellipse((self.hx - self.a * 0.95, self.fy - self.a * 0.12, self.hx + self.a * 0.95, self.fy + self.a * 0.12), fill=90)
+            img.paste(Image.new('RGBA', img.size, (60, 50, 70, 255)), (0, 0), cs.filter(ImageFilter.GaussianBlur(self.a * 0.05)))
         face_pose = {'chin', 'cheeks'}
         far, near = (-1, 1) if self.facing >= 0 else (1, -1)
         # upper figure (body, arms, head) on its own layer so it can lean about the hips (line of action)
