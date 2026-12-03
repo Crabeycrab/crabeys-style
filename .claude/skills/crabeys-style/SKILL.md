@@ -470,3 +470,5 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - Characters that look boring or nerdy: small head on a tall body, long legs, stiff symmetrical front-on poses, tiny clustered features, glasses hiding the eyes, no prop, muted colours, rows of tiny buttons.
 - Hair that sits on top of the head like a helmet or changes the head's outline; hair with no detail lines, or with scratchy, criss-crossing or spider-web lines.
 - Clothes, hats or accessories that look painted on: flat fills, thin outlines, no shadow cast onto the layer below, no thickness, no stitching or folds.
+- Too much shaking (user, "The Bridge With No Railings"): no zoom bumps on every hit or reveal, no camera roll creeping in, no trembling or wobbling characters, no repeated head shakes. Keep camera jolts for a truly heavy impact only (at most once or twice per video), head bounces small and single, and a "no" head-shake gentle and short.
+- Music too loud under the narration (same video): the music is a quiet bed far under the voice (about -20 dB below it, ducking further under key lines); the narration must always sit clearly on top.

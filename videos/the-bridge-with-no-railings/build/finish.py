@@ -76,7 +76,7 @@ cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s)
 inputs, filt = [], []
 inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_canyon.mp3']
 # music: the final chord rings out at the last frame; ducks a little on "Wait," then returns
-filt.append("[1:a]asetpts=PTS-STARTPTS,volume='0.2*if(lt(t,44.4),1,if(lt(t,46.0),1-0.45*min(1,(t-44.4)/0.3),0.55+0.45*min(1,(t-46.0)/1.5)))':eval=frame,afade=t=out:st=76.6:d=1.17[mus]")
+filt.append("[1:a]asetpts=PTS-STARTPTS,volume='0.065*if(lt(t,44.4),1,if(lt(t,46.0),1-0.45*min(1,(t-44.4)/0.3),0.55+0.45*min(1,(t-46.0)/1.5)))':eval=frame,afade=t=out:st=76.6:d=1.17[mus]")
 labels = ['[0:a]', '[mus]']
 def lvl_gain(name):
     kind, tgt = LEVEL['amb' if name.startswith('amb') else 'sfx']
