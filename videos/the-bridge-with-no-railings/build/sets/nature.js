@@ -63,6 +63,15 @@ export function terrainMaterial(depth) {
         if (p.y < -uDepth + 2.5) c = mix(vec3(.25,.27,.28), c, .3);                     // wet floor rock
         float snow = smoothstep(62., 80., p.y + 10.*fbm3(p.xz/20.)) * smoothstep(.75, .35, slope);
         c = mix(c, vec3(.93,.95,1.), snow);
+        // worn dirt: the road across both rims and the bridgehead square (ruts, pebbles, damp and dry patches)
+        float rd = (abs(p.x) > 16.5 && abs(p.x) < 140.) ? smoothstep(2.4, 1.7, abs(p.z) + .25*(vn(p.xz*.6)-.5)) : 0.;
+        vec2 sqd = max(vec2(19.6 - p.x, p.x - 32.6), vec2(-10.2 - p.z, p.z - 9.6)); float sqm = smoothstep(.6, -.2, max(max(19.6 - p.x, p.x - 32.6), max(-10.2 - p.z, p.z - 9.6)) + .3*(vn(p.xz*.8)-.5));
+        float dirt = max(rd, sqm) * (1. - smoothstep(.3, .5, slope));
+        vec3 dc = mix(vec3(.36,.26,.18), vec3(.48,.37,.26), fbm3(p.xz*.7)) * (.82 + .3*vn(p.xz*5.));
+        float rut = rd * smoothstep(.12, .0, abs(abs(p.z) - .75)) * .35; dc *= 1. - rut;
+        dc = mix(dc, vec3(.62,.56,.48), smoothstep(.82, .9, vn(p.xz*9.)) * .5);           // pale pebbles
+        dc = mix(dc, vec3(.33,.26,.2), smoothstep(.6, .8, fbm3(p.xz*.35 + 7.)) * .45);    // damp patches
+        c = mix(c, dc, dirt);
         diffuseColor.rgb = c * mix(vec3(1.), vColor.rgb*1.6, .15); }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       { vec3 p = vWP; float e = .06; float rockness = smoothstep(.15,.4,1.-vWN.y);

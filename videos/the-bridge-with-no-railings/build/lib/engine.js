@@ -128,30 +128,35 @@ export function loadSprite(key) {
   return texCache.get(key);
 }
 export class SpriteCard {
-  constructor({ emissive = 0.42 } = {}) {
+  // The visible card faces the camera and is lit like the rest of the world (key light where the sun reaches it, cool sky
+  // light where something shades it). A second, invisible copy faces the SUN and casts the shadow, so the shadow is always
+  // the character's real silhouette thrown along the sun direction, whatever the camera angle.
+  constructor() {
     this.geo = new THREE.PlaneGeometry(1, 1);
-    this.mat = new THREE.MeshStandardMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1, metalness: 0, emissive: 0xffffff, emissiveIntensity: emissive, alphaToCoverage: true });
-    this.mesh = new THREE.Mesh(this.geo, this.mat); this.mesh.castShadow = this.mesh.receiveShadow = true;
-    this.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: 0.5 }); this.mesh.customDepthMaterial = this.depth;
+    this.mat = new THREE.MeshBasicMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, color: 0xffffff });
+    this.mesh = new THREE.Mesh(this.geo, this.mat); this.mesh.castShadow = false; this.mesh.receiveShadow = false;
     this.mesh.userData = { card: true, cardTex: null };
-    this.group = new THREE.Group(); this.group.add(this.mesh);
+    this.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: 0.5, side: THREE.DoubleSide });
+    this.caster = new THREE.Mesh(this.geo, new THREE.MeshBasicMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }));
+    this.caster.castShadow = true; this.caster.customDepthMaterial = this.depth; this.caster.userData.fx = true; // invisible to the camera (no colour, no depth), seen only by the sun's shadow map
+    this.group = new THREE.Group(); this.group.add(this.mesh); this.casterG = new THREE.Group(); this.casterG.add(this.caster); this.group.add(this.casterG);
   }
-  // set the sprite (texture + meta) and orient toward the camera
-  set(tex, meta, camera, tilt = 0) {
-    if (this.mat.map !== tex) { this.mat.map = tex; this.mat.emissiveMap = tex; this.depth.map = tex; this.mat.needsUpdate = true; this.depth.needsUpdate = true; this.mesh.userData.cardTex = tex; }
-    const s = meta.m / (meta.feet - meta.top);           // metres per image height
-    const h = s, w = s * meta.aspect;
-    this.mesh.scale.set(w, h, 1);
+  set(tex, meta, camera, tilt = 0, sunDir = null) {
+    if (this.mat.map !== tex) { this.mat.map = tex; this.depth.map = tex; this.caster.material.map = tex; this.mat.needsUpdate = true; this.depth.needsUpdate = true; this.caster.material.needsUpdate = true; this.mesh.userData.cardTex = tex; }
+    const s = meta.m / (meta.feet - meta.top); const h = s, w = s * meta.aspect;
+    this.mesh.scale.set(w, h, 1); this.caster.scale.set(w, h, 1);
     this.meta = meta; this.h = h; this.w = w;
     const wp = new THREE.Vector3(); this.group.getWorldPosition(wp);
     const toCam = new THREE.Vector3().subVectors(camera.position, wp);
     this.group.rotation.set(0, Math.atan2(toCam.x, toCam.z), 0);
     const elev = Math.atan2(toCam.y - 1, Math.hypot(toCam.x, toCam.z));
     this.mesh.rotation.set(-Math.max(0, elev) * tilt, 0, 0);
-    const off = (0.5 - meta.feet) * h; // feet row at the group origin (pivot for the tilt)
+    const off = (0.5 - meta.feet) * h; // feet row at the group origin
     this.mesh.position.set(0, -off * Math.cos(this.mesh.rotation.x), -off * Math.sin(this.mesh.rotation.x));
+    this.caster.position.set(0, -off, 0);
+    if (sunDir) this.casterG.rotation.set(0, Math.atan2(sunDir.x, sunDir.z) - this.group.rotation.y, 0); // shadow caster faces the sun
   }
-  // world position of a point given as image fractions (u right, v down)
+  light(k, key, shade) { this.mat.color.copy(shade).lerp(key, k); }  // k = 1 in sun, 0 in shade
   worldPoint(u, v) { this.mesh.updateMatrixWorld(); return this.mesh.localToWorld(new THREE.Vector3(u - 0.5, 0.5 - v, 0)); }
 }
 

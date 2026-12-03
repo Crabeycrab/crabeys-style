@@ -32,6 +32,32 @@ def hand_pos(c, side, pose, lean):  # where the user's tool puts the hand (same 
         x, y = cx + dx * math.cos(t) + dy * math.sin(t), cy - dx * math.sin(t) + dy * math.cos(t)
     return [x / c.W, y / c.H]
 
+import numpy as np
+from PIL import Image, ImageFilter
+def rim_light(im, a_px, rims):
+    # SKILL.md §5 edge light: each nearby light paints a glow just inside the outline on the side facing it, in its colour,
+    # strongest at the edge and fading over ~20 % of the character's width; ink lines stay dark.
+    arr = np.array(im).astype(np.float32); A = arr[..., 3] > 128; H, W = A.shape
+    lum = (arr[..., :3] @ np.array([0.299, 0.587, 0.114], np.float32)) / 255.0
+    protect = np.clip((lum - 0.12) / 0.22, 0, 1)                      # keep the brush ink dark
+    for dx, dy, r, g, b, k in rims:
+        if k <= 0: continue
+        n = max(4.0, 0.4 * a_px); steps = 22; acc = np.zeros((H, W), np.float32)
+        for i in range(1, steps + 1):
+            sft = n * i / steps; ox, oy = int(round(dx * sft)), int(round(dy * sft))
+            M = np.zeros_like(A)                                      # is the pixel `sft` px toward the light outside the figure?
+            ys0, ys1 = max(0, -oy), min(H, H - oy); xs0, xs1 = max(0, -ox), min(W, W - ox)
+            M[:] = False; M[ys0:ys1, xs0:xs1] = A[ys0 + oy:ys1 + oy, xs0 + ox:xs1 + ox]
+            edge = A & ~M; acc = np.maximum(acc, edge * (1 - (i - 1) / steps) ** 1.6)
+        acc = np.array(Image.fromarray((acc * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(max(1, a_px * 0.03))), np.float32) / 255.0
+        acc *= A * protect * k
+        col = np.array([r, g, b], np.float32)
+        c0 = arr[..., :3]; scr = 255 - (255 - c0) * (1 - col / 255.0)        # dark cloth brightens toward the light colour,
+        tgt = scr * (1 - lum[..., None]) + np.minimum(255, col * 1.1) * lum[..., None]  # pale skin/fabric takes the light's colour
+        t = np.clip(acc * 1.5, 0, 1)[..., None] ** 0.8
+        arr[..., :3] = c0 * (1 - t) + tgt * t
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sprites')
 _cache = {}
 def render(req):
@@ -47,6 +73,7 @@ def render(req):
     if 'ss' not in req: c._setup(1); req = dict(req, ss=1 if req.get('h', 900) <= c.H * 0.98 else 2)
     im = c.render(None, req.get('e', 'neutral'), tuple(req.get('a', ['down', 'down'])), legs=req.get('l', 'stand'), head_scale=req.get('hs', 1.0),
                   head_lift=req.get('hl', 0.0), head_tilt=req.get('tl', 0.0), lean=req.get('ln', 0.0), out_h=req.get('h', 900), ss=req.get('ss', 1))
+    if req.get('rim'): im = rim_light(im, c.a * im.height / c.H, req['rim'])
     im.save(png)
     arms = tuple(req.get('a', ['down', 'down'])); far, near = (-1, 1) if c.facing >= 0 else (1, -1); ln = req.get('ln', 0.0)
     hands = {'far': hand_pos(c, far, arms[0], ln), 'near': hand_pos(c, near, arms[1], ln)}

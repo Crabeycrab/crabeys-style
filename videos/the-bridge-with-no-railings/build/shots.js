@@ -152,9 +152,9 @@ const LIST = [
     }; } },
   // 10 — "[But] it gets weirder." : push on Bram's determined face on the half-stripped bridge
   { id: '10', land: L(9), at: (f, w) => ({
-    cam: camera(f, L(9), L(10), { pos: [14.9, 1.6, 1.15], tgt: aim([12.4, 1.43, -0.1], [14.9, 1.6, 1.15], 46, 0.5, 0.36), fov: 46 }, { pos: [8, 1, 3], tgt: [6, 0, 2] }, { pos: [-0.4, 0, 0.8] }, { push: [L(9), L(10), 0.24, 'inOutCubic'], roll: ff => clamp((ff - L(9)) / 40) * 0.05 }),
+    cam: camera(f, L(9), L(10), { pos: [14.9, 1.6, -1.4], tgt: aim([12.4, 1.43, -0.1], [14.9, 1.6, -1.4], 46, 0.5, 0.36), fov: 46 }, { pos: [8, 1, 3], tgt: [6, 0, 2] }, { pos: [-0.4, 0, 0.8] }, { push: [L(9), L(10), 0.24, 'inOutCubic'], roll: ff => clamp((ff - L(9)) / 40) * 0.05 }),
     state: { rails: (s, k) => k < 12 || s > 0, pile: 6 },
-    chars: { bram: ch('bram', [12.4, 0, -0.1], [15.5, 3.2], { e: f < F(74) ? { determined: 1 } : { determined: 0.6, smug: 0.4 }, a: ['down', 'hold'], hl: hop(f, F(74), 0.08) }) },
+    chars: { bram: ch('bram', [12.4, 0, -0.1], [15.5, -3.2], { e: f < F(74) ? { determined: 1 } : { determined: 0.6, smug: 0.4 }, a: ['down', 'hold'], hl: hop(f, F(74), 0.08) }) },
     opts: { focus: 2.6, focusRange: 5 }, sun: [12.4, 0, 0, 10],
   }) },
   // 11 — "He doesn't add [guards]." : a knight offers to stand guard; Bram shakes his head
@@ -206,7 +206,7 @@ const LIST = [
   { id: '15', land: L(14), at: (f, w) => {
     const stop = F(101) + 3; const tt = Math.min(f, stop) - (L(14) - 9); const x = -27 + tt * 0.11 - (f > stop ? 0 : 0); const jolt = f >= stop ? S(f, stop, 0.25, 0, { k: 300, c: 10 }) : 0;
     const p = cartAt(w, w.carts[0], x, 0.0, PI / 2, tt * 0.11, null);
-    w.carts[0].rotation.x = -jolt * 0.15;
+    w.carts[0].rotation.x += -jolt * 0.15;
     return {
       cam: camera(f, L(14), L(15), { pos: [-17.4, 2.5, -1.7], tgt: aim([-21.3, 2.3, 0.0], [-17.4, 2.5, -1.7], 50, 0.45, 0.38), fov: 50 }, { pos: [20, 6, -6], tgt: [10, 0, 0] }, { pos: [-1.4, 0.4, 3.8], tgt: [0, 0.6, 0] }, { bumps: [stop] }),
       state: { rails: NONE, pile: 24 },
@@ -233,7 +233,7 @@ const LIST = [
     const p = cartAt(w, w.carts[0], -19.25, 0.0, PI / 2, 0.0); const white = F(114);
     const tr = f >= L(16) ? Math.sin(f * 2.3) * 0.006 : 0;
     return {
-      cam: camera(f, L(16), L(17), { pos: [-16.9, 2.2, 1.9], tgt: aim([-18.7, 2.3, 0.38], [-16.9, 2.2, 1.9], 56, 0.42, 0.36), fov: 56 }, { pos: [0.6, 0.3, 0.8], tgt: [0, 0.2, 0] }, { pos: [3, 1.2, 2], tgt: [6, -0.6, 2] }, { push: [F(110), white + 6, 0.12, 'inOutCubic'] }),
+      cam: camera(f, L(16), L(17), { pos: [-16.9, 2.2, -2.0], tgt: aim([-18.75, 2.3, 0.0], [-16.9, 2.2, -2.0], 56, 0.5, 0.36), fov: 56 }, { pos: [0.6, 0.3, 0.8], tgt: [0, 0.2, 0] }, { pos: [3, 1.2, 2], tgt: [6, -0.6, 2] }, { push: [F(110), white + 6, 0.12, 'inOutCubic'] }),
       state: { rails: NONE, pile: 24 },
       chars: {
         d1: ch('driver1', p(-0.38 + tr, BED, 0.55), PI / 2 + 0.25, { e: f < white ? { squeeze: 0.4, scared: 0.6 } : { squeeze: 0.8, scared: 0.2 }, a: ['fists', 'fists'], reins: { cart: 0, taut: 1 }, knuckles: clamp((f - (white - 14)) / 16), ln: -3 }),
@@ -246,7 +246,7 @@ const LIST = [
     const t = (f - (L(17) - 9)) / 30; const x = -17.5 + t * 0.7;
     const p = cartAt(w, w.carts[0], x, 0.0, PI / 2, t * 0.7);
     return {
-      cam: camera(f, L(17), L(18), { pos: [-13.0, 3.0, 4.6], tgt: aim([-16.4, 2.2, 0], [-13.0, 3.0, 4.6], 50, 0.45, 0.4), fov: 50 }, { pos: [-6, -2, -8], tgt: [-2, 1, 0] }, { pos: [10, 0, -6], tgt: [16, 0, -2] }),
+      cam: camera(f, L(17), L(18), { pos: [-13.0, 3.0, -4.6], tgt: aim([-16.4, 2.2, 0], [-13.0, 3.0, -4.6], 50, 0.45, 0.4), fov: 50 }, { pos: [-6, -2, -8], tgt: [-2, 1, 0] }, { pos: [10, 0, -6], tgt: [16, 0, -2] }),
       state: { rails: NONE, pile: 24 },
       chars: {
         d1: ch('driver1', p(-0.36, BED, 0.55), PI / 2, { e: { scared: 0.6, determined: 0.4 }, a: ['fists', 'fists'], look: [0.3, 0.6], reins: { cart: 0, taut: 1 }, ln: -4 }),
@@ -285,27 +285,27 @@ const LIST = [
   { id: '22', land: L(21), at: (f, w) => {
     const t = (f - (L(21) - 9)) / 30; const x = 54.3 + Math.min(t, 1.2) * 0.5;
     return {
-      cam: camera(f, L(21), L(22), { pos: [55.3, 1.0, 50.0], tgt: aim([54.6, 1.14, 47.6], [55.3, 1.0, 50.0], 50, 0.5, 0.36), fov: 50 }, { pos: [-30, 20, -40], tgt: [-20, -2, -30], fov: 10 }, { pos: [0, -0.4, -1.8], tgt: [0, -0.5, 0] }),
+      cam: camera(f, L(21), L(22), { pos: [52.9, 1.05, 49.4], tgt: aim([54.6, 1.14, 47.6], [52.9, 1.05, 49.4], 50, 0.5, 0.36), fov: 50 }, { pos: [-30, 20, -40], tgt: [-20, -2, -30], fov: 10 }, { pos: [0, -0.4, -1.8], tgt: [0, -0.5, 0] }),
       state: { rails: NONE },
-      chars: { kid: ch('kid', [x, stepBob(f, 12, 0, 0.015) + (x > 54.8 ? 0.17 : 0.05), 47.6], PI / 2, { e: { scared: 0.4, hopeful: 0.6 }, a: ['shrug', 'shrug'], l: steps(f, 12), look: [0.2, 0.5] }) },
+      chars: { kid: ch('kid', [x, stepBob(f, 12, 0, 0.015), 47.6], PI / 2, { e: { scared: 0.4, hopeful: 0.6 }, a: ['shrug', 'shrug'], l: steps(f, 12), look: [0.2, 0.5] }) },
       opts: { focus: 4.5, focusRange: 6 }, sun: [56, 0, 48, 10],
     }; } },
   // 23 — "You don't [stomp]." : low at ice level on the careful foot, held just above the ice; a hairline crack warns
   { id: '23', land: L(22), at: (f, w) => {
     const lift = K(f, [[L(22) - 9, 0], [L(22) + 2, 0.09, 'outCubic'], [L(22) + 20, 0.07], [L(23) - 2, 0.02]]);
     return {
-      cam: camera(f, L(22), L(23), { pos: [56.2, 0.26, 49.0], tgt: aim([54.95, 0.36, 47.6], [56.2, 0.26, 49.0], 26, 0.5, 0.56), fov: 26 }, { pos: [0, 0.6, 2.8], tgt: [0, 0.4, 0] }, { pos: [0.8, 0.5, 1.2] }),
+      cam: camera(f, L(22), L(23), { pos: [54.0, 0.45, 48.9], tgt: aim([54.95, 0.36, 47.6], [54.0, 0.45, 48.9], 26, 0.5, 0.56), fov: 26 }, { pos: [0, 0.6, 2.8], tgt: [0, 0.4, 0] }, { pos: [0.8, 0.5, 1.2] }),
       state: { rails: NONE, crack: [55.45, 47.8, 0.4 + 0.5 * clamp((f - L(22)) / 12)] },
-      chars: { kid: ch('kid', [54.95, 0.19 + lift, 47.6], PI / 2, { detail: true, e: { scared: 0.8, surprised: 0.2 }, a: ['shrug', 'shrug'], l: 'walk', look: [0.2, 0.7], ln: -4 }) },
+      chars: { kid: ch('kid', [54.95, lift, 47.6], PI / 2, { detail: true, e: { scared: 0.8, surprised: 0.2 }, a: ['shrug', 'shrug'], l: 'walk', look: [0.2, 0.7], ln: -4 }) },
       opts: { focus: 1.9, focusRange: 3 }, sun: [55, 0, 47.6, 5],
     }; } },
   // 24 — "You take [tiny] steps and watch your feet." : the kid shuffles across the ice in tiny steps, eyes on the feet
   { id: '24', land: L(23), at: (f, w) => {
     const t = (f - (L(23) - 9)) / 30; const x = 55.1 + t * 0.28;
     return {
-      cam: camera(f, L(23), L(24), { pos: [58.6, 1.4, 51.5], tgt: aim([55.5, 0.9, 47.6], [58.6, 1.4, 51.5], 48, 0.45, 0.45), fov: 48 }, { pos: [-1, 0.5, -2], tgt: [-1, 0.2, 0] }, { pos: [-30, 30, -48], tgt: [-50, -10, -48], fov: 6 }, { push: [F(166), F(168) + 8, 0.12] }),
+      cam: camera(f, L(23), L(24), { pos: [53.4, 1.4, 50.9], tgt: aim([55.5, 0.9, 47.6], [53.4, 1.4, 50.9], 48, 0.45, 0.45), fov: 48 }, { pos: [-1, 0.5, -2], tgt: [-1, 0.2, 0] }, { pos: [-30, 30, -48], tgt: [-50, -10, -48], fov: 6 }, { push: [F(166), F(168) + 8, 0.12] }),
       state: { rails: NONE },
-      chars: { kid: ch('kid', [x, 0.19 + stepBob(f, 7, 0, 0.012), 47.6], PI / 2, { e: { scared: 0.3, determined: 0.7 }, a: ['shrug', 'shrug'], l: steps(f, 7), look: [0.15, 0.75], ln: -3, tl: Math.sin(f / 9) * 3 }) },
+      chars: { kid: ch('kid', [x, stepBob(f, 7, 0, 0.012), 47.6], PI / 2, { e: { scared: 0.3, determined: 0.7 }, a: ['shrug', 'shrug'], l: steps(f, 7), look: [0.15, 0.75], ln: -3, tl: Math.sin(f / 9) * 3 }) },
       opts: { focus: 4.0, focusRange: 6 }, sun: [56, 0, 47.6, 8],
     }; } },
   // 25 — "The [railings] did the opposite." : flashback: the bridge in its railed days, wide from the bridgehead

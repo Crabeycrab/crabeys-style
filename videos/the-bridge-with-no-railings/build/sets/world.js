@@ -22,7 +22,11 @@ export function ground(x, z) { // terrain height
   const far = Math.max(0, d - 70); h += far * 0.18 + 60 * ss(110, 260, d) * fbm(x / 90 + 7, z / 90, 4) + 45 * ss(160, 320, d); // hills, then mountains
   h += 30 * ss(250, 480, Math.abs(z)) * fbm(x / 70, z / 70 + 3, 3);
   if (Math.abs(x - 62) < 14 && Math.abs(z - 48) < 14) h = Math.min(h, 0.15 + 0.4 * ss(9, 14, Math.hypot(x - 62, z - 48)));  // frost pond hollow
-  if (x > 14 && x < 90 && Math.abs(z) < 70) h *= 0.35;                                                                       // the village sits on flatter ground
+  if (x > 14 && x < 90 && Math.abs(z) < 70) h *= 0.35;
+  const flat = (a, b, k) => Math.max(0, Math.min(1, (b - a) / k));
+  // the bridgehead square and the main street are graded flat at 0 (worn dirt, painted by the terrain shader)
+  const sq = Math.min(flat(19.2, x, 1.5), flat(x, 33.0, 1.5), flat(-10.6, z, 1.5), flat(z, 10.0, 1.5)); const st = (x > 16 && x < 96) ? flat(Math.abs(z), 3.4, 1.2) : 0;
+  const g = Math.max(sq, st); if (g > 0) h = h * (1 - g);                                                                       // the village sits on flatter ground
   if (d < hw + 2) {                                                                                                          // the gorge
     const t = d / hw; let s = ss(0.16, 1.02, t); s = Math.pow(s, 0.42);
     const ledge = 0.035 * Math.sin(s * 23 + fbm(z / 9, x / 9) * 3) + 0.06 * (fbm(z / 14, d / 6) - 0.5);
@@ -54,7 +58,7 @@ function buildTerrain() {
 export function buildWorld() {
   const S = new THREE.Scene(); const add = (...o) => { o.forEach(x => S.add(x)); return o[0]; }; const r = rng(2024);
   // ---------- dawn sky (real gradient, glow around the low sun in the east), clouds lit from below ----------
-  const sunDir = new THREE.Vector3(0.86, 0.2, 0.34).normalize();
+  const sunDir = new THREE.Vector3(0.62, 0.36, 0.76).normalize(); // low dawn sun from the south-east
   const sunAz = Math.atan2(sunDir.x, sunDir.z);
   S.background = canvasTex('dawnsky', 1024, 512, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1f2f6e'); g.addColorStop(0.32, '#5a6bb0'); g.addColorStop(0.45, '#d88fa0'); g.addColorStop(0.5, '#ffb36a'); g.addColorStop(0.53, '#ffd59a'); g.addColorStop(1, '#3a3050'); c.fillStyle = g; c.fillRect(0, 0, w, h);
     const u = (0.5 + sunAz / (2 * Math.PI)) % 1; const sy = h * (0.5 - Math.asin(sunDir.y) / Math.PI);
@@ -141,10 +145,10 @@ export function buildWorld() {
   const flag = mesh(new THREE.PlaneGeometry(1.6, 1.0, 8, 4), M('#c93a32', { side: THREE.DoubleSide, rough: 0.8 }), 0.8, 12.6, 0); hall.add(cyl(0.05, 0.05, 3, M('#ddd'), 0, 11.0, 0)); hall.add(flag);
   // roads (dirt with ruts) from the bridgehead into the village
   const roadT = canvasTex('dirtroad', 512, 512, (c, w) => { const rr = rng(4); c.fillStyle = '#8a7258'; c.fillRect(0, 0, w, w); strokes(c, 0, 0, w, w, '#5a4630', 600, rr, 0.12, 30); strokes(c, 0, 0, w, w, '#c8b08a', 300, rr, 0.08, 30); c.fillStyle = 'rgba(70,55,40,0.5)'; c.fillRect(w * 0.28, 0, w * 0.06, w); c.fillRect(w * 0.66, 0, w * 0.06, w); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '200,190,170' : '60,50,40'},0.6)`; c.beginPath(); c.arc(rr() * w, rr() * w, 1 + rr() * 3, 0, 7); c.fill(); } }); roadT.repeat.set(1, 20);
-  const road = add(mesh(new THREE.PlaneGeometry(4.2, 80), M(roadT, { rough: 0.95 }), 56, 0.06, 0, { rot: [-Math.PI / 2, 0, Math.PI / 2], cast: false })); road.userData.ink = false;
+  const road = add(mesh(new THREE.PlaneGeometry(4.2, 80), M(roadT, { rough: 0.95 }), 56, 0.06, 0, { rot: [-Math.PI / 2, 0, Math.PI / 2], cast: false })); road.userData.ink = false; road.visible = false; // replaced by terrain-painted dirt
   const sqT = canvasTex('square', 512, 512, (c, w) => { const rr = rng(14); c.fillStyle = '#9a8264'; c.fillRect(0, 0, w, w); strokes(c, 0, 0, w, w, '#6a5640', 900, rr, 0.1, 24); strokes(c, 0, 0, w, w, '#c8b490', 500, rr, 0.08, 24); for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '210,200,180' : '70,58,44'},0.7)`; c.beginPath(); c.arc(rr() * w, rr() * w, 1 + rr() * 3.5, 0, 7); c.fill(); } }); sqT.repeat.set(3, 4);
-  const square = add(mesh(new THREE.PlaneGeometry(12.5, 19.5), M(sqT, { rough: 0.95 }), 26.0, 0.04, -0.5, { rot: [-Math.PI / 2, 0, 0], cast: false })); square.userData.ink = false;
-  const roadW = add(mesh(new THREE.PlaneGeometry(4.2, 120), M(roadT, { rough: 0.95 }), -78, 0.06, 0, { rot: [-Math.PI / 2, 0, Math.PI / 2], cast: false })); roadW.userData.ink = false; roadW.position.y = ground(-78, 0) + 0.08;
+  const square = add(mesh(new THREE.PlaneGeometry(12.5, 19.5), M(sqT, { rough: 0.95 }), 26.0, 0.04, -0.5, { rot: [-Math.PI / 2, 0, 0], cast: false })); square.userData.ink = false; square.visible = false; // replaced by terrain-painted dirt
+  const roadW = add(mesh(new THREE.PlaneGeometry(4.2, 120), M(roadT, { rough: 0.95 }), -78, 0.06, 0, { rot: [-Math.PI / 2, 0, Math.PI / 2], cast: false })); roadW.userData.ink = false; roadW.position.y = ground(-78, 0) + 0.08; roadW.visible = false; // replaced by terrain-painted dirt
   // the bridgehead square: the accident board, the keeper's workbench, a lamp post, crates
   const boardCanvas = document.createElement('canvas'); boardCanvas.width = 640; boardCanvas.height = 800; const bctx = boardCanvas.getContext('2d'); const boardTex = new THREE.CanvasTexture(boardCanvas); boardTex.colorSpace = THREE.SRGBColorSpace;
   let boardKey = '';
@@ -200,7 +204,9 @@ export function buildWorld() {
     for (let i = 0; i < 4; i++) stall.add(cyl(0.12, 0.1, 0.22, M(['#c87a3a', '#7a9a4a', '#d8b04a', '#8a4a7a'][i], { rough: 0.5 }), -0.5 + i * 0.33, 1.37, 0.75)); }
   const carts = [makeCart('#a8794a', 1), makeCart('#8a5a3a', 2), makeCart('#b88a5a', 3), makeCart('#7a5a3a', 4)]; carts.forEach(c => { c.visible = false; add(c); });
   function poseCart(c, x, z, heading, dist, fall, parts = {}) { // heading: angle the cart faces; dist: metres travelled (wheel roll); fall: optional tumble
-    c.visible = true; c.position.set(x, fall ? fall.y : 0, z); c.rotation.set(0, heading, 0, 'YXZ'); if (fall) { c.rotation.x = fall.rx || 0; c.rotation.z = fall.rz || 0; }
+    c.visible = true; const onB2 = Math.abs(z + 180) < 4; // the far bridge sets its own height
+    const fx_ = Math.sin(heading), fz_ = Math.cos(heading); const gF = onB2 ? 0 : groundAt(x + fx_ * 2.4, z + fz_ * 2.4), gB = onB2 ? 0 : groundAt(x - fx_ * 0.9, z - fz_ * 0.9), gC = onB2 ? 0 : groundAt(x, z);
+    c.position.set(x, fall ? fall.y : Math.max(gC, (gF + gB) / 2), z); c.rotation.set(fall ? 0 : -Math.atan2(gF - gB, 3.3), heading, 0, 'YXZ'); if (fall) { c.rotation.x = fall.rx || 0; c.rotation.z = fall.rz || 0; }
     const u = c.userData; u.mule.visible = parts.mule !== false; u.body.visible = parts.body !== false; u.wheels.forEach(w => (w.visible = parts.body !== false)); u.shafts.forEach(s => (s.visible = parts.shafts !== false)); u.reins.forEach(r => (r.visible = parts.reins !== false));
     c.userData.wheels.forEach(w => (w.rotation.x = dist / 0.55)); c.userData.legs.forEach((l, i) => (l.rotation.x = Math.sin(dist * 2.6 + (i % 2 ? Math.PI : 0) + (i > 1 ? 1.2 : 0)) * 0.35)); c.userData.tail.rotation.z = Math.sin(dist * 3) * 0.2; }
   // ---------- the railed bridge down the canyon (z = -180), always fully railed ----------
@@ -244,8 +250,14 @@ export function buildWorld() {
   const crack = add(plane(1.6, 1.6, new THREE.MeshBasicMaterial({ map: crackT, transparent: true, depthWrite: false, opacity: 0 }), 0, 0.21, 0, { rot: [-Math.PI / 2, 0, 0] })); crack.userData.fx = true; crack.visible = false;
   const rail0 = railings.map(rl => ({ p: rl.g.position.clone() }));
   const ribbonAt = new THREE.Vector3(-17 + 15 * 34 / 16 + 0.12, 0, -1.55);
+  function groundAt(x, z) {
+    if (Math.abs(x) <= 17.05 && Math.abs(z) <= 1.6) return 0;                       // plank deck
+    if (Math.abs(x) > 17 && Math.abs(x) < 19.8 && Math.abs(z) < 2.6) return -0.1 + 0.1 * Math.min(1, (Math.abs(x) - 17) / 0.4) * 0; // abutment top
+    if (Math.hypot(x - 62, z - 48) < 8.5) return 0.185;                               // pond ice
+    return ground(x, z);
+  }
   const state = {};
-  const world = { scene: S, sun, sunDir, practicals: [{ pos: new THREE.Vector3(20.3, 3.4, 2.7), color: '#ffc070', range: 4, amt: 0.4 }], state, aimSun, railings, pileParts, loose, loosePool, carts, poseCart, makeCart, cart2, stall, bridge, bridge2, setBoard, safeSign, flag, ground, CZ, HW, hall, workshop, cottage, ribbon, crack, ice,
+  const world = { scene: S, sun, sunDir, practicals: [{ pos: new THREE.Vector3(20.3, 3.4, 2.7), color: '#ffc070', range: 4, amt: 0.4 }], state, aimSun, groundAt, railings, pileParts, loose, loosePool, carts, poseCart, makeCart, cart2, stall, bridge, bridge2, setBoard, safeSign, flag, ground, CZ, HW, hall, workshop, cottage, ribbon, crack, ice,
     // everything a shot can change goes back to its resting state first (frames render in any order)
     reset() {
       railings.forEach((rl, i) => { rl.g.visible = true; rl.g.position.copy(rail0[i].p); rl.g.rotation.set(0, 0, 0); });
