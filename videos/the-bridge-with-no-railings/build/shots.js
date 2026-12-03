@@ -56,9 +56,9 @@ const LIST = [
     const rip = F(1) + 2, fling = F(7) + 4, k = 13; // section 13 on the north side
     const held = f >= rip && f < fling + 6;
     return {
-      cam: camera(f, -40, L(1), { pos: [RX(k) + 1.7, 1.75, -4.5], tgt: aim([RX(k) + 0.1, 1.42, -1.1], [RX(k) + 1.7, 1.75, -4.5], 54, 0.45, 0.36), fov: 54 }, {}, { pos: [0.6, 0.6, -1.2], tgt: [0, -0.6, 0] }, { bumps: [rip] }),
+      cam: camera(f, -40, L(1), { pos: [RX(k) + 1.4, 3.5, -4.2], tgt: aim([RX(k) + 0.1, 1.42, -0.6], [RX(k) + 1.4, 3.5, -4.2], 52, 0.45, 0.36), fov: 52 }, {}, { pos: [0.6, 0.6, -1.2], tgt: [0, -0.6, 0] }, { bumps: [rip] }),
       state: { rails: (s, kk) => !(s < 0 && kk === k && f >= rip) },
-      chars: { bram: ch('bram', [RX(k) + 0.1, 0, -0.75 - (f >= rip ? S(f, rip, 0, 0.35, { k: 120, c: 12 }) : 0)], [RX(k) - 0.3, -6], {
+      chars: { bram: ch('bram', [RX(k) + 0.1, 0, -0.75 + (f >= rip ? S(f, rip, 0, 0.35, { k: 120, c: 12 }) : 0)], [RX(k) - 0.3, -6], {
         e: f < rip ? { squeeze: 0.6, determined: 0.4 } : f < fling ? { determined: 0.7, delighted: 0.3 } : { smug: 0.6, happy: 0.4 },
         a: f < rip ? ['hold', 'hold'] : f < fling - 8 ? ['up', 'up'] : f < fling ? ['up', 'up'] : ['hip', 'hip'],
         ln: f < rip ? K(f, [[0, 2], [rip - 1, 9]]) : f < fling ? K(f, [[rip, -7, 'outBack'], [rip + 8, -3], [fling - 6, -6], [fling, 10, 'inCubic']]) : K(f, [[fling, 10], [fling + 12, 2]]),
@@ -260,7 +260,7 @@ const LIST = [
     const lines = [{ t: 'BEFORE: 1 A WEEK', strike: true, color: '#c8c0b0', size: 46 }, { t: 'WEEK 1:', zero: f >= F(123) ? zk(z1) : 0 }]; if (f >= F(128) - 3) lines.push({ t: 'WEEK 2:', zero: zk(z2) }); if (f >= F(132) - 3) lines.push({ t: 'WEEK 3:', zero: zk(z3) });
     const writing = [z1, z2, z3].some(z => f >= z - 4 && f < z + 6); const at = f < z2 - 10 ? 0 : f < z3 - 10 ? 1 : 2;
     return {
-      cam: camera(f, L(18), L(19), { pos: [19.5, 1.6, -3.3], tgt: aim([21.2, 1.45, -6.2], [19.5, 1.6, -3.3], 50, 0.67, 0.4), fov: 50 }, { pos: [-5, 2.5, 4], tgt: [-4, 0, 3], fov: 6 }, { pos: [0, 0.2, 1.2] }, { bumps: [z1 + 4, z2 + 4, z3 + 4] }),
+      cam: camera(f, L(18), L(19), { pos: [18.9, 1.6, -2.5], tgt: aim([21.2, 1.45, -6.2], [18.9, 1.6, -2.5], 52, 0.62, 0.4), fov: 52 }, { pos: [-5, 2.5, 4], tgt: [-4, 0, 3], fov: 6 }, { pos: [0, 0.2, 1.2] }, { bumps: [z1 + 4, z2 + 4, z3 + 4] }),
       state: { rails: NONE, pile: 24, board: lines, boardTitle: 'CARTS LOST' },
       chars: { bram: ch('bram', [19.95, 0, -5.15], [21.6, -6.2], { e: writing ? { determined: 0.6, happy: 0.4 } : { smug: 0.6, happy: 0.4 }, a: writing ? ['down', 'point'] : ['down', 'hip'], p: {}, hl: hop(f, z1 + 6, 0.08) + hop(f, z2 + 6, 0.08) + hop(f, z3 + 6, 0.12), look: writing ? [0.6, 0.1] : [-0.2, 0] }) },
       opts: { focus: 3.6, focusRange: 5 }, sun: [21, 0, -5.5, 8],

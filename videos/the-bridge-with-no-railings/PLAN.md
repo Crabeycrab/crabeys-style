@@ -61,3 +61,8 @@ A Crabey's-style vertical short: 1080×1920 at 30 fps, 77.75 s (2333 frames). St
 | 30 | 69.12 | The fully [railed] bridge down the road keeps losing carts. | Tele: the other bridge; a cart goes over despite the rails |
 | 31 | 72.00 | [Travelers] now call it the safest bridge in the world, | Wide dawn: travelers crossing; SAFEST BRIDGE sign |
 | 32 | 75.28 | and the [only] one they cross while holding their breath. | Close: a traveler crossing with puffed cheeks, holding breath; hold to the end |
+
+## Status (Thu 3 Dec, 10:40 UTC)
+- World (`build/sets/world.js` + `nature.js`), 32 shots (`build/shots.js`), sprite poses rendered with the user's Crabey tool (`build/sprites.py`, ~780 poses), framing checked in code (`node collect.js check`), QC contact sheets every 0.5 s (`out/qc_*.jpg`).
+- Sound: ElevenLabs flow YuKBllyJq2MyVIy3jbMX, one take each: `audio/music_canyon.mp3` (instrumental, Whisper finds no vocals) + 15 effects/ambiences; mix in `build/finish.py` (-14 LUFS, -1.5 dBTP).
+- Final render: 3 workers into `build/out/final_{0,1,2}`, then `python3 finish.py <frames> ../final/the-bridge-with-no-railings.mp4`.
