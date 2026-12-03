@@ -18,7 +18,17 @@ const w = buildWorld(); const scene = w.scene; w.sun.shadow.camera.layers.enable
 const solids = []; scene.traverse(o => { let fx = false; for (let p = o; p; p = p.parent) if (p.userData && (p.userData.fx || p.userData.card)) fx = true;
   if ((o.isMesh || o.isInstancedMesh) && !fx && o.castShadow && !(o.isInstancedMesh && o.count > 5000)) solids.push(o); });
 const ray = new THREE.Raycaster(); ray.far = 45; // the same reach as the sun's shadow map around the shot
-const KEY = new THREE.Color(1.06, 1.0, 0.93), SHADE = new THREE.Color(0.62, 0.66, 0.84); // sunlit / sky-lit shade (~55 % and blue-violet)
+// light on the characters follows the time of day: key (in sun/moon light), shade (sky light only), rim colour and strength
+const LIGHTS = {
+  morning: { key: [1.04, 0.99, 0.92], shade: [0.62, 0.66, 0.82], rim: [255, 205, 140], rk: 0.7 },
+  day: { key: [1.0, 1.0, 0.98], shade: [0.64, 0.68, 0.82], rim: [255, 250, 240], rk: 0.35 },
+  afternoon: { key: [1.03, 0.99, 0.93], shade: [0.62, 0.66, 0.82], rim: [255, 228, 180], rk: 0.55 },
+  sunset: { key: [1.08, 0.93, 0.82], shade: [0.58, 0.56, 0.78], rim: [255, 150, 70], rk: 1.0 },
+  night: { key: [0.72, 0.8, 1.0], shade: [0.42, 0.47, 0.68], rim: [170, 200, 255], rk: 0.75 },
+  stage: { key: [1.05, 0.98, 0.88], shade: [0.55, 0.5, 0.55], rim: [255, 214, 160], rk: 0.6 },
+};
+const LT = () => (w.state && w.state.stage ? LIGHTS.stage : LIGHTS[w.state && w.state.time] || LIGHTS.day);
+const KEY = new THREE.Color(), SHADE = new THREE.Color();
 function sunVis(points) { let v = 0; for (const p of points) { ray.set(p.clone().addScaledVector(w.sunDir, 0.08), w.sunDir); const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); v += hit ? 0 : 1; } return v / points.length; }
 function visibleUp(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
 const HEIGHT = { ivo: 1.68, elder: 1.6, neighbor: 1.62, v1: 1.66, v2: 1.58, v3: 1.15, v4: 1.64, crew1: 1.7, crew2: 1.66, actor: 1.7 };
@@ -56,8 +66,8 @@ function request(name, cs, f) {
   const rims = []; const gy = pos.y < 0.5 ? pos.y + w.groundAt(pos.x, pos.z) : pos.y; const H0 = HEIGHT[cs.c];
   const vis = sunVis([0.35, 0.65, 0.9].map(t => new THREE.Vector3(pos.x, gy + H0 * t, pos.z)));
   const back = Math.max(0, -s.z), side = Math.min(1, Math.hypot(s.x, s.y) * 1.2);   // s: direction to the sun in camera space
-  const kSun = q(vis * Math.min(1, 0.35 + 0.9 * back + 0.4 * side * (1 - back)), 0.1);
-  if (kSun > 0.05) rims.push([lt[0], lt[1], 255, 150, 70, +kSun.toFixed(1)]);
+  const L0 = LT(); const kSun = q(vis * L0.rk * Math.min(1, 0.95 * back + 0.35 * side * (1 - back)), 0.1); // only when the light is beside or behind them
+  if (kSun > 0.05 && !Q.has('thumb') && !(cs.noRim)) rims.push([lt[0], lt[1], ...L0.rim, +kSun.toFixed(1)]);
   for (const p of w.practicals) { const d = p.pos.clone().sub(new THREE.Vector3(pos.x, gy + H0 * 0.7, pos.z)); const dist = d.length(); const kL = q(Math.max(0, 1 - dist / (p.range * 1.6)) * 0.9, 0.1);
     if (kL > 0.05) { const c2 = d.transformDirection(cam.matrixWorldInverse); const a2 = q(Math.atan2(-c2.y, c2.x), PI12); rims.push([+Math.cos(a2).toFixed(3), +Math.sin(a2).toFixed(3), 255, 200, 120, +kL.toFixed(1)]); } }
   if (rims.length) r.rim = rims;
@@ -78,7 +88,7 @@ async function prepare(shot, f, withSprites) {
     cd.group.visible = true; const gp = v3(cs.pos); if (gp.y < 0.5) gp.y += w.groundAt(gp.x, gp.z); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
     cd.mesh.scale.y *= 1 + 0.008 * Math.sin((f + SEED(key) * 13) / 17); // breathing
     cd.group.updateMatrixWorld(true); placed[key] = { cs, r, cd, meta };
-    if (MODE === 'render') { scene.updateMatrixWorld(true); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); }
+    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); }
     const hand = s => cd.worldPoint(meta.hands[s][0], meta.hands[s][1]);
     if (cs.reins) { const cart = typeof cs.reins.cart === 'number' ? w.carts[cs.reins.cart] : w.stall; cart.userData.setReins([hand('L'), hand('R')], cs.reins.taut || 0); }
     if (cs.holds && cs.holds.obj === 'loose') { const a = hand('far'), b = hand('near'); const lo = w.loose; lo.visible = true; const dir = b.clone().sub(a); const mid = a.clone().add(b).multiplyScalar(0.5);

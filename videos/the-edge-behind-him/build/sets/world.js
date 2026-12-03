@@ -234,7 +234,7 @@ export function buildWorld() {
     // the mountain: chunks drop in from the sky one after another and snap into place (k 0..1)
     mountainBuild(k) { for (const c of mChunks) { const t = cl((k * 1.3 - c.order / mChunks.length) / 0.3); c.m.visible = t > 0; c.m.position.copy(c.p0); c.m.rotation.copy(c.r0); if (t < 1) { const e = t < 0.75 ? E.inQuad(t / 0.75) : 1; c.m.position.y += (1 - e) * 90; c.m.rotation.y += (1 - t) * 3; if (t >= 0.75) c.m.position.y += Math.sin((t - 0.75) / 0.25 * Math.PI) * 1.5; } } },
     dust(x0, x1, zc, t, n = 90) { dust.forEach((d, i) => { if (i >= n) { d.visible = false; return; } const { a, b, c } = d.userData; const life = 5, tt = ((t + a * life) % life) / life; d.visible = true; d.position.set(x0 + (x1 - x0) * b + tt * 2.5, 0.3 + tt * 4 * (0.5 + c), zc + (c - 0.5) * 40); d.scale.setScalar(0.8 + tt * 2.2); d.material.opacity = Math.sin(tt * Math.PI) * 0.32; }); },
-    apply(st, f) { if (st.time) setTime(st.time); const b = st.band || [-1e4, 1e4, 0, 0]; this.band(b[0], b[1], b[2] || 0, b[3] || 0);
+    apply(st, f) { state.stage = !!st.stage; if (st.time) setTime(st.time); const b = st.band || [-1e4, 1e4, 0, 0]; this.band(b[0], b[1], b[2] || 0, b[3] || 0);
       this.bridgeBuild(st.bridge ?? 1); this.mountainBuild(st.mountain ?? ((b[1] > 480 && !(b[3])) ? 1 : 0)); if (st.dust) this.dust(st.dust[0], st.dust[1], st.dust[2], f / 30, st.dust[3]);
       if (st.stage) this.stage(true); if (st.flats) for (const [k, v] of Object.entries(st.flats)) { const fl = flats[k]; fl.visible = !!v; if (v) { fl.position.set(v[0] - T0.x, v[1], v[2] - T0.z); fl.rotation.set(0, v[3] || 0, v[4] || 0); } }
       if (st.loaves !== undefined) loaves.count = st.loaves; if (st.fog) { S.fog.near = st.fog[0]; S.fog.far = st.fog[1]; } },
