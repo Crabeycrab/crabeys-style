@@ -67,3 +67,4 @@ A Crabey's-style vertical short: 1080×1920 at 30 fps, 77.75 s (2333 frames). St
 - Sound: ElevenLabs flow YuKBllyJq2MyVIy3jbMX, one take each: `audio/music_canyon.mp3` (instrumental, Whisper finds no vocals) + 15 effects/ambiences; mix in `build/finish.py` (-14 LUFS, -1.5 dBTP).
 - Final render: 3 workers into `build/out/final_{0,1,2}`, then `python3 finish.py <frames> ../final/the-bridge-with-no-railings.mp4`.
 - v3 delivered ~15:25 UTC (no shakes, music -19 dB under narration). v1 delivered 3 Dec ~11:50 UTC. v2 delivered ~14:05 UTC (ground contact, sun-facing shadow casters, sun visibility tint, rim light, carts on terrain, SE sun at ~20°): `final/the-bridge-with-no-railings.mp4` (77.77 s, 133 MB, -14 LUFS / -1.5 dBTP), not in git (over 100 MB).
+- v4 sound delivered ~15:35 UTC: new slow calm song `audio/music_calm.mp3` (one ElevenLabs take, no vocals), only calm story effects (no wind beds, whooshes or extra noises), music ~18 dB under the narration.

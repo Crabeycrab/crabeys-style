@@ -51,7 +51,8 @@ def draw(im, f):
 tmp = out + '.capframes'; os.makedirs(tmp, exist_ok=True)
 files = {int(re.findall(r'f(\d+)', os.path.basename(p))[0]): p for p in glob.glob(os.path.join(frames_dir, 'f*.*')) if p.endswith(('.jpg', '.png'))}
 n = 0
-for f in range(0, TOTAL, every):
+reuse = '--reuse-frames' in sys.argv and len(glob.glob(os.path.join(tmp, 'c*.jpg'))) >= (TOTAL + every - 1) // every
+for f in ([] if reuse else range(0, TOTAL, every)):
     src = files.get(f) or files.get(max([k for k in files if k <= f], default=min(files)))
     draw(Image.open(src).convert('RGB'), f).save(os.path.join(tmp, f'c{n:05d}.jpg'), quality=95); n += 1
 # ---- audio mix ----
@@ -59,24 +60,19 @@ A = V + '/audio/'; mix = out + '.mix.wav'
 def T(s): return int(s * 1000)
 # every file is first levelled: hits to a -3 dBFS peak, ambiences to a -30 dBFS rms bed; cue gains are relative to that
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
-cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s)
-  ('amb_canyon', 0.0, -2, 0, 9.6, 0.5), ('sfx_rail_tear', 0.30 - 0.52, 0, 0, 1.6, 0.1), ('sfx_whoosh', 4.30, -10, 0, 1.0, 0.1),
-  ('sfx_cart_creep', 2.30, -12, 1.2, 2.6, 0.4), ('sfx_whoosh', 6.45, -8, 0, 1.0, 0.1),
-  ('sfx_cart_crash', 9.87 - 0.09, -1, 0, 2.6, 0.3), ('sfx_trot_chat', 9.0, -16, 0.0, 1.0, 0.2),
-  ('amb_village', 14.2, 0, 0, 15.0, 0.6), ('amb_village', 29.0, -3, 0, 0.6, 0.3),
-] + [('sfx_rail_tear', (799 + 6 + 16 * i) / 30 - 0.52, -6 - (i % 2) * 2, 0.3, 1.0, 0.1) for i in range(4)] + [
-  ('amb_canyon', 29.2, -2, 4, 10.4, 0.6), ('sfx_mule_stop', 31.92 - 1.28, -3, 0, 2.4, 0.2), ('sfx_reins', 34.1, -2, 0, 3.0, 0.3), ('sfx_cart_creep', 37.4, -6, 1.2, 2.2, 0.3),
-  ('amb_village', 39.2, -2, 3, 9.2, 0.5), ('sfx_chalk', 40.2 - 0.12, -4, 0, 1.2, 0.1), ('sfx_chalk', 42.34 - 0.12, -4, 0, 1.2, 0.1), ('sfx_chalk', 43.84 - 0.12, -3, 0, 1.2, 0.1),
-  ('amb_canyon', 48.3, -3, 10, 3.0, 0.4), ('sfx_whoosh', 50.95, -9, 0, 1.0, 0.1), ('sfx_ice_steps', 51.2, -10, 0, 4.4, 0.4),
-  ('sfx_whoosh', 55.40, -9, 0, 1.0, 0.1), ('amb_village', 55.5, -6, 5, 7.0, 0.5), ('sfx_trot_chat', 61.45 - 5.2, -4, 0, 5.6, 0.3),
-  ('amb_canyon', 62.4, 0, 2, 3.3, 0.4), ('sfx_bridge_groan', 62.5, -2, 0, 2.8, 0.3), ('sfx_whoosh', 63.85, -7, 0, 1.0, 0.1),
-  ('amb_village', 65.4, -4, 9, 3.8, 0.4), ('sfx_leaves', 65.5 - 0.6, -6, 0, 3.8, 0.4), ('sfx_whoosh', 68.85, -10, 0, 1.0, 0.1),
-  ('amb_canyon', 68.9, 0, 8, 9.0, 0.8), ('sfx_far_crash', 70.63 - 0.12, -10, 0, 2.5, 0.3), ('sfx_cart_creep', 72.1, -12, 0.8, 3.4, 0.5), ('sfx_breath', 75.95, -4, 0, 1.6, 0.2),
+cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — only a few calm, story-carrying effects; no wind beds, no whooshes
+  ('sfx_rail_tear', 0.30 - 0.52, -8, 0, 1.6, 0.15), ('sfx_cart_creep', 2.5, -16, 1.2, 2.4, 0.5),
+  ('sfx_cart_crash', 9.87 - 0.09, -7, 0, 2.4, 0.4),
+] + [('sfx_rail_tear', (799 + 6 + 16 * i) / 30 - 0.52, -15, 0.3, 1.0, 0.15) for i in range(4)] + [
+  ('sfx_mule_stop', 31.92 - 1.28, -12, 0.8, 1.6, 0.3), ('sfx_cart_creep', 37.5, -16, 1.2, 2.0, 0.5),
+  ('sfx_chalk', 40.2 - 0.12, -10, 0, 1.2, 0.15), ('sfx_chalk', 42.34 - 0.12, -10, 0, 1.2, 0.15), ('sfx_chalk', 43.84 - 0.12, -10, 0, 1.2, 0.15),
+  ('sfx_ice_steps', 51.4, -18, 0.5, 3.8, 0.6),
+  ('sfx_far_crash', 70.63 - 0.12, -16, 0, 2.2, 0.4),
 ]
 inputs, filt = [], []
-inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_canyon.mp3']
+inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_calm.mp3']
 # music: the final chord rings out at the last frame; ducks a little on "Wait," then returns
-filt.append("[1:a]asetpts=PTS-STARTPTS,volume='0.065*if(lt(t,44.4),1,if(lt(t,46.0),1-0.45*min(1,(t-44.4)/0.3),0.55+0.45*min(1,(t-46.0)/1.5)))':eval=frame,afade=t=out:st=76.6:d=1.17[mus]")
+filt.append("[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,44.4),1,if(lt(t,46.0),1-0.45*min(1,(t-44.4)/0.3),0.55+0.45*min(1,(t-46.0)/1.5)))':eval=frame,afade=t=out:st=76.6:d=1.17[mus]")
 labels = ['[0:a]', '[mus]']
 def lvl_gain(name):
     kind, tgt = LEVEL['amb' if name.startswith('amb') else 'sfx']
