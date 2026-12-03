@@ -112,6 +112,18 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - It MOVES only to switch: to a new POV, a new scene or location, a new perspective (wide to character POV; from eye level to worm's-eye up a wall; to top-down; to a ground-level object POV; to a tele shot of something far off).
 - Each switch is a physical move, not a cut: an ease-out burst (about 12-45 frames, peak around 11 frames, ease-out over about 10). Dissolves during moves (about 7 frames, the references use 6-9). The user's references use 0-1 hard cuts per video; avoid them.
 - Lens: wide, about 24-28 mm feel. Wider for establishing shots.
+- Framing (every shot, every frame, including the start and end of every move). The camera exists to show the characters; a badly framed character is a failed shot:
+  - Pick a real shot size and frame it cleanly: wide (the whole body plus the world, the character at least 20-25 % of the frame height, never a tiny figure lost in a corner); medium (waist or hips up); close-up (head and shoulders, the head about 35-50 % of the frame width); extreme close-up only for one big reaction, sparingly.
+  - Head in the right place: in medium shots and close-ups the eyes sit on the upper third (about 30-40 % from the top). Keep a little headroom above the hat or hair (about 3-8 % of the frame height). An extreme close-up may crop through the top of the hat or head, but never through the eyes, mouth or chin.
+  - Fully inside or cut cleanly: a character is either fully in frame with a margin (at least about 5 % of the frame width from each side) or cut at a clean line (mid-thigh, waist, chest). Never half a face or half a body sliding off the side, never a head cut at the forehead in a normal shot, never feet cut off at the ankles.
+  - Keep faces out of the caption band and the app buttons: no face or mouth between about 60 % and 80 % of the frame height (where captions sit), nothing important in the bottom 20 % (title and description) or the right 12 % (like and comment buttons). Faces go in the upper half.
+  - Nothing covers the subject's face: foreground objects, heads and props may frame the subject from the edges (at most about 25-30 % of the frame), but never cover the face or the main action.
+  - Over-the-shoulder shots: the near character's back of head and shoulder sits at one side edge, cut by the frame, taking at most about 25-30 % of the frame, slightly out of focus; the facing character is fully readable on the other side with eyes on the upper third. Never a giant head filling the middle of the frame.
+  - Two-shots: both characters readable, neither cut by an edge or by the other; the speaker or the one reacting gets slightly more space or is closer.
+  - Look room and lead room: leave more space on the side a character looks or moves toward; never put a character's nose against the frame edge.
+  - Balance and place: the subject sits on a thirds line or the centre line, never jammed into a corner with empty space elsewhere. Wide establishing shots still give the character a clear, lit spot in the frame.
+  - Camera height: eye level for characters by default (a little lower for heroic or powerful moments, higher to make someone small or helpless). Never a high angle that buries the character under a desk or counter top.
+  - Check (fails the shot if wrong): in code, project each character's head and body bounds to the screen for the first, middle and last frame of every shot and every move, and check the rules above automatically (margins, eye height, caption band, occlusion of the face by anything nearer). Then look at stills of every shot with the safe zones drawn on top before rendering.
 - Shot pacing (measured in the reference shorts; the picture follows the narration):
   - About 19-24 shots in a 55-75 s video: a new shot every 2.3 s on average (median), most between 1.5 and 4 s, never shorter than about 0.6 s, and only 1-2 long holds of 6-10 s per video for an emotional beat or a long dialogue moment.
   - The first switch comes fast, 0.6-3 s in, right after the hook line starts paying off; the first shot shows the hook's strange image at once.
@@ -395,5 +407,6 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - Open countryside that is empty, or random clutter scattered everywhere. Build only what the shots see, and make it feel lived-in and unordered.
 - Grass as a strip down a path or on a road; grass placed in straight rows.
 - Mirrored characters; flat white discs for heads; hard light/dark halves on the face.
+- Bad framing: tiny characters lost in a corner, characters or faces half cut off by the frame edge, heads cropped at the forehead, giant foreground heads covering the frame, faces under the captions.
 - A camera that moves uselessly: wandering, drifting, swaying, orbiting or creeping around with no reason. The camera holds still and moves only when it has a job (switch, reaction, impact, shake).
 - Milky haze, burnt sun, pink filters, halos on bright things.
