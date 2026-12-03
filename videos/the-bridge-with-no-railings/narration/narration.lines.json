@@ -1,0 +1,1180 @@
+{
+ "source": "the user's take, unmodified; word times from Whisper medium.en",
+ "words": [
+  {
+   "word": "He",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "word": "tore",
+   "start": 0.22,
+   "end": 0.46
+  },
+  {
+   "word": "the",
+   "start": 0.46,
+   "end": 0.7
+  },
+  {
+   "word": "railings",
+   "start": 0.7,
+   "end": 1.02
+  },
+  {
+   "word": "off",
+   "start": 1.02,
+   "end": 1.2
+  },
+  {
+   "word": "a",
+   "start": 1.2,
+   "end": 1.38
+  },
+  {
+   "word": "mountain",
+   "start": 1.38,
+   "end": 1.6
+  },
+  {
+   "word": "bridge",
+   "start": 1.6,
+   "end": 2.04
+  },
+  {
+   "word": "and",
+   "start": 2.04,
+   "end": 2.62
+  },
+  {
+   "word": "nobody",
+   "start": 2.62,
+   "end": 2.98
+  },
+  {
+   "word": "fell",
+   "start": 2.98,
+   "end": 3.26
+  },
+  {
+   "word": "off",
+   "start": 3.26,
+   "end": 3.48
+  },
+  {
+   "word": "it",
+   "start": 3.48,
+   "end": 3.62
+  },
+  {
+   "word": "again.",
+   "start": 3.62,
+   "end": 4.02
+  },
+  {
+   "word": "It's",
+   "start": 4.56,
+   "end": 4.82
+  },
+  {
+   "word": "dawn",
+   "start": 4.82,
+   "end": 5.06
+  },
+  {
+   "word": "over",
+   "start": 5.06,
+   "end": 5.38
+  },
+  {
+   "word": "a",
+   "start": 5.38,
+   "end": 5.64
+  },
+  {
+   "word": "canyon",
+   "start": 5.64,
+   "end": 5.86
+  },
+  {
+   "word": "so",
+   "start": 5.86,
+   "end": 6.26
+  },
+  {
+   "word": "deep",
+   "start": 6.26,
+   "end": 6.62
+  },
+  {
+   "word": "the",
+   "start": 6.62,
+   "end": 6.94
+  },
+  {
+   "word": "river",
+   "start": 6.94,
+   "end": 7.22
+  },
+  {
+   "word": "looks",
+   "start": 7.22,
+   "end": 7.46
+  },
+  {
+   "word": "like",
+   "start": 7.46,
+   "end": 7.64
+  },
+  {
+   "word": "a",
+   "start": 7.64,
+   "end": 7.84
+  },
+  {
+   "word": "thread.",
+   "start": 7.84,
+   "end": 8.2
+  },
+  {
+   "word": "Every",
+   "start": 8.56,
+   "end": 8.8
+  },
+  {
+   "word": "week,",
+   "start": 8.8,
+   "end": 9.1
+  },
+  {
+   "word": "a",
+   "start": 9.42,
+   "end": 9.54
+  },
+  {
+   "word": "cart",
+   "start": 9.54,
+   "end": 9.74
+  },
+  {
+   "word": "rolls",
+   "start": 9.74,
+   "end": 9.98
+  },
+  {
+   "word": "over",
+   "start": 9.98,
+   "end": 10.24
+  },
+  {
+   "word": "the",
+   "start": 10.24,
+   "end": 10.42
+  },
+  {
+   "word": "edge.",
+   "start": 10.42,
+   "end": 10.7
+  },
+  {
+   "word": "The",
+   "start": 11.12,
+   "end": 11.26
+  },
+  {
+   "word": "railings",
+   "start": 11.26,
+   "end": 11.62
+  },
+  {
+   "word": "are",
+   "start": 11.62,
+   "end": 11.78
+  },
+  {
+   "word": "thick,",
+   "start": 11.78,
+   "end": 12.12
+  },
+  {
+   "word": "tall,",
+   "start": 12.56,
+   "end": 12.84
+  },
+  {
+   "word": "and",
+   "start": 13.16,
+   "end": 13.38
+  },
+  {
+   "word": "brand",
+   "start": 13.38,
+   "end": 13.6
+  },
+  {
+   "word": "new.",
+   "start": 13.6,
+   "end": 13.92
+  },
+  {
+   "word": "The",
+   "start": 14.32,
+   "end": 14.5
+  },
+  {
+   "word": "mayor",
+   "start": 14.5,
+   "end": 14.7
+  },
+  {
+   "word": "asks",
+   "start": 14.7,
+   "end": 15.1
+  },
+  {
+   "word": "if",
+   "start": 15.1,
+   "end": 15.26
+  },
+  {
+   "word": "he",
+   "start": 15.26,
+   "end": 15.36
+  },
+  {
+   "word": "wants",
+   "start": 15.36,
+   "end": 15.58
+  },
+  {
+   "word": "more",
+   "start": 15.58,
+   "end": 15.8
+  },
+  {
+   "word": "accidents.",
+   "start": 15.8,
+   "end": 16.34
+  },
+  {
+   "word": "A",
+   "start": 16.58,
+   "end": 16.76
+  },
+  {
+   "word": "merchant",
+   "start": 16.76,
+   "end": 17.0
+  },
+  {
+   "word": "asks",
+   "start": 17.0,
+   "end": 17.36
+  },
+  {
+   "word": "if",
+   "start": 17.36,
+   "end": 17.54
+  },
+  {
+   "word": "he's",
+   "start": 17.54,
+   "end": 17.72
+  },
+  {
+   "word": "selling",
+   "start": 17.72,
+   "end": 17.94
+  },
+  {
+   "word": "tickets",
+   "start": 17.94,
+   "end": 18.32
+  },
+  {
+   "word": "to",
+   "start": 18.32,
+   "end": 18.54
+  },
+  {
+   "word": "the",
+   "start": 18.54,
+   "end": 18.76
+  },
+  {
+   "word": "bottom.",
+   "start": 18.76,
+   "end": 19.0
+  },
+  {
+   "word": "His",
+   "start": 19.6,
+   "end": 19.88
+  },
+  {
+   "word": "own",
+   "start": 19.88,
+   "end": 20.14
+  },
+  {
+   "word": "mother",
+   "start": 20.14,
+   "end": 20.5
+  },
+  {
+   "word": "asks",
+   "start": 20.5,
+   "end": 20.88
+  },
+  {
+   "word": "if",
+   "start": 20.88,
+   "end": 21.08
+  },
+  {
+   "word": "he's",
+   "start": 21.08,
+   "end": 21.36
+  },
+  {
+   "word": "tired",
+   "start": 21.36,
+   "end": 21.58
+  },
+  {
+   "word": "of",
+   "start": 21.58,
+   "end": 21.74
+  },
+  {
+   "word": "the",
+   "start": 21.74,
+   "end": 21.92
+  },
+  {
+   "word": "family.",
+   "start": 21.92,
+   "end": 22.32
+  },
+  {
+   "word": "But",
+   "start": 22.62,
+   "end": 22.78
+  },
+  {
+   "word": "it",
+   "start": 22.78,
+   "end": 22.86
+  },
+  {
+   "word": "gets",
+   "start": 22.86,
+   "end": 23.12
+  },
+  {
+   "word": "weirder.",
+   "start": 23.12,
+   "end": 23.6
+  },
+  {
+   "word": "He",
+   "start": 23.82,
+   "end": 24.0
+  },
+  {
+   "word": "doesn't",
+   "start": 24.0,
+   "end": 24.22
+  },
+  {
+   "word": "add",
+   "start": 24.22,
+   "end": 24.48
+  },
+  {
+   "word": "guards.",
+   "start": 24.48,
+   "end": 24.94
+  },
+  {
+   "word": "He",
+   "start": 25.24,
+   "end": 25.36
+  },
+  {
+   "word": "doesn't",
+   "start": 25.36,
+   "end": 25.56
+  },
+  {
+   "word": "add",
+   "start": 25.56,
+   "end": 25.82
+  },
+  {
+   "word": "signs.",
+   "start": 25.82,
+   "end": 26.28
+  },
+  {
+   "word": "He",
+   "start": 26.48,
+   "end": 26.7
+  },
+  {
+   "word": "pulls",
+   "start": 26.7,
+   "end": 27.02
+  },
+  {
+   "word": "off",
+   "start": 27.02,
+   "end": 27.24
+  },
+  {
+   "word": "the",
+   "start": 27.24,
+   "end": 27.42
+  },
+  {
+   "word": "railings",
+   "start": 27.42,
+   "end": 27.78
+  },
+  {
+   "word": "one",
+   "start": 27.78,
+   "end": 28.1
+  },
+  {
+   "word": "by",
+   "start": 28.1,
+   "end": 28.3
+  },
+  {
+   "word": "one",
+   "start": 28.3,
+   "end": 28.64
+  },
+  {
+   "word": "and",
+   "start": 28.64,
+   "end": 28.84
+  },
+  {
+   "word": "leaves",
+   "start": 28.84,
+   "end": 29.22
+  },
+  {
+   "word": "the",
+   "start": 29.22,
+   "end": 29.42
+  },
+  {
+   "word": "bridge",
+   "start": 29.42,
+   "end": 29.66
+  },
+  {
+   "word": "as",
+   "start": 29.66,
+   "end": 29.88
+  },
+  {
+   "word": "bare",
+   "start": 29.88,
+   "end": 30.28
+  },
+  {
+   "word": "as",
+   "start": 30.28,
+   "end": 30.42
+  },
+  {
+   "word": "a",
+   "start": 30.42,
+   "end": 30.66
+  },
+  {
+   "word": "plank.",
+   "start": 30.66,
+   "end": 30.94
+  },
+  {
+   "word": "Travelers",
+   "start": 31.44,
+   "end": 31.82
+  },
+  {
+   "word": "stop",
+   "start": 31.82,
+   "end": 32.14
+  },
+  {
+   "word": "at",
+   "start": 32.14,
+   "end": 32.3
+  },
+  {
+   "word": "the",
+   "start": 32.3,
+   "end": 32.48
+  },
+  {
+   "word": "edge.",
+   "start": 32.48,
+   "end": 32.74
+  },
+  {
+   "word": "They",
+   "start": 33.1,
+   "end": 33.26
+  },
+  {
+   "word": "stare.",
+   "start": 33.26,
+   "end": 33.68
+  },
+  {
+   "word": "They",
+   "start": 34.12,
+   "end": 34.28
+  },
+  {
+   "word": "grip",
+   "start": 34.28,
+   "end": 34.52
+  },
+  {
+   "word": "their",
+   "start": 34.52,
+   "end": 34.78
+  },
+  {
+   "word": "reins",
+   "start": 34.78,
+   "end": 35.08
+  },
+  {
+   "word": "until",
+   "start": 35.08,
+   "end": 35.38
+  },
+  {
+   "word": "their",
+   "start": 35.38,
+   "end": 35.64
+  },
+  {
+   "word": "knuckles",
+   "start": 35.64,
+   "end": 35.9
+  },
+  {
+   "word": "turn",
+   "start": 35.9,
+   "end": 36.18
+  },
+  {
+   "word": "white.",
+   "start": 36.18,
+   "end": 36.6
+  },
+  {
+   "word": "Then,",
+   "start": 36.88,
+   "end": 37.22
+  },
+  {
+   "word": "they",
+   "start": 37.56,
+   "end": 37.64
+  },
+  {
+   "word": "cross",
+   "start": 37.64,
+   "end": 37.98
+  },
+  {
+   "word": "at",
+   "start": 37.98,
+   "end": 38.18
+  },
+  {
+   "word": "a",
+   "start": 38.18,
+   "end": 38.48
+  },
+  {
+   "word": "crawl.",
+   "start": 38.48,
+   "end": 38.7
+  },
+  {
+   "word": "The",
+   "start": 39.16,
+   "end": 39.28
+  },
+  {
+   "word": "first",
+   "start": 39.28,
+   "end": 39.56
+  },
+  {
+   "word": "week?",
+   "start": 39.56,
+   "end": 39.8
+  },
+  {
+   "word": "Zero",
+   "start": 40.2,
+   "end": 40.44
+  },
+  {
+   "word": "accidents.",
+   "start": 40.44,
+   "end": 40.98
+  },
+  {
+   "word": "The",
+   "start": 41.28,
+   "end": 41.44
+  },
+  {
+   "word": "second",
+   "start": 41.44,
+   "end": 41.7
+  },
+  {
+   "word": "week?",
+   "start": 41.7,
+   "end": 41.96
+  },
+  {
+   "word": "Zero.",
+   "start": 42.34,
+   "end": 42.64
+  },
+  {
+   "word": "The",
+   "start": 42.86,
+   "end": 43.1
+  },
+  {
+   "word": "third?",
+   "start": 43.1,
+   "end": 43.38
+  },
+  {
+   "word": "Zero.",
+   "start": 43.84,
+   "end": 44.22
+  },
+  {
+   "word": "Wait,",
+   "start": 44.54,
+   "end": 44.94
+  },
+  {
+   "word": "how",
+   "start": 45.14,
+   "end": 45.42
+  },
+  {
+   "word": "does",
+   "start": 45.42,
+   "end": 45.6
+  },
+  {
+   "word": "removing",
+   "start": 45.6,
+   "end": 45.98
+  },
+  {
+   "word": "the",
+   "start": 45.98,
+   "end": 46.2
+  },
+  {
+   "word": "safety",
+   "start": 46.2,
+   "end": 46.68
+  },
+  {
+   "word": "make",
+   "start": 46.68,
+   "end": 46.94
+  },
+  {
+   "word": "it",
+   "start": 46.94,
+   "end": 47.14
+  },
+  {
+   "word": "safer?",
+   "start": 47.14,
+   "end": 47.5
+  },
+  {
+   "word": "You",
+   "start": 47.82,
+   "end": 47.96
+  },
+  {
+   "word": "see,",
+   "start": 47.96,
+   "end": 48.18
+  },
+  {
+   "word": "people",
+   "start": 48.42,
+   "end": 48.62
+  },
+  {
+   "word": "are",
+   "start": 48.62,
+   "end": 48.9
+  },
+  {
+   "word": "careful",
+   "start": 48.9,
+   "end": 49.24
+  },
+  {
+   "word": "when",
+   "start": 49.24,
+   "end": 49.46
+  },
+  {
+   "word": "they",
+   "start": 49.46,
+   "end": 49.64
+  },
+  {
+   "word": "feel",
+   "start": 49.64,
+   "end": 49.94
+  },
+  {
+   "word": "the",
+   "start": 49.94,
+   "end": 50.14
+  },
+  {
+   "word": "danger.",
+   "start": 50.14,
+   "end": 50.52
+  },
+  {
+   "word": "Think",
+   "start": 50.76,
+   "end": 50.96
+  },
+  {
+   "word": "about",
+   "start": 50.96,
+   "end": 51.22
+  },
+  {
+   "word": "walking",
+   "start": 51.22,
+   "end": 51.5
+  },
+  {
+   "word": "on",
+   "start": 51.5,
+   "end": 51.74
+  },
+  {
+   "word": "ice.",
+   "start": 51.74,
+   "end": 51.98
+  },
+  {
+   "word": "You",
+   "start": 52.12,
+   "end": 52.32
+  },
+  {
+   "word": "don't",
+   "start": 52.32,
+   "end": 52.5
+  },
+  {
+   "word": "stomp.",
+   "start": 52.5,
+   "end": 53.02
+  },
+  {
+   "word": "You",
+   "start": 53.22,
+   "end": 53.32
+  },
+  {
+   "word": "take",
+   "start": 53.32,
+   "end": 53.5
+  },
+  {
+   "word": "tiny",
+   "start": 53.5,
+   "end": 53.96
+  },
+  {
+   "word": "steps",
+   "start": 53.96,
+   "end": 54.34
+  },
+  {
+   "word": "and",
+   "start": 54.34,
+   "end": 54.6
+  },
+  {
+   "word": "watch",
+   "start": 54.6,
+   "end": 54.8
+  },
+  {
+   "word": "your",
+   "start": 54.8,
+   "end": 54.96
+  },
+  {
+   "word": "feet.",
+   "start": 54.96,
+   "end": 55.26
+  },
+  {
+   "word": "The",
+   "start": 55.26,
+   "end": 55.64
+  },
+  {
+   "word": "railings",
+   "start": 55.64,
+   "end": 56.16
+  },
+  {
+   "word": "did",
+   "start": 56.16,
+   "end": 56.3
+  },
+  {
+   "word": "the",
+   "start": 56.3,
+   "end": 56.52
+  },
+  {
+   "word": "opposite.",
+   "start": 56.52,
+   "end": 56.92
+  },
+  {
+   "word": "They",
+   "start": 57.26,
+   "end": 57.36
+  },
+  {
+   "word": "told",
+   "start": 57.36,
+   "end": 57.56
+  },
+  {
+   "word": "every",
+   "start": 57.56,
+   "end": 57.98
+  },
+  {
+   "word": "driver",
+   "start": 57.98,
+   "end": 58.34
+  },
+  {
+   "word": "it",
+   "start": 58.34,
+   "end": 58.52
+  },
+  {
+   "word": "was",
+   "start": 58.52,
+   "end": 58.68
+  },
+  {
+   "word": "safe,",
+   "start": 58.68,
+   "end": 59.06
+  },
+  {
+   "word": "so",
+   "start": 59.34,
+   "end": 59.4
+  },
+  {
+   "word": "they",
+   "start": 59.4,
+   "end": 59.58
+  },
+  {
+   "word": "hurried,",
+   "start": 59.58,
+   "end": 59.9
+  },
+  {
+   "word": "chatted,",
+   "start": 60.12,
+   "end": 60.48
+  },
+  {
+   "word": "and",
+   "start": 60.66,
+   "end": 60.78
+  },
+  {
+   "word": "stopped",
+   "start": 60.78,
+   "end": 61.1
+  },
+  {
+   "word": "looking.",
+   "start": 61.1,
+   "end": 61.48
+  },
+  {
+   "word": "Without",
+   "start": 61.76,
+   "end": 61.98
+  },
+  {
+   "word": "them,",
+   "start": 61.98,
+   "end": 62.28
+  },
+  {
+   "word": "the",
+   "start": 62.5,
+   "end": 62.6
+  },
+  {
+   "word": "bridge",
+   "start": 62.6,
+   "end": 62.82
+  },
+  {
+   "word": "itself",
+   "start": 62.82,
+   "end": 63.28
+  },
+  {
+   "word": "says,",
+   "start": 63.28,
+   "end": 63.76
+  },
+  {
+   "word": "pay",
+   "start": 64.04,
+   "end": 64.24
+  },
+  {
+   "word": "attention.",
+   "start": 64.24,
+   "end": 64.92
+  },
+  {
+   "word": "A",
+   "start": 65.44,
+   "end": 65.58
+  },
+  {
+   "word": "year",
+   "start": 65.58,
+   "end": 65.74
+  },
+  {
+   "word": "later,",
+   "start": 65.74,
+   "end": 66.1
+  },
+  {
+   "word": "his",
+   "start": 66.38,
+   "end": 66.5
+  },
+  {
+   "word": "bridge",
+   "start": 66.5,
+   "end": 66.78
+  },
+  {
+   "word": "still",
+   "start": 66.78,
+   "end": 67.22
+  },
+  {
+   "word": "has",
+   "start": 67.22,
+   "end": 67.48
+  },
+  {
+   "word": "zero",
+   "start": 67.48,
+   "end": 67.86
+  },
+  {
+   "word": "accidents.",
+   "start": 67.86,
+   "end": 68.4
+  },
+  {
+   "word": "The",
+   "start": 68.74,
+   "end": 68.88
+  },
+  {
+   "word": "fully",
+   "start": 68.88,
+   "end": 69.12
+  },
+  {
+   "word": "railed",
+   "start": 69.12,
+   "end": 69.4
+  },
+  {
+   "word": "bridge",
+   "start": 69.4,
+   "end": 69.68
+  },
+  {
+   "word": "down",
+   "start": 69.68,
+   "end": 69.86
+  },
+  {
+   "word": "the",
+   "start": 69.86,
+   "end": 70.04
+  },
+  {
+   "word": "road",
+   "start": 70.04,
+   "end": 70.3
+  },
+  {
+   "word": "keeps",
+   "start": 70.3,
+   "end": 70.7
+  },
+  {
+   "word": "losing",
+   "start": 70.7,
+   "end": 71.04
+  },
+  {
+   "word": "carts.",
+   "start": 71.04,
+   "end": 71.52
+  },
+  {
+   "word": "Travelers",
+   "start": 72.0,
+   "end": 72.4
+  },
+  {
+   "word": "now",
+   "start": 72.4,
+   "end": 72.6
+  },
+  {
+   "word": "call",
+   "start": 72.6,
+   "end": 72.9
+  },
+  {
+   "word": "it",
+   "start": 72.9,
+   "end": 73.08
+  },
+  {
+   "word": "the",
+   "start": 73.08,
+   "end": 73.24
+  },
+  {
+   "word": "safest",
+   "start": 73.24,
+   "end": 73.66
+  },
+  {
+   "word": "bridge",
+   "start": 73.66,
+   "end": 74.06
+  },
+  {
+   "word": "in",
+   "start": 74.06,
+   "end": 74.26
+  },
+  {
+   "word": "the",
+   "start": 74.26,
+   "end": 74.5
+  },
+  {
+   "word": "world,",
+   "start": 74.5,
+   "end": 74.74
+  },
+  {
+   "word": "and",
+   "start": 75.02,
+   "end": 75.18
+  },
+  {
+   "word": "the",
+   "start": 75.18,
+   "end": 75.28
+  },
+  {
+   "word": "only",
+   "start": 75.28,
+   "end": 75.62
+  },
+  {
+   "word": "one",
+   "start": 75.62,
+   "end": 75.84
+  },
+  {
+   "word": "they",
+   "start": 75.84,
+   "end": 75.98
+  },
+  {
+   "word": "cross",
+   "start": 75.98,
+   "end": 76.32
+  },
+  {
+   "word": "while",
+   "start": 76.32,
+   "end": 76.56
+  },
+  {
+   "word": "holding",
+   "start": 76.56,
+   "end": 76.9
+  },
+  {
+   "word": "their",
+   "start": 76.9,
+   "end": 77.08
+  },
+  {
+   "word": "breath.",
+   "start": 77.08,
+   "end": 77.42
+  }
+ ]
+}
