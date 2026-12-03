@@ -139,6 +139,13 @@ Designed characters. A world full of detail. A camera that holds still and only 
   - Explanations and comparisons are shown, not left on a talking face: when the narrator says "think about walking on ice", the camera goes to someone taking tiny steps on ice, then comes back to the story when the narration does.
   - Nothing the narration mentions is left off screen, and the camera never shows something the narration is not about (no random scenery while the narrator talks about a character).
   - Check: for every shot, write the narration words it covers next to what the camera shows; if they do not match, change the shot.
+- The camera moves with the narrator's voice (user rule, measured frame by frame in "The Prisoner Who Tunneled Into a Bank"): inside a shot the camera's speed is driven by the speech, not by the clock.
+  - Every spoken phrase (words up to a comma, a full stop or a gap of 0.12 s or more) is one camera pulse: the move speeds up into the phrase, peaks on its middle or key word, and eases out at its end. A fast phrase (more letters per second) moves faster; a slow phrase moves slower.
+  - When the narrator pauses, the camera stops: in the reference it falls to 0-0.2 px per frame on "the vault." and "But why?", against 1-4 px per frame (and up to 0.5 % zoom per frame) while he speaks.
+  - Each pulse goes in a new direction (push in, a small arc to one side, then up, then back), so the frame feels alive without shaking; the push across a shot is about 20 % of the subject distance (less when the subject sits near the frame edge or the aim point is far behind it).
+  - Build it from the word timings: per-frame speed = sum over phrases of (phrase rate / mean rate)^1.3 x sin(pi u)^1.6, zero between phrases; every push, tilt and drift reads its 0-1 progress from the cumulative speed, not from the frame number. Shots whose camera tracks a walking or running character keep the tracking on the clock.
+  - The lead character reacts to the voice too: a small head beat at the start of each phrase, on top of the keyed expressions.
+  - Check: sample the camera every frame and compare speed while speaking against speed in pauses; the camera must be still in most pause frames (about 85 % or more) and moving in most speaking frames.
 - Shot pacing (measured in the reference shorts; the picture follows the narration):
   - About 19-24 shots in a 55-75 s video: a new shot every 2.3 s on average (median), most between 1.5 and 4 s, never shorter than about 0.6 s, and only 1-2 long holds of 6-10 s per video for an emotional beat or a long dialogue moment.
   - The first switch comes fast, 0.6-3 s in, right after the hook line starts paying off; the first shot shows the hook's strange image at once.
