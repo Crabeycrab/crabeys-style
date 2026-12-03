@@ -1,0 +1,1260 @@
+{
+ "source": "the user's take, unmodified; word times from Whisper medium.en",
+ "words": [
+  {
+   "word": "He",
+   "start": 0.0,
+   "end": 0.18
+  },
+  {
+   "word": "hangs",
+   "start": 0.18,
+   "end": 0.46
+  },
+  {
+   "word": "a",
+   "start": 0.46,
+   "end": 0.72
+  },
+  {
+   "word": "660-ton",
+   "start": 0.72,
+   "end": 2.06
+  },
+  {
+   "word": "steel",
+   "start": 2.06,
+   "end": 2.6
+  },
+  {
+   "word": "ball",
+   "start": 2.6,
+   "end": 2.94
+  },
+  {
+   "word": "inside",
+   "start": 2.94,
+   "end": 3.4
+  },
+  {
+   "word": "a",
+   "start": 3.4,
+   "end": 3.68
+  },
+  {
+   "word": "skyscraper,",
+   "start": 3.68,
+   "end": 4.36
+  },
+  {
+   "word": "and",
+   "start": 4.44,
+   "end": 4.68
+  },
+  {
+   "word": "everyone",
+   "start": 4.68,
+   "end": 5.16
+  },
+  {
+   "word": "thinks",
+   "start": 5.16,
+   "end": 5.48
+  },
+  {
+   "word": "he's",
+   "start": 5.48,
+   "end": 5.82
+  },
+  {
+   "word": "lost",
+   "start": 5.82,
+   "end": 5.98
+  },
+  {
+   "word": "it.",
+   "start": 5.98,
+   "end": 6.36
+  },
+  {
+   "word": "The",
+   "start": 6.64,
+   "end": 6.76
+  },
+  {
+   "word": "tower",
+   "start": 6.76,
+   "end": 7.04
+  },
+  {
+   "word": "is",
+   "start": 7.04,
+   "end": 7.44
+  },
+  {
+   "word": "500",
+   "start": 7.44,
+   "end": 7.98
+  },
+  {
+   "word": "meters",
+   "start": 7.98,
+   "end": 8.28
+  },
+  {
+   "word": "tall,",
+   "start": 8.28,
+   "end": 8.78
+  },
+  {
+   "word": "and",
+   "start": 8.92,
+   "end": 9.02
+  },
+  {
+   "word": "it",
+   "start": 9.02,
+   "end": 9.16
+  },
+  {
+   "word": "sits",
+   "start": 9.16,
+   "end": 9.42
+  },
+  {
+   "word": "where",
+   "start": 9.42,
+   "end": 9.64
+  },
+  {
+   "word": "typhoons",
+   "start": 9.64,
+   "end": 10.26
+  },
+  {
+   "word": "hit",
+   "start": 10.26,
+   "end": 10.48
+  },
+  {
+   "word": "every",
+   "start": 10.48,
+   "end": 10.94
+  },
+  {
+   "word": "year.",
+   "start": 10.94,
+   "end": 11.34
+  },
+  {
+   "word": "His",
+   "start": 11.72,
+   "end": 11.86
+  },
+  {
+   "word": "rival",
+   "start": 11.86,
+   "end": 12.22
+  },
+  {
+   "word": "has",
+   "start": 12.22,
+   "end": 12.52
+  },
+  {
+   "word": "a",
+   "start": 12.52,
+   "end": 12.7
+  },
+  {
+   "word": "plan.",
+   "start": 12.7,
+   "end": 13.02
+  },
+  {
+   "word": "Thicker",
+   "start": 13.44,
+   "end": 13.66
+  },
+  {
+   "word": "walls.",
+   "start": 13.66,
+   "end": 14.1
+  },
+  {
+   "word": "More",
+   "start": 14.48,
+   "end": 14.64
+  },
+  {
+   "word": "steel.",
+   "start": 14.64,
+   "end": 15.04
+  },
+  {
+   "word": "More",
+   "start": 15.42,
+   "end": 15.58
+  },
+  {
+   "word": "concrete.",
+   "start": 15.58,
+   "end": 16.14
+  },
+  {
+   "word": "More",
+   "start": 16.52,
+   "end": 16.74
+  },
+  {
+   "word": "money.",
+   "start": 16.74,
+   "end": 17.16
+  },
+  {
+   "word": "He",
+   "start": 17.16,
+   "end": 17.76
+  },
+  {
+   "word": "has",
+   "start": 17.76,
+   "end": 18.02
+  },
+  {
+   "word": "a",
+   "start": 18.02,
+   "end": 18.22
+  },
+  {
+   "word": "different",
+   "start": 18.22,
+   "end": 18.5
+  },
+  {
+   "word": "plan.",
+   "start": 18.5,
+   "end": 18.9
+  },
+  {
+   "word": "One",
+   "start": 19.28,
+   "end": 19.46
+  },
+  {
+   "word": "giant",
+   "start": 19.46,
+   "end": 20.08
+  },
+  {
+   "word": "ball,",
+   "start": 20.08,
+   "end": 20.46
+  },
+  {
+   "word": "hanging",
+   "start": 20.68,
+   "end": 20.84
+  },
+  {
+   "word": "from",
+   "start": 20.84,
+   "end": 21.1
+  },
+  {
+   "word": "cables",
+   "start": 21.1,
+   "end": 21.52
+  },
+  {
+   "word": "near",
+   "start": 21.52,
+   "end": 21.74
+  },
+  {
+   "word": "the",
+   "start": 21.74,
+   "end": 21.92
+  },
+  {
+   "word": "top.",
+   "start": 21.92,
+   "end": 22.22
+  },
+  {
+   "word": "His",
+   "start": 22.58,
+   "end": 22.7
+  },
+  {
+   "word": "boss",
+   "start": 22.7,
+   "end": 23.04
+  },
+  {
+   "word": "squints.",
+   "start": 23.04,
+   "end": 23.62
+  },
+  {
+   "word": "Is",
+   "start": 23.98,
+   "end": 24.12
+  },
+  {
+   "word": "this",
+   "start": 24.12,
+   "end": 24.28
+  },
+  {
+   "word": "a",
+   "start": 24.28,
+   "end": 24.58
+  },
+  {
+   "word": "building",
+   "start": 24.58,
+   "end": 24.86
+  },
+  {
+   "word": "or",
+   "start": 24.86,
+   "end": 25.18
+  },
+  {
+   "word": "a",
+   "start": 25.18,
+   "end": 25.42
+  },
+  {
+   "word": "chandelier?",
+   "start": 25.42,
+   "end": 25.96
+  },
+  {
+   "word": "But",
+   "start": 26.36,
+   "end": 26.54
+  },
+  {
+   "word": "it",
+   "start": 26.54,
+   "end": 26.8
+  },
+  {
+   "word": "gets",
+   "start": 26.8,
+   "end": 27.02
+  },
+  {
+   "word": "weirder.",
+   "start": 27.02,
+   "end": 27.52
+  },
+  {
+   "word": "The",
+   "start": 27.8,
+   "end": 27.96
+  },
+  {
+   "word": "ball",
+   "start": 27.96,
+   "end": 28.22
+  },
+  {
+   "word": "isn't",
+   "start": 28.22,
+   "end": 28.56
+  },
+  {
+   "word": "attached",
+   "start": 28.56,
+   "end": 28.92
+  },
+  {
+   "word": "to",
+   "start": 28.92,
+   "end": 29.12
+  },
+  {
+   "word": "the",
+   "start": 29.12,
+   "end": 29.3
+  },
+  {
+   "word": "walls.",
+   "start": 29.3,
+   "end": 29.62
+  },
+  {
+   "word": "It",
+   "start": 29.82,
+   "end": 30.0
+  },
+  {
+   "word": "just",
+   "start": 30.0,
+   "end": 30.2
+  },
+  {
+   "word": "hangs",
+   "start": 30.2,
+   "end": 30.6
+  },
+  {
+   "word": "there.",
+   "start": 30.6,
+   "end": 31.0
+  },
+  {
+   "word": "The",
+   "start": 31.36,
+   "end": 31.48
+  },
+  {
+   "word": "tower",
+   "start": 31.48,
+   "end": 31.76
+  },
+  {
+   "word": "opens.",
+   "start": 31.76,
+   "end": 32.26
+  },
+  {
+   "word": "People",
+   "start": 32.6,
+   "end": 32.8
+  },
+  {
+   "word": "move",
+   "start": 32.8,
+   "end": 33.06
+  },
+  {
+   "word": "in.",
+   "start": 33.06,
+   "end": 33.36
+  },
+  {
+   "word": "The",
+   "start": 33.56,
+   "end": 33.74
+  },
+  {
+   "word": "ball",
+   "start": 33.74,
+   "end": 33.98
+  },
+  {
+   "word": "does",
+   "start": 33.98,
+   "end": 34.22
+  },
+  {
+   "word": "nothing",
+   "start": 34.22,
+   "end": 34.7
+  },
+  {
+   "word": "for",
+   "start": 34.7,
+   "end": 35.04
+  },
+  {
+   "word": "months.",
+   "start": 35.04,
+   "end": 35.48
+  },
+  {
+   "word": "Then,",
+   "start": 35.86,
+   "end": 36.16
+  },
+  {
+   "word": "one",
+   "start": 36.5,
+   "end": 36.58
+  },
+  {
+   "word": "night,",
+   "start": 36.58,
+   "end": 36.88
+  },
+  {
+   "word": "the",
+   "start": 37.16,
+   "end": 37.26
+  },
+  {
+   "word": "sky",
+   "start": 37.26,
+   "end": 37.56
+  },
+  {
+   "word": "turns",
+   "start": 37.56,
+   "end": 37.96
+  },
+  {
+   "word": "black.",
+   "start": 37.96,
+   "end": 38.44
+  },
+  {
+   "word": "A",
+   "start": 38.76,
+   "end": 39.0
+  },
+  {
+   "word": "typhoon",
+   "start": 39.0,
+   "end": 39.54
+  },
+  {
+   "word": "rolls",
+   "start": 39.54,
+   "end": 39.8
+  },
+  {
+   "word": "in.",
+   "start": 39.8,
+   "end": 40.14
+  },
+  {
+   "word": "The",
+   "start": 40.28,
+   "end": 40.56
+  },
+  {
+   "word": "wind",
+   "start": 40.56,
+   "end": 40.74
+  },
+  {
+   "word": "hits",
+   "start": 40.74,
+   "end": 41.06
+  },
+  {
+   "word": "and",
+   "start": 41.06,
+   "end": 41.34
+  },
+  {
+   "word": "the",
+   "start": 41.34,
+   "end": 41.56
+  },
+  {
+   "word": "tower",
+   "start": 41.56,
+   "end": 41.8
+  },
+  {
+   "word": "starts",
+   "start": 41.8,
+   "end": 42.22
+  },
+  {
+   "word": "to",
+   "start": 42.22,
+   "end": 42.46
+  },
+  {
+   "word": "sway.",
+   "start": 42.46,
+   "end": 42.74
+  },
+  {
+   "word": "Coffee",
+   "start": 43.16,
+   "end": 43.44
+  },
+  {
+   "word": "cups",
+   "start": 43.44,
+   "end": 43.7
+  },
+  {
+   "word": "slide",
+   "start": 43.7,
+   "end": 44.1
+  },
+  {
+   "word": "across",
+   "start": 44.1,
+   "end": 44.48
+  },
+  {
+   "word": "desks.",
+   "start": 44.48,
+   "end": 44.88
+  },
+  {
+   "word": "Someone",
+   "start": 45.24,
+   "end": 45.46
+  },
+  {
+   "word": "on",
+   "start": 45.46,
+   "end": 45.64
+  },
+  {
+   "word": "the",
+   "start": 45.64,
+   "end": 45.86
+  },
+  {
+   "word": "90th",
+   "start": 45.86,
+   "end": 46.32
+  },
+  {
+   "word": "floor",
+   "start": 46.32,
+   "end": 46.52
+  },
+  {
+   "word": "grabs",
+   "start": 46.52,
+   "end": 46.86
+  },
+  {
+   "word": "a",
+   "start": 46.86,
+   "end": 47.04
+  },
+  {
+   "word": "plant.",
+   "start": 47.04,
+   "end": 47.4
+  },
+  {
+   "word": "The",
+   "start": 47.7,
+   "end": 47.86
+  },
+  {
+   "word": "sway",
+   "start": 47.86,
+   "end": 48.14
+  },
+  {
+   "word": "gets",
+   "start": 48.14,
+   "end": 48.44
+  },
+  {
+   "word": "bigger",
+   "start": 48.44,
+   "end": 48.86
+  },
+  {
+   "word": "every",
+   "start": 48.86,
+   "end": 49.36
+  },
+  {
+   "word": "minute.",
+   "start": 49.36,
+   "end": 49.74
+  },
+  {
+   "word": "He",
+   "start": 50.1,
+   "end": 50.2
+  },
+  {
+   "word": "doesn't",
+   "start": 50.2,
+   "end": 50.46
+  },
+  {
+   "word": "run.",
+   "start": 50.46,
+   "end": 50.76
+  },
+  {
+   "word": "He",
+   "start": 51.1,
+   "end": 51.2
+  },
+  {
+   "word": "just",
+   "start": 51.2,
+   "end": 51.44
+  },
+  {
+   "word": "looks",
+   "start": 51.44,
+   "end": 51.72
+  },
+  {
+   "word": "up",
+   "start": 51.72,
+   "end": 51.92
+  },
+  {
+   "word": "at",
+   "start": 51.92,
+   "end": 52.08
+  },
+  {
+   "word": "the",
+   "start": 52.08,
+   "end": 52.16
+  },
+  {
+   "word": "ball.",
+   "start": 52.16,
+   "end": 52.4
+  },
+  {
+   "word": "It",
+   "start": 52.8,
+   "end": 52.9
+  },
+  {
+   "word": "starts",
+   "start": 52.9,
+   "end": 53.2
+  },
+  {
+   "word": "to",
+   "start": 53.2,
+   "end": 53.46
+  },
+  {
+   "word": "move.",
+   "start": 53.46,
+   "end": 53.78
+  },
+  {
+   "word": "Slowly.",
+   "start": 54.18,
+   "end": 54.64
+  },
+  {
+   "word": "The",
+   "start": 55.1,
+   "end": 55.28
+  },
+  {
+   "word": "other",
+   "start": 55.28,
+   "end": 55.56
+  },
+  {
+   "word": "way.",
+   "start": 55.56,
+   "end": 55.86
+  },
+  {
+   "word": "Wait,",
+   "start": 56.32,
+   "end": 56.52
+  },
+  {
+   "word": "why",
+   "start": 56.8,
+   "end": 57.04
+  },
+  {
+   "word": "is",
+   "start": 57.04,
+   "end": 57.18
+  },
+  {
+   "word": "it",
+   "start": 57.18,
+   "end": 57.32
+  },
+  {
+   "word": "moving",
+   "start": 57.32,
+   "end": 57.54
+  },
+  {
+   "word": "against",
+   "start": 57.54,
+   "end": 57.92
+  },
+  {
+   "word": "the",
+   "start": 57.92,
+   "end": 58.2
+  },
+  {
+   "word": "building?",
+   "start": 58.2,
+   "end": 58.44
+  },
+  {
+   "word": "You",
+   "start": 58.86,
+   "end": 58.98
+  },
+  {
+   "word": "see,",
+   "start": 58.98,
+   "end": 59.18
+  },
+  {
+   "word": "every",
+   "start": 59.5,
+   "end": 59.72
+  },
+  {
+   "word": "tall",
+   "start": 59.72,
+   "end": 60.1
+  },
+  {
+   "word": "building",
+   "start": 60.1,
+   "end": 60.46
+  },
+  {
+   "word": "sways",
+   "start": 60.46,
+   "end": 60.94
+  },
+  {
+   "word": "like",
+   "start": 60.94,
+   "end": 61.22
+  },
+  {
+   "word": "a",
+   "start": 61.22,
+   "end": 61.46
+  },
+  {
+   "word": "tree.",
+   "start": 61.46,
+   "end": 61.68
+  },
+  {
+   "word": "Picture",
+   "start": 62.04,
+   "end": 62.24
+  },
+  {
+   "word": "a",
+   "start": 62.24,
+   "end": 62.52
+  },
+  {
+   "word": "kid",
+   "start": 62.52,
+   "end": 62.64
+  },
+  {
+   "word": "on",
+   "start": 62.64,
+   "end": 62.8
+  },
+  {
+   "word": "a",
+   "start": 62.8,
+   "end": 62.98
+  },
+  {
+   "word": "swing.",
+   "start": 62.98,
+   "end": 63.26
+  },
+  {
+   "word": "Push",
+   "start": 63.54,
+   "end": 63.7
+  },
+  {
+   "word": "at",
+   "start": 63.7,
+   "end": 63.9
+  },
+  {
+   "word": "the",
+   "start": 63.9,
+   "end": 64.06
+  },
+  {
+   "word": "right",
+   "start": 64.06,
+   "end": 64.22
+  },
+  {
+   "word": "moment,",
+   "start": 64.22,
+   "end": 64.58
+  },
+  {
+   "word": "and",
+   "start": 64.68,
+   "end": 64.82
+  },
+  {
+   "word": "it",
+   "start": 64.82,
+   "end": 64.92
+  },
+  {
+   "word": "goes",
+   "start": 64.92,
+   "end": 65.08
+  },
+  {
+   "word": "higher.",
+   "start": 65.08,
+   "end": 65.46
+  },
+  {
+   "word": "Push",
+   "start": 65.74,
+   "end": 65.86
+  },
+  {
+   "word": "against",
+   "start": 65.86,
+   "end": 66.16
+  },
+  {
+   "word": "it,",
+   "start": 66.16,
+   "end": 66.52
+  },
+  {
+   "word": "and",
+   "start": 66.54,
+   "end": 66.72
+  },
+  {
+   "word": "it",
+   "start": 66.72,
+   "end": 66.84
+  },
+  {
+   "word": "stops.",
+   "start": 66.84,
+   "end": 67.2
+  },
+  {
+   "word": "The",
+   "start": 67.58,
+   "end": 67.8
+  },
+  {
+   "word": "ball",
+   "start": 67.8,
+   "end": 68.06
+  },
+  {
+   "word": "is",
+   "start": 68.06,
+   "end": 68.42
+  },
+  {
+   "word": "that",
+   "start": 68.42,
+   "end": 68.7
+  },
+  {
+   "word": "push.",
+   "start": 68.7,
+   "end": 69.12
+  },
+  {
+   "word": "When",
+   "start": 69.44,
+   "end": 69.6
+  },
+  {
+   "word": "the",
+   "start": 69.6,
+   "end": 69.8
+  },
+  {
+   "word": "tower",
+   "start": 69.8,
+   "end": 70.02
+  },
+  {
+   "word": "leans",
+   "start": 70.02,
+   "end": 70.3
+  },
+  {
+   "word": "left,",
+   "start": 70.3,
+   "end": 70.68
+  },
+  {
+   "word": "660",
+   "start": 71.06,
+   "end": 71.82
+  },
+  {
+   "word": "tons",
+   "start": 71.82,
+   "end": 72.4
+  },
+  {
+   "word": "swing",
+   "start": 72.4,
+   "end": 72.84
+  },
+  {
+   "word": "right.",
+   "start": 72.84,
+   "end": 73.24
+  },
+  {
+   "word": "The",
+   "start": 73.6,
+   "end": 73.82
+  },
+  {
+   "word": "wind",
+   "start": 73.82,
+   "end": 74.02
+  },
+  {
+   "word": "pushes.",
+   "start": 74.02,
+   "end": 74.5
+  },
+  {
+   "word": "The",
+   "start": 74.82,
+   "end": 75.02
+  },
+  {
+   "word": "ball",
+   "start": 75.02,
+   "end": 75.26
+  },
+  {
+   "word": "pushes",
+   "start": 75.26,
+   "end": 75.6
+  },
+  {
+   "word": "back.",
+   "start": 75.6,
+   "end": 75.98
+  },
+  {
+   "word": "The",
+   "start": 75.98,
+   "end": 76.38
+  },
+  {
+   "word": "tower",
+   "start": 76.38,
+   "end": 76.78
+  },
+  {
+   "word": "barely",
+   "start": 76.78,
+   "end": 77.3
+  },
+  {
+   "word": "moves.",
+   "start": 77.3,
+   "end": 77.86
+  },
+  {
+   "word": "Upstairs,",
+   "start": 78.26,
+   "end": 78.74
+  },
+  {
+   "word": "the",
+   "start": 79.0,
+   "end": 79.08
+  },
+  {
+   "word": "coffee",
+   "start": 79.08,
+   "end": 79.42
+  },
+  {
+   "word": "stays",
+   "start": 79.42,
+   "end": 79.78
+  },
+  {
+   "word": "in",
+   "start": 79.78,
+   "end": 79.94
+  },
+  {
+   "word": "the",
+   "start": 79.94,
+   "end": 80.04
+  },
+  {
+   "word": "cup.",
+   "start": 80.04,
+   "end": 80.3
+  },
+  {
+   "word": "His",
+   "start": 80.66,
+   "end": 80.78
+  },
+  {
+   "word": "boss",
+   "start": 80.78,
+   "end": 81.06
+  },
+  {
+   "word": "asks",
+   "start": 81.06,
+   "end": 81.42
+  },
+  {
+   "word": "again",
+   "start": 81.42,
+   "end": 81.82
+  },
+  {
+   "word": "if",
+   "start": 81.82,
+   "end": 82.0
+  },
+  {
+   "word": "it's",
+   "start": 82.0,
+   "end": 82.18
+  },
+  {
+   "word": "a",
+   "start": 82.18,
+   "end": 82.26
+  },
+  {
+   "word": "chandelier.",
+   "start": 82.26,
+   "end": 82.84
+  },
+  {
+   "word": "He",
+   "start": 83.14,
+   "end": 83.24
+  },
+  {
+   "word": "says",
+   "start": 83.24,
+   "end": 83.44
+  },
+  {
+   "word": "yes,",
+   "start": 83.44,
+   "end": 83.82
+  },
+  {
+   "word": "but",
+   "start": 84.06,
+   "end": 84.22
+  },
+  {
+   "word": "this",
+   "start": 84.22,
+   "end": 84.56
+  },
+  {
+   "word": "one",
+   "start": 84.56,
+   "end": 84.74
+  },
+  {
+   "word": "swings",
+   "start": 84.74,
+   "end": 85.2
+  },
+  {
+   "word": "when",
+   "start": 85.2,
+   "end": 85.46
+  },
+  {
+   "word": "the",
+   "start": 85.46,
+   "end": 85.62
+  },
+  {
+   "word": "building",
+   "start": 85.62,
+   "end": 85.84
+  },
+  {
+   "word": "does.",
+   "start": 85.84,
+   "end": 86.2
+  },
+  {
+   "word": "They",
+   "start": 86.6,
+   "end": 86.74
+  },
+  {
+   "word": "built",
+   "start": 86.74,
+   "end": 86.98
+  },
+  {
+   "word": "walls",
+   "start": 86.98,
+   "end": 87.38
+  },
+  {
+   "word": "to",
+   "start": 87.38,
+   "end": 87.62
+  },
+  {
+   "word": "fight",
+   "start": 87.62,
+   "end": 87.82
+  },
+  {
+   "word": "the",
+   "start": 87.82,
+   "end": 87.98
+  },
+  {
+   "word": "storm.",
+   "start": 87.98,
+   "end": 88.36
+  },
+  {
+   "word": "He",
+   "start": 88.72,
+   "end": 88.94
+  },
+  {
+   "word": "built",
+   "start": 88.94,
+   "end": 89.32
+  },
+  {
+   "word": "a",
+   "start": 89.32,
+   "end": 89.5
+  },
+  {
+   "word": "dance",
+   "start": 89.5,
+   "end": 89.76
+  },
+  {
+   "word": "partner.",
+   "start": 89.76,
+   "end": 90.14
+  }
+ ]
+}
