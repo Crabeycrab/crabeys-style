@@ -452,6 +452,16 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - `references/reference_analysis.md`: camera, lighting, world and character measurements from 15 reference videos (holds, moves, transitions, grade, shadows, glow, characters).
 - `references/world_construction_reference.md`: how grass, cobbles, plaza flagstones, dirt, pine and lollipop trees and streets are made in the references.
 
+- Reference short "The Prisoner Who Tunneled Into a Bank" (user, 3 Dec; 55 s, studied frame by frame against its word-timed narration):
+  - Characters react to the narrator on almost every phrase: a new expression every 0.3-1 s (in the first 2.5 s: gritted teeth, wide-eyed surprise, angry, smug eyes-closed). Nobody holds one face through a line.
+  - Quoted lines are spoken by the character on screen with a moving mouth and matching face ("Congrats, you're the first guy..." deadpan with lazy half-lidded eyes; "Clean," says the guard). Listeners turn their eyes and head to the speaker.
+  - Punchlines are delivered to the viewer: the character turns and looks into the camera, often with a wink, a smug smile or a raised brow (the guard winks right after "Clean").
+  - Face gags: a gritted-teeth grid (effort, nerves, a cheeky grin), closed-eye ^^ smiles, half-lidded lazy eyes, a wink, sweat drops, sunglasses for "cool", tongue in a wide laugh. Expressions are big and readable at phone size.
+  - Bodies never freeze: slow idle sway and bob, head turns, hands busy with a prop (steaming cup, shovel, lunchbox, clipboard).
+  - Camera: nearly every hold has a slow, smooth push-in (about 10-30 % over the shot). No shakes. Switches fly through things in the world (down into a hole and through the floor, through cell bars, through a doorway) with a dissolve during the move.
+  - Explanations get a cutaway: a clean cross-section view (the tunnel under the street between the prison and the bank) shown in the middle of the story and returned to when the explanation continues.
+  - Tools: `crabey_character.py` expression `grit` (clenched-teeth grid); sprite overrides `_wink`, `_grit`, `_vis` (mouth shape per sound) in the video's sprites.py.
+
 ## 10. Things the user has rejected (do not repeat)
 - Drawn, cartoon-looking light: painted glow circles, flat light cones, outlined halos, starbursts, light that does not actually light anything.
 - Characters that float, slide, sink into the ground, pass through objects, or ignore the light, shadows and objects around them.

@@ -36,19 +36,21 @@ function request(name, cs, f) {
   const pos = v3(cs.pos); const toCam = new THREE.Vector3().subVectors(cam.position, pos); toCam.y = 0; toCam.normalize();
   const th = Math.atan2(toCam.x, toCam.z); const right = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
   let fd = cs.face; fd = Array.isArray(fd) ? new THREE.Vector3(fd[0] - pos.x, 0, fd[1] - pos.z).normalize() : new THREE.Vector3(Math.sin(fd || 0), 0, Math.cos(fd || 0));
-  const yaw = Math.atan2(fd.dot(right), fd.dot(toCam)); const facing = q(clamp(Math.sin(yaw) * 0.95, -0.85, 0.85), 0.05);
+  const yaw = Math.atan2(fd.dot(right), fd.dot(toCam)); const facing = q(clamp(Math.sin(yaw) * 0.95, -0.85, 0.85) * (1 - (cs.faceCam || 0)), 0.05); // faceCam: turn to the camera
   const s = w.sunDir.clone().transformDirection(cam.matrixWorldInverse); let lx = s.x, ly = -s.y; const n = Math.hypot(lx, ly); if (n < 0.15) { lx = -0.6; ly = -0.8; } const la = q(Math.atan2(ly / (n || 1), lx / (n || 1)), PI12); const lt = [+Math.cos(la).toFixed(3), +Math.sin(la).toFixed(3)];
   // expression + overrides
   let e = typeof cs.e === 'string' ? { [cs.e]: 1 } : { ...(cs.e || { neutral: 1 }) }; const tot = Object.values(e).reduce((a, b) => a + b, 0) || 1; for (const k in e) { e[k] = q(e[k] / tot, 0.25); if (!e[k]) delete e[k]; } if (!Object.keys(e).length) e = { neutral: 1 };
   const bl = cs.blink !== undefined ? cs.blink : blink(f, SEED(name) + (cs.blinkSeed || 0)); if (bl) e._blink = q(bl, 0.5);
   if (cs.talk) { const rs = Array.isArray(cs.talk[0]) ? cs.talk : [cs.talk]; for (const [a0, b0] of rs) { const v = viseme(f, words(a0, b0)); if (v) { e._vis = v; break; } } }
   if (cs.vis && !e._vis) e._vis = cs.vis;
+  if (cs.wink) e._wink = 1; if (cs.grit) e._grit = 1;
   if (cs.look) e._look = cs.look.map(x => q(x, 0.05));
   if (cs.puff) e._puff = q(cs.puff, 0.25);
   // size on screen -> sprite height
   const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd); const d = Math.max(0.3, new THREE.Vector3().subVectors(pos.clone().add(new THREE.Vector3(0, HEIGHT[cs.c] * 0.6, 0)), cam.position).dot(fwd));
   const px = HEIGHT[cs.c] * 1.25 / (2 * d * Math.tan(cam.fov * Math.PI / 360)) * 1920; const h = [300, 450, 650, 900, 1250, 1600, 2200, 3000].find(x => x >= px * 1.1) || 3000;
-  const r = { c: cs.c, e, a: cs.a || ['down', 'down'], l: cs.l || 'stand', ln: q(cs.ln || 0, 1), tl: q(cs.tl || 0, 2), hl: +q(cs.hl || 0, 0.02).toFixed(2), hs: +q(cs.hs || 1, 0.01).toFixed(2), f: facing, lt, h };
+  const idle = cs.ln === undefined ? Math.round(1.4 * Math.sin((f + SEED(name) * 7) / 46)) : 0; // a slow idle sway at the hips, never a freeze
+  const r = { c: cs.c, e, a: cs.a || ['down', 'down'], l: cs.l || 'stand', ln: q((cs.ln || 0) + idle, 1), tl: q(cs.tl || 0, 2), hl: +q(cs.hl || 0, 0.02).toFixed(2), hs: +q(cs.hs || 1, 0.01).toFixed(2), f: facing, lt, h };
   if (cs.p) r.p = cs.p;
   // rim light (SKILL.md §5): the low dawn sun when it is beside or behind the character and reaches them, and the bridgehead lamp when near
   const rims = []; const gy = pos.y < 0.5 ? pos.y + w.groundAt(pos.x, pos.z) : pos.y; const H0 = HEIGHT[cs.c];

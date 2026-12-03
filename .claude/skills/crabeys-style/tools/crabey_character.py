@@ -40,7 +40,7 @@ def shade(c, k):
 
 # ---------------------------------------------------------------- expressions (blendable vectors)
 BASE = dict(bl=0, br=0, rl=0, rr=0, ol=.9, orr=.9, es=1, px=0, py=0, ps=1, lc=0,
-            mc=0, mo=0, mw=.26, mk=0, teeth=0, sweat=0, lt=0)
+            mc=0, mo=0, mw=.26, mk=0, teeth=0, sweat=0, lt=0, grit=0)
 EXPR = {
     'neutral': {},
     'happy': dict(bl=6, br=6, ol=.75, orr=.75, mc=.6, mo=.12, mw=.34),
@@ -58,6 +58,7 @@ EXPR = {
     'confused': dict(bl=22, br=-10, rl=.14, ol=1, orr=.7, px=-.4, mc=-.2, mk=-.6, mw=.24),
     'disgusted': dict(bl=-18, br=-8, ol=.45, orr=.55, mc=-.55, mk=.5, mo=.15, mw=.3, teeth=.6),
     'hopeful': dict(bl=18, br=18, rl=.12, rr=.12, ol=.95, orr=.95, py=-.45, mc=.35, mw=.24),
+    'grit': dict(bl=-14, br=-14, rl=.06, rr=.06, ol=.85, orr=.85, es=1.05, grit=1, mw=.44, lt=6),   # clenched teeth: effort, nerves, a cheeky grin
     'dreamy': dict(bl=8, br=8, ol=.38, orr=.38, py=-.35, mc=.3, mk=.25, mw=.22),
     'squeeze': dict(bl=-12, br=-12, ol=0, orr=0, lc=-1, mc=-.3, mw=.18),
 }
@@ -545,6 +546,19 @@ class Crabey:
 
     def _mouth(self, img, d, mx, my, e, rnd):
         a = self.a; mw = a * e['mw'] * 1.3; mh = a * 0.13 * e['mc']; sk = e['mk'] * a * 0.05
+        if e.get('grit', 0) > 0.5:                          # clenched teeth: a white grid of teeth inside a wide lens-shaped mouth
+            gw, gh = mw * 1.05, a * 0.2; N = 24
+            top = [(mx - gw / 2 + gw * t, my - gh * 0.45 - mh * 0.4 * (1 - (2 * t - 1) ** 2) + sk * (1 - 2 * t)) for t in np.linspace(0, 1, N)]
+            bot = [(x, y + gh * (0.25 + 0.75 * (1 - (2 * t - 1) ** 2) ** 0.6)) for (x, y), t in zip(top, np.linspace(0, 1, N))]
+            P = top + bot[::-1]
+            d.polygon(P, fill=(250, 248, 240, 255))
+            midy = lambda t: (top[int(t * (N - 1))][1] + bot[int(t * (N - 1))][1]) / 2
+            stroke(d, [(x, midy(t)) for (x, _), t in zip(top, np.linspace(0, 1, N))], a * 0.03, rnd, taper=False)
+            for k in range(1, 6):
+                t = k / 6; i = int(t * (N - 1)); x = top[i][0]
+                d.line((x, top[i][1] + a * 0.01, x, bot[i][1] - a * 0.01), fill=INK, width=max(1, int(a * 0.025)))
+            d.line(P + [P[0]], fill=INK, width=int(a * 0.04), joint='curve')
+            return
         if e['mo'] < 0.08:
             pts = [(mx - mw / 2, my - mh + sk), (mx, my + mh), (mx + mw / 2, my - mh - sk)]
             stroke(d, pts, a * 0.05, rnd)
