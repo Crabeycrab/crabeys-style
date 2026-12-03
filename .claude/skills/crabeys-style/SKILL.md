@@ -139,10 +139,23 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - Motion blur only on fast moves (above about 15-20 px per frame at 360 wide), mild, background only.
 
 ## 5. Characters (flat 2D cutouts living in 3D)
-- Design: superellipse "bean" head (pointed crown, fuller jaw, chin taper), height-to-width about 0.94, 3.5 head-heights tall. Bean torso with buttons, belt, strap or satchel that wraps round the body. Single-stroke stick limbs (about 5.8 % of head width), ink-dot hands. Short pill feet. Outfits and hats are designed freely per character (no boring defaults).
+- Build them with `tools/crabey_character.py` (class `Crabey`): it implements every rule in this section, including the hair, clothing and worn-item rules below. Extend it for new garments and props rather than drawing characters by hand. Example cast and expression sheets: `tools/example_cast.py` (`python3 example_cast.py all`).
+- ANY kind of character, not a few jobs (user rule). Every rule here (proportions, appeal, hair inside the head, worn clothes and accessories) applies to every character the story needs: any job, age, era, fantasy or everyday person.
+  - `tools/crabey_wardrobe.py` holds the building blocks, all drawn as physical worn layers: about 30 garments and patterns (shirts, plaid, dots, stripes, camo, chainmail, jackets, long coats, vests, aprons, overalls, robes, skirts, capes, armour, scarves, sashes, belts, tool belts, hi-vis bands, zips, ties, bow ties, lanyards, stethoscopes, medals, epaulettes, backpacks, chest emblems, numbers), 17 hats (cap, peaked, beanie, chef, hardhat, cowboy, fedora, sunhat, crown, wizard, top hat, beret, tricorne, bandana, nurse, sailor, party), head extras (space helmet, headphones, goggles, flower, bow, eyepatch, eye mask, ninja mask, horns, halo), facial hair (full, long, goatee, stubble; bushy, handlebar, thin moustache), face extras (cheeks, freckles, lashes) and about 35 props.
+  - `make(role, seed, age=...)` builds a new character from about 35 role presets (chef, firefighter, police, doctor, nurse, astronaut, pirate, knight, wizard, king, queen, farmer, builder, scientist, mail carrier, waiter, rockstar, athlete, sailor, cowboy, ninja, student, grandma, grandpa, business, artist, gardener, detective, superhero, teacher, pilot, musician, clown, explorer). Each seed changes colours, head shape, hair and facing, so no two videos share a character (rule 0). Ages: adult, kid (shorter, bigger head) and old (grey hair).
+  - Presets are starting points, not the limit. For anyone else (a baker, a monk, a DJ, a Viking, a robot repair woman), combine the building blocks and override anything: `make('pirate', seed=4, hat='beanie', props={'R': 'mic'})` or `Crabey(...)` directly. When the story needs something the wardrobe lacks, add it to `crabey_wardrobe.py` following the worn-layer rule (its own shading, lit edge, ink edge, shadow onto what is below, real construction detail), never as a flat painted shape.
+  - Check every new character sheet with `tools/roles_sheet.py` (all presets on one sheet, per seed).
+- Design: superellipse "bean" head (pointed crown, fuller jaw, chin taper), height-to-width about 0.94 (proportions below). Bean torso with buttons, belt, strap or satchel that wraps round the body. Single-stroke stick limbs (about 5.8 % of head width), ink-dot hands. Short pill feet. Outfits and hats are designed freely per character (no boring defaults).
+- Proportions (user correction: 3.5 head-heights made them look gangly and boring): about 3 head-heights tall. The head is BIG, wider than the body (head about 1.2x the bean's width); the bean is short and squat (about 1.1 head-heights); legs about as long as the body. Arms hang out to the sides with a visible elbow, never tucked behind the bean.
+- Appeal (user rejected "nerdy, boring" characters):
+  - They act. Every pose has a line of action: the whole upper body leans (about 3-8 degrees), the head tilts (about 4-10 degrees), and the arms gesture asymmetrically (hand on hip, wave, fist, hand to chin, hands on cheeks, shrug, holding something). Never stiff, symmetrical, front-on standing.
+  - Big readable faces: eyes about 0.18 of the head's half-width in radius, set wide (gap about 0.56 of the half-width); mouth big and low (about 0.55 of the head's half-height below centre); heavy brows. Features cover a good part of the face, never a small cluster in the middle.
+  - No glasses unless the character truly needs them: they hide the eyes and read as "nerd".
+  - One personality prop per character (a drink with a straw, a pencil in the bun or mouth, a clipboard, a wrench, a balloon) and one loud costume detail (a strap, an apron, stripes, a patch). Bold saturated body colours (red, purple, blue, pink, teal), not muted mustard or navy with rows of tiny buttons.
+  - Bold head silhouettes: a cap, a bun with a pencil through it, a cowlick, a headband.
 - Every character has their own face (no two alike within a video or across videos). Mix and vary:
   - Eyebrows: thick and bushy, thin and arched, short and straight, angled, unibrow, grey or coloured. (They still follow the brow rule: the angle carries the emotion; only thickness and shape change.)
-  - Eyes: size, spacing, round or narrow, heavy lids, bags under the eyes, lashes, glasses or a monocle.
+  - Eyes: size, spacing, round or narrow, heavy lids, bags under the eyes, lashes, glasses or a monocle (glasses only when the character truly needs them; see Appeal).
   - Nose: none, a small dot, a button, a hook, a long or round nose, a red tip.
   - Mouth and teeth: wide or small, thin or full lips, a gap tooth, buck teeth, a missing tooth.
   - Facial hair: moustaches (handlebar, walrus, pencil, curly), beards (full, goatee, chin strap, scruffy), stubble, sideburns, with their own colour and shape.
@@ -169,6 +182,26 @@ Designed characters. A world full of detail. A camera that holds still and only 
     - They sit on the hair and turn with it. Dangling parts (charms, ribbon tails, bows, beads) swing with lag and settle; rigid ones (pins, clips, combs) stay fixed but catch a small highlight.
     - They follow common sense: a ribbon flutters in the wind, a clip or pin can pop out on a big fall or fright and the hair loosens, a headband shifts a little on a hard landing and the character pushes it back.
   - It gets the scene's light like everything else: the key light and shadow, rim light from nearby lights, and a soft highlight band on shiny hair.
+- Hair (user rule: hair must never change the head's geometry):
+  - The hair lives INSIDE the head outline: it is clipped to the head shape and the head outline is drawn last, over the hair. Only a small cowlick or a bun may poke outside.
+  - It covers about the top third of the head, with short sideburns ending around eye level. Ink only along the hairline where it meets the face; the hair has no outline of its own against the background.
+  - Jagged or scalloped hairline with uneven points, never a smooth helmet edge or a regular wave.
+  - Glossy like plastic: flat colour, a darker band along the hairline and on the shaded side, ONE big curved white highlight streak on the lit side.
+  - Detail lines: darker crease lines run from each notch in the hairline up toward the crown, fanning out across the whole hair (each aims at its own point on the top edge; they never meet in one spot like a spider web), plus thin white shine streaks beside each crease on the lit side. Long smooth curves, never short criss-crossing scratches.
+- Clothes are WORN, not painted on (user rule; the references treat every garment as a separate physical object):
+  - Each garment or accessory is its own layer with its own rounded shading (its edges roll into shade), a lit lip on the edge facing the light, and a bold brush-ink edge (not a thin line).
+  - Each layer casts a soft shadow onto what is under it: a vest or apron shades the shirt, so the shirt sits recessed; straps, belts, collar points, pocket flaps, name tags and necklaces all throw shadows.
+  - Patterns wrap round the bean: bands sag in the middle, dots and badges squash toward the sides.
+  - Accessories have thickness: domed buttons with thread holes and a highlight; embroidered patches with a satin-stitched gold rim; shaded metal buckles and badges; necklaces made of individually lit beads with a pendant.
+  - Real clothing construction: dashed stitching on hems, straps, pockets and belts; belt loops; pocket flaps; collars with a button placket; apron neck straps and waist tie.
+  - Cloth folds where fabric pulls or bunches (armpits, under straps, above belts), drawn as broad soft shadow grooves with a lit ridge beside them, never thin scratches.
+  - The body's volume light goes over everything last (dark far side, contact shadow under the head, fabric grain, a vertical cylinder shine streak on the lit side), so body and clothes read as one lit object.
+- Everything else they wear follows the same rule (user: "not just the clothes"): hats, headbands, hair pins, glasses, shoes.
+  - Caps: crown panels with seams and stitching, a top button, a raised metal badge, a brim with visible thickness (dark underside below the lit top, stitched rows) that casts a clear shadow across the forehead.
+  - Headbands: knitted texture (ribs, dots), wrapped round the skull and clipped to the head outline, shadowing the hair under them.
+  - Pencils and pins: real objects (eraser, metal ferrule, faceted body, sharpened wood tip, graphite) with a shadow on the bun or face.
+  - Shoes: rubber sole, toe-cap seam, laces, rounded shading.
+  - Glasses cast a soft shadow on the face.
 - Joints (a full skeleton inside the cartoon body, so motion follows real anatomy):
   - Neck, a spine in 2-3 parts (chest, waist, hips), shoulders, elbows, wrists, hips, knees, ankles and toes. Every limb moves by rotating at these joints, never by sliding or stretching whole (except the cartoon body squash and stretch below, which comes on top of the joint motion).
   - Real ranges: elbows and knees bend one way only and never past straight; the head turns and tilts within a natural range; the spine bends for leaning, bowing, slouching and twisting; ankles flex so feet stay flat on the ground and roll from heel to toe.
@@ -178,6 +211,8 @@ Designed characters. A world full of detail. A camera that holds still and only 
   - Because everything rotates at joints, hands, feet and the head travel on natural arcs.
 - Head shading: ball-shaped. The middle stays bright; edges and the chin fall off softly into shade. No hard light/dark split. The shade and highlight move with the sun each frame.
 - Outlines: warm brown-black brush ink (#2a1c14, #241726 for the kit), tapered, thin at the top-left and thick at the bottom-right (as if lit from the top-left). Organic brush pressure, not uniform vector lines. Characters are never outlined by the world ink.
+  - The SAME brush ink outlines everything the character wears or holds (user rule): garments, straps, belts, sashes, hi-vis bands, scarves, collars, pockets, buttons, patches, tags, hats, headbands, glasses, shoes and props. Kit pieces use the kit ink #241726; head, body, hair and facial hair use #2a1c14. No uniform-width vector outline anywhere, and no worn piece without an outline.
+  - In the tools: `brush_line` draws a tapered brush outline along any path; `InkDraw` turns any ink-coloured outline or line drawn on a kit layer into that brush outline automatically; `ink_ring` traces the outline from a piece's shape when it has no explicit edge. New wardrobe items get it for free by drawing through `_new()` / `new()` and placing with `put()` / `wear()`.
 - Lighting on characters: they catch the key light, take on the scene colour (warm under lamps, blue under moon, neon at night), cast real shadows, receive shadows (walking into a building's shadow darkens them), and get a contact shadow at the feet. Heads stay near white; tint at most about 20 % toward a warm practical.
 - One character, one lighting: every light, shadow and colour that falls on a character falls on everything they wear and carry, in the same place and the same strength: face, hair, hat, clothes, shoes, accessories (glasses, earrings, hairpins, bags, scarves, badges) and held props. There is no separately lit part.
   - Shadows cross all layers: the shadow of a tree, a window frame, a hat brim, a doorway or another character runs across the face, then continues over the hair, collar, coat and bag without a break, following the shape of each one.
@@ -417,3 +452,6 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - Bad framing: tiny characters lost in a corner, characters or faces half cut off by the frame edge, heads cropped at the forehead, giant foreground heads covering the frame, faces under the captions.
 - A camera that moves uselessly: wandering, drifting, swaying, orbiting or creeping around with no reason. The camera holds still and moves only when it has a job (switch, reaction, impact, shake).
 - Milky haze, burnt sun, pink filters, halos on bright things.
+- Characters that look boring or nerdy: small head on a tall body, long legs, stiff symmetrical front-on poses, tiny clustered features, glasses hiding the eyes, no prop, muted colours, rows of tiny buttons.
+- Hair that sits on top of the head like a helmet or changes the head's outline; hair with no detail lines, or with scratchy, criss-crossing or spider-web lines.
+- Clothes, hats or accessories that look painted on: flat fills, thin outlines, no shadow cast onto the layer below, no thickness, no stitching or folds.
