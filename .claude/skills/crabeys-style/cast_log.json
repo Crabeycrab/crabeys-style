@@ -1,0 +1,56 @@
+[
+ {
+  "story": "example cast (tools/example_cast.py)",
+  "date": "2026-12-03",
+  "name": "Tito",
+  "role": "custom",
+  "seed": 11,
+  "overrides": "{}",
+  "signature": "#e2402c|cap|#1f8f8a|None|fringe|('patch', '#1f8f8a', -0.45),('strap', '#f2c23a')|cup|None|None|"
+ },
+ {
+  "story": "example cast (tools/example_cast.py)",
+  "date": "2026-12-03",
+  "name": "Marge",
+  "role": "custom",
+  "seed": 12,
+  "overrides": "{}",
+  "signature": "#7a3fd0|None|None|#6b3a22|bun|('apron', '#f6f2ea'),('nametag', 'MARGE')|clipboard,pencil|None|None|"
+ },
+ {
+  "story": "example cast (tools/example_cast.py)",
+  "date": "2026-12-03",
+  "name": "Bruno",
+  "role": "custom",
+  "seed": 13,
+  "overrides": "{}",
+  "signature": "#2c7fd6|None|None|#1d1d26|side|('belt', '#3a2a1c'),('collar', '#2c7fd6'),('patch', '#f2a62c', 0.45),('pocket', -0.4, 0.55)|wrench|None|None|"
+ },
+ {
+  "story": "example cast (tools/example_cast.py)",
+  "date": "2026-12-03",
+  "name": "Nana Dot",
+  "role": "custom",
+  "seed": 14,
+  "overrides": "{}",
+  "signature": "#e8508a|None|None|#c9cbd2|bun|('necklace', '#43c6b8'),('stripes', '#e8508a', '#ffe3a3')|balloon|None|None|"
+ },
+ {
+  "story": "remake of the user's own character sheet",
+  "date": "2026-12-03",
+  "name": "Redhead",
+  "role": "custom",
+  "seed": 0,
+  "overrides": "{}",
+  "signature": "reserved:Redhead"
+ },
+ {
+  "story": "remake of the user's own character sheet",
+  "date": "2026-12-03",
+  "name": "Officer",
+  "role": "custom",
+  "seed": 0,
+  "overrides": "{}",
+  "signature": "reserved:Officer"
+ }
+]

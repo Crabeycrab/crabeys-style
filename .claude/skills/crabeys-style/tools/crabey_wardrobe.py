@@ -924,5 +924,70 @@ def make(role, seed=0, age=None, **over):
                 freckles=r.random() < 0.15, seed=seed)
     if age == 'kid': base.update(height=2.55, body_h=0.85, head_w=r.uniform(470, 520), body_w=r.uniform(0.85, 1.0))
     if age == 'old': base.update(hair=r.choice(['#c9cbd2', '#e6e6ea', '#a7a9ae']))
+    # personal variety, so two people with the same job never look alike: re-colour accents (the first outfit
+    # piece is the uniform and keeps its colour), add one personal touch, vary facial hair and face marks
+    outfit = list(kw.get('outfit', []))
+    for i in range(1, len(outfit)):
+        if r.random() < 0.6:
+            outfit[i] = tuple(r.choice(_BRIGHT) if isinstance(v, str) and v.startswith('#') and k > 0 else v for k, v in enumerate(outfit[i]))
+    kinds = {o[0] for o in outfit}
+    touch = r.choice([('patch', r.choice(_BRIGHT), r.choice([-0.45, 0.45])), ('pocket', r.choice([-0.45, 0.45]), 0.4), ('flag', r.choice([-0.45, 0.45])),
+                      ('medal', r.choice(_BRIGHT)), None])
+    if touch and touch[0] not in kinds and not {'robe', 'armor', 'emblem'} & kinds: outfit.append(touch)
+    kw['outfit'] = outfit
+    if age != 'kid':
+        kw.setdefault('mustache', r.choice([None, None, None, 'bushy', 'thin', 'handlebar']))
+        if kw.get('mustache') is None and 'beard' not in kw: kw['beard'] = r.choice([None, None, None, 'stubble', 'goatee'])
+    kw.setdefault('cheeks', r.random() < 0.25)
     base.update(kw); base.update(over)
     return Crabey(**base)
+
+
+# =====================================================================================  NEW CAST EVERY STORY
+import json, os, datetime
+CAST_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cast_log.json')
+
+
+def _load_log():
+    try:
+        with open(CAST_LOG) as f: return json.load(f)
+    except Exception: return []
+
+
+def _signature(c):
+    """what makes a character look like itself: colours, hat, hair, outfit pieces, props, face extras"""
+    col = lambda v: '#%02x%02x%02x' % tuple(v[:3]) if v else None
+    return '|'.join(str(x) for x in (col(c.body), c.hat, col(c.hat_color) if c.hat else None, col(c.hair), c.hair_style,
+                                      ','.join(sorted(repr(i) for i in c.outfit)), ','.join(sorted(map(str, c.props.values()))),
+                                      c.beard, c.mustache, ','.join(sorted(map(str, c.head_extras)))))
+
+
+def new_cast(story, people, record=True):
+    """Build a cast that has NEVER appeared in an earlier story (SKILL.md section 0).
+    people: list of (name, role, overrides) - role is a ROLES key or 'random'; overrides go to make().
+    Refuses names already used, and re-rolls the seed until the look (colours, hat, hair, outfit, props)
+    differs from every logged character. Records the cast in cast_log.json (commit it to the repo)."""
+    log = _load_log()
+    used_names = {e['name'].lower() for e in log}
+    used_sigs = {e['signature'] for e in log}
+    used_seeds = {(e['role'], e['seed']) for e in log}
+    cast, new = {}, []
+    for name, role, over in people:
+        if name.lower() in used_names: raise ValueError(f'name {name!r} was used in an earlier story; pick a new name')
+        r = random.Random(f'{story}:{name}')
+        for _ in range(500):
+            seed = r.randint(1, 10 ** 6)
+            if (role, seed) in used_seeds: continue
+            c = make(role, seed=seed, **dict(over or {}))
+            sig = _signature(c)
+            same_role = [x for x in cast.values() if getattr(x, '_role', None) == role]
+            too_close = any(x.hair == c.hair or abs(x.head_w - c.head_w) < 15 or x.mustache == c.mustache and x.beard == c.beard and x.body == c.body
+                            for x in same_role) if same_role and role != 'random' else False
+            if sig not in used_sigs and sig not in {e['signature'] for e in new} and not too_close: break
+        else:
+            raise RuntimeError(f'could not find a fresh look for {name}; vary the overrides')
+        c._role = role; cast[name] = c; used_names.add(name.lower())
+        new.append(dict(story=story, date=str(datetime.date.today()), name=name, role=role, seed=seed, overrides=repr(over or {}), signature=sig))
+    if record:
+        with open(CAST_LOG, 'w') as f: json.dump(log + new, f, indent=1)
+    return cast
