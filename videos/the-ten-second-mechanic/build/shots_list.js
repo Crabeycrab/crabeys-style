@@ -10,15 +10,15 @@ const JAM = [-14, 0, 6.8];                                       // the broken-d
 
 const LIST = [
   // 1 — "The best mechanic in the city fixes any car in ten [seconds]," : in front of his garage on a packed street, arms crossed, the sign over him
-  { at: (f, w) => { const pos = [6.2, 1.5, 6.4]; return { cam: camera(f, -30, L(1), { pos, tgt: aim([5.4, 1.5, 1.6], pos, 56, 0.5, 0.42), fov: 56 }, {}, {}, { push: [0, L(1), 0.18] }),
+  { at: (f, w) => { const pos = [9.0, 1.5, 3.1]; return { cam: camera(f, -30, L(1), { pos, tgt: aim([5.2, 1.4, 1.5], pos, 54, 0.5, 0.42), fov: 54 }, {}, {}, { push: [0, L(1), 0.18] }),
       state: { ...DAY, car: { hood: 0.4 } },
-      chars: { otto: ch('otto', [5.4, 0, 1.6], [6.2, 6.4], { e: beat(f, [[0, { smug: 0.5, neutral: 0.5 }], [F(10), { smug: 1 }]]), a: ['cross', 'cross'], faceCam: 0.7, wink: f > F(11) && f < F(11) + 12, hl: hop(f, F(10), 0.04) }) },
+      chars: { otto: ch('otto', [5.4, 0, 1.6], [9.0, 3.1], { e: beat(f, [[0, { smug: 0.5, neutral: 0.5 }], [F(10), { smug: 1 }]]), a: ['cross', 'cross'], faceCam: 0.7, wink: f > F(11) && f < F(11) + 12, hl: hop(f, F(10), 0.04) }) },
       opts: O(4.8, 8), sun: [5, 0, 1.6, 14] }; } },
   // 2 — "and his customers refuse to [pay] him." : the customer folds his arms, nose up, invoice held away
   { at: (f, w) => { const pos = [3.2, 1.5, 4.6]; return { cam: camera(f, L(1), L(2), { pos, tgt: aim([2.5, 1.4, 1.2], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [2, 0.5, 2] }),
       state: { ...DAY, car: { hood: 0.4 } },
       chars: { gerald: ch('gerald', [2.5, 0, 1.2], [6, 1.6], { e: beat(f, [[0, { suspicious: 0.75, stern: 0.25 }], [F(15), { disgusted: 0.5, stern: 0.5 }]]), a: ['down', 'cross'], faceCam: 0.5, tl: -6 }),
-        otto: ch('otto', [5.6, 0, 1.0], [2.5, 1.2], { e: { neutral: 0.5, confused: 0.5 }, a: ['present', 'down'], p: { R: 'invoice' }, small: true }) },
+        otto: ch('otto', [4.6, 0, 0.5], [2.5, 1.2], { e: { neutral: 0.5, confused: 0.5 }, a: ['present', 'down'], p: { R: 'invoice' }, small: true }) },
       opts: O(3.6, 6), sun: [3, 0, 1.2, 14] }; } },
   // 3 — "Dead [battery]? Ten seconds." : one touch on the battery terminal with the ratchet: done; he steps back, wrench spun
   { at: (f, w) => { const pos = [2.4, 1.55, -1.2]; return { cam: camera(f, L(2), L(3), { pos, tgt: aim([BAY.x + 0.4, 1.3, BAY.z + 3.3], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [-2, 1, 3] }),
@@ -26,9 +26,9 @@ const LIST = [
       chars: { otto: ch('otto', OT, [BAY.x + 0.6, BAY.z + 1.8], { e: beat(f, [[0, { determined: 1 }], [F(21), { smug: 1 }]]), a: f < F(21) ? ['down', 'hold'] : ['hip', 'up'], faceCam: f > F(21) ? 0.7 : 0.3, hl: hop(f, F(21), 0.05) }) },
       opts: O(3.0, 5), sun: [BAY.x, 0, BAY.z + 3, 12] }; } },
   // 4 — "Leaking [radiator]? Ten seconds." : from inside the engine bay looking up at him: a twist of the cap, a thumbs-up
-  { at: (f, w) => { const pos = [BAY.x - 0.2, 1.25, BAY.z + 2.1]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([OT[0], 1.6, OT[2]], pos, 58, 0.5, 0.4), fov: 58, near: 0.05 }, { pos: [0.5, 0.4, 0.6] }, {}, { driftMax: 0.1 }),
+  { at: (f, w) => { const pos = [BAY.x + 2.2, 1.0, BAY.z + 2.5]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([OT[0], 1.3, OT[2]], pos, 58, 0.5, 0.42), fov: 58, near: 0.05 }, { pos: [0.5, 0.4, 0.6] }, {}, { driftMax: 0.1 }),
       state: { ...DAY, car: { hood: 1 } },
-      chars: { otto: ch('otto', OT, [BAY.x, BAY.z + 1.5], { e: beat(f, [[0, { determined: 0.75, neutral: 0.25 }], [F(25), { smug: 1 }]]), a: f < F(25) ? ['hold', 'down'] : ['up', 'hip'], faceCam: 0.6, wink: f > F(26) && f < F(26) + 10 }) },
+      chars: { otto: ch('otto', OT, [BAY.x + 2.2, BAY.z + 2.5], { e: beat(f, [[0, { determined: 0.75, neutral: 0.25 }], [F(25), { smug: 1 }]]), a: f < F(25) ? ['hold', 'down'] : ['up', 'hip'], faceCam: 0.6, wink: f > F(26) && f < F(26) + 10 }) },
       opts: O(1.6, 3), sun: [BAY.x, 0, BAY.z + 3, 10] }; } },
   // 5 — "Blown engine in a rush-hour traffic [jam]? Ten seconds," : the street jammed solid, one car smoking; he's at its hood
   { at: (f, w) => { const pos = [-6.5, 2.6, 2.4]; return { cam: camera(f, L(4), L(5), { pos, tgt: aim([-11.2, 1.0, 6.8], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [6, 3, 2] }),
@@ -41,27 +41,27 @@ const LIST = [
       chars: { otto: ch('otto', [31.4, 0, 1.3], [29.6, 4.2], { e: beat(f, [[0, { happy: 0.5, smug: 0.5 }], [F(40), { dreamy: 0.5, happy: 0.5 }]]), a: ['hold', 'down'], p: { R: 'sandwich' }, faceCam: 0.7, vis: Math.floor(f / 6) % 2 ? 'O' : undefined }) },
       opts: O(3.4, 6), sun: [31, 0, 1.2, 12] }; } },
   // 7 — "Then he hands over the [bill]." : at the bay door, he holds out the invoice
-  { at: (f, w) => { const pos = [3.9, 1.5, 4.4]; return { cam: camera(f, L(6), L(7), { pos, tgt: aim([3.9, 1.35, 1.0], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [2, 1, 2] }),
+  { at: (f, w) => { const pos = [3.9, 1.5, 5.3]; return { cam: camera(f, L(6), L(7), { pos, tgt: aim([3.9, 1.35, 1.0], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [2, 1, 2] }),
       state: { ...DAY, car: { hood: 0 } },
-      chars: { otto: ch('otto', [5.1, 0, 0.9], [2.6, 1.1], { e: { smug: 0.5, neutral: 0.5 }, a: ['present', 'hip'], p: { R: 'invoice' }, faceCam: 0.4 }),
-        gerald: ch('gerald', [2.6, 0, 1.1], [5.1, 0.9], { e: { suspicious: 0.5, neutral: 0.5 }, a: ['down', 'down'], p: {}, faceCam: 0.3 }) },
+      chars: { otto: ch('otto', [4.6, 0, 0.9], [3.2, 1.1], { e: { smug: 0.5, neutral: 0.5 }, a: ['present', 'hip'], p: { R: 'invoice' }, faceCam: 0.4 }),
+        gerald: ch('gerald', [3.2, 0, 1.1], [4.6, 0.9], { e: { suspicious: 0.5, neutral: 0.5 }, a: ['down', 'down'], p: {}, faceCam: 0.3 }) },
       opts: O(3.6, 6), sun: [4, 0, 1, 12] }; } },
   // 8 — "[$50]." : the A-frame board on the sidewalk: ANY FIX $50, DONE IN 10 SECONDS
   { at: (f, w) => { const pos = [11.6, 1.1, 3.4]; return { cam: camera(f, L(7), L(8), { pos, tgt: [12.6, 0.75, 1.6], fov: 44 }, { pos: [-1, 0.4, 1] }),
       state: { ...DAY, price: { v: 50 } }, chars: {}, opts: O(2.0, 4) }; } },
   // 9 — "A customer [squints]." : his eyes narrow to slits over the invoice
-  { at: (f, w) => { const pos = [3.4, 1.55, 3.2]; return { cam: camera(f, L(8), L(9), { pos, tgt: aim([2.6, 1.5, 1.1], pos, 46, 0.5, 0.38), fov: 46 }, { pos: [1, 0.3, 1] }, {}, { driftMax: 0.1 }),
-      state: { ...DAY }, chars: { gerald: ch('gerald', [2.6, 0, 1.1], [3.4, 3.2], { e: { suspicious: 1 }, a: ['down', 'hold'], faceCam: 0.8, look: [0, 0.2], hl: hop(f, F(50), 0.03) }) },
-      opts: O(2.2, 4), sun: [2.6, 0, 1.1, 10] }; } },
+  { at: (f, w) => { const pos = [3.9, 1.55, 3.2]; return { cam: camera(f, L(8), L(9), { pos, tgt: aim([3.2, 1.5, 1.1], pos, 46, 0.5, 0.38), fov: 46 }, { pos: [1, 0.3, 1] }, {}, { driftMax: 0.1 }),
+      state: { ...DAY }, chars: { gerald: ch('gerald', [3.2, 0, 1.1], [3.9, 3.2], { e: { suspicious: 1 }, a: ['down', 'hold'], faceCam: 0.8, look: [0, 0.2], hl: hop(f, F(50), 0.03) }) },
+      opts: O(2.2, 4), sun: [3.2, 0, 1.1, 10] }; } },
   // 10 — "Fifty dollars for ten [seconds]?" : he waves the invoice, outraged
-  { at: (f, w) => { const pos = [4.0, 1.5, 3.8]; return { cam: camera(f, L(9), L(10), { pos, tgt: aim([2.6, 1.45, 1.1], pos, 50, 0.48, 0.4), fov: 50 }, { pos: [-1, 0.3, 1] }),
-      state: { ...DAY }, chars: { gerald: ch('gerald', [2.6, 0, 1.1], [5.1, 0.9], { e: beat(f, [[0, { angry: 0.5, surprised: 0.5 }], [F(54), { angry: 1 }]]), a: Math.floor(f / 6) % 2 ? ['up', 'hip'] : ['point', 'hip'], talk: [51, 54], faceCam: 0.55, hl: hop(f, F(54), 0.05) }) },
-      opts: O(2.8, 4), sun: [2.6, 0, 1.1, 10] }; } },
+  { at: (f, w) => { const pos = [4.5, 1.5, 3.8]; return { cam: camera(f, L(9), L(10), { pos, tgt: aim([3.2, 1.45, 1.1], pos, 50, 0.48, 0.4), fov: 50 }, { pos: [-1, 0.3, 1] }),
+      state: { ...DAY }, chars: { gerald: ch('gerald', [3.2, 0, 1.1], [4.6, 0.9], { e: beat(f, [[0, { angry: 0.5, surprised: 0.5 }], [F(54), { angry: 1 }]]), a: Math.floor(f / 6) % 2 ? ['up', 'hip'] : ['point', 'hip'], talk: [51, 54], faceCam: 0.55, hl: hop(f, F(54), 0.05) }) },
+      opts: O(2.8, 4), sun: [3.2, 0, 1.1, 10] }; } },
   // 11 — "He tries to explain that it took ten [years] ... Nobody cares." : he explains with both hands; the customer turns away, bored
-  { at: (f, w) => { const pos = [3.8, 1.5, 5.0]; return { cam: camera(f, L(10), L(11), { pos, tgt: aim([3.8, 1.4, 1.0], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [2, 1, 2] }),
+  { at: (f, w) => { const pos = [3.9, 1.5, 5.4]; return { cam: camera(f, L(10), L(11), { pos, tgt: aim([3.8, 1.4, 1.0], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [2, 1, 2] }),
       state: { ...DAY },
-      chars: { otto: ch('otto', [5.1, 0, 0.9], [2.6, 1.1], { e: beat(f, [[0, { determined: 0.5, hopeful: 0.5 }], [F(74), { sad: 0.5, tired: 0.5 }]]), a: f < F(74) ? (Math.floor(f / 8) % 2 ? ['present', 'present'] : ['up', 'present']) : ['shrug', 'shrug'], faceCam: 0.4 }),
-        gerald: ch('gerald', [2.4 - Math.max(0, f - F(73)) / 30 * 0.9, 0, 1.1], f < F(73) ? [5.1, 0.9] : [-5, 1.5], { e: f < F(74) ? { tired: 0.75, neutral: 0.25 } : { smug: 0.5, tired: 0.5 }, a: ['down', 'hold'], l: f > F(73) ? steps(f, 10) : 'stand', faceCam: 0.3 }) },
+      chars: { otto: ch('otto', [4.6, 0, 0.9], [3.2, 1.1], { e: beat(f, [[0, { determined: 0.5, hopeful: 0.5 }], [F(74), { sad: 0.5, tired: 0.5 }]]), a: f < F(74) ? (Math.floor(f / 8) % 2 ? ['present', 'present'] : ['up', 'present']) : ['shrug', 'shrug'], faceCam: 0.4 }),
+        gerald: ch('gerald', [3.2 - Math.max(0, f - F(73)) / 30 * 0.9, 0, 1.1], f < F(73) ? [4.6, 0.9] : [-5, 1.5], { e: f < F(74) ? { tired: 0.75, neutral: 0.25 } : { smug: 0.5, tired: 0.5 }, a: ['down', 'hold'], l: f > F(73) ? steps(f, 10) : 'stand', faceCam: 0.3 }) },
       opts: O(3.8, 6), sun: [4, 0, 1, 12] }; } },
   // 12 — "Soon, the reviews start rolling in [online]." : over the kid's shoulder: the phone, one-star reviews dropping in
   { at: (f, w) => { const pos = [-3.0, 1.18, 2.2]; const n = 1 + Math.floor(clamp((f - L(11)) / (L(12) - L(11) - 6)) * 3.99);
@@ -73,7 +73,7 @@ const LIST = [
       chars: { otto: ch('otto', [BAY.x, 0, BAY.z + 4.1], [2.6, -1.0], { e: beat(f, [[0, { confused: 0.5, sad: 0.5 }], [F(86), { sad: 1 }]]), a: ['down', 'phone'], p: { R: 'phone_review' }, faceCam: 0.6, tl: -5 }) },
       opts: O(3.0, 5) }; } },
   // 14 — "Meanwhile, his apprentice at the shop [next] door fixes the same car in three hours." : the camera slides next door: two garages side by side; he's buried in an engine
-  { at: (f, w) => { const k = VK(f, L(13) - 4, L(14)); const pos = [lerp(9.5, 15.5, k), 1.9, 6.4]; return { cam: camera(f, L(13), L(14), { pos, tgt: aim([lerp(11, 19.0, k), 1.2, -2.6], pos, 56, 0.5, 0.45), fov: 56 }, {}, {}, { noPush: true }),
+  { at: (f, w) => { const u_ = clamp((f - L(13) + 4) / 44), k = u_ * u_ * (3 - 2 * u_); const pos = [lerp(9.0, 18.4, k), 1.75, lerp(5.6, 3.4, k)]; return { cam: camera(f, L(13), L(14), { pos, tgt: aim([lerp(9.0, BN[0], k), 1.2, lerp(-1.0, BN[2], k)], pos, 52, 0.5, 0.45), fov: 52 }, {}, {}, { noPush: true }),
       state: { ...DAY, car: { hood: 0 }, car2Hood: 1 },
       chars: { benny: ch('benny', BN, [BAYB.x, BAYB.z], { e: { determined: 0.5, tired: 0.5 }, a: Math.floor(f / 9) % 2 ? ['hold', 'down'] : ['hold', 'up'], ln: -10, faceCam: 0.2 }),
         otto: ch('otto', [12.6, 0, 0.6], [19, -1], { e: { confused: 0.5, suspicious: 0.5 }, a: ['cross', 'cross'], small: true }) },
@@ -105,7 +105,7 @@ const LIST = [
       state: { ...DAY, car2Hood: 1 }, chars: { otto: ch('otto', [12.6, 0, -0.4], [19, -2], { e: beat(f, [[0, { angry: 0.5, confused: 0.5 }], [F(136), { angry: 1 }]]), a: ['point', 'hip'], talk: [129, 137], faceCam: 0.6, hl: hop(f, F(137), 0.05) }) },
       opts: O(2.6, 4) }; } },
   // 20 — "But it gets weirder. The next day, a car rolls in, [smoking]." : morning: the green car rolls into his bay trailing smoke
-  { at: (f, w) => { const u = clamp((f - L(19)) / (L(20) - L(19) - 10)); const z = lerp(4.6, BAY.z + 0.2, E.outCubic ? E.outCubic(u) : u); const pos = [10.0, 1.7, 7.2];
+  { at: (f, w) => { const u = clamp((f - L(19)) / (L(20) - L(19) - 10)); const z = lerp(4.6, BAY.z + 0.2, E.outCubic ? E.outCubic(u) : u); const pos = [6.8, 1.9, 9.5];
     return { cam: camera(f, L(19), L(20), { pos, tgt: aim([BAY.x, 1.2, z - 0.5], pos, 54, 0.5, 0.45), fov: 54 }, { pos: [4, 2, 2] }),
       state: { ...MORN, car: { z, hood: 0, smoke: 1 } }, chars: {}, opts: O(7, 8), sun: [BAY.x, 0, 0, 20] }; } },
   // 21 — "A whole crowd [gathers] in the waiting room." : behind the glass they line up, faces pressed close
@@ -127,12 +127,12 @@ const LIST = [
         maude: ch('maude', [GL + 0.8, 0, WAIT.z - 1.4], [GL - 3, WAIT.z], { e: { scared: 1 }, a: ['cheeks', 'cheeks'], small: true }) },
       opts: O(3.0, 5) }; } },
   // 24 — "He squints, taps a [pipe], and mutters, 'Oh no. This one's bad.'" : squint, tap tap on a hose, a grave little shake
-  { at: (f, w) => { const pos = [BAY.x + 1.3, 1.55, BAY.z + 4.9]; return { cam: camera(f, L(23), L(24), { pos, tgt: aim([OT[0], 1.5, OT[2]], pos, 48, 0.5, 0.4), fov: 48 }, { pos: [0.5, 0.3, 0.6] }),
+  { at: (f, w) => { const pos = [BAY.x + 1.9, 1.55, BAY.z + 5.7]; return { cam: camera(f, L(23), L(24), { pos, tgt: aim([OT[0], 1.5, OT[2]], pos, 48, 0.5, 0.4), fov: 48 }, { pos: [0.5, 0.3, 0.6] }),
       state: { ...MORN, car: { hood: 1, smoke: 0.2, tap: f > F(176) && f < F(178) + 8 } },
       chars: { otto: ch('otto', OT, [BAY.x, BAY.z], { e: beat(f, [[0, { suspicious: 1 }], [F(181), { sad: 0.5, scared: 0.5 }]]), a: f > F(176) && f < F(180) ? ['point', 'down'] : ['chin', 'down'], talk: [181, 185], faceCam: 0.65, tl: f > F(181) ? 6 * Math.sin((f - F(181)) / 4) : 0 }) },
       opts: O(2.4, 4) }; } },
   // 25 — "Ten minutes later, he tightens one [bolt]." : macro on the engine: one bolt, a quarter turn of the ratchet
-  { at: (f, w) => { const b = [BAY.x + 0.15, 1.18, BAY.z + 0.2 + 1.71 + 0.1]; const pos = [b[0] + 0.35, b[1] + 0.3, b[2] + 0.45]; return { cam: camera(f, L(24), L(25), { pos, tgt: b, fov: 40, near: 0.02 }, {}, {}, { noPush: true, still: true }),
+  { at: (f, w) => { const b = [BAY.x + 0.15, 1.18, BAY.z + 0.2 + 1.71 + 0.1]; const pos = [b[0] + 0.45, b[1] + 0.42, b[2] + 0.55]; return { cam: camera(f, L(24), L(25), { pos, tgt: [b[0] + 0.12, b[1] + 0.08, b[2]], fov: 40, near: 0.02 }, {}, {}, { noPush: true, still: true }),
       state: { ...MORN, car: { hood: 1, bolt: clamp((f - F(191)) / 14) * 0.25 } }, chars: {}, opts: O(0.55, 1, { dof: 0.6 }) }; } },
   // 26 — "The owner wipes a [tear]. 'You poor thing.'" : she dabs her eyes with a lace hanky
   { at: (f, w) => { const pos = [BAY.x + 3.6, 1.45, BAY.z + 6.2]; return { cam: camera(f, L(25), L(26), { pos, tgt: aim([BAY.x + 2.2, 1.35, BAY.z + 4.4], pos, 48, 0.5, 0.4), fov: 48 }, { pos: [1, 0.3, 1] }),
@@ -143,8 +143,8 @@ const LIST = [
   { at: (f, w) => { const P = [BAY.x + 2.4, 1.2, BAY.z + 4.9]; const pos = [P[0], P[1] + 0.1, P[2] + 0.42]; return { cam: camera(f, L(26), L(27), { pos, tgt: P, fov: 40, near: 0.02 }, {}, {}, { noPush: true, still: true }),
       state: { ...MORN, phone: { pos: P, rot: [-0.2, 0, 0], mode: 'good', n: 1 + Math.floor(clamp((f - F(207)) / 20) * 2.99) }, stars: [0, 1, 2, 3, 4].map(k => [P[0], P[1] + 0.13, P[2] + 0.06, F(207) + k * 4]) }, chars: {}, opts: O(0.42, 1, { dof: 0.6 }) }; } },
   // 28 — "Wait. It was the same [fix]. Why pay more for the same thing?" : he turns to us, scratching his head, one eyebrow up
-  { at: (f, w) => { const pos = [BAY.x + 0.6, 1.6, BAY.z + 6.2]; return { cam: camera(f, L(27), L(28), { pos, tgt: aim([OT[0], 1.6, OT[2] + 0.6], pos, 48, 0.5, 0.38), fov: 48 }, { pos: [0.5, 0.3, 1] }),
-      state: { ...MORN, car: { hood: 1 } }, chars: { otto: ch('otto', [OT[0], 0, OT[2] + 0.6], [BAY.x + 0.6, BAY.z + 6.2], { e: beat(f, [[0, { confused: 1 }], [F(216), { suspicious: 0.5, confused: 0.5 }]]), a: ['down', 'scratch'], faceCam: 0.85, hl: hop(f, F(210), 0.04) }) },
+  { at: (f, w) => { const pos = [BAY.x + 0.9, 1.6, BAY.z + 7.3]; return { cam: camera(f, L(27), L(28), { pos, tgt: aim([OT[0], 1.6, OT[2] + 0.6], pos, 48, 0.5, 0.38), fov: 48 }, { pos: [0.5, 0.3, 1] }),
+      state: { ...MORN, car: { hood: 1 } }, chars: { otto: ch('otto', [OT[0], 0, OT[2] + 0.6], [BAY.x + 0.9, BAY.z + 7.3], { e: beat(f, [[0, { confused: 1 }], [F(216), { suspicious: 0.5, confused: 0.5 }]]), a: ['down', 'scratch'], faceCam: 0.85, hl: hop(f, F(210), 0.04) }) },
       opts: O(2.4, 4) }; } },
   // 29 — "You see, people don't measure the [result]. They measure the effort they can see." : from the bay, through the glass: the crowd watching every groan
   { at: (f, w) => { const pos = [GL - 2.4, 1.45, WAIT.z - 1.2]; return { cam: camera(f, L(28), L(29), { pos, tgt: aim([GL + 1.0, 1.3, WAIT.z + 0.4], pos, 56, 0.5, 0.42), fov: 56 }, { pos: [-1, 0.5, 1] }),
@@ -153,40 +153,44 @@ const LIST = [
         rhea: ch('rhea', [GL + 1.4, 0, WAIT.z + 0.4], [GL - 3, WAIT.z], { e: { suspicious: 0.5, happy: 0.5 }, a: ['down', 'hold'], faceCam: 0.3 }),
         milo: ch('milo', [GL + 0.7, 0, WAIT.z + 1.5], [GL - 3, WAIT.z], { e: { delighted: 1 }, a: ['down', 'phone'], p: { R: 'phone_review' }, faceCam: 0.3 }) },
       opts: O(3.2, 6) }; } },
-  // 30 — "A fast fix looks like [nothing], and a slow one looks like work." : both bays side by side: one man idle, one drenched in sweat
-  { at: (f, w) => { const pos = [12.2, 2.6, 9.0]; return { cam: camera(f, L(29), L(30), { pos, tgt: aim([12.0, 1.0, -3.0], pos, 58, 0.5, 0.46), fov: 58 }, { pos: [0, 2, 3] }),
-      state: { ...DAY, car: { hood: 1 }, car2Hood: 1, drops: f > F(244) ? [[BN[0], 2.0, BN[2] + 0.2, F(244)]] : [] },
-      chars: { otto: ch('otto', OT, [BAY.x, BAY.z], { e: f < F(242) ? { neutral: 0.5, smug: 0.5 } : { dreamy: 1 }, a: ['hip', 'hip'], faceCam: 0.6 }),
-        benny: ch('benny', BN, [BAYB.x, BAYB.z], { e: { tired: 0.75, determined: 0.25 }, a: Math.floor(f / 8) % 2 ? ['hold', 'up'] : ['hold', 'down'], ln: -8, faceCam: 0.3 }) },
-      opts: O(11, 10), sun: [12, 0, -3, 18] }; } },
+  // 30 — "A fast fix looks like [nothing]," : his bay from the street: job done, he leans on the lift, idle, dreamy
+  { at: (f, w) => { const pos = [BAY.x - 1.0, 1.45, BAY.z + 7.6]; return { cam: camera(f, L(29), L(30), { pos, tgt: aim([OT[0], 1.3, OT[2]], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [0, 2, 3] }),
+      state: { ...DAY, car: { hood: 0 }, car2Hood: 1 },
+      chars: { otto: ch('otto', OT, [BAY.x - 1.0, BAY.z + 7.6], { e: f < F(242) ? { neutral: 0.5, smug: 0.5 } : { dreamy: 1 }, a: ['hip', 'hip'], faceCam: 0.6, tl: -4 }) },
+      opts: O(4.6, 6) }; } },
+  // 30b — "and a slow one looks like [work]." : next door, Benny drenched in sweat, still wrenching
+  { at: (f, w) => { const pos = [BN[0] - 1.1, 1.5, BN[2] + 3.4]; return { cam: camera(f, L(30), L(31), { pos, tgt: aim([BN[0], 1.3, BN[2]], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [1, 0.3, 1] }),
+      state: { ...DAY, car2Hood: 1, drops: [[BN[0], 2.0, BN[2] + 0.2, F(244)], [BN[0] + 0.1, 2.05, BN[2] + 0.2, F(247)]] },
+      chars: { benny: ch('benny', BN, [BN[0] - 1.1, BN[2] + 3.4], { e: { tired: 0.75, determined: 0.25 }, a: Math.floor(f / 8) % 2 ? ['hold', 'up'] : ['hold', 'down'], ln: -8, faceCam: 0.4 }) },
+      opts: O(3.6, 5) }; } },
   // 31 — "One travel website once showed flight results [instantly], and people didn't trust them." : the waiting-room TV: results in 0.2 s; the nurse doesn't buy it
-  { at: (f, w) => { const tv = [GL + 0.3, 2.4, WAIT.z + 1.0]; const pos = [GL + 2.6, 1.9, WAIT.z + 2.4]; return { cam: camera(f, L(30), L(31), { pos, tgt: aim(tv, pos, 52, 0.5, 0.32), fov: 52 }, { pos: [1, 0.3, 1] }),
+  { at: (f, w) => { const tv = [GL + 0.3, 2.4, WAIT.z + 1.0]; const pos = [GL + 4.1, 1.85, WAIT.z + 3.0]; return { cam: camera(f, L(31), L(32), { pos, tgt: aim([GL + 1.0, 1.95, WAIT.z + 0.8], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [1, 0.3, 1] }),
       state: { ...MORN, tv: { mode: 'instant' } },
-      chars: { rhea: ch('rhea', [GL + 1.9, 0, WAIT.z + 0.4], [GL + 0.3, WAIT.z + 1.0], { e: beat(f, [[0, { neutral: 0.5, suspicious: 0.5 }], [F(259), { suspicious: 1 }]]), a: ['down', 'hold'], faceCam: 0.5 }) },
+      chars: { rhea: ch('rhea', [GL + 1.8, 0, WAIT.z + 0.9], [GL + 0.3, WAIT.z + 1.0], { e: beat(f, [[0, { neutral: 0.5, suspicious: 0.5 }], [F(259), { suspicious: 1 }]]), a: ['down', 'hold'], faceCam: 0.5 }) },
       opts: O(1.8, 4) }; } },
   // 32 — "Then it added a [loading] bar that said 'searching hundreds of flights,' and trust went up, even though nothing else changed." : the bar crawls across; everyone nods, satisfied
-  { at: (f, w) => { const tv = [GL + 0.3, 2.4, WAIT.z + 1.0]; const pos = [GL + 3.0, 1.75, WAIT.z + 2.8]; const p = clamp((f - F(266)) / (F(275) - F(266)));
-    return { cam: camera(f, L(31), L(32), { pos, tgt: aim(tv, pos, 56, 0.5, 0.34), fov: 56 }, { pos: [1, 0.3, 1] }),
+  { at: (f, w) => { const tv = [GL + 0.3, 2.4, WAIT.z + 1.0]; const pos = [GL + 4.1, 1.85, WAIT.z + 3.2]; const p = clamp((f - F(266)) / (F(275) - F(266)));
+    return { cam: camera(f, L(32), L(33), { pos, tgt: aim([GL + 1.0, 1.9, WAIT.z + 1.0], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [1, 0.3, 1] }),
       state: { ...MORN, tv: { mode: 'loading', p } },
-      chars: { rhea: ch('rhea', [GL + 1.9, 0, WAIT.z + 0.4], [GL + 0.3, WAIT.z + 1.0], { e: f > F(276) ? { happy: 0.75, smug: 0.25 } : { hopeful: 1 }, a: ['down', 'hold'], faceCam: 0.4, hl: hop(f, F(277), 0.04) }),
-        milo: ch('milo', [GL + 1.3, 0, WAIT.z + 1.8], [GL + 0.3, WAIT.z + 1.0], { e: f > F(276) ? { delighted: 1 } : { hopeful: 1 }, a: f > F(276) ? ['up', 'down'] : ['down', 'down'], p: {}, faceCam: 0.3, hl: hop(f, F(277) + 4, 0.06) }) },
+      chars: { rhea: ch('rhea', [GL + 1.8, 0, WAIT.z + 0.9], [GL + 0.3, WAIT.z + 1.0], { e: f > F(276) ? { happy: 0.75, smug: 0.25 } : { hopeful: 1 }, a: ['down', 'hold'], faceCam: 0.4, hl: hop(f, F(277), 0.04) }),
+        milo: ch('milo', [GL + 1.2, 0, WAIT.z + 1.6], [GL + 0.3, WAIT.z + 1.0], { e: f > F(276) ? { delighted: 1 } : { hopeful: 1 }, a: f > F(276) ? ['up', 'down'] : ['down', 'down'], p: {}, faceCam: 0.3, hl: hop(f, F(277) + 4, 0.06) }) },
       opts: O(2.0, 4) }; } },
   // 33 — "A month later, his bill is [100] dollars, and his shop has a three-week waiting list." : golden evening: $100 on the board, a line out the door
-  { at: (f, w) => { const pos = [16.0, 1.6, 6.2]; return { cam: camera(f, L(32), L(33), { pos, tgt: aim([11.0, 1.3, 1.4], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [3, 2, 2] }),
+  { at: (f, w) => { const pos = [15.2, 1.7, 4.4]; return { cam: camera(f, L(33), L(34), { pos, tgt: aim([9.8, 1.25, 1.3], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [3, 2, 2] }),
       state: { ...EVE, price: { v: 100, wait: true }, car: { hood: 0 } },
-      chars: { gerald: ch('gerald', [10.6, 0, 1.3], [5, 1.3], { e: { hopeful: 0.5, tired: 0.5 }, a: ['down', 'hold'], p: {} }),
-        rhea: ch('rhea', [8.8, 0, 1.5], [5, 1.3], { e: { neutral: 1 }, a: ['down', 'hold'] }),
-        maude: ch('maude', [7.3, 0, 1.4], [5, 1.3], { e: { happy: 1 }, a: ['down', 'down'] }),
-        milo: ch('milo', [12.2, 0, 1.6], [5, 1.3], { e: { delighted: 1 }, a: ['down', 'phone'], p: { R: 'phone_review' } }) },
+      chars: { gerald: ch('gerald', [10.4, 0, 1.0], [5, 1.0], { e: { hopeful: 0.5, tired: 0.5 }, a: ['down', 'hold'], p: {} }),
+        rhea: ch('rhea', [9.0, 0, 1.3], [5, 1.0], { e: { neutral: 1 }, a: ['down', 'hold'] }),
+        maude: ch('maude', [7.7, 0, 1.0], [5, 1.0], { e: { happy: 1 }, a: ['down', 'down'] }),
+        milo: ch('milo', [11.7, 0, 1.4], [5, 1.0], { e: { delighted: 1 }, a: ['down', 'phone'], p: { R: 'phone_review' } }) },
       opts: O(5.6, 8), sun: [10, 0, 1.4, 14] }; } },
   // 34 — "Fixing it took ten seconds. Getting paid took ten minutes of [groaning]." : leaning in his bay door, he groans for show, then winks
-  { at: (f, w) => { const pos = [4.6, 1.6, 4.8]; return { cam: camera(f, L(33), TOTAL + 40, { pos, tgt: aim([3.8, 1.55, 0.6], pos, 50, 0.5, 0.38), fov: 50 }, { pos: [2, 1, 2] }, {}, { push: [L(33), TOTAL, 0.12] }),
+  { at: (f, w) => { const pos = [4.6, 1.6, 4.8]; return { cam: camera(f, L(34), TOTAL + 40, { pos, tgt: aim([3.8, 1.55, 0.6], pos, 50, 0.5, 0.38), fov: 50 }, { pos: [2, 1, 2] }, {}, { push: [L(34), TOTAL, 0.12] }),
       state: { ...EVE, price: { v: 100, wait: true }, car: { hood: 0 } },
       chars: { otto: ch('otto', [3.8, 0, 0.6], [4.6, 4.8], { e: beat(f, [[0, { smug: 0.75, happy: 0.25 }], [F(304), { sad: 0.5, tired: 0.5 }], [F(308), { smug: 1 }]]), a: f > F(304) && f < F(308) ? ['cheeks', 'cheeks'] : ['cross', 'cross'], vis: f > F(305) && f < F(308) ? 'O' : undefined, faceCam: 0.8, wink: f > F(309) && f < F(309) + 16, hl: hop(f, F(309), 0.05) }) },
       opts: O(4.2, 6), sun: [4, 0, 0.6, 12] }; } },
 ];
 function L(i) { return LANDS[i]; }
-const LANDS = [0, 12, 19, 23, 27, 37, 42, 48, 49, 52, 56, 76, 83, 90, 105, 109, 116, 126, 129, 138, 150, 158, 168, 175, 187, 193, 201, 210, 223, 237, 250, 263, 284, 299].map((w, i) => (i ? F(w) : 0));
+const LANDS = [0, 12, 19, 23, 27, 37, 42, 48, 49, 52, 56, 76, 83, 90, 105, 109, 116, 126, 129, 138, 150, 158, 168, 175, 187, 193, 201, 210, 223, 237, 243, 250, 263, 284, 299].map((w, i) => (i ? F(w) : 0));
 const withBeat = at => (f, w) => { const r = at(f, w); const k = r.chars && Object.keys(r.chars)[0]; if (k && !NODRIFT && !r.chars[k].noBeat && r.chars[k].l !== 'sit') r.chars[k] = { ...r.chars[k], hl: (r.chars[k].hl || 0) + VBEAT(f) }; return r; };
 export const SHOTS = LIST.map((s, i) => ({ id: String(i + 1).padStart(2, '0'), ...s, at: withBeat(s.at), land: LANDS[i], from: i === 0 ? 0 : LANDS[i] - 9, to: i === LIST.length - 1 ? TOTAL - 1 : LANDS[i + 1] - 2 }));
 export const THUMB = null;
