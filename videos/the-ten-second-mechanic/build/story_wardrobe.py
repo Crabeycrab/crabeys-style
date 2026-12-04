@@ -184,6 +184,9 @@ def prop(c, layer, kind, hand, side, rnd):
         P = [(x - a * 0.36, y - a * 0.12), (x + a * 0.36, y - a * 0.12), (x + a * 0.36, y + a * 0.06), (x - a * 0.36, y + a * 0.06)]; gd.polygon(P, fill=(240, 140, 170, 255))
         for k in range(3): cx_ = x - a * 0.22 + k * a * 0.22; gd.ellipse((cx_ - a * 0.1, y - a * 0.2, cx_ + a * 0.1, y - a * 0.04), fill=[(250, 200, 220, 255), (120, 70, 40, 255), (250, 230, 160, 255)][k], outline=INK); gd.ellipse((cx_ - a * 0.03, y - a * 0.14, cx_ + a * 0.03, y - a * 0.1), fill=(240, 140, 170, 255))
         O(P)
+    elif kind == 'sandwich':                            # a fat deli sandwich: bread, lettuce, tomato, cheese
+        for k, (dy, h_, colr) in enumerate(((0.06, 0.07, (222, 176, 110, 255)), (0.0, 0.03, (90, 170, 60, 255)), (-0.03, 0.03, (220, 60, 50, 255)), (-0.06, 0.03, (250, 210, 70, 255)), (-0.13, 0.07, (222, 176, 110, 255)))):
+            P = [(x - a * 0.3, y + a * dy - a * h_ / 2), (x + a * 0.3, y + a * dy - a * h_ / 2), (x + a * 0.28, y + a * dy + a * h_ / 2), (x - a * 0.28, y + a * dy + a * h_ / 2)]; gd.rounded_rectangle((x - a * 0.3, y + a * dy - a * h_, x + a * 0.3, y + a * dy + a * h_ * 0.4), radius=a * 0.03, fill=colr, outline=INK, width=max(1, int(iw * 0.6)))
     elif kind == 'phone_review':                        # a phone showing a one-star review
         P = (x - a * 0.14, y - a * 0.46, x + a * 0.14, y + a * 0.02); gd.rounded_rectangle(P, radius=a * 0.04, fill=(24, 26, 32, 255), outline=INK, width=max(2, int(iw)))
         gd.rounded_rectangle((P[0] + a * 0.025, P[1] + a * 0.04, P[2] - a * 0.025, P[3] - a * 0.04), radius=a * 0.02, fill=(250, 250, 250, 255))
