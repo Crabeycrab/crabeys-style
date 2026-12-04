@@ -457,5 +457,59 @@
   "seed": 431853,
   "overrides": "{'build': 'bean', 'body': '#b8202a', 'hair': '#8a6a4a', 'hair_style': 'receding', 'hat': 'trucker', 'hat_color': '#1e4a8a', 'glasses': None, 'mustache': None, 'beard': 'full', 'eyes': 'bags', 'brows': 'wedge', 'marks': ['wrinkles'], 'head_w': 490, 'crown': 0.07, 'jaw': 0.11, 'chin': 0.08, 'square': 2.02, 'outfit': [('flannel', '#b8202a', '#1c1c22')], 'head_extras': [], 'props': {'R': 'thermos'}, 'shoes': '#4a3a2a'}",
   "signature": "#b8202a|trucker|#1e4a8a|#8a6a4a|receding|('flannel', '#b8202a', '#1c1c22')|thermos|full|None||None|None|wedge|bags|None|1.0"
+ },
+ {
+  "story": "The Ten-Second Mechanic",
+  "date": "2026-12-04",
+  "name": "Otto Kessel",
+  "role": "builder",
+  "seed": 831540,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'build': 'stocky', 'body': '#b8302a', 'hair': '#16121a', 'hair_style': 'slick', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'heavy', 'brows': 'bushy', 'head_w': 500, 'crown': 0.08, 'jaw': 0.11, 'chin': 0.09, 'square': 2.08, 'outfit': [('work_shirt', '#b8302a', '#1a3a6a', 'OTTO'), ('toolbelt', '#7a4a2a')], 'head_extras': [], 'props': {'R': 'socket_wrench'}, 'shoes': '#1c1a1e'}",
+  "signature": "#b8302a|None|None|#16121a|slick|('toolbelt', '#7a4a2a'),('work_shirt', '#b8302a', '#1a3a6a', 'OTTO')|socket_wrench|None|None||None|None|bushy|heavy|None|1.3"
+ },
+ {
+  "story": "The Ten-Second Mechanic",
+  "date": "2026-12-04",
+  "name": "Benny Lark",
+  "role": "builder",
+  "seed": 947747,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'build': 'skinny', 'body': '#2e86c8', 'hair': '#6a3a22', 'hair_style': 'curly', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'brows': 'short', 'head_w': 455, 'crown': 0.16, 'jaw': 0.04, 'chin': 0.18, 'square': 1.98, 'outfit': [('coverall_zip', '#2e86c8', '#1e2a3a')], 'head_extras': [('sweatband', '#f2c030')], 'props': {'R': 'big_wrench'}, 'shoes': '#3a2a22'}",
+  "signature": "#2e86c8|None|None|#6a3a22|curly|('coverall_zip', '#2e86c8', '#1e2a3a')|big_wrench|None|None|('sweatband', '#f2c030')|None|None|short|round|None|0.8"
+ },
+ {
+  "story": "The Ten-Second Mechanic",
+  "date": "2026-12-04",
+  "name": "Gerald Pike",
+  "role": "business",
+  "seed": 252446,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'build': 'pear', 'body': '#d8a028', 'hair': '#4a3a2a', 'hair_style': 'receding', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'narrow', 'brows': 'thin', 'head_w': 480, 'crown': 0.13, 'jaw': 0.06, 'chin': 0.15, 'square': 2.12, 'outfit': [('sweater_vest', '#d8a028', '#bcd4ee', '#7a1e2a')], 'head_extras': [], 'props': {'R': 'invoice'}, 'shoes': '#4a2e1c'}",
+  "signature": "#d8a028|None|None|#4a3a2a|receding|('sweater_vest', '#d8a028', '#bcd4ee', '#7a1e2a')|invoice|None|None||None|None|thin|narrow|None|1.2"
+ },
+ {
+  "story": "The Ten-Second Mechanic",
+  "date": "2026-12-04",
+  "name": "Maude Finch",
+  "role": "grandma",
+  "seed": 651847,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'build': 'bean', 'body': '#9a7ad0', 'hair': '#ececf0', 'hair_style': 'curly', 'hat': 'pillbox', 'hat_color': '#5a2a6a', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'brows': 'thin', 'brow_color': '#b8bac2', 'head_w': 470, 'crown': 0.1, 'jaw': 0.08, 'chin': 0.12, 'square': 1.96, 'outfit': [('long_coat', '#9a7ad0', '#e3b23c')], 'head_extras': [], 'props': {'R': 'hanky'}, 'shoes': '#5a2a3a', 'age': 'old'}",
+  "signature": "#9a7ad0|pillbox|#5a2a6a|#ececf0|curly|('long_coat', '#9a7ad0', '#e3b23c')|hanky|None|None||None|None|thin|round|None|1.0"
+ },
+ {
+  "story": "The Ten-Second Mechanic",
+  "date": "2026-12-04",
+  "name": "Rhea Sato",
+  "role": "nurse",
+  "seed": 865833,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'build': 'tall', 'body': '#1fa59a', 'hair': '#141018', 'hair_style': 'bob', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'big', 'brows': 'wedge', 'head_w': 450, 'crown': 0.14, 'jaw': 0.05, 'chin': 0.16, 'square': 2.0, 'outfit': [('scrubs', '#1fa59a', '#ffffff')], 'head_extras': [], 'props': {'R': 'coffee'}, 'shoes': '#f2f0ea'}",
+  "signature": "#1fa59a|None|None|#141018|bob|('scrubs', '#1fa59a', '#ffffff')|coffee|None|None||None|None|wedge|big|None|0.9"
+ },
+ {
+  "story": "The Ten-Second Mechanic",
+  "date": "2026-12-04",
+  "name": "Milo Grant",
+  "role": "student",
+  "seed": 180922,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'build': 'kid', 'body': '#e8402a', 'hair': '#2a1c14', 'hair_style': 'fringe', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'big', 'brows': 'wedge', 'head_w': 500, 'crown': 0.1, 'jaw': 0.06, 'chin': 0.12, 'square': 1.95, 'outfit': [('striped_tee', '#e8402a', '#f4f0e6')], 'head_extras': [], 'props': {'R': 'phone_review'}, 'shoes': '#2a6ac8', 'age': 'kid'}",
+  "signature": "#e8402a|None|None|#2a1c14|fringe|('striped_tee', '#e8402a', '#f4f0e6')|phone_review|None|None||None|None|wedge|big|None|1.0"
  }
 ]

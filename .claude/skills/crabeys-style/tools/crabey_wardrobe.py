@@ -838,7 +838,7 @@ ROLES = {
     'king': lambda r: dict(body='#c93a32', outfit=[('cape', '#b0202a', '#f6f2ea'), ('sash', '#2c4a9a'), ('medal',), ('belt', '#2a1c14', '#e3b23c')], hat='crown',
                            beard='full', props={'R': 'scepter'}),
     'queen': lambda r: dict(body=_p(r, ['#7a3fd0', '#e8508a', '#2c7fd6']), outfit=[('cape', '#b0202a', '#f6f2ea'), ('skirt', '#5a2fb0'), ('necklace', '#e3b23c')], hat='crown',
-                            lashes=True, cheeks=True, props={'R': 'scepter'}),
+                            lashes=True, props={'R': 'scepter'}),
     'farmer': lambda r: dict(body=_p(r, ['#c93a32', '#2c7fd6']), outfit=[('plaid', '#2a1c14'), ('overalls', '#3a5fa0')], hat='cowboy', hat_color='#d9b36a',
                              beard=_p(r, ['stubble', None]), props={'R': 'pitchfork'}),
     'builder': lambda r: dict(body=_p(r, ['#2c7fd6', '#f2f2ee']), outfit=[('vest', '#ff7a1a'), ('reflective', '#f2f2ee'), ('toolbelt',)], hat='hardhat', hat_color='#f2c23a',
@@ -852,9 +852,9 @@ ROLES = {
     'cowboy': lambda r: dict(body=_p(r, ['#c93a32', '#2c7fd6', '#d9b36a']), outfit=[('plaid', '#2a1c14'), ('vest', '#7a4a24'), ('star', 0.5), ('belt', '#2a1c14', '#c8ccd6')],
                              hat='cowboy', hat_color='#9a6a3a', mustache='bushy', props={'R': 'mug'}),
     'ninja': lambda r: dict(body='#2b2b33', hat='bandana', hat_color='#2b2b33', head_extras=['ninja_mask'], outfit=[('sash', '#c93a32')], props={'R': 'sword'}, shoes='#2b2b33'),
-    'student': lambda r: dict(body=_p(r, _BRIGHT), outfit=[('backpack', _p(r, _BRIGHT)), ('patch', '#f2c23a', 0.5)], props={'R': 'book'}, cheeks=True, age='kid'),
+    'student': lambda r: dict(body=_p(r, _BRIGHT), outfit=[('backpack', _p(r, _BRIGHT)), ('patch', '#f2c23a', 0.5)], props={'R': 'book'}, age='kid'),
     'grandma': lambda r: dict(body=_p(r, ['#e8508a', '#7a3fd0', '#43c6b8']), outfit=[('dots',), ('jacket', '#f2e6c8'), ('necklace', '#e8e0d0')], hair='#d9dbe2', hair_style='bun',
-                              cheeks=True, lashes=True, props={'R': 'mug'}, age='old'),
+                              lashes=True, props={'R': 'mug'}, age='old'),
     'grandpa': lambda r: dict(body=_p(r, ['#3a5fa0', '#6a8a50']), outfit=[('jacket', '#8a6a4a'), ('tie', '#c93a32')], hat='fedora', hat_color='#6a5a4a',
                               mustache='bushy', beard_color='#e6e6ea', props={'R': 'book'}, age='old'),
     'business': lambda r: dict(body='#f6f4ee', outfit=[('tie', _p(r, _BRIGHT)), ('jacket', _p(r, ['#2b2b33', '#2c3a63', '#4a4a52']))], props={'R': 'briefcase'}),
@@ -866,7 +866,7 @@ ROLES = {
     'teacher': lambda r: dict(body=_p(r, _BRIGHT), outfit=[('jacket', '#8a6a4a'), ('lanyard',)], props={'R': 'book'}),
     'pilot': lambda r: dict(body='#f6f4ee', outfit=[('tie', '#2b2b33'), ('jacket', '#22305a'), ('epaulettes',)], hat='peaked', hat_color='#22305a', props={}),
     'musician': lambda r: dict(body=_p(r, _BRIGHT), head_extras=['headphones'], outfit=[('stars',), ('jacket', '#2b2b33')], props={'R': 'mic'}),
-    'clown': lambda r: dict(body='#f2c23a', outfit=[('dots', '#e2402c'), ('bowtie', '#2c7fd6')], hat='party', hat_color='#e8508a', cheeks=True, props={'R': 'balloon'}),
+    'clown': lambda r: dict(body='#f2c23a', outfit=[('dots', '#e2402c'), ('bowtie', '#2c7fd6')], hat='party', hat_color='#e8508a', props={'R': 'balloon'}),
     'explorer': lambda r: dict(body='#c8b080', outfit=[('collar',), ('pocket', -0.45, 0.35), ('pocket', 0.45, 0.35), ('strap', '#7a4a24')], hat='sunhat', hat_color='#c8b080',
                                props={'R': 'torch'}),
 }
@@ -881,11 +881,11 @@ def make(role, seed=0, age=None, **over):
     if role == 'random': role = r.choice(sorted(ROLES))
     kw = ROLES[role](r)
     age = age or kw.pop('age', 'adult'); kw.pop('age', None)
-    base = dict(hair=r.choice(_SKINLESS_HAIR), hair_style=r.choice(['fringe', 'side', 'slick', 'bun', 'spiky', 'curly', 'receding', 'buzz', 'bob', 'ponytail',
-                                                                    'pigtails', 'bald', 'mohawk', 'combed']), part=r.choice([-1, 1]),
+    base = dict(hair=r.choice(_SKINLESS_HAIR), hair_style=r.choice(['fringe', 'side', 'slick', 'bun', 'spiky', 'curly', 'receding', 'buzz', 'bob', 'side',
+                                                                    'combed', 'bald', 'mohawk', 'combed']), part=r.choice([-1, 1]),   # no ponytails or pigtails by default (user rule, SKILL.md section 10)
                 facing=r.uniform(-0.4, 0.4), head_w=r.uniform(430, 500), crown=r.uniform(0.05, 0.18), jaw=r.uniform(0.02, 0.12),
                 chin=r.uniform(0.08, 0.2), square=r.uniform(1.95, 2.15), body_w=r.uniform(0.92, 1.25), shoes=r.choice(['#2a1c14', '#4a2e1c', '#2b2b33', '#c93a32']),
-                freckles=r.random() < 0.15, seed=seed)
+                freckles=(r.random() < 0.0), seed=seed)   # clean faces: no freckles unless asked (user rule)
     if age == 'kid': base.update(height=2.55, body_h=0.85, head_w=r.uniform(470, 520), body_w=r.uniform(0.85, 1.0))
     if age == 'old': base.update(hair=r.choice(['#c9cbd2', '#e6e6ea', '#a7a9ae']))
     # personal variety, so two people with the same job never look alike: re-colour accents (the first outfit
@@ -901,14 +901,14 @@ def make(role, seed=0, age=None, **over):
     kw['outfit'] = outfit
     if age != 'kid':
         kw.setdefault('mustache', r.choice([None] * 7 + ['bushy', 'thin', 'handlebar']))
-        if kw.get('mustache') is None and 'beard' not in kw: kw['beard'] = r.choice([None] * 7 + ['stubble', 'goatee', 'full'])
-    kw.setdefault('cheeks', r.random() < 0.25)
+        if kw.get('mustache') is None and 'beard' not in kw: kw['beard'] = {'stubble': None}.get(b_ := r.choice([None] * 7 + ['stubble', 'goatee', 'full']), b_)   # never dotted stubble by default
+    r.random(); kw['cheeks'] = bool(over.get('cheeks', False))   # no blush unless explicitly asked (user rule)
     kw.setdefault('brows', r.choice(['wedge', 'wedge', 'bushy', 'thin', 'short', 'unibrow']))
     kw.setdefault('eyes', r.choice(['round', 'round', 'big', 'narrow', 'heavy', 'bags'] if age != 'kid' else ['round', 'big', 'big']))
-    marks = [m for m, pr in (('mole', 0.12), ('scar', 0.06), ('dimples', 0.15), ('plaster', 0.05)) if r.random() < pr]
+    marks = [m for m, pr in (('mole', 0.0), ('scar', 0.06), ('dimples', 0.0), ('plaster', 0.0)) if r.random() < pr]   # clean faces: only a rare scar by default
     if age == 'old': marks.append('wrinkles'); kw.setdefault('brow_color', r.choice(['#c9cbd2', '#e6e6ea', '#8a8c92']))
     kw.setdefault('marks', marks)
-    kw.setdefault('teeth', r.choice([None, None, None, None, 'gap', 'buck']))
+    r.choice([None, None, None, None, 'gap', 'buck']); kw['teeth'] = over.get('teeth')   # no gap or buck teeth unless asked (user rule)
     if (kw.get('mustache') or over.get('mustache') or kw.get('beard') or over.get('beard')) and 'teeth' not in over: kw['teeth'] = None
     build = over.pop('build', None) or kw.pop('build', None) or r.choice(['bean', 'bean', 'round', 'tall', 'stocky', 'skinny', 'pear'])
     if age != 'kid':
