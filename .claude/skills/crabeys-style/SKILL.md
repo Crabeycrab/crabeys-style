@@ -119,6 +119,12 @@ Designed characters. A world full of detail. A camera that holds still and only 
 - **Target: about 23 % of each frame's area in cast shadow.** Measure it after every change (render the frame lit by the sun only, everything white, and count the shadowed pixels) and adjust until it reads about 23 %.
 - Shadows are coloured light, not black: they keep about 55 % of the lit brightness and shift blue-violet (#555d73 to #6172a0). Warm only under lamps or fire.
 - Sun placement: from front-left or back-right, 30-60 degrees off the camera axis, never straight from the front. Lower or raise it until the shadow meter reads about 23 %.
+- Daylight and morning light must look beautiful (user rule, from the user's reference "An Unstoppable Spear vs an Unbreakable Shield"):
+  - A low, warm sun (about 15-35 degrees up, golden-white, never flat midday white), from the side or slightly behind the characters, so long soft shadows rake across the ground and every edge facing the sun catches a thin warm rim.
+  - Characters are lit across the body, not with one flat tint: the side facing the sun is bright and warm, the far side falls into a soft, light, slightly cool shade (a smooth gradient across the bean, clothes and limbs), while the face stays clean white. Shiny props (metal, glass) flare where they catch the sun.
+  - Shadows are soft, light and airy (the shaded side keeps about 75 % of the lit brightness and only a gentle blue), never dark or dull.
+  - The world glows: sunlit grass in yellow-greens, warm earth, cream plaster and honey wood; big bright clouds lit warm on their sunny side; a warm golden haze toward the horizon that distant trees, hills and buildings fade into.
+  - Check: in every day shot the sun direction on the characters (bright side and rim) matches the shadows on the ground, and the frame reads warm and bright, not grey or cold.
 - Sunset: rich deep orange sun and horizon, shifting up into dark violet. Energetic lit clouds. Never tired, never washed out, never a pink filter over everything. Objects keep their own colours; the warm light sits on the lit sides and shadows stay cool.
 - Night: cool moon key from behind (15-25 degrees), warm practical pools under characters, 40-60 % of pixels below L* 25.
 - Lighting changes follow the story (day, dusk, night) as 8-16 frame grade crossfades during a camera move.

@@ -20,14 +20,14 @@ const solids = []; scene.traverse(o => { let fx = false; for (let p = o; p; p = 
 const ray = new THREE.Raycaster(); ray.far = 45; // the same reach as the sun's shadow map around the shot
 // light on the characters follows the time of day: key (in sun/moon light), shade (sky light only), rim colour and strength
 const LIGHTS = {
-  day: { key: [1.0, 1.0, 0.97], shade: [0.64, 0.68, 0.82], rim: [255, 248, 232], rk: 0.4 },
+  day: { key: [1.06, 1.0, 0.9], shade: [0.76, 0.76, 0.86], rim: [255, 222, 160], rk: 0.85, grad: 0.75 },
   afternoon: { key: [1.04, 0.98, 0.9], shade: [0.62, 0.65, 0.8], rim: [255, 222, 170], rk: 0.6 },
   park: { key: [1.02, 1.0, 0.95], shade: [0.64, 0.69, 0.82], rim: [255, 244, 225], rk: 0.45 },
-  dusk: { key: [1.06, 0.9, 0.82], shade: [0.56, 0.54, 0.72], rim: [255, 150, 80], rk: 0.9 },
-  night: { key: [0.74, 0.82, 1.0], shade: [0.44, 0.48, 0.68], rim: [170, 200, 255], rk: 0.7 },
+  dusk: { key: [1.08, 0.92, 0.8], shade: [0.6, 0.57, 0.74], rim: [255, 160, 90], rk: 0.95, grad: 0.7 },
+  night: { key: [0.74, 0.82, 1.0], shade: [0.44, 0.48, 0.68], rim: [170, 200, 255], rk: 0.7, grad: 0.45 },
   storm: { key: [0.66, 0.74, 0.92], shade: [0.42, 0.46, 0.62], rim: [190, 210, 255], rk: 0.6 },
   indoor: { key: [1.02, 0.98, 0.92], shade: [0.72, 0.72, 0.78], rim: [255, 220, 170], rk: 0.5 },
-  modern: { key: [1.0, 1.0, 0.98], shade: [0.66, 0.7, 0.84], rim: [255, 250, 236], rk: 0.4 },
+  modern: { key: [1.05, 1.0, 0.92], shade: [0.76, 0.77, 0.87], rim: [255, 230, 175], rk: 0.75, grad: 0.7 },
 };
 const LT = () => (w.state && w.state.indoor ? LIGHTS.indoor : LIGHTS[w.state && w.state.time] || LIGHTS.day);
 const KEY = new THREE.Color(), SHADE = new THREE.Color();
@@ -37,7 +37,7 @@ function sunVis(points) { let v = 0; for (const p of points) { ray.set(p.clone()
 const LAMPKEY = new THREE.Color(1.06, 0.93, 0.76);
 function lampLight(cd, meta, key) { if (!w.lightsNow) return; const P = cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.45); const add = new THREE.Color(0, 0, 0); let k = 0;
   for (const L of w.lightsNow()) { const d = L.p.distanceTo(P); if (d > L.r) continue; let a = Math.pow(1 - d / L.r, 2) * Math.min(1.4, L.i / 5);
-    if (L.owner !== key) { const dir = L.p.clone().sub(P); const dist = dir.length(); dir.normalize(); ray.set(P.clone().addScaledVector(dir, 0.08), dir); ray.far = dist - 0.25;
+    if (L.owner !== key) { const dir = L.p.clone().sub(P); const dist = dir.length(); dir.normalize(); ray.set(P.clone().addScaledVector(dir, 0.08), dir); ray.far = Math.max(0.1, dist - 0.55);
       const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); ray.far = 45; if (hit) continue; }
     k += a; add.add(L.col.clone().lerp(LAMPKEY, 0.75).multiplyScalar(a)); }
   if (k <= 0.002) return; const m = Math.min(0.85, k); const target = add.multiplyScalar(1 / Math.max(k, 1e-3)); cd.mat.color.lerp(target, m); }
@@ -106,7 +106,7 @@ async function prepare(shot, f, withSprites) {
     cd.group.visible = true; const gp = v3(cs.pos); if (gp.y < 0.5) gp.y += w.groundAt(gp.x, gp.z); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
     cd.mesh.scale.y *= 1 + 0.008 * Math.sin((f + SEED(key) * 13) / 17); // breathing
     cd.group.updateMatrixWorld(true); placed[key] = { cs, r, cd, meta };
-    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); lampLight(cd, meta, key); }
+    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); lampLight(cd, meta, key); { const s2 = w.sunDir.clone().transformDirection(cam.matrixWorldInverse); const vis = sunVis([cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5)]); cd.grad(s2.x, s2.y, vis * (LT().grad ?? 0.5)); } }
     const hand = s => cd.worldPoint(meta.hands[s][0], meta.hands[s][1]);
     if (cs.reins) { const cart = typeof cs.reins.cart === 'number' ? w.carts[cs.reins.cart] : w.stall; cart.userData.setReins([hand('L'), hand('R')], cs.reins.taut || 0); }
     if (cs.holds && cs.holds.obj === 'loose') { const a = hand('far'), b = hand('near'); const lo = w.loose; lo.visible = true; const dir = b.clone().sub(a); const mid = a.clone().add(b).multiplyScalar(0.5);
@@ -153,10 +153,10 @@ async function renderShot(shot, f, target) {
   const { st, placed } = await prepare(shot, f, true);
   const { faces } = frameCheck(placed, f); if (faces.length) window.FACES[f] = (window.FACES[f] || []).concat(faces);
   // each time of day has its own colour grade unless the shot sets one (the flashback keeps its own)
-  const GR = { day: { tint: [1.0, 1.0, 1.0], sat: 1.12, contrast: 1.06, lift: [0.02, 0.02, 0.03], vig: 0.82 }, park: { tint: [1.02, 1.0, 0.97], sat: 1.12, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.82 },
+  const GR = { day: { tint: [1.04, 1.0, 0.94], sat: 1.12, contrast: 1.03, lift: [0.035, 0.03, 0.03], vig: 0.84 }, park: { tint: [1.02, 1.0, 0.97], sat: 1.12, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.82 },
     afternoon: { tint: [1.04, 1.0, 0.93], sat: 1.08, contrast: 1.04, vig: 0.78 }, dusk: { tint: [1.06, 0.97, 0.9], sat: 1.06, contrast: 1.05, lift: [0.03, 0.02, 0.02], vig: 0.6 },
     night: { tint: [0.86, 0.93, 1.1], sat: 0.9, contrast: 1.08, lift: [0.01, 0.015, 0.035], vig: 0.52, exposure: 0.95 }, storm: { tint: [0.88, 0.94, 1.06], sat: 0.85, contrast: 1.1, lift: [0.015, 0.02, 0.035], vig: 0.5 },
-    modern: { tint: [1.0, 1.0, 1.02], sat: 1.1, contrast: 1.05, lift: [0.02, 0.02, 0.03], vig: 0.84 }, indoorNight: { tint: [1.0, 0.97, 0.95], sat: 1.02, contrast: 1.06, lift: [0.01, 0.012, 0.03], vig: 0.55 }, indoorDay: { tint: [1.02, 1.0, 0.97], sat: 1.08, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.75 } };
+    modern: { tint: [1.03, 1.0, 0.96], sat: 1.1, contrast: 1.03, lift: [0.03, 0.03, 0.03], vig: 0.84 }, indoorNight: { tint: [1.0, 0.97, 0.95], sat: 1.02, contrast: 1.06, lift: [0.01, 0.012, 0.03], vig: 0.55 }, indoorDay: { tint: [1.02, 1.0, 0.97], sat: 1.08, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.75 } };
   const o = { ...(st.opts || {}) }; if (!o.grade) o.grade = GR[w.state.indoor ? (w.state.time === 'night' || w.state.time === 'storm' ? 'indoorNight' : 'indoorDay') : w.state.time] || GR.day;
   pipe.render(scene, cam, o, target);
 }

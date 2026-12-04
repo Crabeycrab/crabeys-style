@@ -135,6 +135,18 @@ export class SpriteCard {
   constructor() {
     this.geo = new THREE.PlaneGeometry(1, 1);
     this.mat = new THREE.MeshBasicMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, color: 0xffffff });
+    // light across the body: the side facing the sun stays bright and warm, the far side falls into soft cool shade;
+    // the face (a disc round the head) is kept clean white (SKILL.md: heads stay near white)
+    this.gu = { uDir: { value: new THREE.Vector2(1, 0) }, uGrad: { value: 0 }, uHead: { value: new THREE.Vector3(0.5, 0.7, 0.1) }, uAsp: { value: 1 }, uWarm: { value: new THREE.Color(1.05, 1.0, 0.93) }, uCool: { value: new THREE.Color(0.8, 0.84, 0.97) } };
+    this.mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, this.gu);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uDir; uniform float uGrad, uAsp; uniform vec3 uHead, uWarm, uCool;')
+        .replace('#include <map_fragment>', `#include <map_fragment>
+        #ifdef USE_MAP
+        { vec2 q = (vMapUv - .5) * vec2(2. * uAsp, 2.); float t = clamp(.5 + .5 * dot(q, uDir) * 1.6, 0., 1.); t = t * t * (3. - 2. * t);
+          vec2 hd = (vMapUv - uHead.xy) * vec2(uAsp, 1.); float face = 1. - smoothstep(uHead.z * .8, uHead.z * 1.05, length(hd));
+          vec3 g = mix(uCool * .8, uWarm, t); diffuseColor.rgb *= mix(vec3(1.), g, uGrad * (1. - .85 * face)); }
+        #endif`); };
+    this.mat.customProgramCacheKey = () => 'cardgrad';
     this.mesh = new THREE.Mesh(this.geo, this.mat); this.mesh.castShadow = false; this.mesh.receiveShadow = false;
     this.mesh.userData = { card: true, cardTex: null };
     this.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: 0.5, side: THREE.DoubleSide });
@@ -158,6 +170,7 @@ export class SpriteCard {
     if (sunDir) this.casterG.rotation.set(0, Math.atan2(sunDir.x, sunDir.z) - this.group.rotation.y, 0); // shadow caster faces the sun
   }
   light(k, key, shade) { this.mat.color.copy(shade).lerp(key, k); }  // k = 1 in sun, 0 in shade
+  grad(dx, dy, amt) { const n = Math.hypot(dx, dy) || 1; this.gu.uDir.value.set(dx / n, dy / n); this.gu.uGrad.value = amt * Math.min(1, n * 1.4); const m = this.meta; if (m) { this.gu.uHead.value.set(m.hx, 1 - m.hy, m.hr); this.gu.uAsp.value = m.aspect; } }
   worldPoint(u, v) { this.mesh.updateMatrixWorld(); return this.mesh.localToWorld(new THREE.Vector3(u - 0.5, 0.5 - v, 0)); }
 }
 
