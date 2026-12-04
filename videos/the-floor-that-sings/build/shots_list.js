@@ -109,7 +109,7 @@ const LIST = [
     return { cam: camera(f, L(17), L(18), { pos, tgt: aim([-8.4, Y + 1.2, 1.2], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [-2, 1, 1] }),
       state: { time: 'day', chirps: [...stepChirps(L(17) - 9, -12, 1.1, 1, 1.0, 10, 9), ...stepChirps(L(17) - 4, -13.4, 1.0, 1, 1.7, 11, 8)] },
       chars: { goro: ch('goro', [xg, Y, 1.0], [10, 1], { e: { delighted: 1 }, l: steps(f, 10), a: ['up', 'down'] }), heishiro: ch('heishiro', [xh, Y, 1.7], [10, 1.7], { e: { surprised: 0.5, confused: 0.5 }, l: steps(f, 11, 3), a: ['down', 'down'] }),
-        bunta: ch('bunta', [-6.2, 0, 4.6], [-8, 1], { e: { surprised: 0.75, happy: 0.25 }, a: ['cheeks', 'cheeks'] }) },
+        bunta: ch('bunta', [-9.6, 0, 4.4], [-8, 1], { e: { surprised: 0.75, happy: 0.25 }, a: ['cheeks', 'cheeks'] }) },
       opts: { focus: 5.4, focusRange: 8 }, sun: [-8, 0, 1, 16] }; } },
   // 19 — "[But] it gets weirder." : the carpenter, an eyebrow up, straight at us
   { at: (f, w) => { const pos = [-2.4, Y + 1.55, 3.2]; return { cam: camera(f, L(18), L(19), { pos, tgt: aim([-3.2, Y + 1.5, 1.2], pos, 44, 0.5, 0.4), fov: 44 }, { pos: [1, 0, 1] }, {}, { push: [L(18), L(19), 0.24] }),
@@ -185,7 +185,7 @@ const LIST = [
       state: { time: 'day', lift: 0, macro: true, bend, squeak: f > F(199) ? clamp((f - F(199)) / 8) * (f > F(203) ? Math.abs(Math.sin((f - F(203)) / 3)) : 0.6) : 0 }, chars: {},
       opts: { focus: 0.4, focusRange: 0.4, dof: 0.5, ink: 0.7 }, sun: [CUT.x, 0, CUT.z, 4] }; } },
   // 32 — "Think of a door [hinge] nobody oiled." : at the storehouse, the small guard heaves the old door; it groans on its rusty hinges
-  { at: (f, w) => { const pos = [KURA.x - 5.6, 1.5, KURA.z + 1.6]; const op = clamp((f - F(210)) / 40);
+  { at: (f, w) => { const pos = [KURA.x - 7.2, 1.5, KURA.z + 2.8]; const op = clamp((f - F(210)) / 40);
     return { cam: camera(f, L(31), L(32), { pos, tgt: aim([KURA.x - 2.5, 1.5, KURA.z - 0.2], pos, 52, 0.52, 0.42), fov: 52 }, { pos: [-3, 2, 3] }),
       state: { time: 'day', door: op },
       chars: { kiku: ch('kiku', [KURA.x - 3.0, 0, KURA.z + 0.7], [KURA.x - 2.5, KURA.z - 0.6], { e: f > F(210) ? { grit: 0.75, scared: 0.25 } : { determined: 1 }, grit: f > F(210), a: ['present', 'present'], ln: -6, faceCam: f > F(212) ? 0.5 : 0 }) },
@@ -203,7 +203,7 @@ const LIST = [
         mei: ch('mei', [xm, Y, 1.0], [5, 2.2], { e: beat(f, [[0, { delighted: 0.75, happy: 0.25 }], [F(239), { surprised: 0.5, delighted: 0.5 }]]), l: steps(f, 15, 4), a: ['down', 'up'], hl: hop(f, F(239), 0.08) }) },
       opts: { focus: 5.6, focusRange: 8 }, sun: [0, 0, 1, 16] }; } },
   // 35 — "The guards tried to stay [awake] all night." : night at the guardhouse: the guards asleep on their feet and on the step
-  { at: (f, w) => { const pos = ghW(1.0, 1.5, 8.0); return { cam: camera(f, L(34), L(35), { pos, tgt: aim(ghW(1.1, 1.1, 3.1), pos, 54, 0.5, 0.42), fov: 54 }, { pos: [-8, 4, 6] }),
+  { at: (f, w) => { const pos = ghW(1.0, 1.6, 9.8); return { cam: camera(f, L(34), L(35), { pos, tgt: aim(ghW(1.1, 1.1, 3.1), pos, 54, 0.5, 0.42), fov: 54 }, { pos: [-8, 4, 6] }),
       state: { time: 'night', lights: 0.8 },
       chars: { okubo: ch('okubo', ghW(-0.6, 0, 3.2), ghW(1.2, 7.2), { e: { tired: 0.75, dreamy: 0.25 }, blink: f > F(244) ? 1 : 0.5, a: ['hold', 'down'], tl: 10 * Math.sin(f / 26), hl: -0.02 }),
         goro: ch('goro', ghW(1.4, 0.52 - SIT, 2.8), ghW(1.2, 7.2), { l: 'sit', e: { dreamy: 0.5, happy: 0.5 }, blink: 1, a: ['down', 'down'], p: { R: 'chochin' }, tl: -12 }),
