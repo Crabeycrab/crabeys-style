@@ -972,15 +972,6 @@ def new_cast(story, people, record=True):
 def ears(c, img, rnd):
     """user rule: characters in this style have NO ears. Kept as a no-op so old code calling it still works."""
     return
-    a, b, hx, hy, f = c.a, c.b, c.hx, c.hy, c.facing
-    big = c.ears == 'big'; rx, ry = a * (0.2 if big else 0.13), a * (0.27 if big else 0.18)
-    for s_ in (-1, 1):
-        if abs(f) > 0.35 and s_ * f > 0: continue
-        x, y = hx + s_ * a * (0.98 - 0.12 * f * s_), hy + b * 0.08
-        P = circ(x, y, rx, ry, 30)
-        o, i = brush_ring(P, c.ink_w * 0.9, c.light, rnd)
-        d = ImageDraw.Draw(img); d.polygon(i, fill=shade(c.skin, 0.94)); paste_ring(img, o, i)
-        stroke(d, [(x + s_ * rx * 0.35, y - ry * 0.5), (x + s_ * rx * 0.55, y), (x + s_ * rx * 0.3, y + ry * 0.45)], c.ink_w * 0.45, rnd, color=shade(c.skin, 0.6))
 
 
 def nose_and_marks(c, img, rnd):
