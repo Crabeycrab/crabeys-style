@@ -4,6 +4,7 @@ import os, sys
 TOOLS = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../.claude/skills/crabeys-style/tools'))
 sys.path.insert(0, TOOLS)
 from crabey_wardrobe import new_cast
+import story_wardrobe  # this story's own clothing, hats and props
 STORY = 'The Floor That Sings'
 PEOPLE = [
   # the carpenter: indigo happi coat with a hemp-leaf pattern, vermilion sleeve cords, twisted headband, topknot, steel square
