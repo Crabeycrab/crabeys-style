@@ -153,12 +153,17 @@ export class SpriteCard {
     this.caster = new THREE.Mesh(this.geo, new THREE.MeshBasicMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }));
     this.caster.castShadow = true; this.caster.customDepthMaterial = this.depth; this.caster.userData.fx = true; // invisible to the camera (no colour, no depth), seen only by the sun's shadow map
     this.group = new THREE.Group(); this.group.add(this.mesh); this.casterG = new THREE.Group(); this.casterG.add(this.caster); this.group.add(this.casterG);
+    // contact shadow: the soft dark patch where real feet press on the ground (ambient occlusion), always under the feet, in sun or shade
+    if (!SpriteCard._aoTex) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+      gr.addColorStop(0, 'rgba(0,0,0,0.75)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.38)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); SpriteCard._aoTex = new THREE.CanvasTexture(c); }
+    this.ao = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: SpriteCard._aoTex, transparent: true, depthWrite: false, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -2 }));
+    this.ao.rotation.x = -Math.PI / 2; this.ao.position.y = 0.006; this.ao.userData.fx = true; this.ao.renderOrder = 1; this.group.add(this.ao);
   }
   set(tex, meta, camera, tilt = 0, sunDir = null) {
     if (this.mat.map !== tex) { this.mat.map = tex; this.depth.map = tex; this.caster.material.map = tex; this.mat.needsUpdate = true; this.depth.needsUpdate = true; this.caster.material.needsUpdate = true; this.mesh.userData.cardTex = tex; }
     const s = meta.m / (meta.feet - meta.top); const h = s, w = s * meta.aspect;
     this.mesh.scale.set(w, h, 1); this.caster.scale.set(w, h, 1);
-    this.meta = meta; this.h = h; this.w = w;
+    this.meta = meta; this.h = h; this.w = w; this.ao.scale.set(w * 0.55, w * 0.32, 1);   // the feet patch: about half the body wide, flattened
     const wp = new THREE.Vector3(); this.group.getWorldPosition(wp);
     const toCam = new THREE.Vector3().subVectors(camera.position, wp);
     this.group.rotation.set(0, Math.atan2(toCam.x, toCam.z), 0);
@@ -169,7 +174,7 @@ export class SpriteCard {
     this.caster.position.set(0, -off, 0);
     if (sunDir) this.casterG.rotation.set(0, Math.atan2(sunDir.x, sunDir.z) - this.group.rotation.y, 0); // shadow caster faces the sun
   }
-  light(k, key, shade) { this.mat.color.copy(shade).lerp(key, k); }  // k = 1 in sun, 0 in shade
+  light(k, key, shade) { this.mat.color.copy(shade).lerp(key, k); this.ao.material.opacity = 0.55 + 0.35 * k; }  // k = 1 in sun, 0 in shade; the contact patch reads stronger in sun
   grad(dx, dy, amt) { const n = Math.hypot(dx, dy) || 1; this.gu.uDir.value.set(dx / n, dy / n); this.gu.uGrad.value = amt * Math.min(1, n * 1.4); const m = this.meta; if (m) { this.gu.uHead.value.set(m.hx, 1 - m.hy, m.hr); this.gu.uAsp.value = m.aspect; } }
   worldPoint(u, v) { this.mesh.updateMatrixWorld(); return this.mesh.localToWorld(new THREE.Vector3(u - 0.5, 0.5 - v, 0)); }
 }

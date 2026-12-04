@@ -274,7 +274,8 @@ function continuous(i, at) {
     r.cam = { ...r.cam, pos: lv(p.pos, r.cam.pos, e), tgt: lv(p.tgt, r.cam.tgt, eT), fov: p.fov + (r.cam.fov - p.fov) * e, near: Math.min(p.near ?? 0.1, r.cam.near ?? 0.1) };
     const pc = prev(land - 10, w).chars || {}; const out = { ...pc };
     for (const [k, c] of Object.entries(r.chars || {})) { const o = pc[k];
-      if (o && Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) > 0.3) out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: steps(f, 6), faceCam: 0, a: ['down', 'down'], p: c.p };
+      const dd = o ? Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) : 0;
+      if (dd > 0.3) { const walked = dd * e, ph = walked / 0.3; out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: Math.floor(ph) % 2 ? 'walk' : 'stand', hl: -0.02 * Math.abs(Math.sin(Math.PI * ph)), faceCam: 0, a: ['down', 'down'], p: c.p }; }   // one step per 30 cm walked: feet plant, the body dips on each step
       else out[k] = c; }
     r.chars = out; return r; };
 }

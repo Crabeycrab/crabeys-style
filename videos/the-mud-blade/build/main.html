@@ -111,7 +111,7 @@ async function prepare(shot, f, withSprites) {
     const cs2 = { ...cs, a: easedArms(shot, key, f, cs.a || ['down', 'down']) };
     const r = request(key, cs2, f); reqs.push(r); if (!withSprites) { placed[key] = { cs, r }; continue; }
     const [tex, meta] = await loadSprite(r.k); const cd = card(key);
-    cd.group.visible = true; const gp = v3(cs.pos); if (gp.y < 0.5) gp.y += w.groundAt(gp.x, gp.z); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
+    cd.group.visible = true; const gp = v3(cs.pos); gp.y = standY(gp.x, gp.z, gp.y < 0.5 ? gp.y + w.groundAt(gp.x, gp.z) : gp.y); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
     cd.mesh.scale.y *= 1 + 0.008 * Math.sin((f + SEED(key) * 13) / 17); // breathing
     cd.group.updateMatrixWorld(true); placed[key] = { cs, r, cd, meta };
     if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); lampLight(cd, meta, key); { const s2 = w.sunDir.clone().transformDirection(cam.matrixWorldInverse); const vis = sunVis([cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5)]); cd.grad(s2.x, s2.y, vis * (LT().grad ?? 0.5)); } }
@@ -126,9 +126,22 @@ async function prepare(shot, f, withSprites) {
   return { st, reqs, placed };
 }
 // ---------- framing check (SKILL.md §4 Framing) and face boxes for captions ----------
+// ---------- characters live physically in the world (user rule) ----------
+// standY: feet stand exactly on the real surface under them (floor, dais, path, step), found by a ray straight down
+const _down = new THREE.Raycaster(); let _solids = null;
+function solidList() { if (_solids) return _solids; const cardObjs = new Set(); Object.values(cards).forEach(c => c.group.traverse(o => cardObjs.add(o)));
+  _solids = []; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.userData.fx && !cardObjs.has(o) && !(o.material && o.material.transparent && o.material.opacity < 0.6)) _solids.push(o); }); return _solids; }
+function standY(x, z, y0) { const list = solidList().filter(visibleUp); _down.set(new THREE.Vector3(x, y0 + 1.0, z), new THREE.Vector3(0, -1, 0)); _down.far = 1.6;
+  const hit = _down.intersectObjects(list, false).find(h => h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.6); return hit ? hit.point.y : y0; }
+// bodyClash: anything solid occupying the character's body (a wall, a post, a crate, a table) between knee and chest height
+let _boxes = null;
+function bodyClash(x, gy, z, r = 0.16) { if (!_boxes) { _boxes = []; for (const o of solidList()) { const b = new THREE.Box3().setFromObject(o); const sz = b.getSize(new THREE.Vector3()); if (sz.x * sz.z < 60) _boxes.push([o, b]); } }
+  const lo = gy + 0.3, hi = gy + 1.1; for (const [o, b] of _boxes) { if (!visibleUp(o)) continue; if (b.max.y < lo || b.min.y > hi) continue;
+    if (x + r > b.min.x && x - r < b.max.x && z + r > b.min.z && z - r < b.max.z) return `${o.geometry.type.replace('Geometry', '')} at ${b.getCenter(new THREE.Vector3()).toArray().map(v => v.toFixed(1)).join(',')}`; } return null; }
 function frameCheck(placed, f) {
   const out = [], faces = [];
   for (const [key, { cs, cd, meta }] of Object.entries(placed)) {
+    { const gp = cd.group.position; const clash = bodyClash(gp.x, gp.y, gp.z); if (clash) out.push(`${key}: INSIDE ${clash}`); }
     const hc = cd.worldPoint(meta.hx, meta.hy - (cs.hl || 0) * 2 * meta.hr).project(cam), he = cd.worldPoint(meta.hx + meta.hr, meta.hy).project(cam);
     const top = cd.worldPoint(meta.hx, meta.top - meta.hr * 0.5).project(cam), feet = cd.worldPoint(meta.hx, meta.feet).project(cam);
     if (hc.z > 1) continue; const x = (hc.x + 1) / 2, y = (1 - hc.y) / 2, rx = Math.abs(he.x - hc.x) / 2, ry = rx * W / H * 1.05;
