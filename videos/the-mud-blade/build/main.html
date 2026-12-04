@@ -62,6 +62,7 @@ function request(name, cs, f) {
   if (cs.vis && !e._vis) e._vis = cs.vis;
   if (cs.wink) e._wink = 1; if (cs.grit) e._grit = 1;
   if (cs.look) e._look = cs.look.map(x => q(x, 0.05));
+  else { const k = Math.floor((f + SEED(name) * 11) / 42); const r = Math.sin(k * 12.9898 + SEED(name)) * 43758.5453 % 1; if (Math.abs(r) > 0.45) e._look = [q(0.12 * Math.sign(r), 0.05), q(0.04 * Math.sin(k * 3.1), 0.05)]; }   // eyes glance around every 1-2 s
   if (cs.puff) e._puff = q(cs.puff, 0.25);
   // size on screen -> sprite height
   const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd); const d = Math.max(0.3, new THREE.Vector3().subVectors(pos.clone().add(new THREE.Vector3(0, HEIGHT[cs.c] * 0.6, 0)), cam.position).dot(fwd));
@@ -84,6 +85,14 @@ function request(name, cs, f) {
 const PI12 = Math.PI / 12;
 // rig-like arms: when a shot switches a pose, the next frames draw eased in-betweens ('a>b@t') so every gesture travels
 const ARM_T = 6;
+// living faces: a new expression blends in over 3 frames (two real in-between drawings), never a one-frame pop
+const EXP_T = 3; const _ex = e => (typeof e === 'string' ? { [e]: 1 } : { ...(e || { neutral: 1 }) });
+function easedExpr(shot, key, f, cur) {
+  const now = _ex(cur), sig = JSON.stringify(now);
+  for (let j = 1; j <= EXP_T; j++) { const pc = (shot.at(f - j, w).chars || {})[key]; if (!pc) break; const prev = _ex(pc.e);
+    if (JSON.stringify(prev) !== sig) { const t = j / (EXP_T + 1), out = {}; for (const k of new Set([...Object.keys(prev), ...Object.keys(now)])) out[k] = (prev[k] || 0) * (1 - t) + (now[k] || 0) * t; return out; } }
+  return now;
+}
 function easedArms(shot, key, f, cur) {
   const out = [...cur];
   for (const i of [0, 1]) {
@@ -108,7 +117,7 @@ async function prepare(shot, f, withSprites) {
     if (w.setHeld) w.setHeld(held, f); }
   const reqs = [], placed = {};
   for (const [key, cs] of Object.entries(st.chars || {})) {
-    const cs2 = { ...cs, a: easedArms(shot, key, f, cs.a || ['down', 'down']) };
+    const cs2 = { ...cs, a: easedArms(shot, key, f, cs.a || ['down', 'down']), e: easedExpr(shot, key, f, cs.e) };
     const r = request(key, cs2, f); reqs.push(r); if (!withSprites) { placed[key] = { cs, r }; continue; }
     const [tex, meta] = await loadSprite(r.k); const cd = card(key);
     cd.group.visible = true; const gp = v3(cs.pos); gp.y = standY(gp.x, gp.z, gp.y < 0.5 ? gp.y + w.groundAt(gp.x, gp.z) : gp.y); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
