@@ -403,5 +403,59 @@
   "seed": 493464,
   "overrides": "{'build': 'bean', 'body': '#3a5a8a', 'hair': '#1e1a1e', 'hair_style': 'side', 'hat': 'policecap', 'hat_color': '#1e2a44', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'narrow', 'marks': ['dimples'], 'head_w': 465, 'crown': 0.1, 'jaw': 0.09, 'chin': 0.12, 'outfit': [('police', '#3a5a8a')], 'head_extras': [], 'props': {'R': 'handcuffs'}, 'shoes': '#141418'}",
   "signature": "#3a5a8a|policecap|#1e2a44|#1e1a1e|side|('police', '#3a5a8a')|handcuffs|None|None||None|None|thin|narrow|None|1.0"
+ },
+ {
+  "story": "The Stripes That Slow You Down",
+  "date": "2026-12-04",
+  "name": "Amos Tiller",
+  "role": "builder",
+  "seed": 782331,
+  "overrides": "{'build': 'tall', 'body': '#d8c49a', 'hair': '#c8642a', 'hair_style': 'curly', 'hat': 'boonie', 'hat_color': '#6a7a4a', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'brows': 'wedge', 'marks': ['freckles'], 'head_w': 470, 'crown': 0.17, 'jaw': 0.05, 'chin': 0.18, 'square': 2.0, 'outfit': [('coverall', '#d8c49a', True)], 'head_extras': [], 'props': {'R': 'liner_roller'}, 'shoes': '#5a4030'}",
+  "signature": "#d8c49a|boonie|#6a7a4a|#c8642a|curly|('coverall', '#d8c49a', True)|liner_roller|None|None||None|None|wedge|round|None|0.9"
+ },
+ {
+  "story": "The Stripes That Slow You Down",
+  "date": "2026-12-04",
+  "name": "Hank Delgado",
+  "role": "builder",
+  "seed": 516969,
+  "overrides": "{'build': 'stocky', 'body': '#ff7a1a', 'hair': '#2a2022', 'hair_style': 'buzz', 'hat': 'hardhat_shade', 'hat_color': '#f4f4f2', 'glasses': None, 'mustache': 'bushy', 'beard': None, 'eyes': 'narrow', 'brows': 'wedge', 'marks': ['scar'], 'head_w': 505, 'crown': 0.05, 'jaw': 0.12, 'chin': 0.07, 'square': 2.14, 'outfit': [('work_tee', '#3a4a5a', '#3a4a5a'), ('crew_vest', '#ff7a1a')], 'head_extras': [], 'props': {'R': 'yradio'}, 'shoes': '#3a2a22'}",
+  "signature": "#ff7a1a|hardhat_shade|#f4f4f2|#2a2022|buzz|('crew_vest', '#ff7a1a'),('work_tee', '#3a4a5a', '#3a4a5a')|yradio|None|bushy||None|None|wedge|narrow|None|1.4"
+ },
+ {
+  "story": "The Stripes That Slow You Down",
+  "date": "2026-12-04",
+  "name": "Pepa Quist",
+  "role": "gardener",
+  "seed": 545874,
+  "overrides": "{'build': 'round', 'body': '#c8f03a', 'hair': '#3a2418', 'hair_style': 'pigtails', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'teeth': 'gap', 'cheeks': True, 'lashes': True, 'head_w': 495, 'crown': 0.08, 'jaw': 0.1, 'chin': 0.09, 'square': 1.95, 'outfit': [('work_tee', '#2a8ad8', '#e8302a'), ('crew_vest', '#c8f03a')], 'head_extras': [('neck_gaiter', '#e8508a')], 'props': {'R': 'paint_can'}, 'shoes': '#2a2a30'}",
+  "signature": "#c8f03a|None|None|#3a2418|pigtails|('crew_vest', '#c8f03a'),('work_tee', '#2a8ad8', '#e8302a')|paint_can|None|None|('neck_gaiter', '#e8508a')|None|None|bushy|round|gap|1.3"
+ },
+ {
+  "story": "The Stripes That Slow You Down",
+  "date": "2026-12-04",
+  "name": "Lalo Benitez",
+  "role": "student",
+  "seed": 52381,
+  "overrides": "{'build': 'skinny', 'body': '#e8e4da', 'hair': '#1c1418', 'hair_style': 'fringe', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'teeth': 'buck', 'marks': ['plaster'], 'head_w': 460, 'crown': 0.12, 'jaw': 0.05, 'chin': 0.15, 'outfit': [('work_tee', '#f2ece0', '#2a7a4a')], 'head_extras': [('safety_up',)], 'props': {'R': 'measure_wheel'}, 'shoes': '#e8e4da', 'age': 'adult'}",
+  "signature": "#e8e4da|None|None|#1c1418|fringe|('work_tee', '#f2ece0', '#2a7a4a')|measure_wheel|None|None|('safety_up',)|None|None|wedge|round|buck|0.8"
+ },
+ {
+  "story": "The Stripes That Slow You Down",
+  "date": "2026-12-04",
+  "name": "Corwin Pratt",
+  "role": "business",
+  "seed": 331465,
+  "overrides": "{'build': 'pear', 'body': '#7a7e8a', 'hair': '#5a4a3a', 'hair_style': 'side', 'hat': None, 'glasses': None, 'mustache': 'thin', 'beard': None, 'eyes': 'heavy', 'brows': 'wedge', 'marks': ['mole'], 'head_w': 480, 'crown': 0.1, 'jaw': 0.08, 'chin': 0.12, 'square': 2.1, 'outfit': [('gov_suit', '#7a7e8a', '#7a1a2a')], 'head_extras': [], 'props': {'R': 'sign_plan'}, 'shoes': '#141418'}",
+  "signature": "#7a7e8a|None|None|#5a4a3a|side|('gov_suit', '#7a7e8a', '#7a1a2a')|sign_plan|None|thin||None|None|wedge|heavy|None|1.2"
+ },
+ {
+  "story": "The Stripes That Slow You Down",
+  "date": "2026-12-04",
+  "name": "Dutch Rennick",
+  "role": "farmer",
+  "seed": 431853,
+  "overrides": "{'build': 'bean', 'body': '#b8202a', 'hair': '#8a6a4a', 'hair_style': 'receding', 'hat': 'trucker', 'hat_color': '#1e4a8a', 'glasses': None, 'mustache': None, 'beard': 'full', 'eyes': 'bags', 'brows': 'wedge', 'marks': ['wrinkles'], 'head_w': 490, 'crown': 0.07, 'jaw': 0.11, 'chin': 0.08, 'square': 2.02, 'outfit': [('flannel', '#b8202a', '#1c1c22')], 'head_extras': [], 'props': {'R': 'thermos'}, 'shoes': '#4a3a2a'}",
+  "signature": "#b8202a|trucker|#1e4a8a|#8a6a4a|receding|('flannel', '#b8202a', '#1c1c22')|thermos|full|None||None|None|wedge|bags|None|1.0"
  }
 ]

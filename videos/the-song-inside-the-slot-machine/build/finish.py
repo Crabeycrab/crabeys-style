@@ -60,21 +60,11 @@ A = V + '/audio/'; mix = out + '.mix.wav'
 def T(s): return int(s * 1000)
 # every file is first levelled: hits to a -3 dBFS peak, ambiences to a -30 dBFS rms bed; cue gains are relative to that
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
-cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — every effect on its story beat (word times from narration.lines.json)
-  ('amb_street', 0.0, -3, 0, 2.6, 0.6), ('sfx_doors', 1.25, -14, 0, 2.2, 0.5), ('amb_casino', 1.9, -6, 0, 20.0, 1.0),
-  ('sfx_spin', 5.16, -13, 0, 1.4, 0.2), ('sfx_jackpot', 6.16, -13, 0, 1.6, 0.4), ('sfx_spin', 7.77, -13, 0, 1.3, 0.2),
-  ('sfx_spin', 9.5, -15, 0, 0.7, 0.1), ('sfx_spin', 10.23, -15, 0, 0.7, 0.1), ('sfx_spin', 10.97, -15, 0, 0.7, 0.1), ('sfx_spin', 11.7, -15, 0, 0.7, 0.1), ('sfx_spin', 12.43, -15, 0, 0.7, 0.1),
-  ('sfx_laugh', 13.75, -8, 0, 2.0, 0.4), ('amb_street', 21.9, -4, 3, 2.4, 0.6), ('sfx_doors', 21.9, -16, 0.6, 1.4, 0.4),
-  ('sfx_typing', 24.6, -12, 0, 3.6, 0.6), ('amb_casino', 27.6, -7, 2, 15.6, 1.0), ('sfx_beeps', 28.6, -9, 0, 3.6, 0.3),
-  ('sfx_spin', 28.67, -11, 0, 2.4, 0.2), ('sfx_jackpot', 31.1, -9, 0, 2.4, 0.5), ('sfx_jackpot', 38.8, -7, 0, 2.6, 0.5),
-  ('sfx_jackpot', 40.2, -7, 0, 0.9, 0.2), ('sfx_jackpot', 40.86, -7, 0, 0.8, 0.2), ('sfx_jackpot', 41.4, -6, 0, 1.6, 0.4),
-  ('amb_casino', 43.2, -10, 6, 6.0, 1.0), ('sfx_tapes', 49.7, -9, 0, 2.5, 0.3), ('sfx_tapes', 51.0, -12, 0.4, 1.8, 0.3),
-  ('amb_casino', 52.4, -16, 9, 5.4, 0.8), ('sfx_spin', 57.8, -9, 0, 1.4, 0.2), ('sfx_jackpot', 58.37, -9, 0, 0.6, 0.15),
-  ('sfx_whoosh', 64.4, -8, 0, 1.5, 0.3), ('sfx_jackpot', 74.6, -13, 0, 1.0, 0.4),
-  ('amb_casino', 75.3, -9, 12, 2.7, 0.6), ('sfx_spin', 75.6, -12, 0, 1.0, 0.2), ('sfx_jackpot', 76.32, -11, 0, 1.4, 0.4),
-  ('sfx_police', 77.6, -6, 0, 3.0, 0.4), ('amb_street', 77.9, -5, 5, 3.2, 0.5), ('sfx_cuffs', 80.05, -6, 0, 1.6, 0.3),
-  ('amb_casino', 81.0, -10, 3, 1.9, 0.4), ('amb_street', 82.7, -7, 8, 4.4, 0.8), ('amb_casino', 87.0, -12, 14, 3.0, 0.6),
-  ('amb_street', 89.8, -6, 1, 3.8, 0.8), ('sfx_spin', 90.08, -10, 0, 2.2, 0.2), ('sfx_jackpot', 92.14, -9, 0, 1.4, 0.5),
+cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — only a few calm effects on the story's key moments (SKILL.md §10: no beds, whooshes or laughter)
+  ('sfx_beeps', 28.6, -12, 0, 3.6, 0.3), ('sfx_spin', 28.67, -14, 0, 2.4, 0.2), ('sfx_jackpot', 31.1, -12, 0, 2.2, 0.6),
+  ('sfx_jackpot', 38.8, -11, 0, 2.2, 0.6), ('sfx_jackpot', 40.2, -12, 0, 0.6, 0.2), ('sfx_jackpot', 40.86, -12, 0, 0.5, 0.2), ('sfx_jackpot', 41.4, -11, 0, 1.4, 0.5),
+  ('sfx_tapes', 49.7, -13, 0, 2.2, 0.4), ('sfx_jackpot', 58.37, -13, 0, 0.6, 0.2),
+  ('sfx_police', 77.6, -10, 0, 2.6, 0.6), ('sfx_cuffs', 80.05, -10, 0, 1.4, 0.3), ('sfx_jackpot', 92.14, -13, 0, 1.4, 0.6),
 ]
 inputs, filt = [], []
 inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_slot.mp3']
