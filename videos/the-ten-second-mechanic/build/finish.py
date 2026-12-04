@@ -61,15 +61,19 @@ def T(s): return int(s * 1000)
 # every file is first levelled: hits to a -3 dBFS peak, ambiences to a -30 dBFS rms bed; cue gains are relative to that
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
 cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — only a few calm effects on the story's key moments (SKILL.md §10)
-  ('sfx_roller', 0.3, -15, 0, 1.8, 0.4), ('sfx_signclang', 17.15, -13, 0, 0.8, 0.2), ('sfx_signclang', 18.0, -12, 0, 0.8, 0.2), ('sfx_signclang', 19.05, -12, 0, 0.8, 0.2),
-  ('sfx_signclang', 20.1, -14, 0, 0.8, 0.2), ('sfx_signclang', 21.1, -14, 0, 0.8, 0.2), ('sfx_truckpass', 24.6, -9, 0, 2.6, 0.6), ('sfx_truckpass', 47.4, -18, 0, 2.8, 0.8),
-  ('sfx_tick', 57.12, -9, 0, 0.45, 0.08), ('sfx_tick', 57.3, -9, 0, 0.45, 0.08), ('sfx_tick', 58.22, -9, 0, 0.45, 0.08), ('sfx_tick', 58.84, -9, 0, 0.45, 0.08), ('sfx_tick', 59.0, -9, 0, 0.45, 0.08), ('sfx_tick', 59.78, -13, 0, 0.45, 0.08), ('sfx_tick', 59.98, -13, 0, 0.45, 0.08), ('sfx_tick', 60.18, -13, 0, 0.45, 0.08), ('sfx_tick', 60.36, -13, 0, 0.45, 0.08), ('sfx_tick', 60.52, -13, 0, 0.45, 0.08), ('sfx_tick', 60.68, -13, 0, 0.45, 0.08), ('sfx_tick', 60.82, -13, 0, 0.45, 0.08), ('sfx_tick', 60.96, -13, 0, 0.45, 0.08), ('sfx_tick', 61.08, -13, 0, 0.45, 0.08), ('sfx_tick', 61.2, -13, 0, 0.45, 0.08),
-  ('sfx_liftoff', 62.1, -10, 0, 2.8, 0.6), ('sfx_truckpass', 75.6, -9, 0, 2.6, 0.6),
+  ('sfx_enginestart', 12.62, -12, 0, 2.4, 0.6),                                    # the blown engine in the jam starts on "Ten seconds"
+  ('sfx_ping', 28.24, -16, 0, 0.6, 0.15), ('sfx_ping', 28.98, -16, 0, 0.6, 0.15), ('sfx_ping', 29.74, -16, 0, 0.6, 0.15), ('sfx_ping', 30.5, -16, 0, 0.6, 0.15),   # one-star reviews dropping in
+  ('sfx_wrenchdrop', 42.38, -9, 0, 1.0, 0.2),                                       # Benny drops the wrench on his foot
+  ('sfx_pipetap', 65.7, -10, 0, 0.45, 0.08), ('sfx_pipetap', 66.02, -11, 0, 0.45, 0.08),   # he taps a pipe
+  ('sfx_ratchet', 70.7, -11, 0, 1.0, 0.15),                                         # tightens one bolt
+  ('sfx_register', 75.92, -13, 0, 1.2, 0.3),                                        # she pays double
+  ('sfx_ping', 77.06, -14, 0, 0.6, 0.15),                                           # five-star review
+  ('sfx_register', 103.3, -15, 0, 1.2, 0.3),                                        # "his bill is 100 dollars"
 ]
 inputs, filt = [], []
-inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_road.mp3']
-# music: the final chord rings out at the last frame; ducks a little on "Wait," then returns
-filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,68.6),1,if(lt(t,71.8),1-0.45*min(1,(t-68.6)/0.25),0.55+0.45*min(1,(t-71.8)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
+inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_mechanic.mp3']
+# music: the final chord rings out at the last frame; ducks a little on "Wait. It was the same fix." then returns
+filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,78.4),1,if(lt(t,82.2),1-0.45*min(1,(t-78.4)/0.25),0.55+0.45*min(1,(t-82.2)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
 labels = ['[0:a]', '[mus]']
 def lvl_gain(name):
     kind, tgt = LEVEL['amb' if name.startswith('amb') else 'sfx']
