@@ -198,7 +198,7 @@ export function buildWorld() {
       b.userData.set(o); },
     lightsNow() { const out = []; pool.forEach(pl => { if (pl.intensity > 0.01) out.push({ p: pl.position.clone(), col: pl.color.clone(), i: pl.intensity, r: pl.distance }); }); return out; },
     onCam(cam, f) { this._cam = cam; const c = cam.position; const near = lampPos.map(l => ({ l, d: l.p.distanceTo(c) - (l.fire ? 6 : 0) })).sort((a, b) => a.d - b.d).slice(0, pool.length);
-      pool.forEach((pl, i) => { const n = near[i]; pl.position.copy(n.l.p); pl.color.set(n.l.col); pl.distance = n.l.r; pl.intensity = n.l.fire ? fireLight(n.l, f) : n.l.i; });
+      pool.forEach((pl, i) => { const n = near[i]; if (!n) { pl.intensity = 0; return; } pl.position.copy(n.l.p); pl.color.set(n.l.col); pl.distance = n.l.r; pl.intensity = n.l.fire ? fireLight(n.l, f) : n.l.i; });
       this.practicals = [fire1, fire2].map(l => ({ pos: l.p.clone(), range: l.r * 0.5, col: new THREE.Color(l.col) }));
       flames.forEach(s => { const { p, k, n, sc } = s.userData.h; const ph = f * 0.35 + k * 1.7; s.position.set(p.x + ((k / Math.max(1, n - 1)) - 0.5) * sc * 1.1 + Math.sin(ph) * 0.03, 0.95 + sc * 0.3 + 0.05 * Math.sin(ph * 1.3), p.z + 0.1); s.scale.set(sc * (0.45 + 0.08 * Math.sin(ph * 2.1)), sc * (0.9 + 0.25 * Math.sin(ph * 1.7 + k)), 1); });
       for (const h of [h1, h2, h3]) h.userData.coal.emissiveIntensity = 2.0 + 0.4 * Math.sin(f * 0.7 + h.position.x); },

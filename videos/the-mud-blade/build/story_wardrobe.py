@@ -145,5 +145,6 @@ CC.Crabey.EXTRA_ARMS.update({
     'smear':   _p((0.65, 0.5), lambda s, side, sx, sy: (sx + side * s.a * 0.95, sy + s.a * 0.62)),            # working low in front (clay, tongs)
     'plunge':  _p((0.6, 0.55), lambda s, side, sx, sy: (sx + side * s.a * 0.85, sy + s.a * 1.05)),            # thrust down into the water
     'cover':   _p((0.6, 0.3), lambda s, side, sx, sy: (s.hx + side * s.a * 0.2, s.hy + s.b * 0.5)),            # a hand over the mouth and nose
+    'scratch': _p((0.95, -0.35), lambda s, side, sx, sy: (s.hx + side * s.a * 0.35, s.hy - s.b * 0.92)),          # a hand on top of the head
     'whisper': _p((0.65, 0.25), lambda s, side, sx, sy: (s.hx + s.facing * s.a * 0.75, s.hy + s.b * 0.35)),     # a hand beside the mouth
 })

@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 V = os.path.dirname(os.path.abspath(__file__)) + '/..'
 frames_dir, out = sys.argv[1], sys.argv[2]
 every = int(sys.argv[sys.argv.index('--every') + 1]) if '--every' in sys.argv else 1
-FPS, TOTAL = 30, 3350
+FPS, TOTAL = 30, 2980
 # ---- caption words: the script's words, timed by the take's word starts ----
 script = open(V + '/narration_script.txt').read().split('\n', 1)[1].split()   # the first line is the title
 wt = json.load(open(V + '/narration/narration.lines.json'))['words']
@@ -61,19 +61,19 @@ def T(s): return int(s * 1000)
 # every file is first levelled: hits to a -3 dBFS peak, ambiences to a -30 dBFS rms bed; cue gains are relative to that
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
 cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — only a few calm effects on the story's key moments (SKILL.md §10)
-  ('sfx_enginestart', 12.62, -12, 0, 2.4, 0.6),                                    # the blown engine in the jam starts on "Ten seconds"
-  ('sfx_ping', 28.24, -16, 0, 0.6, 0.15), ('sfx_ping', 28.98, -16, 0, 0.6, 0.15), ('sfx_ping', 29.74, -16, 0, 0.6, 0.15), ('sfx_ping', 30.5, -16, 0, 0.6, 0.15),   # one-star reviews dropping in
-  ('sfx_wrenchdrop', 42.38, -9, 0, 1.0, 0.2),                                       # Benny drops the wrench on his foot
-  ('sfx_pipetap', 65.7, -10, 0, 0.45, 0.08), ('sfx_pipetap', 66.02, -11, 0, 0.45, 0.08),   # he taps a pipe
-  ('sfx_ratchet', 70.7, -11, 0, 1.0, 0.15),                                         # tightens one bolt
-  ('sfx_register', 75.92, -13, 0, 1.2, 0.3),                                        # she pays double
-  ('sfx_ping', 77.06, -14, 0, 0.6, 0.15),                                           # five-star review
-  ('sfx_register', 103.3, -15, 0, 1.2, 0.3),                                        # "his bill is 100 dollars"
+  ('sfx_fireflare', 3.2, -14, 0, 1.5, 0.4),                                          # the blade lands in the fire
+  ('sfx_snap', 11.23, -11, 0, 1.2, 0.3),                                             # hard steel snaps
+  ('sfx_anvil', 19.4, -15, 0, 0.8, 0.2), ('sfx_anvil', 19.87, -15, 0, 0.8, 0.2), ('sfx_anvil', 20.33, -16, 0, 0.8, 0.2),   # Goro's hammering
+  ('sfx_quench', 39.1, -10, 0, 3.6, 0.8),                                            # the plunge and the scream of steam
+  ('sfx_slice', 55.9, -11, 0, 1.2, 0.3),                                             # the rival's clean cut
+  ('sfx_shatter', 59.17, -10, 0, 1.8, 0.4),                                          # it shatters on the iron
+  ('sfx_slice', 61.43, -12, 0, 1.2, 0.3), ('sfx_clang', 62.53, -10, 0, 2.0, 0.6),    # his blade: the cut, then the ringing strike
+  ('sfx_helmet', 84.6, -13, 0, 0.8, 0.2),                                            # knocks on the helmet
 ]
 inputs, filt = [], []
-inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_mechanic.mp3']
-# music: the final chord rings out at the last frame; ducks a little on "Wait. It was the same fix." then returns
-filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,78.4),1,if(lt(t,82.2),1-0.45*min(1,(t-78.4)/0.25),0.55+0.45*min(1,(t-82.2)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
+inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_mudblade.mp3']
+# music: the final chord rings out at the last frame; ducks a little on "Wait. It's the same steel." then returns
+filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,65.6),1,if(lt(t,68.5),1-0.45*min(1,(t-65.6)/0.25),0.55+0.45*min(1,(t-68.5)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
 labels = ['[0:a]', '[mus]']
 def lvl_gain(name):
     kind, tgt = LEVEL['amb' if name.startswith('amb') else 'sfx']
