@@ -23,6 +23,8 @@ Everything is made for THE story and voiceover being worked on: no poses, casts 
   the word times, TOTAL ≈ narration + 1.2 s, imports from the new world). `shots.js = cat shots_head.js shots_list.js`.
 - Syntax-check every JS file as a module (`cp x.js /tmp/x.mjs && node --check /tmp/x.mjs`). Never put a `//` comment
   in the middle of a one-line statement (it silently comments out the rest of the line); use `/* */`.
+- Glowing objects (fire, hot metal, torches, lanterns, lightning) carry `userData.glow = { color, intensity, range,
+  flicker }`; main.html turns the nearest four into real moving point lights every frame.
 - `world.js` must export the interface main.html uses: scene, sun, sunDir, apply(state, f), reset(), update(t),
   onCam(cam, f), lightsNow(), practicals, groundAt(x, z), aimSun(). Guard the light pool when there are fewer lamps
   than pool lights.

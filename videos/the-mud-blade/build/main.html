@@ -83,6 +83,17 @@ function request(name, cs, f) {
   return r;
 }
 const PI12 = Math.PI / 12;
+// glowing things light their surroundings (user rule): any visible object with userData.glow = { color, intensity, range }
+// (a hot blade, a glowing bar, a torch, a lantern, a lightning bolt) gets a real moving point light, so the ground,
+// walls and characters around it pick up its colour with a visible pool and falloff. The nearest four to the camera win.
+const GLOW = [0, 1, 2, 3].map(() => { const l = new THREE.PointLight('#ff8a3a', 0, 4, 1.8); l.castShadow = false; scene.add(l); return l; });
+function glowLights(f) {
+  const list = []; scene.traverse(o => { const g = o.userData && o.userData.glow; if (g && visibleUp(o) && (g.intensity ?? 1) > 0.05) list.push(o); });
+  const cp = cam.position, wp = new THREE.Vector3(); list.sort((a, b) => a.getWorldPosition(wp).distanceTo(cp) - b.getWorldPosition(new THREE.Vector3()).distanceTo(cp));
+  GLOW.forEach((l, i) => { const o = list[i]; if (!o) { l.intensity = 0; return; } const g = o.userData.glow; o.getWorldPosition(l.position); if (g.offset) l.position.add(new THREE.Vector3(...g.offset));
+    l.color.set(g.color || '#ff8a3a'); l.distance = g.range ?? 4; l.intensity = (g.intensity ?? 1) * (g.flicker ? 0.9 + 0.1 * Math.sin(f * 0.9 + i * 2) : 1) * 6; });
+  w.practicals = (w.practicals || []).concat(GLOW.filter(l => l.intensity > 0.05).map(l => ({ pos: l.position.clone(), range: l.distance * 0.6, col: l.color.clone() })));
+}
 // rig-like arms: when a shot switches a pose, the next frames draw eased in-betweens ('a>b@t') so every gesture travels
 const ARM_T = 6;
 // living faces: a new expression blends in over 3 frames (two real in-between drawings), never a one-frame pop
@@ -107,7 +118,7 @@ function applyState(st, f) { w.apply(st, f); }
 // pose the shot: camera, world state, characters (as requests, or as lit cards with their sprites)
 async function prepare(shot, f, withSprites) {
   w.reset(); Object.values(cards).forEach(c => (c.group.visible = false)); Object.values(discs).forEach(d => (d.visible = false));
-  const st = shot.at(f, w); setCam(st.cam); applyState(st.state || {}, f); w.update(f / 30); if (w.onCam) w.onCam(cam, f);
+  const st = shot.at(f, w); setCam(st.cam); applyState(st.state || {}, f); w.update(f / 30); if (w.onCam) w.onCam(cam, f); glowLights(f);
   if (st.sun) w.aimSun(st.sun.slice(0, 3), st.wide ? st.sun[3] : Math.max(40, st.sun[3])); scene.updateMatrixWorld(true);
   // lanterns carried by characters become real lights before anyone is lit or posed
   { const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); right.y = 0; right.normalize(); const held = [];
