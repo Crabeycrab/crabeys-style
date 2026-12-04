@@ -26,3 +26,9 @@ Adapting to "The Song Inside the Slot Machine" (new place, same spirit)
 - The hero's apartment at night: desk lamp, laptop and notebook of numbers ("crunches them for nights").
 - The explanation: the song on repeat (a music box / record whose melody matches the reel loop), in warm light.
 - Characters lit by every glowing thing near them (machine screens, neon, desk lamp), warm and coloured.
+
+Measured (frame by frame)
+- 215 words per minute; only 2 hard cuts in 45 s: the whole short is one continuous camera flight that glides from
+  place to place (street -> aerial over the district -> down the aisle of machines -> out the door -> round the corner
+  to the window), with dissolves inside the moves.
+- The camera never stops (still in 0-6 % of frames); it moves about 1.3x faster while the narrator speaks.

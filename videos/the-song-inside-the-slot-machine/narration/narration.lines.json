@@ -1,0 +1,1395 @@
+{
+ "source": "the user's take, unmodified; word times from Whisper medium.en",
+ "words": [
+  {
+   "word": "A",
+   "start": 0.0,
+   "end": 0.18
+  },
+  {
+   "word": "man",
+   "start": 0.18,
+   "end": 0.42
+  },
+  {
+   "word": "walks",
+   "start": 0.42,
+   "end": 0.72
+  },
+  {
+   "word": "into",
+   "start": 0.72,
+   "end": 1.0
+  },
+  {
+   "word": "a",
+   "start": 1.0,
+   "end": 1.16
+  },
+  {
+   "word": "casino",
+   "start": 1.16,
+   "end": 1.52
+  },
+  {
+   "word": "and",
+   "start": 1.52,
+   "end": 1.98
+  },
+  {
+   "word": "realizes",
+   "start": 1.98,
+   "end": 2.44
+  },
+  {
+   "word": "the",
+   "start": 2.44,
+   "end": 2.74
+  },
+  {
+   "word": "slot",
+   "start": 2.74,
+   "end": 2.98
+  },
+  {
+   "word": "machines",
+   "start": 2.98,
+   "end": 3.34
+  },
+  {
+   "word": "are",
+   "start": 3.34,
+   "end": 3.58
+  },
+  {
+   "word": "just",
+   "start": 3.58,
+   "end": 3.76
+  },
+  {
+   "word": "songs",
+   "start": 3.76,
+   "end": 4.12
+  },
+  {
+   "word": "on",
+   "start": 4.12,
+   "end": 4.34
+  },
+  {
+   "word": "repeat.",
+   "start": 4.34,
+   "end": 4.76
+  },
+  {
+   "word": "Everyone",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "word": "else",
+   "start": 5.6,
+   "end": 5.9
+  },
+  {
+   "word": "sees",
+   "start": 5.9,
+   "end": 6.16
+  },
+  {
+   "word": "flashing",
+   "start": 6.16,
+   "end": 6.62
+  },
+  {
+   "word": "lights",
+   "start": 6.62,
+   "end": 6.98
+  },
+  {
+   "word": "and",
+   "start": 6.98,
+   "end": 7.26
+  },
+  {
+   "word": "luck.",
+   "start": 7.26,
+   "end": 7.62
+  },
+  {
+   "word": "He",
+   "start": 8.04,
+   "end": 8.24
+  },
+  {
+   "word": "sees",
+   "start": 8.24,
+   "end": 8.56
+  },
+  {
+   "word": "a",
+   "start": 8.56,
+   "end": 8.8
+  },
+  {
+   "word": "pattern.",
+   "start": 8.8,
+   "end": 9.08
+  },
+  {
+   "word": "For",
+   "start": 9.5,
+   "end": 9.62
+  },
+  {
+   "word": "weeks,",
+   "start": 9.62,
+   "end": 10.04
+  },
+  {
+   "word": "he",
+   "start": 10.28,
+   "end": 10.38
+  },
+  {
+   "word": "watches",
+   "start": 10.38,
+   "end": 10.8
+  },
+  {
+   "word": "and",
+   "start": 10.8,
+   "end": 11.06
+  },
+  {
+   "word": "records",
+   "start": 11.06,
+   "end": 11.42
+  },
+  {
+   "word": "spin",
+   "start": 11.42,
+   "end": 11.9
+  },
+  {
+   "word": "after",
+   "start": 11.9,
+   "end": 12.28
+  },
+  {
+   "word": "spin.",
+   "start": 12.28,
+   "end": 12.78
+  },
+  {
+   "word": "The",
+   "start": 13.2,
+   "end": 13.32
+  },
+  {
+   "word": "other",
+   "start": 13.32,
+   "end": 13.56
+  },
+  {
+   "word": "gamblers",
+   "start": 13.56,
+   "end": 13.94
+  },
+  {
+   "word": "laugh.",
+   "start": 13.94,
+   "end": 14.38
+  },
+  {
+   "word": "Is",
+   "start": 14.8,
+   "end": 14.86
+  },
+  {
+   "word": "he",
+   "start": 14.86,
+   "end": 15.02
+  },
+  {
+   "word": "gambling",
+   "start": 15.02,
+   "end": 15.54
+  },
+  {
+   "word": "or",
+   "start": 15.54,
+   "end": 15.74
+  },
+  {
+   "word": "taking",
+   "start": 15.74,
+   "end": 16.14
+  },
+  {
+   "word": "notes?",
+   "start": 16.14,
+   "end": 16.58
+  },
+  {
+   "word": "Slots",
+   "start": 16.96,
+   "end": 17.28
+  },
+  {
+   "word": "are",
+   "start": 17.28,
+   "end": 17.5
+  },
+  {
+   "word": "random,",
+   "start": 17.5,
+   "end": 17.96
+  },
+  {
+   "word": "one",
+   "start": 18.2,
+   "end": 18.34
+  },
+  {
+   "word": "of",
+   "start": 18.34,
+   "end": 18.44
+  },
+  {
+   "word": "them",
+   "start": 18.44,
+   "end": 18.58
+  },
+  {
+   "word": "says.",
+   "start": 18.58,
+   "end": 18.88
+  },
+  {
+   "word": "That's",
+   "start": 19.14,
+   "end": 19.38
+  },
+  {
+   "word": "the",
+   "start": 19.38,
+   "end": 19.48
+  },
+  {
+   "word": "whole",
+   "start": 19.48,
+   "end": 19.64
+  },
+  {
+   "word": "point.",
+   "start": 19.64,
+   "end": 20.08
+  },
+  {
+   "word": "He",
+   "start": 20.3,
+   "end": 20.48
+  },
+  {
+   "word": "shrugs.",
+   "start": 20.48,
+   "end": 21.16
+  },
+  {
+   "word": "Hum",
+   "start": 21.34,
+   "end": 21.42
+  },
+  {
+   "word": "along.",
+   "start": 21.42,
+   "end": 21.76
+  },
+  {
+   "word": "But",
+   "start": 22.26,
+   "end": 22.36
+  },
+  {
+   "word": "it",
+   "start": 22.36,
+   "end": 22.48
+  },
+  {
+   "word": "gets",
+   "start": 22.48,
+   "end": 22.78
+  },
+  {
+   "word": "weirder.",
+   "start": 22.78,
+   "end": 23.3
+  },
+  {
+   "word": "He",
+   "start": 23.54,
+   "end": 23.66
+  },
+  {
+   "word": "takes",
+   "start": 23.66,
+   "end": 23.92
+  },
+  {
+   "word": "the",
+   "start": 23.92,
+   "end": 24.08
+  },
+  {
+   "word": "numbers",
+   "start": 24.08,
+   "end": 24.28
+  },
+  {
+   "word": "home,",
+   "start": 24.28,
+   "end": 24.64
+  },
+  {
+   "word": "crunches",
+   "start": 24.96,
+   "end": 25.26
+  },
+  {
+   "word": "them",
+   "start": 25.26,
+   "end": 25.46
+  },
+  {
+   "word": "for",
+   "start": 25.46,
+   "end": 25.62
+  },
+  {
+   "word": "nights,",
+   "start": 25.62,
+   "end": 26.0
+  },
+  {
+   "word": "and",
+   "start": 26.18,
+   "end": 26.34
+  },
+  {
+   "word": "builds",
+   "start": 26.34,
+   "end": 26.52
+  },
+  {
+   "word": "a",
+   "start": 26.52,
+   "end": 26.74
+  },
+  {
+   "word": "small",
+   "start": 26.74,
+   "end": 27.04
+  },
+  {
+   "word": "program",
+   "start": 27.04,
+   "end": 27.46
+  },
+  {
+   "word": "for",
+   "start": 27.46,
+   "end": 27.7
+  },
+  {
+   "word": "his",
+   "start": 27.7,
+   "end": 27.86
+  },
+  {
+   "word": "phone.",
+   "start": 27.86,
+   "end": 28.16
+  },
+  {
+   "word": "It",
+   "start": 28.16,
+   "end": 28.52
+  },
+  {
+   "word": "tells",
+   "start": 28.52,
+   "end": 28.82
+  },
+  {
+   "word": "him",
+   "start": 28.82,
+   "end": 28.98
+  },
+  {
+   "word": "the",
+   "start": 28.98,
+   "end": 29.16
+  },
+  {
+   "word": "exact",
+   "start": 29.16,
+   "end": 29.68
+  },
+  {
+   "word": "moment",
+   "start": 29.68,
+   "end": 30.1
+  },
+  {
+   "word": "a",
+   "start": 30.1,
+   "end": 30.32
+  },
+  {
+   "word": "machine",
+   "start": 30.32,
+   "end": 30.64
+  },
+  {
+   "word": "is",
+   "start": 30.64,
+   "end": 30.86
+  },
+  {
+   "word": "about",
+   "start": 30.86,
+   "end": 31.06
+  },
+  {
+   "word": "to",
+   "start": 31.06,
+   "end": 31.24
+  },
+  {
+   "word": "pay",
+   "start": 31.24,
+   "end": 31.4
+  },
+  {
+   "word": "out.",
+   "start": 31.4,
+   "end": 31.68
+  },
+  {
+   "word": "He",
+   "start": 31.98,
+   "end": 32.06
+  },
+  {
+   "word": "can't",
+   "start": 32.06,
+   "end": 32.32
+  },
+  {
+   "word": "be",
+   "start": 32.32,
+   "end": 32.5
+  },
+  {
+   "word": "everywhere",
+   "start": 32.5,
+   "end": 32.88
+  },
+  {
+   "word": "at",
+   "start": 32.88,
+   "end": 33.12
+  },
+  {
+   "word": "once,",
+   "start": 33.12,
+   "end": 33.4
+  },
+  {
+   "word": "so",
+   "start": 33.52,
+   "end": 33.72
+  },
+  {
+   "word": "he",
+   "start": 33.72,
+   "end": 33.86
+  },
+  {
+   "word": "sends",
+   "start": 33.86,
+   "end": 34.12
+  },
+  {
+   "word": "10",
+   "start": 34.12,
+   "end": 34.42
+  },
+  {
+   "word": "men",
+   "start": 34.42,
+   "end": 34.68
+  },
+  {
+   "word": "to",
+   "start": 34.68,
+   "end": 35.02
+  },
+  {
+   "word": "40",
+   "start": 35.02,
+   "end": 35.28
+  },
+  {
+   "word": "machines,",
+   "start": 35.28,
+   "end": 35.8
+  },
+  {
+   "word": "each",
+   "start": 35.98,
+   "end": 36.22
+  },
+  {
+   "word": "with",
+   "start": 36.22,
+   "end": 36.4
+  },
+  {
+   "word": "a",
+   "start": 36.4,
+   "end": 36.52
+  },
+  {
+   "word": "phone",
+   "start": 36.52,
+   "end": 36.78
+  },
+  {
+   "word": "in",
+   "start": 36.78,
+   "end": 36.92
+  },
+  {
+   "word": "the",
+   "start": 36.92,
+   "end": 37.1
+  },
+  {
+   "word": "palm",
+   "start": 37.1,
+   "end": 37.2
+  },
+  {
+   "word": "of",
+   "start": 37.2,
+   "end": 37.36
+  },
+  {
+   "word": "his",
+   "start": 37.36,
+   "end": 37.54
+  },
+  {
+   "word": "hand.",
+   "start": 37.54,
+   "end": 37.8
+  },
+  {
+   "word": "The",
+   "start": 38.08,
+   "end": 38.28
+  },
+  {
+   "word": "jackpots",
+   "start": 38.28,
+   "end": 38.78
+  },
+  {
+   "word": "start",
+   "start": 38.78,
+   "end": 39.16
+  },
+  {
+   "word": "rolling.",
+   "start": 39.16,
+   "end": 39.7
+  },
+  {
+   "word": "Win!",
+   "start": 40.2,
+   "end": 40.4
+  },
+  {
+   "word": "Win!",
+   "start": 40.86,
+   "end": 41.02
+  },
+  {
+   "word": "Win!",
+   "start": 41.4,
+   "end": 41.68
+  },
+  {
+   "word": "The",
+   "start": 41.96,
+   "end": 42.26
+  },
+  {
+   "word": "staff",
+   "start": 42.26,
+   "end": 42.64
+  },
+  {
+   "word": "scratch",
+   "start": 42.64,
+   "end": 42.96
+  },
+  {
+   "word": "their",
+   "start": 42.96,
+   "end": 43.26
+  },
+  {
+   "word": "heads.",
+   "start": 43.26,
+   "end": 43.6
+  },
+  {
+   "word": "Days",
+   "start": 43.98,
+   "end": 44.2
+  },
+  {
+   "word": "pass,",
+   "start": 44.2,
+   "end": 44.58
+  },
+  {
+   "word": "and",
+   "start": 44.88,
+   "end": 44.96
+  },
+  {
+   "word": "the",
+   "start": 44.96,
+   "end": 45.06
+  },
+  {
+   "word": "casino's",
+   "start": 45.06,
+   "end": 45.68
+  },
+  {
+   "word": "books",
+   "start": 45.68,
+   "end": 45.84
+  },
+  {
+   "word": "look",
+   "start": 45.84,
+   "end": 46.12
+  },
+  {
+   "word": "strange.",
+   "start": 46.12,
+   "end": 46.76
+  },
+  {
+   "word": "The",
+   "start": 47.06,
+   "end": 47.18
+  },
+  {
+   "word": "machines",
+   "start": 47.18,
+   "end": 47.6
+  },
+  {
+   "word": "are",
+   "start": 47.6,
+   "end": 47.88
+  },
+  {
+   "word": "bleeding",
+   "start": 47.88,
+   "end": 48.36
+  },
+  {
+   "word": "money.",
+   "start": 48.36,
+   "end": 48.8
+  },
+  {
+   "word": "They",
+   "start": 49.12,
+   "end": 49.26
+  },
+  {
+   "word": "pull",
+   "start": 49.26,
+   "end": 49.46
+  },
+  {
+   "word": "the",
+   "start": 49.46,
+   "end": 49.64
+  },
+  {
+   "word": "camera",
+   "start": 49.64,
+   "end": 49.86
+  },
+  {
+   "word": "footage.",
+   "start": 49.86,
+   "end": 50.28
+  },
+  {
+   "word": "Tape",
+   "start": 50.72,
+   "end": 50.9
+  },
+  {
+   "word": "after",
+   "start": 50.9,
+   "end": 51.24
+  },
+  {
+   "word": "tape.",
+   "start": 51.24,
+   "end": 51.66
+  },
+  {
+   "word": "The",
+   "start": 51.84,
+   "end": 52.0
+  },
+  {
+   "word": "same",
+   "start": 52.0,
+   "end": 52.32
+  },
+  {
+   "word": "men,",
+   "start": 52.32,
+   "end": 52.62
+  },
+  {
+   "word": "standing",
+   "start": 52.76,
+   "end": 53.18
+  },
+  {
+   "word": "at",
+   "start": 53.18,
+   "end": 53.32
+  },
+  {
+   "word": "a",
+   "start": 53.32,
+   "end": 53.48
+  },
+  {
+   "word": "slot,",
+   "start": 53.48,
+   "end": 53.76
+  },
+  {
+   "word": "staring",
+   "start": 54.08,
+   "end": 54.3
+  },
+  {
+   "word": "at",
+   "start": 54.3,
+   "end": 54.46
+  },
+  {
+   "word": "a",
+   "start": 54.46,
+   "end": 54.62
+  },
+  {
+   "word": "phone,",
+   "start": 54.62,
+   "end": 54.92
+  },
+  {
+   "word": "waiting.",
+   "start": 55.26,
+   "end": 55.54
+  },
+  {
+   "word": "Then",
+   "start": 55.54,
+   "end": 56.1
+  },
+  {
+   "word": "pressing",
+   "start": 56.1,
+   "end": 56.5
+  },
+  {
+   "word": "the",
+   "start": 56.5,
+   "end": 56.72
+  },
+  {
+   "word": "button",
+   "start": 56.72,
+   "end": 56.94
+  },
+  {
+   "word": "at",
+   "start": 56.94,
+   "end": 57.22
+  },
+  {
+   "word": "the",
+   "start": 57.22,
+   "end": 57.44
+  },
+  {
+   "word": "perfect",
+   "start": 57.44,
+   "end": 57.8
+  },
+  {
+   "word": "second.",
+   "start": 57.8,
+   "end": 58.32
+  },
+  {
+   "word": "Wait.",
+   "start": 58.94,
+   "end": 58.94
+  },
+  {
+   "word": "A",
+   "start": 59.24,
+   "end": 59.4
+  },
+  {
+   "word": "machine",
+   "start": 59.4,
+   "end": 59.64
+  },
+  {
+   "word": "is",
+   "start": 59.64,
+   "end": 59.82
+  },
+  {
+   "word": "supposed",
+   "start": 59.82,
+   "end": 60.02
+  },
+  {
+   "word": "to",
+   "start": 60.02,
+   "end": 60.28
+  },
+  {
+   "word": "run",
+   "start": 60.28,
+   "end": 60.38
+  },
+  {
+   "word": "on",
+   "start": 60.38,
+   "end": 60.7
+  },
+  {
+   "word": "luck.",
+   "start": 60.7,
+   "end": 60.92
+  },
+  {
+   "word": "How",
+   "start": 61.16,
+   "end": 61.36
+  },
+  {
+   "word": "can",
+   "start": 61.36,
+   "end": 61.5
+  },
+  {
+   "word": "a",
+   "start": 61.5,
+   "end": 61.64
+  },
+  {
+   "word": "phone",
+   "start": 61.64,
+   "end": 61.96
+  },
+  {
+   "word": "predict",
+   "start": 61.96,
+   "end": 62.34
+  },
+  {
+   "word": "it?",
+   "start": 62.34,
+   "end": 62.64
+  },
+  {
+   "word": "You",
+   "start": 62.92,
+   "end": 63.02
+  },
+  {
+   "word": "see,",
+   "start": 63.02,
+   "end": 63.24
+  },
+  {
+   "word": "a",
+   "start": 63.52,
+   "end": 63.64
+  },
+  {
+   "word": "slot",
+   "start": 63.64,
+   "end": 63.86
+  },
+  {
+   "word": "machine",
+   "start": 63.86,
+   "end": 64.18
+  },
+  {
+   "word": "can't",
+   "start": 64.18,
+   "end": 64.72
+  },
+  {
+   "word": "make",
+   "start": 64.72,
+   "end": 64.98
+  },
+  {
+   "word": "luck.",
+   "start": 64.98,
+   "end": 65.32
+  },
+  {
+   "word": "It",
+   "start": 65.56,
+   "end": 65.7
+  },
+  {
+   "word": "follows",
+   "start": 65.7,
+   "end": 65.96
+  },
+  {
+   "word": "a",
+   "start": 65.96,
+   "end": 66.24
+  },
+  {
+   "word": "list",
+   "start": 66.24,
+   "end": 66.4
+  },
+  {
+   "word": "of",
+   "start": 66.4,
+   "end": 66.62
+  },
+  {
+   "word": "numbers",
+   "start": 66.62,
+   "end": 66.9
+  },
+  {
+   "word": "made",
+   "start": 66.9,
+   "end": 67.16
+  },
+  {
+   "word": "by",
+   "start": 67.16,
+   "end": 67.34
+  },
+  {
+   "word": "a",
+   "start": 67.34,
+   "end": 67.56
+  },
+  {
+   "word": "formula.",
+   "start": 67.56,
+   "end": 67.9
+  },
+  {
+   "word": "A",
+   "start": 68.14,
+   "end": 68.32
+  },
+  {
+   "word": "loop",
+   "start": 68.32,
+   "end": 68.56
+  },
+  {
+   "word": "that",
+   "start": 68.56,
+   "end": 68.82
+  },
+  {
+   "word": "looks",
+   "start": 68.82,
+   "end": 69.12
+  },
+  {
+   "word": "random,",
+   "start": 69.12,
+   "end": 69.56
+  },
+  {
+   "word": "but",
+   "start": 69.56,
+   "end": 69.84
+  },
+  {
+   "word": "isn't.",
+   "start": 69.84,
+   "end": 70.16
+  },
+  {
+   "word": "Think",
+   "start": 70.5,
+   "end": 70.62
+  },
+  {
+   "word": "of",
+   "start": 70.62,
+   "end": 70.74
+  },
+  {
+   "word": "a",
+   "start": 70.74,
+   "end": 70.96
+  },
+  {
+   "word": "song",
+   "start": 70.96,
+   "end": 71.18
+  },
+  {
+   "word": "on",
+   "start": 71.18,
+   "end": 71.4
+  },
+  {
+   "word": "repeat.",
+   "start": 71.4,
+   "end": 71.84
+  },
+  {
+   "word": "If",
+   "start": 72.08,
+   "end": 72.24
+  },
+  {
+   "word": "you",
+   "start": 72.24,
+   "end": 72.34
+  },
+  {
+   "word": "know",
+   "start": 72.34,
+   "end": 72.48
+  },
+  {
+   "word": "the",
+   "start": 72.48,
+   "end": 72.68
+  },
+  {
+   "word": "melody,",
+   "start": 72.68,
+   "end": 73.0
+  },
+  {
+   "word": "you",
+   "start": 73.18,
+   "end": 73.3
+  },
+  {
+   "word": "know",
+   "start": 73.3,
+   "end": 73.48
+  },
+  {
+   "word": "exactly",
+   "start": 73.48,
+   "end": 74.1
+  },
+  {
+   "word": "when",
+   "start": 74.1,
+   "end": 74.34
+  },
+  {
+   "word": "the",
+   "start": 74.34,
+   "end": 74.5
+  },
+  {
+   "word": "chorus",
+   "start": 74.5,
+   "end": 74.68
+  },
+  {
+   "word": "drops.",
+   "start": 74.68,
+   "end": 75.14
+  },
+  {
+   "word": "He",
+   "start": 75.46,
+   "end": 75.64
+  },
+  {
+   "word": "heard",
+   "start": 75.64,
+   "end": 75.84
+  },
+  {
+   "word": "the",
+   "start": 75.84,
+   "end": 76.02
+  },
+  {
+   "word": "chorus",
+   "start": 76.02,
+   "end": 76.32
+  },
+  {
+   "word": "before",
+   "start": 76.32,
+   "end": 76.72
+  },
+  {
+   "word": "anyone",
+   "start": 76.72,
+   "end": 77.18
+  },
+  {
+   "word": "else.",
+   "start": 77.18,
+   "end": 77.62
+  },
+  {
+   "word": "The",
+   "start": 77.96,
+   "end": 78.04
+  },
+  {
+   "word": "police",
+   "start": 78.04,
+   "end": 78.34
+  },
+  {
+   "word": "show",
+   "start": 78.34,
+   "end": 78.56
+  },
+  {
+   "word": "up.",
+   "start": 78.56,
+   "end": 78.88
+  },
+  {
+   "word": "Phone's",
+   "start": 79.16,
+   "end": 79.52
+  },
+  {
+   "word": "taken.",
+   "start": 79.52,
+   "end": 79.78
+  },
+  {
+   "word": "Handcuffs",
+   "start": 80.1,
+   "end": 80.44
+  },
+  {
+   "word": "on.",
+   "start": 80.44,
+   "end": 80.8
+  },
+  {
+   "word": "The",
+   "start": 81.08,
+   "end": 81.22
+  },
+  {
+   "word": "casino",
+   "start": 81.22,
+   "end": 81.58
+  },
+  {
+   "word": "fixes",
+   "start": 81.58,
+   "end": 82.04
+  },
+  {
+   "word": "its",
+   "start": 82.04,
+   "end": 82.34
+  },
+  {
+   "word": "machines.",
+   "start": 82.34,
+   "end": 82.78
+  },
+  {
+   "word": "But",
+   "start": 82.78,
+   "end": 83.26
+  },
+  {
+   "word": "somewhere",
+   "start": 83.26,
+   "end": 83.66
+  },
+  {
+   "word": "tonight,",
+   "start": 83.66,
+   "end": 84.16
+  },
+  {
+   "word": "a",
+   "start": 84.5,
+   "end": 84.5
+  },
+  {
+   "word": "few",
+   "start": 84.5,
+   "end": 84.76
+  },
+  {
+   "word": "are",
+   "start": 84.76,
+   "end": 84.9
+  },
+  {
+   "word": "still",
+   "start": 84.9,
+   "end": 85.2
+  },
+  {
+   "word": "playing",
+   "start": 85.2,
+   "end": 85.58
+  },
+  {
+   "word": "the",
+   "start": 85.58,
+   "end": 85.8
+  },
+  {
+   "word": "same",
+   "start": 85.8,
+   "end": 86.08
+  },
+  {
+   "word": "old",
+   "start": 86.08,
+   "end": 86.28
+  },
+  {
+   "word": "song.",
+   "start": 86.28,
+   "end": 86.76
+  },
+  {
+   "word": "Ten",
+   "start": 87.14,
+   "end": 87.28
+  },
+  {
+   "word": "men.",
+   "start": 87.28,
+   "end": 87.6
+  },
+  {
+   "word": "Forty",
+   "start": 88.02,
+   "end": 88.2
+  },
+  {
+   "word": "machines.",
+   "start": 88.2,
+   "end": 88.76
+  },
+  {
+   "word": "One",
+   "start": 89.16,
+   "end": 89.34
+  },
+  {
+   "word": "song.",
+   "start": 89.34,
+   "end": 89.74
+  },
+  {
+   "word": "A",
+   "start": 90.08,
+   "end": 90.18
+  },
+  {
+   "word": "machine",
+   "start": 90.18,
+   "end": 90.56
+  },
+  {
+   "word": "never",
+   "start": 90.56,
+   "end": 90.98
+  },
+  {
+   "word": "runs",
+   "start": 90.98,
+   "end": 91.28
+  },
+  {
+   "word": "on",
+   "start": 91.28,
+   "end": 91.5
+  },
+  {
+   "word": "luck.",
+   "start": 91.5,
+   "end": 91.76
+  },
+  {
+   "word": "It",
+   "start": 92.14,
+   "end": 92.2
+  },
+  {
+   "word": "runs",
+   "start": 92.2,
+   "end": 92.54
+  },
+  {
+   "word": "on",
+   "start": 92.54,
+   "end": 92.9
+  },
+  {
+   "word": "math.",
+   "start": 92.9,
+   "end": 93.18
+  }
+ ]
+}
