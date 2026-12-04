@@ -177,3 +177,22 @@ def prop(c, layer, kind, hand, side, rnd):
     wear(layer, G, lt, a, rnd, roll=0.3, lip=0.4, shadow=False, ink_w=c.ink_w * 0.8)
 
 CW.garment, CW.hat, CW.head_extras, CW.prop = garment, hat, head_extras, prop
+# ---------- story-local arm poses: 'scratch' (a hand scratching the top of the head, "why did he?")
+# and 'phone' (a hand held up in front of the chest, palm toward the face, as if reading a phone) ----------
+import crabey_character as CC
+_orig_arm = CC.Crabey._arm
+def _arm(self, d, side, pose, rnd):
+    if pose not in ('scratch', 'phone'): return _orig_arm(self, d, side, pose, rnd)
+    a, b = self.a, self.b
+    sx, sy = self._shoulder(side)
+    if pose == 'scratch':
+        el = (sx + side * a * 0.95, sy - a * 0.35); hand = (self.hx + side * a * 0.35, self.hy - self.b * 0.92)
+    else:
+        el = (sx + side * a * 0.55, sy + a * 0.55); hand = (self.hx + self.facing * a * 0.35 + side * a * 0.3, sy + a * 0.22)
+    stroke(d, [(sx, sy), el, hand], self.lw, rnd, taper=False, light=self.light)
+    r = self.lw * 1.05
+    prop = self.props.get('R' if side > 0 else 'L')
+    if prop: self._prop(d, prop, hand, side, rnd)
+    d = ImageDraw.Draw(self._layer)
+    d.ellipse((hand[0] - r, hand[1] - r, hand[0] + r, hand[1] + r), fill=INK)
+CC.Crabey._arm = _arm

@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 V = os.path.dirname(os.path.abspath(__file__)) + '/..'
 frames_dir, out = sys.argv[1], sys.argv[2]
 every = int(sys.argv[sys.argv.index('--every') + 1]) if '--every' in sys.argv else 1
-FPS, TOTAL = 30, 2697
+FPS, TOTAL = 30, 3104
 # ---- caption words: the script's words, timed by the take's word starts ----
 script = open(V + '/narration_script.txt').read().split('\n', 1)[1].split()   # the first line is the title
 wt = json.load(open(V + '/narration/narration.lines.json'))['words']

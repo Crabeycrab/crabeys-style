@@ -49,7 +49,7 @@ export function buildWorld() {
   const state = { sunDir: new THREE.Vector3(), time: 'day', night: 0 };
   function setTime(name) { const T = TIMES[name]; state.time = name; state.night = T.night; state.sunDir.copy(T.dir); sun.color.set(T.col); sun.intensity = T.int; hemi.color.set(T.hemi[0]); hemi.groundColor.set(T.hemi[1]); hemi.intensity = T.hemi[2];
     S.background = T.sky; S.environment = T.sky; S.environmentIntensity = T.envI ?? 1; S.fog.color.set(T.fog); S.fog.near = T.fogR[0]; S.fog.far = T.fogR[1];
-    disc.material.color.set(name === 'night' ? '#eef2ff' : '#fff2d0').multiplyScalar(name === 'night' ? 1.6 : 4); disc.scale.setScalar(name === 'night' ? 1.3 : 1); }
+    disc.material.color.set(name === 'night' ? '#eef2ff' : '#fff2d0').multiplyScalar(name === 'night' ? 1.4 : 1.8); disc.scale.setScalar(name === 'night' ? 1.3 : 1); }
 
   // ---------- the salt flat: polygon crust ridges, world-space tone variation, a faint wet sheen far off ----------
   const saltT = canvasTex('saltcrust', 1024, 1024, (c, w, h) => { const rr = rng(21); c.fillStyle = '#ece8e0'; c.fillRect(0, 0, w, h);
@@ -58,13 +58,13 @@ export function buildWorld() {
     for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) { let a = 1e9, b = 1e9; for (const [px, py] of pts) { for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { const dd = (x - px - ox) ** 2 + (y - py - oy) ** 2; if (dd < a) { b = a; a = dd; } else if (dd < b) b = dd; } }
       const e = Math.sqrt(b) - Math.sqrt(a); const ridge = Math.max(0, 1 - e / 7); const i = (y * w + x) * 4; const v = 232 - 26 * Math.min(1, Math.sqrt(a) / 90) + 22 * ridge; d[i] = v; d[i + 1] = v - 4; d[i + 2] = v - 12; }
     c.putImageData(img, 0, 0); for (let i = 0; i < 4000; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '255,255,255' : '150,140,130'},0.12)`; c.fillRect(rr() * w, rr() * h, 2, 2); } }, { repeat: [1, 1] });
-  const saltM = new THREE.MeshStandardMaterial({ map: saltT, roughness: 0.75, metalness: 0 });
+  const saltM = new THREE.MeshStandardMaterial({ map: saltT, roughness: 0.75, metalness: 0, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 8 });   // pushed back in depth so the road and shoulders always draw over it
   saltM.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;\nfloat hh(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); } float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hh(i), hh(i+vec2(1,0)), f.x), mix(hh(i+vec2(0,1)), hh(i+vec2(1,1)), f.x), f.y); }')
       .replace('#include <map_fragment>', `vec4 sA = texture2D(map, vWP.xz / 7.0); vec4 sB = texture2D(map, vWP.xz / 23.0 + 0.37); vec4 sampledDiffuseColor = mix(sA, sB, 0.35);
         float big = vn(vWP.xz / 180.) * 0.6 + vn(vWP.xz / 40.) * 0.4; sampledDiffuseColor.rgb *= 0.9 + 0.14 * big; sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, sampledDiffuseColor.rgb * vec3(1.0, 0.97, 0.93), vn(vWP.xz / 600.));
         diffuseColor *= sampledDiffuseColor;`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(0.8, 0.28, smoothstep(0.62, 0.8, vn(vWP.xz / 900. + 3.)));'); };
-  const salt = add(mesh(new THREE.PlaneGeometry(40000, 40000), saltM, 0, 0, 0, { rot: [-Math.PI / 2, 0, 0], cast: false })); salt.userData.ink = false;
+  const salt = add(mesh(new THREE.PlaneGeometry(40000, 40000, 200, 200), saltM, 0, 0, 0, { rot: [-Math.PI / 2, 0, 0], cast: false })); salt.userData.ink = false;
   // distant mountains all round the basin
   { const N = 360, rings = 6; const pos = [], idx = []; for (let j = 0; j <= rings; j++) for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, rr_ = 6000 + j * 1400; const n = Math.abs(Math.sin(a * 7 + 1.3) * 0.5 + Math.sin(a * 19 + 2) * 0.3 + Math.sin(a * 41) * 0.2);
       const hgt = j === 0 ? 0 : (j === rings ? 300 : (380 + 900 * n) * Math.sin(j / rings * Math.PI) * (0.6 + 0.4 * hash(i, j))); pos.push(Math.sin(a) * rr_, hgt, Math.cos(a) * rr_); }
@@ -102,7 +102,7 @@ export function buildWorld() {
   // ---------- the ladder of stripes (state ladder: how many are painted, counted from the far end) ----------
   const stripeM = new THREE.MeshStandardMaterial({ color: '#fbfaf4', roughness: 0.5, emissive: '#ffffff', emissiveIntensity: 0 });
   const ladder = new THREE.InstancedMesh(new THREE.BoxGeometry(RW - 0.35, 0.012, 0.42), stripeM, STRIPES.length); { const mm = new THREE.Matrix4(); STRIPES.forEach((z, i) => { mm.makeTranslation(-RW / 2 - 0.02, 0.04, z); ladder.setMatrixAt(i, mm); }); }
-  ladder.receiveShadow = true; ladder.castShadow = false; ladder.userData.ink = false; add(ladder);
+  ladder.receiveShadow = true; ladder.castShadow = false; ladder.frustumCulled = false; ladder.userData.ink = false; add(ladder);
   const wet = add(box(RW - 0.35, 0.004, 0.42, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.05, metalness: 0 }), -RW / 2 - 0.02, 0.047, 0, { cast: false })); wet.visible = false;   // the stripe being painted, still wet
 
   // ---------- the government's signs along the road (state signs: how many stand; old: a year of sand and sun) ----------
@@ -130,7 +130,7 @@ export function buildWorld() {
     led.add(boxB(0.14, 3.2, 0.14, M('#8a8e96', { metal: 0.6 }), 0, 1.0, 0)); led.add(boxB(3.4, 1.8, 0.24, M('#1a1a1e', { rough: 0.5 }), 0, 3.6, 0)); const s = plane(3.2, 1.6, new THREE.MeshBasicMaterial({ map: ledT, color: new THREE.Color(2.2, 2.2, 2.2) }), 0, 4.5, 0.13); s.castShadow = false; led.add(s); led.userData.screen = s;
     led.add(boxB(1.6, 0.06, 1.0, M('#1a2a4a', { metal: 0.3, rough: 0.2 }), 0, 5.4, -0.2)); led.add(boxB(2.6, 0.08, 0.08, M('#d8202a'), 0, 1.0, 0.82)); }
   // a crate of money for "More money."
-  const cash = new THREE.Group(); cash.position.set(RW + 4.0, 0, 640); cash.visible = false; add(cash);
+  const cash = new THREE.Group(); cash.position.set(RW + 4.0, 0, 573); cash.visible = false; add(cash);
   { cash.add(boxB(1.4, 0.7, 1.0, M('#8a6a40', { rough: 0.8 }), 0, 0, 0)); const bandT = canvasTex('bills', 256, 128, (c, w, h) => { c.fillStyle = '#7aa874'; c.fillRect(0, 0, w, h); c.strokeStyle = '#3a6a3a'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#e8e0c0'; c.fillRect(w * 0.42, 0, w * 0.16, h); c.fillStyle = '#3a6a3a'; c.beginPath(); c.arc(w * 0.22, h / 2, 26, 0, 7); c.fill(); }, { repeat: [1, 1] });
     const bm = M(bandT, { rough: 0.7 }); const bills = []; for (let i = 0; i < 48; i++) { const b = box(0.32, 0.07, 0.15, bm, -0.5 + (i % 4) * 0.33, 0.74 + Math.floor(i / 16) * 0.075, -0.32 + (Math.floor(i / 4) % 4) * 0.21, { rot: [0, (hash(i) - 0.5) * 0.2, 0] }); cash.add(b); bills.push(b); } cash.userData.bills = bills; }
 
@@ -157,14 +157,14 @@ export function buildWorld() {
     const hg = new THREE.ExtrudeGeometry(hood, { depth: 1.7, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 3 }); hg.translate(0, 0, -0.85); hg.rotateY(-Math.PI / 2); const hm = new THREE.Mesh(hg, body); hm.position.set(0, 1.0, -0.6); hm.castShadow = true; tr.add(hm);
     const grT = canvasTex('grille', 256, 256, (c, w) => { c.fillStyle = '#d8dce2'; c.fillRect(0, 0, w, w); c.fillStyle = '#26282c'; for (let x = 10; x < w - 10; x += 14) c.fillRect(x, 12, 8, w - 24); }, { repeat: [1, 1] });
     tr.add(box(1.3, 1.2, 0.08, new THREE.MeshStandardMaterial({ map: grT, metalness: 0.9, roughness: 0.2 }), 0, 1.6, 1.52)); tr.add(box(1.4, 0.1, 0.1, chrome, 0, 2.25, 1.5));
-    for (const s of [-1, 1]) { const f = mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.5, 20, 1, true, -Math.PI / 2, Math.PI), body, s * 1.05, 0.58, 0.2, { rot: [0, 0, Math.PI / 2] }); f.material = body; tr.add(f); f.material.side = THREE.DoubleSide;
+    for (const s of [-1, 1]) { const fm = body.clone(); fm.side = THREE.DoubleSide; const f = mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.5, 20, 1, true, -Math.PI / 2, Math.PI), fm, s * 1.05, 0.58, 0.2, { rot: [0, 0, Math.PI / 2] }); tr.add(f);
       const hl = lamp(0.36, 0.2, '#fff8e8'); hl.position.set(s * 0.95, 1.18, 1.56); tr.add(hl); tr.userData['hl' + s] = hl; const ind = lamp(0.14, 0.1, '#ffa020', 0.2); ind.position.set(s * 1.18, 1.18, 1.5); tr.add(ind);
       tr.add(cyl(0.11, 0.11, 2.4, chrome, s * 1.2, 2.0, -1.7)); tr.add(cyl(0.2, 0.2, 0.6, chrome, s * 1.2, 1.9, -1.7)); const tank = mesh(new THREE.CylinderGeometry(0.33, 0.33, 1.5, 22), alu, s * 1.15, 0.85, -2.6, { rot: [Math.PI / 2, 0, 0] }); tr.add(tank);
       tr.add(box(0.5, 0.06, 0.4, alu, s * 1.15, 0.45, -1.3)); tr.add(box(0.5, 0.06, 0.4, alu, s * 1.15, 0.85, -1.3)); }
     // cab and sleeper, windscreen, side windows, mirrors, roof lights, visor
     tr.add(boxB(2.45, 1.75, 1.6, body, 0, 1.55, -1.3)); tr.add(boxB(2.45, 2.25, 1.8, body, 0, 1.25, -3.0)); tr.add(box(2.4, 0.26, 1.6, body, 0, 3.4, -3.0)); tr.add(boxB(2.2, 0.5, 0.06, M('#2a2a2e'), 0, 1.5, -3.92));
     const ws = mesh(new THREE.PlaneGeometry(2.2, 1.0), glassM, 0, 2.75, -0.48, { rot: [-0.22, 0, 0], cast: false }); ws.userData.ink = false; tr.add(ws); tr.add(box(2.3, 0.08, 0.12, chrome, 0, 3.25, -0.55));
-    for (const s of [-1, 1]) { const sw = mesh(new THREE.PlaneGeometry(1.1, 0.8), glassM, s * 1.231, 2.75, -1.25, { rot: [0, s * Math.PI / 2, 0], cast: false }); sw.userData.ink = false; tr.add(sw);
+    for (const s of [-1, 1]) { const sw = mesh(new THREE.PlaneGeometry(1.1, 0.8), glassM, s * 1.231, 2.75, -1.25, { rot: [0, s * Math.PI / 2, 0], cast: false }); sw.userData.ink = false; if (s > 0) tr.add(sw);
       tr.add(box(0.05, 0.9, 0.04, chrome, s * 1.55, 2.6, -0.4)); tr.add(box(0.1, 0.42, 0.2, M('#1a1a1e', { metal: 0.5, rough: 0.2 }), s * 1.58, 2.75, -0.42)); tr.add(box(0.36, 0.04, 0.04, chrome, s * 1.4, 3.05, -0.42)); tr.add(box(0.36, 0.04, 0.04, chrome, s * 1.4, 2.4, -0.42)); }
     for (let k = 0; k < 5; k++) { const ml = lamp(0.1, 0.06, '#ffa020', 0.3); ml.position.set(-0.5 + k * 0.25, 3.3, -0.48); tr.add(ml); }
     tr.add(box(1.0, 0.18, 0.12, body, 0, 3.15, -0.42)); tr.add(box(0.18, 0.18, 0.18, chrome, 0, 3.35, -2.2));
@@ -178,15 +178,15 @@ export function buildWorld() {
     const trM = new THREE.MeshPhysicalMaterial({ color: trailerCol, roughness: 0.4, metalness: 0.4, clearcoat: 0.4 });
     const corrT = canvasTex('corr', 64, 512, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { c.fillStyle = 'rgba(0,0,0,0.1)'; c.fillRect(0, y, w, 3); c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(0, y + 3, w, 2); } }, { repeat: [40, 1] });
     const trSide = new THREE.MeshPhysicalMaterial({ color: trailerCol, map: corrT, roughness: 0.4, metalness: 0.4, clearcoat: 0.4 });
-    tl.add(boxB(2.6, 2.9, 16, [trSide, trSide, trM, trM, trM, trM].map(m => m), 0, 1.25, -8.0));
-    if (opts.logo) { for (const s of [-1, 1]) { const lg = plane(9, 1.4, new THREE.MeshStandardMaterial({ map: opts.logo, roughness: 0.4, transparent: true }), s * 1.305, 2.7, -8.0, { rot: [0, s * Math.PI / 2, 0], cast: false }); lg.userData.ink = false; tl.add(lg); } }
+    tl.add(boxB(2.6, 2.9, 16, [trSide, trSide, trM, trM, trM, trM].map(m => m), 0, 1.25, -12.2));
+    if (opts.logo) { for (const s of [-1, 1]) { const lg = plane(9, 1.4, new THREE.MeshStandardMaterial({ map: opts.logo, roughness: 0.4, transparent: true }), s * 1.305, 2.7, -12.2, { rot: [0, s * Math.PI / 2, 0], cast: false }); lg.userData.ink = false; tl.add(lg); } }
     const tapeT = canvasTex('tape', 256, 16, (c, w, h) => { for (let x = 0; x < w; x += 32) { c.fillStyle = '#d8202a'; c.fillRect(x, 0, 16, h); c.fillStyle = '#f4f4f4'; c.fillRect(x + 16, 0, 16, h); } }, { repeat: [16, 1] });
     const tapeM = new THREE.MeshStandardMaterial({ map: tapeT, roughness: 0.3, emissiveMap: tapeT, emissive: '#ffffff', emissiveIntensity: 0 });
-    for (const s of [-1, 1]) { const tp = plane(15.6, 0.08, tapeM, s * 1.306, 1.38, -8.0, { rot: [0, s * Math.PI / 2, 0], cast: false }); tp.userData.ink = false; tl.add(tp); }
-    const tp2 = plane(2.5, 0.08, tapeM, 0, 1.38, -16.01, { rot: [0, Math.PI, 0], cast: false }); tl.add(tp2);
-    tl.add(box(2.4, 0.12, 0.12, M('#2a2a2e', { metal: 0.5 }), 0, 0.6, -15.9)); for (const s of [-1, 1]) { tl.add(box(0.1, 0.5, 0.1, M('#2a2a2e'), s * 0.9, 0.85, -15.9)); const tlm = lamp(0.24, 0.24, '#ff2010', 0.4); tlm.position.set(s * 1.0, 1.55, -16.03); tlm.rotation.y = Math.PI; tl.add(tlm); tl.userData['tl' + s] = tlm; tl.add(boxB(0.1, 1.0, 0.1, M('#3a3a3e', { metal: 0.5 }), s * 0.8, 0.25, -3.0)); }
-    for (const z of [-13.2, -14.5]) for (const s of [-1, 1]) for (const d of [0.92, 0.6]) { const w1 = wheel(wR, 0.28, alu); w1.position.set(s * d, wR, z); tl.add(w1); tw.push(w1); }
-    for (const s of [-1, 1]) tl.add(box(0.06, 0.6, 0.02, rubber, s * 0.85, 0.42, -15.1));
+    for (const s of [-1, 1]) { const tp = plane(15.6, 0.08, tapeM, s * 1.306, 1.38, -12.2, { rot: [0, s * Math.PI / 2, 0], cast: false }); tp.userData.ink = false; tl.add(tp); }
+    const tp2 = plane(2.5, 0.08, tapeM, 0, 1.38, -20.21, { rot: [0, Math.PI, 0], cast: false }); tl.add(tp2);
+    tl.add(box(2.4, 0.12, 0.12, M('#2a2a2e', { metal: 0.5 }), 0, 0.6, -20.1)); for (const s of [-1, 1]) { tl.add(box(0.1, 0.5, 0.1, M('#2a2a2e'), s * 0.9, 0.85, -20.1)); const tlm = lamp(0.24, 0.24, '#ff2010', 0.4); tlm.position.set(s * 1.0, 1.55, -20.23); tlm.rotation.y = Math.PI; tl.add(tlm); tl.userData['tl' + s] = tlm; tl.add(boxB(0.1, 1.0, 0.1, M('#3a3a3e', { metal: 0.5 }), s * 0.8, 0.25, -7.2)); }
+    for (const z of [-17.4, -18.7]) for (const s of [-1, 1]) for (const d of [0.92, 0.6]) { const w1 = wheel(wR, 0.28, alu); w1.position.set(s * d, wR, z); tl.add(w1); tw.push(w1); }
+    for (const s of [-1, 1]) tl.add(box(0.06, 0.6, 0.02, rubber, s * 0.85, 0.42, -19.3));
     // real lights: two headlight spots and a dash glow in the cab
     const spots = [-1, 1].map(s => { const L_ = new THREE.SpotLight('#fff2d8', 0, 160, 0.32, 0.55, 1.4); L_.position.set(s * 0.95, 1.2, 1.7); L_.target.position.set(s * 0.6, 0, 40); tr.add(L_, L_.target); return L_; });
     const dash = new THREE.PointLight('#6ad8ff', 0, 1.6, 1.5); dash.position.set(-0.55, 2.3, -0.7); tr.add(dash);
@@ -212,8 +212,8 @@ export function buildWorld() {
     const dashM = new THREE.MeshStandardMaterial({ color: '#1c1c20', roughness: 0.6 }); cab.add(box(2.2, 0.45, 0.55, dashM, 0, 2.05, -0.75)); cab.add(box(2.2, 0.1, 0.5, dashM, 0, 2.3, -0.8, { rot: [0.25, 0, 0] }));
     const sp = mesh(new THREE.CircleGeometry(0.13, 40), new THREE.MeshBasicMaterial({ map: spT, color: new THREE.Color(1.6, 1.6, 1.6) }), -0.55, 2.2, -1.03, { rot: [Math.PI, 0, 0], cast: false }); sp.rotation.set(-0.2, Math.PI, 0); cab.add(sp); cab.userData.speedo = sp;
     cab.add(mesh(new THREE.TorusGeometry(0.15, 0.02, 10, 40), new THREE.MeshStandardMaterial({ color: '#3a3a40', roughness: 0.5, metalness: 0.4 }), -0.55, 2.2, -1.05, { rot: [-0.2, 0, 0] }));
-    const steer = new THREE.Group(); steer.position.set(-0.55, 2.05, -1.25); steer.rotation.x = -0.9; cab.add(steer); steer.add(mesh(new THREE.TorusGeometry(0.24, 0.028, 12, 40), new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.5 }), 0, 0, 0)); steer.add(box(0.46, 0.04, 0.04, M('#2a2a2e'), 0, 0, 0)); steer.add(cyl(0.04, 0.04, 0.5, M('#2a2a2e'), 0, -0.5, 0, { rot: [0, 0, 0] }));
-    cab.add(boxB(0.7, 0.14, 0.6, M('#5a3a2a', { rough: 0.7 }), -0.55, 1.6, -2.2)); cab.add(boxB(0.7, 0.9, 0.14, M('#5a3a2a', { rough: 0.7 }), -0.55, 1.6, -2.5));
+    const steer = new THREE.Group(); steer.position.set(-0.55, 2.1, -0.98); steer.rotation.x = -0.9; cab.add(steer); steer.add(mesh(new THREE.TorusGeometry(0.24, 0.028, 12, 40), new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.5 }), 0, 0, 0)); steer.add(box(0.46, 0.04, 0.04, M('#2a2a2e'), 0, 0, 0)); steer.add(cyl(0.04, 0.04, 0.5, M('#2a2a2e'), 0, -0.5, 0, { rot: [0, 0, 0] }));
+    cab.add(boxB(0.7, 0.14, 0.6, M('#5a3a2a', { rough: 0.7 }), -0.55, 1.6, -1.5)); cab.add(boxB(0.7, 0.9, 0.14, M('#5a3a2a', { rough: 0.7 }), -0.55, 1.6, -1.85));
     cab.add(box(0.9, 0.4, 0.04, new THREE.MeshBasicMaterial({ color: '#0a0a0c' }), 0.3, 2.62, -0.66, { rot: [-0.2, 0, 0] }));
     const pedals = new THREE.Group(); pedals.position.set(-0.55, 1.35, -1.25); cab.add(pedals); const gas = new THREE.Group(); gas.position.set(0.14, 0, 0); pedals.add(gas); gas.add(box(0.09, 0.26, 0.03, alu, 0, 0.11, 0, { rot: [-0.5, 0, 0] })); const brake = box(0.14, 0.12, 0.03, alu, -0.12, 0.12, 0.03, { rot: [-0.3, 0, 0] }); pedals.add(brake);
     cab.add(box(1.0, 0.05, 1.2, M('#1a1a1e', { rough: 0.9 }), -0.4, 1.3, -1.6));
@@ -262,7 +262,7 @@ export function buildWorld() {
   function aimSun(target, size) { sun.target.position.set(...target); sun.position.copy(sun.target.position).add(state.sunDir.clone().multiplyScalar(400)); Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 10, far: 1200 }); sun.shadow.camera.updateProjectionMatrix();
     disc.position.copy(state.sunDir.clone().multiplyScalar(5200)).add(new THREE.Vector3(target[0], 0, target[2])); }
   // place a semi along the road: front axle at distance s (lane offset), the trailer following the path behind its kingpin
-  function placeSemi(t, s, off = -LANE, speed = 0, f = 0) { const a = laneAt(s, off), b = laneAt(s - 4.85, off), k = laneAt(s - 4.85, off), e = laneAt(s - 13.85, off);
+  function placeSemi(t, s, off = -LANE, speed = 0, f = 0) { const a = laneAt(s, off), b = laneAt(s - 4.85, off), k = laneAt(s - 4.85, off), e = laneAt(s - 18.0, off);
     t.position.copy(a.p); t.rotation.set(0, Math.atan2(a.p.x - b.p.x, a.p.z - b.p.z), 0); const tr = t.userData.tr, tl = t.userData.tl; tl.position.set(0, 0, 0); tl.rotation.set(0, 0, 0);
     const kp = new THREE.Vector3(0, 0, -4.85); const yaw = Math.atan2(k.p.x - e.p.x, k.p.z - e.p.z) - t.rotation.y; tl.position.copy(kp); tl.rotation.y = yaw; tl.position.add(new THREE.Vector3(0, 0, 4.85).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
     const spin = -(s / 0.52); for (const w of t.userData.wheels) w.rotation.x = spin; }
