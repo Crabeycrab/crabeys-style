@@ -310,7 +310,8 @@ class Crabey:
                  headband=None, hat=None, hat_color='#2f3c6b', glasses=None, glasses_color='#6b4426',
                  outfit=(), shoes='#4a2e1c', facing=0.25, light=(-0.6, -0.8), head_w=440, crown=0.12, jaw=0.06,
                  chin=0.15, square=2.0, body_w=1.0, props=None, beard=None, mustache=None, beard_color=None, cheeks=False,
-                 freckles=False, lashes=False, head_extras=(), body_h=1.08, height=3.0, seed=1):
+                 freckles=False, lashes=False, head_extras=(), body_h=1.08, height=3.0, nose=None, ears=None, brows='wedge',
+                 brow_color=None, eyes='round', marks=(), teeth=None, tie_color='#e2402c', seed=1):
         self.body, self.skin = hexc(body), hexc(skin)
         self.hair, self.hair_style, self.part, self.tuft, self.pin = hair and hexc(hair), hair_style, part, tuft, pin
         self.headband, self.hat, self.hat_color = headband, hat, hexc(hat_color)
@@ -323,6 +324,8 @@ class Crabey:
         self.beard, self.mustache, self.beard_color = beard, mustache, beard_color and hexc(beard_color)
         self.cheeks, self.freckles, self.lashes, self.head_extras = cheeks, freckles, lashes, list(head_extras)
         self.body_h, self.height = body_h, height
+        self.nose, self.ears, self.brows, self.brow_color, self.eyes = nose, ears, brows, brow_color and hexc(brow_color), eyes
+        self.marks, self.teeth, self.tie_color = list(marks), teeth, hexc(tie_color)
 
     # ------------------------------------------------------------ geometry (set per render, supersampled)
     def _setup(self, k):
@@ -380,28 +383,40 @@ class Crabey:
         if not self.hair: return
         a, b, hx, hy, f = self.a, self.b, self.hx, self.hy, self.facing
         st = self.hair_style
-        if self.hat and st in ('side', 'bun'): st = 'slick'      # under a hat only short hair shows
+        if self.hat and st in ('side', 'bun', 'mohawk', 'spiky', 'curly'): st = 'slick'      # under a hat only short hair shows
+        if st == 'bald': return self._bald(img, rnd)
+        if st == 'mohawk': return self._mohawk(img, rnd)
         lit = -1 if self.light[0] < 0 else 1
         out = []
         for k in range(19):
             t = (math.pi - 0.06) + (math.pi + 0.12) * k / 18
             out.append((hx + a * 1.25 * math.cos(t), hy + b * 1.25 * math.sin(t)))
-        line = [(hx + a * 1.04, hy - b * 0.1), (self._ux(0.8), hy - b * 0.3)]
-        n = {'fringe': 9, 'bun': 7, 'side': 6, 'slick': 4, 'combed': 5}.get(st, 7)
+        bob = st == 'bob'
+        line = [(hx + a * 1.04, hy + b * (0.6 if bob else -0.1)), (self._ux(0.8), hy + b * (0.5 if bob else -0.3))] + ([(self._ux(0.78), hy - b * 0.28)] if bob else [])
+        n = {'fringe': 9, 'bun': 7, 'side': 6, 'slick': 4, 'combed': 5, 'spiky': 7, 'curly': 13, 'receding': 5, 'buzz': 4, 'bob': 9,
+             'ponytail': 9, 'pigtails': 9}.get(st, 7)
         notches, tips = [], []
         for k in range(n + 1):
             u = 0.74 - 1.48 * k / n
-            base = {'slick': -0.68, 'side': -0.6, 'combed': -0.62}.get(st, -0.54)
+            base = {'slick': -0.68, 'side': -0.6, 'combed': -0.62, 'receding': -0.82, 'buzz': -0.66, 'spiky': -0.5, 'curly': -0.56}.get(st, -0.54)
             y = hy + b * (base + 0.6 * u ** 4)
             if st == 'side': y += b * max(0, self.part * u) * 0.55        # swept chunk on the part side (fixed, not lit)
-            if st in ('fringe', 'bun', 'side') and 0 < k < n:
+            if st in ('fringe', 'bun', 'side', 'bob', 'ponytail', 'pigtails') and 0 < k < n:
                 y += b * (0.1 if k % 2 else -0.02) * rnd.uniform(0.55, 1.35)
+            elif st == 'spiky' and 0 < k < n:
+                y += b * (0.22 if k % 2 else -0.05) * rnd.uniform(0.8, 1.2)          # sharp pointed bangs
+            elif st == 'curly' and 0 < k < n:
+                y += b * (0.07 if k % 2 else -0.01)                                 # tight round curls
+            elif st == 'receding':
+                y -= b * 0.2 * math.exp(-((abs(u) - 0.42) / 0.16) ** 2)              # high temples, widow's peak
+
             line.append((self._ux(u), y))
             if 0 < k < n: (tips if k % 2 else notches).append(line[-1])
-        line += [(self._ux(-0.8), hy - b * 0.3), (hx - a * 1.04, hy - b * 0.1)]
+        line += ([(self._ux(-0.78), hy - b * 0.28)] if bob else []) + [(self._ux(-0.8), hy + b * (0.5 if bob else -0.3)), (hx - a * 1.04, hy + b * (0.6 if bob else -0.1))]
         P = smooth(out + line, closed=True, n=6)
         mask = ImageChops.multiply(poly_mask(img.size, P), self._hm)
-        layer = Image.new('RGBA', img.size, self.hair)
+        hcol = self.hair if st != 'buzz' else tuple(int(self.hair[i] * 0.55 + self.skin[i] * 0.45) for i in range(3)) + (255,)
+        layer = Image.new('RGBA', img.size, hcol)
         sh = Image.new('L', img.size, 0); sd = ImageDraw.Draw(sh)
         sd.line(smooth(line, n=6), fill=150, width=int(a * 0.16))
         sd.ellipse((hx - lit * a * 0.95 - a * 0.7, hy - b * 1.2, hx - lit * a * 0.95 + a * 0.7, hy + b * 0.4), fill=110)
@@ -415,9 +430,20 @@ class Crabey:
             tx, ty = hx + a * 0.95 * math.cos(ang), hy + b * 0.95 * math.sin(ang)
             ex, ey = px + (tx - px) * t_end, py + (ty - py) * t_end
             return [(px, py), ((px + ex) / 2 + u * a * bend, (py + ey) / 2 - b * bend * 0.5), (ex, ey)]
-        starts = list(notches) if st not in ('slick', 'combed') else \
-            [(self._ux(u), hy + b * (-0.7 + 0.6 * u ** 4)) for u in (-0.55, -0.2, 0.15, 0.5)]
-        if st not in ('slick', 'combed'): starts += [(hx + s * a * 0.88, hy - b * 0.27) for s in (-1, 1)]
+        if st == 'buzz':                                # shaved: stipple instead of creases
+            r2 = random.Random(9)
+            for _ in range(500):
+                x, y = hx + a * r2.uniform(-1, 1), hy - b * r2.uniform(0.2, 1.0)
+                gd.ellipse((x - a * 0.008, y - a * 0.008, x + a * 0.008, y + a * 0.008), fill=shade(self.hair, 0.6))
+            notches, tips = [], []
+        if st == 'curly':                               # little curl loops all over
+            r2 = random.Random(4)
+            for _ in range(22):
+                x, y = hx + a * r2.uniform(-0.85, 0.85), hy - b * r2.uniform(0.6, 0.95)
+                gd.arc((x - a * 0.06, y - a * 0.05, x + a * 0.06, y + a * 0.05), 30, 300, fill=cr, width=max(2, int(self.ink_w * 0.35)))
+        starts = (list(notches) if st not in ('slick', 'combed') else
+                  [(self._ux(u), hy + b * (-0.7 + 0.6 * u ** 4)) for u in (-0.55, -0.2, 0.15, 0.5)]) if st != 'buzz' else []
+        if st not in ('slick', 'combed', 'buzz'): starts += [(hx + s * a * 0.88, hy - b * 0.27) for s in (-1, 1)]
         for nx, ny in starts:
             stroke(gd, flow(nx, ny - b * 0.01, rnd.uniform(0.7, 0.9)), self.ink_w * 0.42, rnd, color=cr)
             o = lit * a * 0.045
@@ -449,7 +475,56 @@ class Crabey:
                 gd.ellipse((x - a * 0.012 * q, y - a * 0.02, x + a * 0.004 * q, y - a * 0.006), fill=(255, 255, 255, 140))
             wear(img, G, self.light, a, rnd, roll=0.4, lip=0.4, dist=0.04, blur=0.025, k=0.5, clip=self._hm)
 
+    def _bald(self, img, rnd):
+        """bald: big scalp shine + tufts over the ears (inside the head outline)"""
+        a, b, hx, hy = self.a, self.b, self.hx, self.hy; lit = -1 if self.light[0] < 0 else 1
+        g = Image.new('RGBA', img.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        stroke(gd, [(hx + lit * a * 0.55, hy - b * 0.55), (hx + lit * a * 0.3, hy - b * 0.78), (hx, hy - b * 0.86)], a * 0.09, rnd, color=(255, 255, 255, 200))
+        for s_ in (-1, 1):
+            P = smooth([(hx + s_ * a * 1.1, hy - b * 0.35), (hx + s_ * a * 0.84, hy - b * 0.3), (hx + s_ * a * 0.8, hy - b * 0.1), (hx + s_ * a * 0.86, hy + b * 0.05),
+                        (hx + s_ * a * 0.8, hy + b * 0.2), (hx + s_ * a * 1.1, hy + b * 0.25)], closed=True, n=5)
+            gd.polygon(P, fill=self.hair)
+            brush_line(gd, P[2:-3], self.ink_w * 0.7, self.light, rnd, INK, closed=False)
+        g.putalpha(ImageChops.multiply(g.getchannel('A'), self._hm)); img.alpha_composite(g)
+
+    def _mohawk(self, img, rnd):
+        """shaved sides (stipple) + a central strip of hair"""
+        a, b, hx, hy = self.a, self.b, self.hx, self.hy
+        g = Image.new('RGBA', img.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g); r2 = random.Random(9)
+        for _ in range(400):
+            x, y = hx + a * r2.uniform(-1, 1), hy - b * r2.uniform(0.25, 1.0)
+            gd.ellipse((x - a * 0.008, y - a * 0.008, x + a * 0.008, y + a * 0.008), fill=shade(self.hair, 0.7)[:3] + (150,))
+        cx = self._ux(0)
+        P = smooth([(cx - a * 0.2, hy - b * 0.5), (cx - a * 0.22, hy - b * 1.2), (cx + a * 0.22, hy - b * 1.2), (cx + a * 0.2, hy - b * 0.5), (cx, hy - b * 0.42)], closed=True, n=5)
+        gd.polygon(P, fill=self.hair)
+        stroke(gd, [(cx - a * 0.08, hy - b * 0.6), (cx - a * 0.06, hy - b * 1.0)], a * 0.04, rnd, color=(255, 255, 255, 150))
+        g.putalpha(ImageChops.multiply(g.getchannel('A'), self._hm)); img.alpha_composite(g)
+        g = Image.new('RGBA', img.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        brush_line(gd, [(cx - a * 0.2, hy - b * 0.5), (cx, hy - b * 0.42), (cx + a * 0.2, hy - b * 0.5)], self.ink_w * 0.8, self.light, rnd, INK, closed=False)
+        g.putalpha(ImageChops.multiply(g.getchannel('A'), self._hm)); img.alpha_composite(g)
+        self._mohawk_spikes = cx
+
+    def _tails(self, img, rnd):
+        """ponytail / pigtails: separate hair pieces behind the head (like the bun), with a hair tie"""
+        a, b, hx, hy, f = self.a, self.b, self.hx, self.hy, self.facing
+        sides = [(-1 if f >= 0 else 1) * self.part] if self.hair_style == 'ponytail' else [-1, 1]
+        for s_ in sides:
+            top = (hx + s_ * a * 0.82, hy - b * (0.55 if self.hair_style == 'ponytail' else 0.2))
+            P = smooth([top, (top[0] + s_ * a * 0.35, top[1] + b * 0.15), (top[0] + s_ * a * 0.5, top[1] + b * 0.6), (top[0] + s_ * a * 0.38, top[1] + b * 1.05),
+                        (top[0] + s_ * a * 0.2, top[1] + b * 0.75), (top[0] + s_ * a * 0.05, top[1] + b * 0.3)], closed=True, n=6)
+            o, i = brush_ring(P, self.ink_w * 0.9, self.light, rnd)
+            dd = ImageDraw.Draw(img); dd.polygon(i, fill=self.hair); paste_ring(img, o, i)
+            for k in range(3):
+                t0 = 0.25 + 0.2 * k
+                stroke(dd, [(top[0] + s_ * a * (0.12 + 0.08 * k), top[1] + b * 0.2), (top[0] + s_ * a * (0.3 + 0.03 * k), top[1] + b * (0.6 + t0 * 0.4))], self.ink_w * 0.35, rnd, color=shade(self.hair, 0.5))
+            stroke(dd, [(top[0] + s_ * a * 0.22, top[1] + b * 0.25), (top[0] + s_ * a * 0.36, top[1] + b * 0.55)], a * 0.04, rnd, color=(255, 255, 255, 140))
+            G = Image.new('RGBA', img.size, (0, 0, 0, 0)); gd = InkDraw(G, self.light, rnd, KIT, a * 0.012)
+            tx, ty = top[0] + s_ * a * 0.1, top[1] + b * 0.1
+            gd.ellipse((tx - a * 0.09, ty - a * 0.07, tx + a * 0.09, ty + a * 0.07), fill=self.tie_color, outline=KIT, width=max(2, int(a * 0.02)))
+            wear(img, G, self.light, a, rnd, shade_=False, dist=0.02, k=0.4)
+
     def _hair_back(self, img, d, rnd):                  # bun (behind the head silhouette)
+        if self.hair and self.hair_style in ('ponytail', 'pigtails'): return self._tails(img, rnd)
         if not self.hair or not (self.hair_style == 'bun' or self.tuft == 'bun'): return
         if self.hat and self.hat not in ('crown', 'nurse', 'party'): return
         a, b = self.a, self.b
@@ -465,13 +540,21 @@ class Crabey:
 
     def _hair_front(self, img, d, rnd):                 # cowlick tuft (may poke out)
         if not self.hair or self.hat: return
-        if self.tuft is True or (self.tuft is None and self.hair_style in ('side', 'slick')):
+        if self.tuft is True or (self.tuft is None and self.hair_style in ('side', 'slick', 'spiky')):
             a, b = self.a, self.b
             tx, ty = self.hx - self.facing * a * 0.1, self.hy - b * 0.98
             tp = [(tx - a * 0.17, ty + b * 0.06), (tx - a * 0.05, ty - b * 0.2), (tx + a * 0.21, ty - b * 0.31),
                   (tx + a * 0.08, ty - b * 0.12), (tx + a * 0.17, ty + b * 0.06)]
             P = smooth(tp, closed=True, n=6)
             o, i = brush_ring(P, self.ink_w * 0.85, self.light, rnd)
+            d.polygon(i, fill=self.hair); paste_ring(img, o, i)
+        if self.hair_style == 'mohawk':                # the crest pokes up like a cowlick
+            a, b, cx, hy = self.a, self.b, getattr(self, '_mohawk_spikes', self.hx), self.hy
+            pts = [(cx - a * 0.22, hy - b * 0.86)]
+            for k in range(5):
+                x = cx - a * 0.2 + a * 0.1 * k; pts += [(x, hy - b * (1.22 + 0.06 * (k % 2))), (x + a * 0.05, hy - b * 0.95)]
+            pts += [(cx + a * 0.22, hy - b * 0.86)]
+            o, i = brush_ring(pts, self.ink_w * 0.85, self.light, rnd)
             d.polygon(i, fill=self.hair); paste_ring(img, o, i)
 
     # ------------------------------------------------------------ face
@@ -485,6 +568,8 @@ class Crabey:
         for i, (ex, ey, side) in enumerate(eyes):
             s = 0.85 if (i == 0 and f > 0.2) or (i == 1 and f < -0.2) else 1.0
             op, rs = (e['ol'], e['rl']) if i == 0 else (e['orr'], e['rr'])
+            if self.eyes in ('heavy', 'sleepy') and op > 0.12: op = max(0.3, op - 0.2)          # heavy lids
+            s *= {'big': 1.18, 'narrow': 0.9, 'small': 0.78}.get(self.eyes, 1.0)
             inner = 1 if i == 0 else -1                   # direction toward the nose
             self._eye(img, d, ex, ey, re * s, op, e['es'], e['px'], e['py'], e['ps'], e['lc'], e['lt'], inner, skin_here, rnd)
             self._eyes.append((ex, ey, re * s * e['es'], inner, rs, e['bl'] if i == 0 else e['br'], op))
@@ -498,7 +583,7 @@ class Crabey:
             d.ellipse((sx - r * 0.45, sy - r * 0.2, sx - r * 0.05, sy + r * 0.3), fill=(255, 255, 255, 230))
 
     def _eye(self, img, d, ex, ey, re, op, es, px, py, ps, lc, lt, inner, skin, rnd):
-        rx = re * es; ry = rx * 1.1; w = max(3, re * 0.22)
+        rx = re * es; ry = rx * (0.72 if self.eyes == 'narrow' else 1.1); w = max(3, re * 0.22)
         if op < 0.12:
             if lc > 0.3:
                 pts = [(ex - rx, ey + ry * 0.2), (ex, ey - ry * 0.5), (ex + rx, ey + ry * 0.2)]
@@ -524,13 +609,17 @@ class Crabey:
             # visible part of the outline must be gone above the lid -> already covered; draw the lid line
             stroke(pd, [(lx - rx * 1.12, yl(lx - rx * 1.12)), (lx, yl(lx) - ry * 0.04), (lx + rx * 1.12, yl(lx + rx * 1.12))], re * 0.3, rnd, taper=False)
         img.alpha_composite(p, (ox, oy))
+        if self.eyes in ('bags', 'sleepy'):            # bags under the eyes
+            stroke(d, [(ex - rx * 0.8, ey + ry * 1.25), (ex, ey + ry * 1.5), (ex + rx * 0.8, ey + ry * 1.25)], re * 0.12, rnd, color=shade(skin, 0.7))
 
     def _brows(self, d, rnd):
         a = self.a
         for ex, ey, rx, inner, raise_, ang, op in self._eyes:
             ry = rx * 1.1
             cyb = ey - max(ry, self.a * 0.11) - a * 0.09 - raise_ * a
-            L = a * 0.42; th = a * 0.105; r = math.radians(ang)
+            st = self.brows or 'wedge'
+            L = a * {'bushy': 0.46, 'thin': 0.44, 'short': 0.28}.get(st, 0.42); th = a * {'bushy': 0.16, 'thin': 0.05, 'short': 0.12}.get(st, 0.105)
+            r = math.radians(ang)
             inn = (ex + inner * L / 2 * math.cos(r), cyb - L / 2 * math.sin(r))
             out = (ex - inner * L / 2 * math.cos(r), cyb + L / 2 * math.sin(r))
             dx, dy = inn[0] - out[0], inn[1] - out[1]; ln = math.hypot(dx, dy); nx, ny = -dy / ln, dx / ln
@@ -539,13 +628,21 @@ class Crabey:
             for k in range(13):
                 t = k / 12; arch = a * 0.035 * math.sin(math.pi * t)
                 x, y = out[0] + dx * t, out[1] + dy * t - arch
-                tt = th * (0.12 + 0.88 * t ** 0.7)
+                tt = th * ((0.55 + 0.45 * t) if st == 'thin' else (0.12 + 0.88 * t ** 0.7))
+                if st == 'bushy': tt *= 1 + 0.25 * (k % 2)                       # shaggy top edge
                 up.append((x + nx * tt * 0.5, y + ny * tt * 0.5)); lo.append((x - nx * tt * 0.5, y - ny * tt * 0.5))
-            d.polygon(up + lo[::-1], fill=INK)
-            d.ellipse((inn[0] - th * 0.5, inn[1] - th * 0.5, inn[0] + th * 0.5, inn[1] + th * 0.5), fill=INK)
+            bc = self.brow_color or INK
+            d.polygon(up + lo[::-1], fill=bc)
+            d.ellipse((inn[0] - th * 0.5, inn[1] - th * 0.5, inn[0] + th * 0.5, inn[1] + th * 0.5), fill=bc)
+            if st == 'unibrow': inner_pts = getattr(self, '_ub', []); inner_pts.append(inn); self._ub = inner_pts
+        if (self.brows or '') == 'unibrow' and len(getattr(self, '_ub', [])) == 2:
+            (x0, y0), (x1, y1) = self._ub; th = a * 0.09
+            d.polygon([(x0, y0 - th * 0.4), (x1, y1 - th * 0.4), (x1, y1 + th * 0.3), ((x0 + x1) / 2, (y0 + y1) / 2 + th * 0.1), (x0, y0 + th * 0.3)], fill=self.brow_color or INK)
+        self._ub = []
 
     def _mouth(self, img, d, mx, my, e, rnd):
         a = self.a; mw = a * e['mw'] * 1.3; mh = a * 0.13 * e['mc']; sk = e['mk'] * a * 0.05
+        self._mouth_geo = (mx, my, mw, mh, e['mo'], e['teeth'])
         if e.get('grit', 0) > 0.5:                          # clenched teeth: a white grid of teeth inside a wide lens-shaped mouth
             gw, gh = mw * 1.05, a * 0.2; N = 24
             top = [(mx - gw / 2 + gw * t, my - gh * 0.45 - mh * 0.4 * (1 - (2 * t - 1) ** 2) + sk * (1 - 2 * t)) for t in np.linspace(0, 1, N)]
@@ -1116,6 +1213,8 @@ class Crabey:
         up.alpha_composite(body)
         hl = Image.new('RGBA', img.size, (0, 0, 0, 0)); hd = ImageDraw.Draw(hl)
         self._hair_back(hl, hd, rnd)
+        from crabey_wardrobe import ears, nose_and_marks
+        ears(self, hl, rnd)
         self._head(hl, rnd)
         self._hair(hl, hd, rnd)
         from crabey_wardrobe import beard, mustache, face_extras, head_extras
@@ -1123,6 +1222,7 @@ class Crabey:
         paste_ring(hl, self._head_outer, self._head_inner)
         self._hair_front(hl, hd, rnd)
         self._face(hl, hd, e, rnd)
+        nose_and_marks(self, hl, rnd)
         mustache(self, hl, rnd); face_extras(self, hl, rnd)
         self._face_prop(hl, rnd)
         self._glasses(hl, hd, rnd)
