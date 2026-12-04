@@ -322,5 +322,86 @@
   "seed": 510,
   "overrides": "{}",
   "signature": "#3a8a7a|cap|#2a6a5a|#d4692a|fringe|('apron', '#2a5a4a')|broom|None|thin|"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Ilya Varga",
+  "role": "detective",
+  "seed": 388691,
+  "overrides": "{'build': 'skinny', 'body': '#2e5a66', 'hair': '#1a1820', 'hair_style': 'slick', 'hat': None, 'glasses': None, 'mustache': None, 'beard': 'stubble', 'eyes': 'narrow', 'brows': 'wedge', 'marks': ['mole'], 'head_w': 455, 'crown': 0.17, 'jaw': 0.04, 'chin': 0.19, 'square': 2.05, 'outfit': [('trench', '#4a5240', '#33382c')], 'head_extras': [('neckphones', '#24262c')], 'props': {'R': 'notebook'}, 'shoes': '#2a2420'}",
+  "signature": "#2e5a66|None|None|#1a1820|slick|('trench', '#4a5240', '#33382c')|notebook|stubble|None|('neckphones', '#24262c')|None|None|wedge|narrow|None|0.8"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Big Sal",
+  "role": "cowboy",
+  "seed": 7404,
+  "overrides": "{'build': 'round', 'body': '#e8603a', 'hair': '#6a5448', 'hair_style': 'receding', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'teeth': 'gap', 'cheeks': True, 'head_w': 510, 'crown': 0.06, 'jaw': 0.12, 'chin': 0.07, 'square': 1.95, 'outfit': [('aloha', '#e8603a', '#1e7a52', '#ffd04a'), ('chain', '#e8b830')], 'head_extras': [('shades_up',)], 'props': {'R': 'coinbucket'}, 'shoes': '#f2f0ea'}",
+  "signature": "#e8603a|None|None|#6a5448|receding|('aloha', '#e8603a', '#1e7a52', '#ffd04a'),('chain', '#e8b830')|coinbucket|None|None|('shades_up',)|None|None|wedge|round|gap|1.3"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Mrs Pruitt",
+  "role": "grandma",
+  "seed": 21799,
+  "overrides": "{'build': 'pear', 'body': '#7a3fd0', 'hair': '#d8dae2', 'hair_style': 'bun', 'hat': 'visor', 'hat_color': '#e8508a', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'heavy', 'brows': 'unibrow', 'marks': ['wrinkles'], 'lashes': True, 'head_w': 470, 'crown': 0.1, 'jaw': 0.08, 'chin': 0.12, 'square': 2.12, 'outfit': [('sequin', '#7a3fd0')], 'head_extras': [], 'props': {}, 'shoes': '#7a3fd0'}",
+  "signature": "#7a3fd0|visor|#e8508a|#d8dae2|bun|('sequin', '#7a3fd0')||None|None||None|None|unibrow|heavy|None|1.2"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Teo",
+  "role": "athlete",
+  "seed": 164148,
+  "overrides": "{'build': 'stocky', 'body': '#2c7f8a', 'hair': '#2a2220', 'hair_style': 'buzz', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'head_extras': [], 'marks': [], 'head_w': 480, 'crown': 0.08, 'jaw': 0.11, 'chin': 0.1, 'outfit': [('hoodie', '#2c7f8a', '#e8e4da')], 'props': {'R': 'slotphone'}, 'shoes': '#e8e4da'}",
+  "signature": "#2c7f8a|None|None|#2a2220|buzz|('hoodie', '#2c7f8a', '#e8e4da')|slotphone|None|None||None|None|short|round|None|1.3"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Bram",
+  "role": "musician",
+  "seed": 958897,
+  "overrides": "{'build': 'tall', 'body': '#c89a2a', 'hair': '#5a3a22', 'hair_style': 'curly', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'sleepy', 'head_extras': [], 'head_w': 440, 'crown': 0.15, 'jaw': 0.05, 'chin': 0.17, 'outfit': [('hoodie', '#c89a2a', '#2a2a30')], 'props': {'R': 'slotphone'}, 'shoes': '#2a2a30'}",
+  "signature": "#c89a2a|None|None|#5a3a22|curly|('hoodie', '#c89a2a', '#2a2a30')|slotphone|None|None||None|None|thin|sleepy|None|0.9"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Kip",
+  "role": "student",
+  "seed": 502119,
+  "overrides": "{'build': 'bean', 'body': '#a84a5a', 'hair': '#e0b050', 'hair_style': 'spiky', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'teeth': 'buck', 'head_extras': [], 'head_w': 470, 'crown': 0.12, 'jaw': 0.06, 'chin': 0.14, 'outfit': [('hoodie', '#a84a5a', '#f2e6c8')], 'props': {'R': 'slotphone'}, 'shoes': '#2a2a30', 'age': 'adult'}",
+  "signature": "#a84a5a|None|None|#e0b050|spiky|('hoodie', '#a84a5a', '#f2e6c8')|slotphone|None|None||None|None|short|round|buck|1.0"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Vance",
+  "role": "waiter",
+  "seed": 99398,
+  "overrides": "{'build': 'stocky', 'body': '#f4f1ea', 'hair': None, 'hair_style': 'bald', 'hat': None, 'glasses': None, 'mustache': 'handlebar', 'beard': None, 'eyes': 'round', 'brows': 'wedge', 'head_w': 505, 'crown': 0.05, 'jaw': 0.12, 'chin': 0.08, 'square': 2.14, 'outfit': [('casino_vest', '#1e1e26', '#e3b23c')], 'head_extras': [], 'props': {'R': 'ledger'}, 'shoes': '#141418'}",
+  "signature": "#f4f1ea|None|None|None|bald|('casino_vest', '#1e1e26', '#e3b23c')|ledger|None|handlebar||None|None|wedge|round|None|1.4"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Odile",
+  "role": "teacher",
+  "seed": 153897,
+  "overrides": "{'build': 'tall', 'body': '#f2efe8', 'hair': '#8a4a2a', 'hair_style': 'bob', 'hat': None, 'glasses': 'round', 'glasses_color': '#3a2a2a', 'mustache': None, 'beard': None, 'eyes': 'bags', 'lashes': True, 'head_w': 450, 'crown': 0.14, 'jaw': 0.05, 'chin': 0.16, 'outfit': [('cardigan', '#c8a68a')], 'head_extras': [], 'props': {}, 'shoes': '#4a3a30'}",
+  "signature": "#f2efe8|None|None|#8a4a2a|bob|('cardigan', '#c8a68a')||None|None||None|None|thin|bags|None|0.9"
+ },
+ {
+  "story": "The Song Inside the Slot Machine",
+  "date": "2026-12-04",
+  "name": "Officer Reyes",
+  "role": "police",
+  "seed": 493464,
+  "overrides": "{'build': 'bean', 'body': '#3a5a8a', 'hair': '#1e1a1e', 'hair_style': 'side', 'hat': 'policecap', 'hat_color': '#1e2a44', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'narrow', 'marks': ['dimples'], 'head_w': 465, 'crown': 0.1, 'jaw': 0.09, 'chin': 0.12, 'outfit': [('police', '#3a5a8a')], 'head_extras': [], 'props': {'R': 'handcuffs'}, 'shoes': '#141418'}",
+  "signature": "#3a5a8a|policecap|#1e2a44|#1e1a1e|side|('police', '#3a5a8a')|handcuffs|None|None||None|None|thin|narrow|None|1.0"
  }
 ]

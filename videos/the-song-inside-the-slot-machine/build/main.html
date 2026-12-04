@@ -1,0 +1,186 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Modes: ?mode=reqs  -> window.collect(from,to): the sprite poses every frame needs (rendered by sprites.py with the user's Crabey tool)
+//        ?mode=check -> window.collect(from,to): framing check + face boxes, no pixels
+//        (default)   -> window.renderFrame(f): the frame
+import * as THREE from 'three';
+import { Pipeline, loadSprite, SpriteCard, W, H } from './lib/engine.js';
+import { SHOTS as SHOTS0, THUMB, TOTAL, words } from './shots.js';
+import { buildWorld } from './sets/world.js';
+import { blink, viseme, clamp } from './lib/anim.js';
+const Q = new URLSearchParams(location.search); const MODE = Q.get('mode') || 'render'; const SHOTS = Q.has('thumb') ? [THUMB] : SHOTS0;
+const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
+const pipe = MODE === 'render' ? new Pipeline(canvas) : null;
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 6000);
+const w = buildWorld(); const scene = w.scene; w.sun.shadow.camera.layers.enable(1);
+// sun visibility for the characters: rays toward the sun against the solid world (not characters, sky, clouds, birds)
+const solids = []; scene.traverse(o => { let fx = false; for (let p = o; p; p = p.parent) if (p.userData && (p.userData.fx || p.userData.card)) fx = true;
+  if ((o.isMesh || o.isInstancedMesh) && !fx && o.castShadow && !(o.isInstancedMesh && o.count > 5000)) solids.push(o); });
+const ray = new THREE.Raycaster(); ray.far = 45; // the same reach as the sun's shadow map around the shot
+// light on the characters follows the time of day: key (in sun/moon light), shade (sky light only), rim colour and strength
+const LIGHTS = {
+  day: { key: [1.06, 1.0, 0.9], shade: [0.76, 0.76, 0.86], rim: [255, 222, 160], rk: 0.85, grad: 0.75 },
+  afternoon: { key: [1.04, 0.98, 0.9], shade: [0.62, 0.65, 0.8], rim: [255, 222, 170], rk: 0.6 },
+  park: { key: [1.02, 1.0, 0.95], shade: [0.64, 0.69, 0.82], rim: [255, 244, 225], rk: 0.45 },
+  dusk: { key: [1.08, 0.92, 0.8], shade: [0.6, 0.57, 0.74], rim: [255, 160, 90], rk: 0.95, grad: 0.7 },
+  night: { key: [0.74, 0.82, 1.0], shade: [0.44, 0.48, 0.68], rim: [170, 200, 255], rk: 0.7, grad: 0.45 },
+  storm: { key: [0.66, 0.74, 0.92], shade: [0.42, 0.46, 0.62], rim: [190, 210, 255], rk: 0.6 },
+  indoor: { key: [1.02, 0.98, 0.92], shade: [0.72, 0.72, 0.78], rim: [255, 220, 170], rk: 0.5 },
+  modern: { key: [1.05, 1.0, 0.92], shade: [0.76, 0.77, 0.87], rim: [255, 230, 175], rk: 0.75, grad: 0.7 },
+};
+const LT = () => (w.state && w.state.indoor ? LIGHTS.indoor : LIGHTS[w.state && w.state.time] || LIGHTS.day);
+const KEY = new THREE.Color(), SHADE = new THREE.Color();
+function sunVis(points) { let v = 0; for (const p of points) { ray.set(p.clone().addScaledVector(w.sunDir, 0.08), w.sunDir); const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); v += hit ? 0 : 1; } return v / points.length; }
+// lamps (fixed and carried) light the characters: each adds its own colour, falling off with distance, blocked by walls;
+// heads stay near white (at most about 20 % warmer, SKILL.md), the light only brightens the shadowed side toward the lamp colour
+const LAMPKEY = new THREE.Color(1.06, 0.93, 0.76);
+function lampLight(cd, meta, key) { if (!w.lightsNow) return; const P = cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.45); const add = new THREE.Color(0, 0, 0); let k = 0;
+  for (const L of w.lightsNow()) { const d = L.p.distanceTo(P); if (d > L.r) continue; let a = Math.pow(1 - d / L.r, 2) * Math.min(1.4, L.i / 5);
+    if (L.owner !== key) { const dir = L.p.clone().sub(P); const dist = dir.length(); dir.normalize(); ray.set(P.clone().addScaledVector(dir, 0.08), dir); ray.far = Math.max(0.1, dist - 0.55);
+      const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); ray.far = 45; if (hit) continue; }
+    k += a; add.add(L.col.clone().lerp(LAMPKEY, 0.75).multiplyScalar(a)); }
+  if (k <= 0.002) return; const m = Math.min(0.85, k); const target = add.multiplyScalar(1 / Math.max(k, 1e-3)); cd.mat.color.lerp(target, m); }
+const HOLDS = { goro: { R: 'chochin' } };   // props a character carries by default (cast.py), for lights they carry
+function visibleUp(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
+const HEIGHT = { jinbei: 1.68, lord: 1.66, okubo: 1.78, goro: 1.62, heishiro: 1.86, kiku: 1.5, bunta: 1.76, kuro: 1.7, mei: 1.62, haru: 1.66 };
+const SEED = n => [...n].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 997;
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const q = (x, s) => Math.round(x / s) * s;
+const v3 = a => new THREE.Vector3(...a);
+const cards = {}; const discs = {};
+function card(key) { if (!cards[key]) { const c = new SpriteCard(); scene.add(c.group); cards[key] = c; } return cards[key]; }
+function disc(key) { if (!discs[key]) { const g = new THREE.Group(); const ring = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: '#2a1c14' })); const fill = new THREE.Mesh(new THREE.CircleGeometry(0.72, 24), new THREE.MeshBasicMaterial({ color: '#f2ece0' })); fill.position.z = 0.002;
+  const k1 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.12), new THREE.MeshBasicMaterial({ color: '#c8b8a8' })); k1.position.set(0, 0.2, 0.004); g.add(ring, fill, k1); g.traverse(o => (o.userData.code = 0)); scene.add(g); discs[key] = g; } return discs[key]; }
+function setCam(c) { cam.fov = c.fov; cam.near = c.near ?? 0.1; cam.far = c.far ?? 6000; cam.position.copy(v3(c.pos)); cam.up.set(...(c.up || [0, 1, 0])); cam.lookAt(v3(c.tgt)); if (c.roll) cam.rotateZ(c.roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+// ---------- the sprite pose a character needs this frame (quantized so poses repeat) ----------
+function request(name, cs, f) {
+  const pos = v3(cs.pos); const toCam = new THREE.Vector3().subVectors(cam.position, pos); toCam.y = 0; toCam.normalize();
+  const th = Math.atan2(toCam.x, toCam.z); const right = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
+  let fd = cs.face; fd = Array.isArray(fd) ? new THREE.Vector3(fd[0] - pos.x, 0, fd[1] - pos.z).normalize() : new THREE.Vector3(Math.sin(fd || 0), 0, Math.cos(fd || 0));
+  const yaw = Math.atan2(fd.dot(right), fd.dot(toCam)); const facing = q(clamp(Math.sin(yaw) * 0.95, -0.85, 0.85) * (1 - (cs.faceCam || 0)), 0.05); // faceCam: turn to the camera
+  const s = w.sunDir.clone().transformDirection(cam.matrixWorldInverse); let lx = s.x, ly = -s.y; const n = Math.hypot(lx, ly); if (n < 0.15) { lx = -0.6; ly = -0.8; } const la = q(Math.atan2(ly / (n || 1), lx / (n || 1)), PI12); const lt = [+Math.cos(la).toFixed(3), +Math.sin(la).toFixed(3)];
+  // expression + overrides
+  let e = typeof cs.e === 'string' ? { [cs.e]: 1 } : { ...(cs.e || { neutral: 1 }) }; const tot = Object.values(e).reduce((a, b) => a + b, 0) || 1; for (const k in e) { e[k] = q(e[k] / tot, 0.25); if (!e[k]) delete e[k]; } if (!Object.keys(e).length) e = { neutral: 1 };
+  const bl = cs.blink !== undefined ? cs.blink : blink(f, SEED(name) + (cs.blinkSeed || 0)); if (bl) e._blink = q(bl, 0.5);
+  if (cs.talk) { const rs = Array.isArray(cs.talk[0]) ? cs.talk : [cs.talk]; for (const [a0, b0] of rs) { const v = viseme(f, words(a0, b0)); if (v) { e._vis = v; break; } } }
+  if (cs.vis && !e._vis) e._vis = cs.vis;
+  if (cs.wink) e._wink = 1; if (cs.grit) e._grit = 1;
+  if (cs.look) e._look = cs.look.map(x => q(x, 0.05));
+  if (cs.puff) e._puff = q(cs.puff, 0.25);
+  // size on screen -> sprite height
+  const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd); const d = Math.max(0.3, new THREE.Vector3().subVectors(pos.clone().add(new THREE.Vector3(0, HEIGHT[cs.c] * 0.6, 0)), cam.position).dot(fwd));
+  const px = HEIGHT[cs.c] * 1.25 / (2 * d * Math.tan(cam.fov * Math.PI / 360)) * 1920; const h = [300, 450, 650, 900, 1250, 1600, 2200, 3000].find(x => x >= px * 1.1) || 3000;
+  const idle = cs.ln === undefined ? Math.round(1.4 * Math.sin((f + SEED(name) * 7) / 46)) : 0; // a slow idle sway at the hips, never a freeze
+  const r = { c: cs.c, e, a: cs.a || ['down', 'down'], l: cs.l || 'stand', ln: q((cs.ln || 0) + idle, 1), tl: q(cs.tl || 0, 2), hl: +q(cs.hl || 0, 0.02).toFixed(2), hs: +q(cs.hs || 1, 0.01).toFixed(2), f: facing, lt, h };
+  if (cs.p) r.p = cs.p;
+  // rim light (SKILL.md §5): the low dawn sun when it is beside or behind the character and reaches them, and the bridgehead lamp when near
+  const rims = []; const gy = pos.y < 0.5 ? pos.y + w.groundAt(pos.x, pos.z) : pos.y; const H0 = HEIGHT[cs.c];
+  const vis = sunVis([0.35, 0.65, 0.9].map(t => new THREE.Vector3(pos.x, gy + H0 * t, pos.z)));
+  const back = Math.max(0, -s.z), side = Math.min(1, Math.hypot(s.x, s.y) * 1.2);   // s: direction to the sun in camera space
+  const L0 = LT(); const kSun = q(vis * L0.rk * Math.min(1, 0.95 * back + 0.35 * side * (1 - back)), 0.1); // only when the light is beside or behind them
+  if (kSun > 0.05 && !Q.has('thumb') && !(cs.noRim)) rims.push([lt[0], lt[1], ...L0.rim, +kSun.toFixed(1)]);
+  for (const p of w.practicals) { const d = p.pos.clone().sub(new THREE.Vector3(pos.x, gy + H0 * 0.7, pos.z)); const dist = d.length(); const kL = q(Math.max(0, 1 - dist / (p.range * 1.6)) * 0.9, 0.1);
+    if (kL > 0.05) { const c2 = d.transformDirection(cam.matrixWorldInverse); const a2 = q(Math.atan2(-c2.y, c2.x), PI12); rims.push([+Math.cos(a2).toFixed(3), +Math.sin(a2).toFixed(3), 255, 200, 120, +kL.toFixed(1)]); } }
+  if (rims.length) r.rim = rims;
+  r.k = cs.c + '_' + hash(JSON.stringify(r));
+  return r;
+}
+const PI12 = Math.PI / 12;
+function applyState(st, f) { w.apply(st, f); }
+// pose the shot: camera, world state, characters (as requests, or as lit cards with their sprites)
+async function prepare(shot, f, withSprites) {
+  w.reset(); Object.values(cards).forEach(c => (c.group.visible = false)); Object.values(discs).forEach(d => (d.visible = false));
+  const st = shot.at(f, w); setCam(st.cam); applyState(st.state || {}, f); w.update(f / 30); if (w.onCam) w.onCam(cam, f);
+  if (st.sun) w.aimSun(st.sun.slice(0, 3), st.wide ? st.sun[3] : Math.max(40, st.sun[3])); scene.updateMatrixWorld(true);
+  // lanterns carried by characters become real lights before anyone is lit or posed
+  { const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); right.y = 0; right.normalize(); const held = [];
+    for (const [key, cs] of Object.entries(st.chars || {})) { const props = cs.p || HOLDS[cs.c] || {}; for (const [side, kind] of Object.entries(props)) if (kind === 'chochin') {
+      const p = v3(cs.pos); if (p.y < 0.5) p.y += w.groundAt(p.x, p.z); const fc = (cs.faceCam || 0) > 0.5 ? 1 : 1; p.addScaledVector(right, 0.5 * (side === 'R' ? 1 : -1) * fc); p.y += HEIGHT[cs.c] * 0.62;
+      held.push({ p, col: '#ffb060', i: 6, r: 7, owner: key }); } }
+    if (w.setHeld) w.setHeld(held, f); }
+  const reqs = [], placed = {};
+  for (const [key, cs] of Object.entries(st.chars || {})) {
+    const r = request(key, cs, f); reqs.push(r); if (!withSprites) { placed[key] = { cs, r }; continue; }
+    const [tex, meta] = await loadSprite(r.k); const cd = card(key);
+    cd.group.visible = true; const gp = v3(cs.pos); if (gp.y < 0.5) gp.y += w.groundAt(gp.x, gp.z); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
+    cd.mesh.scale.y *= 1 + 0.008 * Math.sin((f + SEED(key) * 13) / 17); // breathing
+    cd.group.updateMatrixWorld(true); placed[key] = { cs, r, cd, meta };
+    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); lampLight(cd, meta, key); { const s2 = w.sunDir.clone().transformDirection(cam.matrixWorldInverse); const vis = sunVis([cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5)]); cd.grad(s2.x, s2.y, vis * (LT().grad ?? 0.5)); } }
+    const hand = s => cd.worldPoint(meta.hands[s][0], meta.hands[s][1]);
+    if (cs.reins) { const cart = typeof cs.reins.cart === 'number' ? w.carts[cs.reins.cart] : w.stall; cart.userData.setReins([hand('L'), hand('R')], cs.reins.taut || 0); }
+    if (cs.holds && cs.holds.obj === 'loose') { const a = hand('far'), b = hand('near'); const lo = w.loose; lo.visible = true; const dir = b.clone().sub(a); const mid = a.clone().add(b).multiplyScalar(0.5);
+      lo.position.copy(mid).add(new THREE.Vector3(0, cs.holds.y || 0, 0)); lo.rotation.set(0, Math.atan2(-dir.z, dir.x), Math.atan2(dir.y, Math.hypot(dir.x, dir.z)) * 0.5); lo.position.add(new THREE.Vector3().subVectors(cam.position, mid).setY(0).normalize().multiplyScalar(0.06)); }
+    if (cs.knuckles) { const rr = 0.07 * meta.hr * cd.h; for (const s of ['L', 'R']) { const dk = disc(key + s); dk.visible = cs.knuckles > 0.02; const p = hand(s); dk.position.copy(p).add(new THREE.Vector3().subVectors(cam.position, p).normalize().multiplyScalar(0.015)); dk.quaternion.copy(cd.group.quaternion); dk.scale.setScalar(rr);
+      dk.children[1].material.color.set('#2a1c14').lerp(new THREE.Color('#f4eee4'), cs.knuckles); dk.children[2].visible = cs.knuckles > 0.6; } }
+  }
+  if (st.after) st.after(w, placed);
+  return { st, reqs, placed };
+}
+// ---------- framing check (SKILL.md §4 Framing) and face boxes for captions ----------
+function frameCheck(placed, f) {
+  const out = [], faces = [];
+  for (const [key, { cs, cd, meta }] of Object.entries(placed)) {
+    const hc = cd.worldPoint(meta.hx, meta.hy - (cs.hl || 0) * 2 * meta.hr).project(cam), he = cd.worldPoint(meta.hx + meta.hr, meta.hy).project(cam);
+    const top = cd.worldPoint(meta.hx, meta.top - meta.hr * 0.5).project(cam), feet = cd.worldPoint(meta.hx, meta.feet).project(cam);
+    if (hc.z > 1) continue; const x = (hc.x + 1) / 2, y = (1 - hc.y) / 2, rx = Math.abs(he.x - hc.x) / 2, ry = rx * W / H * 1.05;
+    const ty = (1 - top.y) / 2, fy = (1 - feet.y) / 2, size = fy - ty;
+    faces.push([+x.toFixed(3), +y.toFixed(3), +rx.toFixed(3), +ry.toFixed(3)]);
+    const bad = [];
+    if ((x - rx < 0.05 || x + rx > 0.95) && !cs.detail) bad.push('face at side edge');
+    if (x + rx > 0.88 && y > 0.45 && y < 0.85) bad.push('face under app buttons');
+    if (y + ry > 0.6 && y - ry < 0.8) bad.push('face in caption band');
+    if (y > 0.8) bad.push('face in bottom 20%');
+    if (ty < -0.01 && size < 1.6 && !cs.detail) bad.push('head cut');
+    if (fy > 0.985 && fy < 1.1) bad.push('feet cut at ankles');
+    if (size > 0.9 && (y < 0.22 || y > 0.48) && !cs.detail) bad.push(`eyes at ${y.toFixed(2)}`);
+    if (size < 0.2 && !cs.small) bad.push(`small (${size.toFixed(2)})`);
+    if (bad.length) out.push(key + ': ' + bad.join(', '));
+  }
+  return { out, faces };
+}
+window.collect = async (from, to, step = 1) => {
+  const res = { reqs: {}, check: {}, faces: {} };
+  for (let f = from; f <= to; f += step) for (const shot of SHOTS.filter(s => f >= s.from && f <= s.to)) {
+    const { reqs, placed } = await prepare(shot, f, MODE === 'check');
+    reqs.forEach(r => (res.reqs[r.k] = r));
+    if (MODE === 'check') { const { out, faces } = frameCheck(placed, f); if (out.length) (res.check[shot.id] = res.check[shot.id] || []).push(f + ' ' + out.join('; ')); if (faces.length) res.faces[f] = (res.faces[f] || []).concat(faces); }
+  }
+  return res;
+};
+const finA = MODE === 'render' ? new THREE.WebGLRenderTarget(W, H) : null, finB = MODE === 'render' ? new THREE.WebGLRenderTarget(W, H) : null;
+async function renderShot(shot, f, target) {
+  const { st, placed } = await prepare(shot, f, true);
+  const { faces } = frameCheck(placed, f); if (faces.length) window.FACES[f] = (window.FACES[f] || []).concat(faces);
+  // each time of day has its own colour grade unless the shot sets one (the flashback keeps its own)
+  const GR = { day: { tint: [1.04, 1.0, 0.94], sat: 1.12, contrast: 1.03, lift: [0.035, 0.03, 0.03], vig: 0.84 }, park: { tint: [1.02, 1.0, 0.97], sat: 1.12, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.82 },
+    afternoon: { tint: [1.04, 1.0, 0.93], sat: 1.08, contrast: 1.04, vig: 0.78 }, dusk: { tint: [1.06, 0.97, 0.9], sat: 1.06, contrast: 1.05, lift: [0.03, 0.02, 0.02], vig: 0.6 },
+    night: { tint: [0.86, 0.93, 1.1], sat: 0.9, contrast: 1.08, lift: [0.01, 0.015, 0.035], vig: 0.52, exposure: 0.95 }, storm: { tint: [0.88, 0.94, 1.06], sat: 0.85, contrast: 1.1, lift: [0.015, 0.02, 0.035], vig: 0.5 },
+    modern: { tint: [1.03, 1.0, 0.96], sat: 1.1, contrast: 1.03, lift: [0.03, 0.03, 0.03], vig: 0.84 }, indoorNight: { tint: [1.0, 0.97, 0.95], sat: 1.02, contrast: 1.06, lift: [0.01, 0.012, 0.03], vig: 0.55 }, indoorDay: { tint: [1.02, 1.0, 0.97], sat: 1.08, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.75 } };
+  const o = { ...(st.opts || {}) }; if (!o.grade) o.grade = GR[w.state.indoor ? (w.state.time === 'night' || w.state.time === 'storm' ? 'indoorNight' : 'indoorDay') : w.state.time] || GR.day;
+  pipe.render(scene, cam, o, target);
+}
+window.renderFrame = async (f, jpg) => {
+  const act = SHOTS.filter(s => f >= s.from && f <= s.to);
+  if (act.length <= 1) await renderShot(act[0] || SHOTS[SHOTS.length - 1], f, null);
+  else { const [a, b] = act; await renderShot(a, f, finA); await renderShot(b, f, finB); const k = (f - b.from + 1) / (a.to - b.from + 2); pipe.pass(pipe.mixMat, null, { a: finA.texture, b: finB.texture, k }); }
+  return canvas.toDataURL(jpg ? 'image/jpeg' : 'image/png', 0.92);
+};
+// shadow meter (SKILL.md §3): share of the frame in cast sun shadow, measured with everything white and lit by the sun only
+window.meter = async (f) => {
+  const shot = SHOTS.filter(s => f >= s.from && f <= s.to).pop(); const { st } = await prepare(shot, f, false);
+  const r = pipe.renderer; const rt = new THREE.WebGLRenderTarget(W / 4, H / 4); const white = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  const lights = []; scene.traverse(o => { if (o.isLight && o !== w.sun) { lights.push([o, o.intensity]); o.intensity = 0; } });
+  const bg = scene.background, fog = scene.fog, env = scene.environment; scene.background = null; scene.fog = null; scene.environment = null; scene.overrideMaterial = white;
+  const hid = []; scene.traverse(o => { if (o.userData && (o.userData.fx || o.userData.card) && o.visible) { o.visible = false; hid.push(o); } });
+  const read = () => { r.setRenderTarget(rt); r.setClearColor(0x000000, 1); r.clear(); r.render(scene, cam); const px = new Uint8Array(W / 4 * H / 4 * 4); r.readRenderTargetPixels(rt, 0, 0, W / 4, H / 4, px); return px; };
+  const a = read(); w.sun.castShadow = false; white.needsUpdate = true; const b = read(); w.sun.castShadow = true; white.needsUpdate = true;
+  let sh = 0, n = W / 4 * H / 4; for (let i = 0; i < n; i++) { const la = a[i * 4], lb = b[i * 4]; if (lb > 12 && la < lb * 0.6) sh++; }
+  scene.overrideMaterial = null; scene.background = bg; scene.fog = fog; scene.environment = env; lights.forEach(([o, v]) => (o.intensity = v)); hid.forEach(o => (o.visible = true)); r.setRenderTarget(null); rt.dispose();
+  const fw = new THREE.Vector3(); cam.getWorldDirection(fw); fw.y = 0; fw.normalize(); const sd = w.sunDir.clone(); sd.y = 0; sd.normalize();
+  const ang = Math.round(Math.acos(Math.max(-1, Math.min(1, -fw.dot(sd)))) * 180 / Math.PI); const side = fw.x * sd.z - fw.z * sd.x > 0 ? 'L' : 'R';
+  return { id: shot.id, shadow: +(sh / n).toFixed(3), sunOffAxis: ang, side };
+};
+window.shotAt = f => SHOTS.filter(s => f >= s.from && f <= s.to).map(s => s.id).join('+');
+window.TOTAL = TOTAL; window.W = w; window.FACES = {}; window.READY = true;
+</script></body></html>
