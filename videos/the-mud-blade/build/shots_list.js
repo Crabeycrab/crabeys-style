@@ -216,7 +216,7 @@ function continuous(i, at) {
     const pc = prev(land - 10, w).chars || {}; const out = { ...pc };
     for (const [k, c] of Object.entries(r.chars || {})) { const o = pc[k];
       const dd = o ? Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) : 0;
-      if (dd > 0.3) { const walked = dd * e, ph = walked / 0.3; out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: Math.floor(ph) % 2 ? 'walk' : 'stand', hl: -0.02 * Math.abs(Math.sin(Math.PI * ph)), faceCam: 0, a: ['down', 'down'], p: c.p }; }   // one step per 30 cm walked: feet plant, the body dips on each step
+      if (dd > 0.3) { const walked = dd * e, ph = walked / 0.3; out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: gait(walked), hl: -0.02 * Math.abs(Math.sin(Math.PI * ph)), faceCam: 0, a: ['swing@' + ((ph / 2 + 0.5) % 1).toFixed(3), 'swing@' + ((ph / 2) % 1).toFixed(3)], p: c.p }; }   // one step per 30 cm walked: feet plant, the body dips on each step
       else out[k] = c; }
     r.chars = out; return r; };
 }

@@ -1144,6 +1144,9 @@ class Crabey:
             el = (e0[0] + (e1[0] - e0[0]) * t + side * sw, e0[1] + (e1[1] - e0[1]) * t + sw * 0.4)
             hand = (h0[0] + (h1[0] - h0[0]) * t + side * sw * 0.6, h0[1] + (h1[1] - h0[1]) * t)
             return el, hand
+        if pose.startswith('swing@'):              # a walking arm: a pendulum from the shoulder, opposite to its leg
+            ph = 2 * math.pi * float(pose.split('@')[1]); sw = math.sin(ph) * (1 if self.facing >= 0 else -1)
+            return (sx + side * a * 0.28 + a * 0.18 * sw, sy + a * 0.5), (sx + side * a * 0.22 + a * 0.42 * sw, sy + a * (1.0 - 0.06 * abs(sw)))
         if pose in self.EXTRA_ARMS: return self.EXTRA_ARMS[pose](self, side, sx, sy)
         if pose == 'chin':
             return (sx + side * a * 0.45, sy + a * 0.45), (self.hx + self.facing * a * 0.4 + side * a * 0.22, self.hy + self.b * 0.88)
@@ -1162,6 +1165,18 @@ class Crabey:
         d = ImageDraw.Draw(self._layer)
         d.ellipse((hand[0] - r, hand[1] - r, hand[0] + r, hand[1] + r), fill=INK)
 
+    def _gait(self, pose):
+        """A continuous walk cycle: 'walk@p' (p 0..1). Each leg swings through contact, passing and lift in turn;
+        the foot rises on its way forward and the knee bends, so a walk reads as steps, not two poses swapping."""
+        p = float(pose.split('@')[1]) if '@' in pose else 0.25
+        side = abs(self.facing) > 0.15; dirn = 1 if self.facing >= 0 else -1; legs = []
+        for j, base in ((0, -0.2), (1, 0.2)):
+            ph = 2 * math.pi * (p + 0.5 * j); sw = math.sin(ph); lift = max(0.0, math.cos(ph)) * (0.13 if side else 0.09)
+            if side: foot = base * 0.4 + dirn * 0.42 * sw; knee = base * 0.5 + dirn * (0.22 * sw + 0.16 * lift / 0.13)
+            else: foot = base * 1.25 + 0.06 * sw; knee = base * 1.15 + 0.04 * sw
+            legs.append([(base, 0), (knee, 0.5 - lift * 0.6), (foot, 1 - lift)])
+        return legs
+
     def _legs(self, img, d, pose, rnd):
         a, f = self.a, self.facing
         hipy, fy = self.bbot - self.Hh * 0.08, self.fy
@@ -1169,7 +1184,7 @@ class Crabey:
         P = {'stand': [[(-0.22, 0), (-0.27, 0.5), (-0.25, 1)], [(0.22, 0), (0.25, 0.5), (0.27, 1)]],
              'walk': [[(-0.2, 0), (-0.42, 0.5), (-0.6, 1)], [(0.2, 0), (0.3, 0.48), (0.42, 1)]],
              'apart': [[(-0.22, 0), (-0.38, 0.5), (-0.5, 1)], [(0.22, 0), (0.38, 0.5), (0.5, 1)]],
-             'sit': [[(-0.22, 0), (-0.46, 0.1), (-0.42, 0.52)], [(0.22, 0), (0.46, 0.1), (0.42, 0.52)]]}[pose]   # seated, seen from the front: thighs come toward us
+             'sit': [[(-0.22, 0), (-0.46, 0.1), (-0.42, 0.52)], [(0.22, 0), (0.46, 0.1), (0.42, 0.52)]]}.get(pose) or self._gait(pose)   # seated, seen from the front: thighs come toward us
         lr = math.radians(getattr(self, '_lean', 0.0))
         for j, leg in enumerate(P):
             pts = [(self.hx + a * x, hipy + Lg * y) for x, y in leg]

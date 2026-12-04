@@ -47,7 +47,9 @@ Everything is made for THE story and voiceover being worked on: no poses, casts 
 
 ## 5. Poses and checks
 - `node collect.js reqs 0 TOTAL out/reqs.json 1` → `PROCS=4 python3 sprites.py out/reqs.json` (only missing poses
-  are drawn; ~18/min). Arm in-betweens (`a>b@t`) are generated automatically by main.html.
+  are drawn; ~18/min). Arm in-betweens (`a>b@t`) are generated automatically by main.html. Walking uses the
+  continuous gait `walk@p` (8 phases, driven by metres walked via `gait(dist)`) with swinging arms `swing@p`; lean,
+  tilt and head lift move in fine steps (0.5°, 1°, 0.01) and fast hops stretch then settle the body.
 - `node collect.js check 0 TOTAL out/check.json 3` → framing notes: faces at edges or under captions, cut feet,
   and `INSIDE …` (a body overlapping a wall, post or prop). Fix every flag. Feet are stood on the real surface by a
   downward ray (`standY`), with a contact shadow.

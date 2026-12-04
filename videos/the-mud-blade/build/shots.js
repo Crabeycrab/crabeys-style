@@ -52,7 +52,8 @@ function aim(sub, pos, fov, sx = 0.5, sy = 0.38) { const Sv = new THREE.Vector3(
   const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize(); const up = new THREE.Vector3().crossVectors(right, fwd); const th = Math.tan(fov * Math.PI / 360), tw = th * 1080 / 1920;
   return Sv.sub(right.multiplyScalar((2 * sx - 1) * tw * dist)).sub(up.multiplyScalar((1 - 2 * sy) * th * dist)).toArray(); }
 const ch = (c, pos, face, o = {}) => ({ c, pos, face, ...o });
-const steps = (f, period = 10, phase = 0) => (Math.floor((f + phase) / period) % 2 ? 'walk' : 'stand');
+const steps = (f, period = 10, phase = 0) => 'walk@' + (Math.round((((f + phase) / (2 * period)) % 1) * 8) % 8) / 8;   // a continuous 8-phase gait
+const gait = dist => 'walk@' + (Math.round(((dist / 0.6) % 1) * 8) % 8) / 8;   // gait phase from metres walked (one stride = 0.6 m)
 const stepBob = (f, period = 10, phase = 0, amt = 0.025) => -Math.abs(Math.sin(((f + phase) / period) * PI)) * amt;
 const beat = (f, keys) => { let v = keys[0][1]; for (const [k, x] of keys) if (f >= k) v = x; return v; };
 const hop = (f, f0, h = 0.12) => { const b = bounce(f, f0, { h: h * 0.5, headH: 1, rebounds: 0 }); return b.y; };
@@ -275,7 +276,7 @@ function continuous(i, at) {
     const pc = prev(land - 10, w).chars || {}; const out = { ...pc };
     for (const [k, c] of Object.entries(r.chars || {})) { const o = pc[k];
       const dd = o ? Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) : 0;
-      if (dd > 0.3) { const walked = dd * e, ph = walked / 0.3; out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: Math.floor(ph) % 2 ? 'walk' : 'stand', hl: -0.02 * Math.abs(Math.sin(Math.PI * ph)), faceCam: 0, a: ['down', 'down'], p: c.p }; }   // one step per 30 cm walked: feet plant, the body dips on each step
+      if (dd > 0.3) { const walked = dd * e, ph = walked / 0.3; out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: gait(walked), hl: -0.02 * Math.abs(Math.sin(Math.PI * ph)), faceCam: 0, a: ['swing@' + ((ph / 2 + 0.5) % 1).toFixed(3), 'swing@' + ((ph / 2) % 1).toFixed(3)], p: c.p }; }   // one step per 30 cm walked: feet plant, the body dips on each step
       else out[k] = c; }
     r.chars = out; return r; };
 }
