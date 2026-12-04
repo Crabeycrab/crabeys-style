@@ -52,5 +52,275 @@
   "seed": 0,
   "overrides": "{}",
   "signature": "reserved:Officer"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Jinbei",
+  "role": "builder",
+  "seed": 612915,
+  "overrides": "{'body': '#2c3e6e', 'hair': None, 'hat': None, 'glasses': None, 'mustache': None, 'beard': 'stubble', 'head_extras': [('chonmage', '#1a1822'), ('nejiri', '#f4efe2', '#c8412e')], 'outfit': [('happi', '#2c3e6e', '#ece4cf', 'asanoha', '#a8bce4'), ('tasuki', '#d0482c')], 'props': {'R': 'sashigane'}, 'shoes': '#6a4a2e', 'head_w': 455, 'crown': 0.16, 'jaw': 0.06, 'chin': 0.15, 'body_w': 1.0}",
+  "signature": "#2c3e6e|None|None|None|fringe|('happi', '#2c3e6e', '#ece4cf', 'asanoha', '#a8bce4'),('tasuki', '#d0482c')|sashigane|stubble|None|('chonmage', '#1a1822'),('nejiri', '#f4efe2', '#c8412e')"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Lord Tadakane",
+  "role": "king",
+  "seed": 221773,
+  "overrides": "{'body': '#e0c27a', 'hair': '#2a2428', 'hat': 'eboshi', 'hat_color': '#1c1a1e', 'glasses': None, 'mustache': 'thin', 'beard': 'goatee', 'beard_color': '#2a2428', 'head_extras': [], 'outfit': [('kosode', '#e0c27a', '#3f5a3a', '#f4efe2', '#6a2a3a', '#e3b23c'), ('kamishimo', '#41603c', '#f2ead2'), ('hakama', '#41603c')], 'props': {'R': 'sensu'}, 'shoes': '#f4efe2', 'head_w': 470, 'crown': 0.08, 'jaw': 0.1, 'chin': 0.12, 'body_w': 1.12}",
+  "signature": "#e0c27a|eboshi|#1c1a1e|#2a2428|fringe|('hakama', '#41603c'),('kamishimo', '#41603c', '#f2ead2'),('kosode', '#e0c27a', '#3f5a3a', '#f4efe2', '#6a2a3a', '#e3b23c')|sensu|goatee|thin|"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Captain Okubo",
+  "role": "knight",
+  "seed": 824438,
+  "overrides": "{'body': '#344660', 'hair': None, 'hat': 'jingasa', 'hat_color': '#1e1c22', 'glasses': None, 'mustache': 'handlebar', 'beard': 'stubble', 'head_extras': [], 'outfit': [('lamellar', '#2e3d58', '#eaa93a')], 'props': {'R': 'yari'}, 'shoes': '#2a2220', 'head_w': 500, 'crown': 0.06, 'jaw': 0.12, 'chin': 0.1, 'square': 2.15, 'body_w': 1.28}",
+  "signature": "#344660|jingasa|#1e1c22|None|slick|('lamellar', '#2e3d58', '#eaa93a')|yari|stubble|handlebar|"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Goro",
+  "role": "farmer",
+  "seed": 8778,
+  "overrides": "{'body': '#8a5a3a', 'hair': None, 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'cheeks': True, 'head_extras': [('chonmage', '#2a2220'), ('nejiri', '#f4efe2', '#b8322c')], 'outfit': [('coat_pattern', '#8a5a3a', 'ichimatsu', '#4a2e20'), ('kosode', '#8a5a3a', '#4a2e20', '#f4efe2', '#2a2a30', '#e8d8b0')], 'props': {'R': 'chochin'}, 'shoes': '#3a2a20', 'head_w': 505, 'crown': 0.1, 'jaw': 0.12, 'chin': 0.08, 'body_w': 1.38}",
+  "signature": "#8a5a3a|None|None|None|bun|('coat_pattern', '#8a5a3a', 'ichimatsu', '#4a2e20'),('kosode', '#8a5a3a', '#4a2e20', '#f4efe2', '#2a2a30', '#e8d8b0')|chochin|None|None|('chonmage', '#2a2220'),('nejiri', '#f4efe2', '#b8322c')"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Heishiro",
+  "role": "detective",
+  "seed": 634667,
+  "overrides": "{'body': '#5a3a6a', 'hair': None, 'hat': 'kasa', 'hat_color': '#c9a866', 'glasses': None, 'mustache': 'thin', 'beard': None, 'head_extras': [('chonmage', '#2a2228')], 'outfit': [('coat_pattern', '#5a3a6a', 'kikko', '#cfb2df'), ('tasuki', '#e3b23c')], 'props': {}, 'shoes': '#2a2228', 'head_w': 430, 'crown': 0.18, 'jaw': 0.03, 'chin': 0.2, 'body_w': 0.86, 'body_h': 1.25}",
+  "signature": "#5a3a6a|kasa|#c9a866|None|fringe|('coat_pattern', '#5a3a6a', 'kikko', '#cfb2df'),('tasuki', '#e3b23c')||None|thin|('chonmage', '#2a2228')"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Kiku",
+  "role": "sailor",
+  "seed": 583956,
+  "overrides": "{'body': '#3a6e62', 'hair': None, 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'freckles': True, 'head_extras': [('chonmage', '#3a2a1e')], 'outfit': [('coat_pattern', '#3a6e62', 'seigaiha', '#bfe4da'), ('kosode', '#3a6e62', '#224a40', '#f4efe2', '#e3b23c', '#c8412e')], 'props': {}, 'shoes': '#2a2220', 'head_w': 470, 'crown': 0.12, 'jaw': 0.08, 'chin': 0.14, 'body_w': 0.95, 'body_h': 0.95}",
+  "signature": "#3a6e62|None|None|None|side|('coat_pattern', '#3a6e62', 'seigaiha', '#bfe4da'),('kosode', '#3a6e62', '#224a40', '#f4efe2', '#e3b23c', '#c8412e')||None|None|('chonmage', '#3a2a1e')"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Bunta",
+  "role": "chef",
+  "seed": 267173,
+  "overrides": "{'body': '#7a2a2e', 'hair': None, 'hat': None, 'glasses': None, 'mustache': 'bushy', 'beard': None, 'head_extras': [('chonmage', '#1c1a1e')], 'outfit': [('kosode', '#7a2a2e', '#3a1618', '#f4efe2', '#2a2a30', '#e8e2d0'), ('tasuki', '#f4efe2')], 'props': {}, 'shoes': '#2a2220', 'head_w': 520, 'crown': 0.05, 'jaw': 0.14, 'chin': 0.06, 'square': 2.15, 'body_w': 1.45}",
+  "signature": "#7a2a2e|None|None|None|slick|('kosode', '#7a2a2e', '#3a1618', '#f4efe2', '#2a2a30', '#e8e2d0'),('tasuki', '#f4efe2')||None|bushy|('chonmage', '#1c1a1e')"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Kurokage",
+  "role": "ninja",
+  "seed": 464966,
+  "overrides": "{'body': '#23242e', 'hair': None, 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'head_extras': [('shinobi_hood', '#23242e')], 'outfit': [('wraps', '#23242e', '#8a1e2a')], 'props': {'R': 'kaginawa'}, 'shoes': '#33343e', 'head_w': 445, 'crown': 0.14, 'jaw': 0.05, 'chin': 0.16, 'body_w': 0.95}",
+  "signature": "#23242e|None|None|None|fringe|('wraps', '#23242e', '#8a1e2a')|kaginawa|None|None|('shinobi_hood', '#23242e')"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Mei",
+  "role": "student",
+  "seed": 656501,
+  "overrides": "{'body': '#f2b4c8', 'hair': '#3a2a24', 'hair_style': 'bun', 'hat': None, 'glasses': 'round', 'mustache': None, 'beard': None, 'lashes': True, 'cheeks': True, 'head_extras': [], 'outfit': [('tshirt', '#e8508a', '#ffffff')], 'props': {'R': 'phone'}, 'shoes': '#f4f4f0', 'age': 'adult', 'head_w': 460}",
+  "signature": "#f2b4c8|None|None|#3a2a24|bun|('tshirt', '#e8508a', '#ffffff')|phone|None|None|"
+ },
+ {
+  "story": "The Floor That Sings",
+  "date": "2026-12-04",
+  "name": "Guide Haru",
+  "role": "pilot",
+  "seed": 678409,
+  "overrides": "{'body': '#2c7f8a', 'hair': '#5a3a2a', 'hair_style': 'fringe', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'lashes': True, 'freckles': True, 'head_extras': [], 'outfit': [('tshirt', '#f2d06a', '#2c7f8a')], 'props': {'R': 'tourflag'}, 'shoes': '#2a2a30', 'head_w': 450}",
+  "signature": "#2c7f8a|None|None|#5a3a2a|fringe|('tshirt', '#f2d06a', '#2c7f8a')|tourflag|None|None|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: ivo",
+  "role": "custom",
+  "seed": 401,
+  "overrides": "{}",
+  "signature": "#4f9a5e|None|None|#9a3e1c|fringe|('backpack', '#8a5a34'),('belt', '#5a3a22'),('scarf', '#e0a23a')|staff|None|None|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: elder",
+  "role": "custom",
+  "seed": 402,
+  "overrides": "{}",
+  "signature": "#7e4f8e|None|None|#e8e4dc|side|('robe', '#5e3a72'),('sash', '#e3b23c')|book|long|bushy|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: neighbor",
+  "role": "custom",
+  "seed": 403,
+  "overrides": "{}",
+  "signature": "#e8b23a|None|None|#3a2416|bun|('apron', '#d8584a')|bag|None|None|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: v1",
+  "role": "custom",
+  "seed": 404,
+  "overrides": "{}",
+  "signature": "#2c7fd6|None|None|#6b3a22|fringe|('flag', 0.45),('jacket', '#8a6a4a'),('lanyard',)||None|None|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: v2",
+  "role": "custom",
+  "seed": 405,
+  "overrides": "{}",
+  "signature": "#3a5fa0|fedora|#6a5a4a|#c9cbd2|bun|('flag', 0.45),('jacket', '#8a6a4a'),('tie', '#c93a32')||None|bushy|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: v3",
+  "role": "custom",
+  "seed": 406,
+  "overrides": "{}",
+  "signature": "#43c6b8|None|None|#a0602a|side|('backpack', '#e8508a'),('patch', '#e8508a', 0.5),('pocket', 0.45, 0.4)||None|None|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: v4",
+  "role": "custom",
+  "seed": 407,
+  "overrides": "{}",
+  "signature": "#e8508a|sunhat|#e8d090|#e0b050|fringe|('flag', 0.45),('overalls', '#3aa860')||goatee|None|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: crew1",
+  "role": "custom",
+  "seed": 408,
+  "overrides": "{}",
+  "signature": "#2c2c34|cap|#1c1c22|#c9cbd2|slick|('belt', '#1c1c22')|hammer|goatee|None|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: crew2",
+  "role": "custom",
+  "seed": 409,
+  "overrides": "{}",
+  "signature": "#2c2c34|beret|#1c1c22|#c9cbd2|fringe||paintbrush|None|thin|"
+ },
+ {
+  "story": "The Edge Behind Him",
+  "date": "2026-12-04",
+  "name": "The Edge Behind Him: actor",
+  "role": "custom",
+  "seed": 410,
+  "overrides": "{}",
+  "signature": "#c93a32|crown|#2f3c6b|#a0602a|bun|('belt', '#2a1c14', '#e3b23c'),('cape', '#b0202a', '#f6f2ea'),('flag', -0.45),('medal',),('sash', '#3aa860')|scepter|full|None|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: hero",
+  "role": "custom",
+  "seed": 501,
+  "overrides": "{}",
+  "signature": "#f3f0e8|None|None|#1e1a22|side|('collar', '#f3f0e8'),('jacket', '#d99a2b'),('lanyard',)|blueprint|None|None|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: rival",
+  "role": "custom",
+  "seed": 502,
+  "overrides": "{}",
+  "signature": "#7c828c|hardhat|#d2452a|None|fringe|('reflective', '#ece6d8'),('toolbelt',),('vest', '#565b64')|sledge|stubble|bushy|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: boss",
+  "role": "custom",
+  "seed": 503,
+  "overrides": "{}",
+  "signature": "#f4f1ea|None|None|#b9bdc6|slick|('jacket', '#22305a'),('tie', '#c23a3a')|mug|None|thin|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: w1",
+  "role": "custom",
+  "seed": 504,
+  "overrides": "{}",
+  "signature": "#f6f4ee|None|None|#a0602a|bun|('jacket', '#7a3a5e'),('tie', '#e8b23a')||None|handlebar|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: w2",
+  "role": "custom",
+  "seed": 505,
+  "overrides": "{}",
+  "signature": "#f6f4ee|None|None|#c9cbd2|fringe|('flag', 0.45),('jacket', '#2c7fd6'),('tie', '#ff7a1a')|mug|goatee|None|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: tour1",
+  "role": "custom",
+  "seed": 506,
+  "overrides": "{}",
+  "signature": "#c8b080|sunhat|#c8b080|#1d1d26|fringe|('collar',),('pocket', -0.45, 0.35),('pocket', 0.45, 0.35),('strap', '#2c7fd6')|camera|None|handlebar|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: tour2",
+  "role": "custom",
+  "seed": 507,
+  "overrides": "{}",
+  "signature": "#7a3fd0|None|None|#d9dbe2|bun|('dots',),('jacket', '#e2402c'),('necklace', '#e8508a'),('patch', '#169a8a', -0.45)||None|None|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: tour3",
+  "role": "custom",
+  "seed": 508,
+  "overrides": "{}",
+  "signature": "#43c6b8|None|None|#1d1d26|bun|('backpack', '#e2402c'),('medal', '#c93a32'),('patch', '#f2c23a', 0.5)||None|None|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: kid",
+  "role": "custom",
+  "seed": 509,
+  "overrides": "{}",
+  "signature": "#e2402c|None|None|#6b3a22|slick|('flag', 0.45),('number', '#7a3fd0', '56'),('vstripes', '#f2f2ee')||None|None|"
+ },
+ {
+  "story": "The Ball in the Sky",
+  "date": "2026-12-04",
+  "name": "The Ball in the Sky: cleaner",
+  "role": "custom",
+  "seed": 510,
+  "overrides": "{}",
+  "signature": "#3a8a7a|cap|#2a6a5a|#d4692a|fringe|('apron', '#2a5a4a')|broom|None|thin|"
  }
 ]
