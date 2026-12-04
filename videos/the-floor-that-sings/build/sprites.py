@@ -84,7 +84,9 @@ def render(req):
     hands = {'far': hand_pos(c, far, arms[0], ln), 'near': hand_pos(c, near, arms[1], ln)}
     hands['R' if far > 0 else 'L'] = hands['far']; hands['R' if near > 0 else 'L'] = hands['near']
     top = c.hy - c.b
-    json.dump({'W': im.width, 'H': im.height, 'feet': c.fy / c.H, 'top': top / c.H, 'hx': c.hx / c.W, 'hy': c.hy / c.H, 'hr': c.a / c.H, 'm': hm,
+    gy_ = c._kneel_y if getattr(c, '_kneel', False) else c.fy               # a kneeling card stands on its knees
+    if gy_ != c.fy: hm = hm * (gy_ - top) / (c.fy - top)
+    json.dump({'W': im.width, 'H': im.height, 'feet': gy_ / c.H, 'top': top / c.H, 'hx': c.hx / c.W, 'hy': c.hy / c.H, 'hr': c.a / c.H, 'm': hm,
                'aspect': c.W / c.H, 'hands': hands}, open(png[:-4] + '.json', 'w'))
     return k
 

@@ -77,6 +77,7 @@ def garment(w, kind, args):
         return True
     if kind == 'hakama':                                # wide pleated trousers from the waist to the ankles
         G, gd = new(); yb = w.fy - a * 0.22; top = [wrap(-1.3, 0.62), wrap(1.3, 0.62)]
+        if getattr(w.ch, '_kneel', False): off = w.ch.fy - w.fy; hy_ = w.ch.bbot - w.ch.Hh * 0.08 - off; yb = hy_ + (w.fy - hy_) * 0.3 + a * 0.12   # kneeling: the hakama ends at the knees
         P = [top[0]] + [wrap(u, 0.6) for u in np.linspace(-1.2, 1.2, 10)] + [top[1], (w.cx0 + w.wb * 1.22, yb), (w.cx0 - w.wb * 1.22, yb)]
         gd.polygon(P, fill=col); gd.line([wrap(0, 0.7), (w.cx0, yb)], fill=shade(col, 0.55), width=A(0.035))
         for t in (-0.75, -0.45, -0.18, 0.18, 0.45, 0.75): gd.line([wrap(t, 0.68), (w.cx0 + w.wb * 1.18 * t, yb - a * 0.02)], fill=shade(col, 0.72), width=A(0.02))
@@ -253,3 +254,25 @@ def prop(c, layer, kind, hand, side, rnd):
     wear(layer, G, lt, a, rnd, roll=0.3, lip=0.4, shadow=False, ink_w=c.ink_w * 0.8)
 
 CW.garment, CW.hat, CW.head_extras, CW.prop = garment, hat, head_extras, prop
+
+# ---------- kneeling (seiza) for this story: thighs forward, knees on the floor, feet tucked under the hips ----------
+import crabey_character as CC
+_orig_legs, _orig_render = CC.Crabey._legs, CC.Crabey.render
+def _legs(self, img, d, pose, rnd):
+    if not getattr(self, '_kneel', False): return _orig_legs(self, img, d, pose, rnd)
+    a = self.a; hipy, fy = self.bbot - self.Hh * 0.08, self.fy; Lg = fy - hipy
+    ky = hipy + Lg * 0.3; self._kneel_y = ky + a * 0.1
+    for s in (-1, 1):                                   # tucked feet peeking out behind the knees, soles up
+        cx, cy = self.hx + s * a * 0.52, hipy + Lg * 0.3; L, h = a * 0.3, a * 0.15
+        G = Image.new('RGBA', img.size, (0, 0, 0, 0)); gd = CC.InkDraw(G, self.light, rnd, KIT, a * 0.012)
+        gd.ellipse((cx - L / 2, cy - h / 2, cx + L / 2, cy + h / 2), fill=self.shoes); img.alpha_composite(G)
+    for s in (-1, 1):                                   # thighs coming toward us, knees resting on the floor
+        pts = [(self.hx + s * a * 0.22, hipy), (self.hx + s * a * 0.4, hipy + Lg * 0.16), (self.hx + s * a * 0.46, ky)]
+        stroke(d, pts, self.lw * 1.15, rnd, taper=False, light=self.light)
+        r = a * 0.09; kx = pts[-1][0]
+        G = Image.new('RGBA', img.size, (0, 0, 0, 0)); gd = CC.InkDraw(G, self.light, rnd, KIT, a * 0.012)
+        gd.ellipse((kx - r, ky - r * 0.7, kx + r, ky + r * 1.1), fill=(70, 52, 44, 255)); img.alpha_composite(G)
+def render(self, path=None, expr='neutral', arms=('down', 'down'), legs='stand', *args, **kw):
+    self._kneel = legs == 'kneel'
+    return _orig_render(self, path, expr, arms, 'sit' if self._kneel else legs, *args, **kw)   # 'sit' skips the standing contact shadow
+CC.Crabey._legs, CC.Crabey.render = _legs, render

@@ -32,6 +32,16 @@ const LIGHTS = {
 const LT = () => (w.state && w.state.indoor ? LIGHTS.indoor : LIGHTS[w.state && w.state.time] || LIGHTS.day);
 const KEY = new THREE.Color(), SHADE = new THREE.Color();
 function sunVis(points) { let v = 0; for (const p of points) { ray.set(p.clone().addScaledVector(w.sunDir, 0.08), w.sunDir); const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); v += hit ? 0 : 1; } return v / points.length; }
+// lamps (fixed and carried) light the characters: each adds its own colour, falling off with distance, blocked by walls;
+// heads stay near white (at most about 20 % warmer, SKILL.md), the light only brightens the shadowed side toward the lamp colour
+const LAMPKEY = new THREE.Color(1.06, 0.93, 0.76);
+function lampLight(cd, meta, key) { if (!w.lightsNow) return; const P = cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.45); const add = new THREE.Color(0, 0, 0); let k = 0;
+  for (const L of w.lightsNow()) { const d = L.p.distanceTo(P); if (d > L.r) continue; let a = Math.pow(1 - d / L.r, 2) * Math.min(1.4, L.i / 5);
+    if (L.owner !== key) { const dir = L.p.clone().sub(P); const dist = dir.length(); dir.normalize(); ray.set(P.clone().addScaledVector(dir, 0.08), dir); ray.far = dist - 0.25;
+      const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); ray.far = 45; if (hit) continue; }
+    k += a; add.add(L.col.clone().lerp(LAMPKEY, 0.75).multiplyScalar(a)); }
+  if (k <= 0.002) return; const m = Math.min(0.85, k); const target = add.multiplyScalar(1 / Math.max(k, 1e-3)); cd.mat.color.lerp(target, m); }
+const HOLDS = { goro: { R: 'chochin' } };   // props a character carries by default (cast.py), for lights they carry
 function visibleUp(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
 const HEIGHT = { jinbei: 1.68, lord: 1.66, okubo: 1.78, goro: 1.62, heishiro: 1.86, kiku: 1.5, bunta: 1.76, kuro: 1.7, mei: 1.62, haru: 1.66 };
 const SEED = n => [...n].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 997;
@@ -83,6 +93,12 @@ async function prepare(shot, f, withSprites) {
   w.reset(); Object.values(cards).forEach(c => (c.group.visible = false)); Object.values(discs).forEach(d => (d.visible = false));
   const st = shot.at(f, w); setCam(st.cam); applyState(st.state || {}, f); w.update(f / 30); if (w.onCam) w.onCam(cam, f);
   if (st.sun) w.aimSun(st.sun.slice(0, 3), st.wide ? st.sun[3] : Math.max(40, st.sun[3])); scene.updateMatrixWorld(true);
+  // lanterns carried by characters become real lights before anyone is lit or posed
+  { const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); right.y = 0; right.normalize(); const held = [];
+    for (const [key, cs] of Object.entries(st.chars || {})) { const props = cs.p || HOLDS[cs.c] || {}; for (const [side, kind] of Object.entries(props)) if (kind === 'chochin') {
+      const p = v3(cs.pos); if (p.y < 0.5) p.y += w.groundAt(p.x, p.z); const fc = (cs.faceCam || 0) > 0.5 ? 1 : 1; p.addScaledVector(right, 0.5 * (side === 'R' ? 1 : -1) * fc); p.y += HEIGHT[cs.c] * 0.62;
+      held.push({ p, col: '#ffb060', i: 6, r: 7, owner: key }); } }
+    if (w.setHeld) w.setHeld(held, f); }
   const reqs = [], placed = {};
   for (const [key, cs] of Object.entries(st.chars || {})) {
     const r = request(key, cs, f); reqs.push(r); if (!withSprites) { placed[key] = { cs, r }; continue; }
@@ -90,7 +106,7 @@ async function prepare(shot, f, withSprites) {
     cd.group.visible = true; const gp = v3(cs.pos); if (gp.y < 0.5) gp.y += w.groundAt(gp.x, gp.z); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
     cd.mesh.scale.y *= 1 + 0.008 * Math.sin((f + SEED(key) * 13) / 17); // breathing
     cd.group.updateMatrixWorld(true); placed[key] = { cs, r, cd, meta };
-    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); }
+    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); lampLight(cd, meta, key); }
     const hand = s => cd.worldPoint(meta.hands[s][0], meta.hands[s][1]);
     if (cs.reins) { const cart = typeof cs.reins.cart === 'number' ? w.carts[cs.reins.cart] : w.stall; cart.userData.setReins([hand('L'), hand('R')], cs.reins.taut || 0); }
     if (cs.holds && cs.holds.obj === 'loose') { const a = hand('far'), b = hand('near'); const lo = w.loose; lo.visible = true; const dir = b.clone().sub(a); const mid = a.clone().add(b).multiplyScalar(0.5);

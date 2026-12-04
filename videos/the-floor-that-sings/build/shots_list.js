@@ -1,6 +1,5 @@
 // ---------- places and shared motion ----------
 const Y = HF;                                                     // the hallway floor
-const SIT = 0.46;                                                 // a sitting card sinks so the hips rest on the floor
 const ghW = (x, y, z) => [GUARD.x + x, GUARD.y + y, GUARD.z + z];  // guardhouse local -> world (no rotation)
 const gy = (x, z) => ground(x, z);
 const CH = (f, x, z, f0, big = false) => [x, z, f0, big];          // a chirp at a board
@@ -14,7 +13,7 @@ const LIST = [
   { at: (f, w) => { const pos = [3.4, Y + 0.5, 1.2]; const st = F(5) - 4; const gx = Math.min(hallWalk(f, st - 26, -3.6, 1.0), -0.6);
     return { cam: camera(f, -30, L(1), { pos, tgt: aim([0.9, Y + 0.6, 1.0], pos, 56, 0.4, 0.5), fov: 56 }, {}, {}, { push: [0, L(1), 0.22] }),
       state: { time: 'day', chirps: [[-0.7, 1.95, st, true], [-0.6, 1.9, st + 14, false]] },
-      chars: { jinbei: ch('jinbei', [0.9, Y - SIT, 1.0], [3.4, 1.95], { l: 'sit', e: beat(f, [[0, { smug: 0.75, determined: 0.25 }], [st + 4, { smug: 1 }]]), a: (Math.floor(f / 7) % 2 && f < st) ? ['hold', 'up'] : ['hold', 'down'], faceCam: f > st + 4 ? 0.8 : 0, wink: f > st + 10 && f < st + 20 }),
+      chars: { jinbei: ch('jinbei', [0.9, Y, 1.0], [3.4, 1.95], { l: 'kneel', e: beat(f, [[0, { smug: 0.75, determined: 0.25 }], [st + 4, { smug: 1 }]]), a: (Math.floor(f / 7) % 2 && f < st) ? ['hold', 'up'] : ['hold', 'down'], faceCam: f > st + 4 ? 0.8 : 0, wink: f > st + 10 && f < st + 20 }),
         goro: ch('goro', [gx, Y, 1.95], f < st + 2 ? [10, 1.95] : [3.4, 1.95], { e: f < st ? { happy: 1 } : { surprised: 1 }, l: f < st ? steps(f, 9) : 'stand', a: f < st ? ['down', 'down'] : ['up', 'up'], hl: hop(f, st, 0.14), vis: f > st && f < st + 12 ? 'O' : undefined }) },
       opts: { focus: 3, focusRange: 5 }, sun: [1, 0, 1, 14] }; } },
   // 2 — "and the whole [castle] thinks he's lost it." : out on the gravel, guards double over laughing; one twirls a finger at his temple
@@ -27,7 +26,7 @@ const LIST = [
   // 3 — "The [Lord] sleeps in a palace full of enemies," : night, the bedroom: the lord nods off on his futon; armed shadows slide across the shoji
   { at: (f, w) => { const pos = [-2.2, Y + 1.25, -5.6]; return { cam: camera(f, L(2), L(3), { pos, tgt: aim([0.4, Y + 0.7, -3.2], pos, 54, 0.5, 0.46), fov: 54 }, { pos: [3, 1, 6] }, {}, { push: [L(2), L(3), 0.2] }),
       state: { time: 'night', indoor: true, shoji: 0.8, lights: 1, enemies: clamp((f - F(24)) / 14), enemyDrift: 0.6 * clamp((f - F(24)) / 40) },
-      chars: { lord: ch('lord', [0.5, Y + 0.16 - SIT, -3.2], [-2.2, -5.6], { l: 'sit', e: { tired: 0.5, dreamy: 0.5 }, blink: 1, tl: 8 * Math.sin(f / 22), hl: -0.02 + 0.02 * Math.sin(f / 22), a: ['down', 'down'], p: {}, noBeat: true }) },
+      chars: { lord: ch('lord', [0.5, Y + 0.16, -3.2], [-2.2, -5.6], { l: 'kneel', e: { tired: 0.5, dreamy: 0.5 }, blink: 1, tl: 8 * Math.sin(f / 22), hl: -0.02 + 0.02 * Math.sin(f / 22), a: ['down', 'down'], p: {}, noBeat: true }) },
       opts: { focus: 3, focusRange: 5 }, sun: [0, Y, -3, 14] }; } },
   // 4 — "and every [month], someone sneaks in." : the moon over the wall; a dark figure slips along its top
   { at: (f, w) => { const k = clamp((f - L(3)) / (L(4) - L(3))); const pos = [2.4, 1.9, 26.4]; const kx = lerp(-5, 1.5, k);
@@ -68,7 +67,7 @@ const LIST = [
   // 11 — "Plain wooden [boards], laid in the hallway outside the Lord's bedroom." : down the long hallway, the carpenter lays boards by the shoji
   { at: (f, w) => { const pos = [12.6, Y + 1.25, 2.0]; const k = VK(f, L(10), L(11)); return { cam: camera(f, L(10), L(11), { pos, tgt: [4.0, Y + lerp(0.6, 0.9, k), 0.8], fov: 50 }, { pos: [6, 3, 6] }),
       state: { time: 'day' },
-      chars: { jinbei: ch('jinbei', [5.4, Y - SIT, 1.0], [12.6, 2.0], { l: 'sit', e: { determined: 0.75, happy: 0.25 }, a: (Math.floor(f / 8) % 2) ? ['hold', 'up'] : ['hold', 'down'] }) },
+      chars: { jinbei: ch('jinbei', [5.4, Y, 1.0], [12.6, 2.0], { l: 'kneel', e: { determined: 0.75, happy: 0.25 }, a: (Math.floor(f / 8) % 2) ? ['hold', 'up'] : ['hold', 'down'] }) },
       opts: { focus: 7, focusRange: 10 }, sun: [5, 0, 1, 18] }; } },
   // 12 — "The guards [laugh]." : at the end of the hallway the guards burst out laughing
   { at: (f, w) => { const pos = [-10.6, Y + 1.3, 2.0]; return { cam: camera(f, L(11), L(12), { pos, tgt: aim([-15.0, 1.3, 4.6], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [6, 0, 0] }),
@@ -177,7 +176,7 @@ const LIST = [
   { at: (f, w) => { const lift = 0.6 * E.outBack(clamp((f - F(176)) / 24)); const pos = [CUT.x + 0.5, Y + 0.36, CUT.z + 0.15]; const look = [CUT.x, Y - 0.07 + 0.25 * lift, CUT.z - 0.55];
     return { cam: camera(f, L(29), L(30), { pos, tgt: look, fov: 46, near: 0.02 }, { pos: [3, 1, 2] }, {}, { push: [F(181), L(30), 0.4], pushMax: 0.5 }),
       state: { time: 'day', lift, macro: lift > 0.05 },
-      chars: { jinbei: ch('jinbei', [CUT.x - 0.9, Y - SIT, 1.9], [CUT.x, CUT.z], { l: 'sit', e: { happy: 0.5, smug: 0.5 }, a: ['point', 'down'], faceCam: 0.3, detail: true }) },
+      chars: { jinbei: ch('jinbei', [CUT.x - 0.9, Y, 1.9], [CUT.x, CUT.z], { l: 'kneel', e: { happy: 0.5, smug: 0.5 }, a: ['point', 'down'], faceCam: 0.3, detail: true }) },
       opts: { focus: 0.9, focusRange: 1.5 }, sun: [CUT.x, 0, CUT.z, 8] }; } },
   // 31 — "He cut each hole a little too [wide], so the nail rubs against the clamp whenever the board bends." : macro: the nail in a too-wide hole; the board bends, iron rubs on iron
   { at: (f, w) => { const pos = [CUT.x + 0.3, Y - 0.04, CUT.z - 0.36]; const bend = f > F(203) ? 0.008 * (0.5 + 0.5 * Math.sin((f - F(203)) / 3)) : 0;
@@ -206,19 +205,19 @@ const LIST = [
   { at: (f, w) => { const pos = ghW(1.0, 1.6, 9.8); return { cam: camera(f, L(34), L(35), { pos, tgt: aim(ghW(1.1, 1.1, 3.1), pos, 54, 0.5, 0.42), fov: 54 }, { pos: [-8, 4, 6] }),
       state: { time: 'night', lights: 0.8 },
       chars: { okubo: ch('okubo', ghW(-0.6, 0, 3.2), ghW(1.2, 7.2), { e: { tired: 0.75, dreamy: 0.25 }, blink: f > F(244) ? 1 : 0.5, a: ['hold', 'down'], tl: 10 * Math.sin(f / 26), hl: -0.02 }),
-        goro: ch('goro', ghW(1.4, 0.52 - SIT, 2.8), ghW(1.2, 7.2), { l: 'sit', e: { dreamy: 0.5, happy: 0.5 }, blink: 1, a: ['down', 'down'], p: { R: 'chochin' }, tl: -12 }),
+        goro: ch('goro', ghW(1.4, 0, 2.8), ghW(1.2, 7.2), { l: 'kneel', e: { dreamy: 0.5, happy: 0.5 }, blink: 1, a: ['down', 'down'], p: { R: 'chochin' }, tl: -12 }),
         bunta: ch('bunta', ghW(2.8, 0, 3.4), ghW(1.2, 7.2), { e: { tired: 1 }, blink: 1, a: ['down', 'down'], tl: 14, vis: 'O' }) },
       opts: { focus: 4.6, focusRange: 6 }, sun: [GUARD.x, 0, GUARD.z, 14] }; } },
   // 36 — "He built a floor that never [sleeps]." : on the moonlit veranda the carpenter sits, smug; one chirp; the camera drifts back down the empty hallway
   { at: (f, w) => { const k = E.inOutSine(clamp((f - F(250)) / 60)); const pos = [lerp(1.6, 7.6, k), Y + lerp(1.2, 1.7, k), lerp(4.0, 2.0, k)];
     return { cam: camera(f, L(35), TOTAL + 40, { pos, tgt: aim([-0.4, Y + 0.8, 2.1], pos, 54, 0.5, 0.45), fov: 54 }, { pos: [3, 3, 4] }, {}, { noPush: true }),
       state: { time: 'night', lights: 1, shoji: 0.5, chirps: [[-2.6, 1.2, F(253), true]] },
-      chars: { jinbei: ch('jinbei', [-0.4, Y - SIT, 2.1], [1.6, 4.0], { l: 'sit', e: beat(f, [[0, { smug: 0.75, dreamy: 0.25 }], [F(252), { smug: 1 }]]), a: ['down', 'hip'], faceCam: 0.8, wink: f > F(253) && f < F(253) + 12 }) },
+      chars: { jinbei: ch('jinbei', [-0.4, Y, 2.1], [1.6, 4.0], { l: 'kneel', e: beat(f, [[0, { smug: 0.75, dreamy: 0.25 }], [F(252), { smug: 1 }]]), a: ['down', 'hip'], faceCam: 0.8, wink: f > F(253) && f < F(253) + 12 }) },
       opts: { focus: 3, focusRange: 6 }, sun: [0, 0, 2, 14] }; } },
 ];
 function L(i) { return LANDS[i]; }
 const LANDS = [0, F(11), F(19), F(28), F(34), F(39), F(41), F(43), F(46), F(48), F(53), F(64), F(67), F(75), F(84), F(86), F(89), F(92), F(98), F(102), F(109), F(117), F(126), F(130), F(140), F(145), F(148), F(152), F(161), F(174), F(188), F(207), F(214), F(226), F(240), F(248)];
-const withBeat = at => (f, w) => { const r = at(f, w); const k = r.chars && Object.keys(r.chars)[0]; if (k && !NODRIFT && !r.chars[k].noBeat && r.chars[k].l !== 'sit') r.chars[k] = { ...r.chars[k], hl: (r.chars[k].hl || 0) + VBEAT(f) }; return r; };
+const withBeat = at => (f, w) => { const r = at(f, w); const k = r.chars && Object.keys(r.chars)[0]; if (k && !NODRIFT && !r.chars[k].noBeat && r.chars[k].l !== 'sit' && r.chars[k].l !== 'kneel') r.chars[k] = { ...r.chars[k], hl: (r.chars[k].hl || 0) + VBEAT(f) }; return r; };
 export const SHOTS = LIST.map((s, i) => ({ id: String(i + 1).padStart(2, '0'), ...s, at: withBeat(s.at), land: LANDS[i], from: i === 0 ? 0 : LANDS[i] - 9, to: i === LIST.length - 1 ? TOTAL - 1 : LANDS[i + 1] - 2 }));
 export const THUMB = null;
 export { WS, WE_, TEXT, words };

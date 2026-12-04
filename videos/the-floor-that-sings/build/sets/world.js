@@ -254,6 +254,8 @@ export function buildWorld() {
   // ---------- lights: a few warm lamps that follow the camera to the nearest lanterns ----------
   const pool = [0, 1, 2, 3].map(() => { const l = new THREE.PointLight('#ffb060', 0, 9, 1.6); add(l); return l; });
   const moonFill = new THREE.PointLight('#9ab4ff', 0, 40, 1.2); add(moonFill);
+  const heldPool = [0, 1].map(() => { const l = new THREE.PointLight('#ffb060', 0, 7, 1.6); add(l); return l; });   // lanterns carried by characters (they light everything around them)
+  let held = [];
   const macroL = new THREE.PointLight('#ffe2b0', 0, 2.5, 1.5); macroL.position.set(CUT.x + 0.25, HF - 0.06, CUT.z - 0.35); add(macroL);
   function aimSun(target, size) { sun.target.position.set(...target); sun.position.copy(sun.target.position).add(state.sunDir.clone().multiplyScalar(300)); Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 10, far: 900 }); sun.shadow.camera.updateProjectionMatrix();
     disc.position.copy(state.sunDir.clone().multiplyScalar(2400)).add(new THREE.Vector3(target[0], 0, target[2])); }
@@ -283,6 +285,12 @@ export function buildWorld() {
       for (const b of banners) { const p = b.geometry.attributes.position, p0 = b.userData.p0; for (let i = 0; i < p.count; i++) { const x = p0[i * 3]; p.setZ(i, Math.sin(x * 4 - t * 2.4 + b.position.x) * x * 0.12); } p.needsUpdate = true; }
       for (const c of clouds) { const a = c.userData.a + t * 0.002; c.position.x = Math.sin(a) * c.userData.d; c.position.z = Math.cos(a) * c.userData.d; c.lookAt(0, c.position.y, 0); }
       if (st.fog) { S.fog.near = st.fog[0]; S.fog.far = st.fog[1]; } },
+    // lanterns carried by characters: real lights at the lantern, added to the practicals (rim) list
+    setHeld(list, f) { held = list.slice(0, 2); heldPool.forEach((pl, i) => { const h = held[i]; pl.intensity = h ? h.i * lastLights * (1 + 0.08 * Math.sin(f * 0.9 + i)) : 0; if (h) { pl.position.copy(h.p); pl.distance = h.r; pl.color.set(h.col); } });
+      if (lastLights > 0.3) for (const h of held) this.practicals.push({ pos: h.p.clone(), range: h.r * 0.6, held: h.owner }); },
+    // every light that can fall on a character this frame: the nearest lanterns (pool) and the carried ones
+    lightsNow() { const out = []; pool.forEach(pl => { if (pl.intensity > 0.01) out.push({ p: pl.position.clone(), col: pl.color.clone(), i: pl.intensity, r: pl.distance }); });
+      heldPool.forEach((pl, i) => { if (pl.intensity > 0.01) out.push({ p: pl.position.clone(), col: pl.color.clone(), i: pl.intensity, r: pl.distance, owner: held[i] && held[i].owner }); }); return out; },
     onCam(cam, f) { const c = cam.position; const near = lampPos.map(l => ({ l, d: l.p.distanceTo(c) })).sort((a, b) => a.d - b.d).slice(0, 4);
       pool.forEach((pl, i) => { const n = near[i]; pl.position.copy(n.l.p); pl.color.set(n.l.col); pl.distance = n.l.r; pl.intensity = n.l.i * lastLights * (n.l.inside ? Math.max(lastLights, 0.0) : 1) * (1 + 0.06 * Math.sin(f * 0.7 + i * 2)); });
       this.practicals = near.filter(n => lastLights > 0.3 && n.d < 12).map(n => ({ pos: n.l.p.clone(), range: n.l.r * 0.6 })); },
