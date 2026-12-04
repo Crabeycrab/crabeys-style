@@ -180,7 +180,7 @@ Designed characters. A world full of detail. A camera that holds still and only 
   - No glasses unless the character truly needs them: they hide the eyes and read as "nerd".
   - One personality prop per character (a drink with a straw, a pencil in the bun or mouth, a clipboard, a wrench, a balloon) and one loud costume detail (a strap, an apron, stripes, a patch). Bold saturated body colours (red, purple, blue, pink, teal), not muted mustard or navy with rows of tiny buttons.
   - Bold head silhouettes: a cap, a bun with a pencil through it, a cowlick, a headband.
-- Every character has their own face (no two alike within a video or across videos). No ears and no nose, ever (user rule): the bean head has only eyes, brows and a mouth (plus facial hair and marks). Mix and vary:
+- Every character has their own face (no two alike within a video or across videos). No ears, ever, and the nose is never drawn (user rule): characters do have a nose, it just is not visible, so only eyes, brows and a mouth (plus facial hair and marks) are drawn on the face. Things can still act on the invisible nose between the eyes and mouth: glasses rest and slide on it, it can be pinched, sniff, sneeze or puff steam. Mix and vary:
   - Eyebrows: thick and bushy, thin and arched, short and straight, angled, unibrow, grey or coloured. (They still follow the brow rule: the angle carries the emotion; only thickness and shape change.)
   - Eyes: size, spacing, round or narrow, heavy lids, bags under the eyes, lashes, glasses or a monocle (glasses only when the character truly needs them; see Appeal).
   - Mouth and teeth: wide or small, thin or full lips, a gap tooth, buck teeth, a missing tooth.
@@ -279,7 +279,7 @@ Designed characters. A world full of detail. A camera that holds still and only 
   - 🥲 smiling through pain: a smile with one shiny tear rolling down a cheek.
   - 🥹 holding back tears: big glossy eyes with tears welling at the lower lids, a wobbling mouth.
   - 😭 crying hard: streams of tears flowing out (comic waterfall), mouth wide open.
-  - 😤 frustrated, proud: puffed cheeks and two small steam puffs from the top of the head.
+  - 😤 frustrated, proud: puffed cheeks and two small steam puffs from the (unseen) nose.
   - 😡 furious: face flushes red from the chin up, steam from the head, anger veins.
   - 😳 / ☺️ embarrassed, flattered: blush patches or diagonal blush lines on the cheeks.
   - 😨 / 😱 fear, horror: blue gloom lines down the forehead, face turning pale, eyes tiny, shiver lines around the body.
@@ -331,9 +331,9 @@ Designed characters. A world full of detail. A camera that holds still and only 
   - No two characters move in sync, no robotic symmetry (both arms doing the same thing at the same time), and no hands frozen in one pose for a whole shot.
 - Secondary motion: hats can fly off and fall back over about 25 frames; scarves, bags and hems swing with the gait and settle.
 - Accessories are separate moving parts, never painted on: hats, caps, helmets, glasses, earrings, necklaces, ties, scarves, capes, bags, satchels, belts with pouches, feathers, pom-poms, ponytails, plaits, keys, badges on ribbons, swords, canes.
-  - Each one is attached at a point (the crown of the head, the face (glasses, between the eyes), the neck, a shoulder, the hip) and follows it with a little lag and overshoot, so it swings, bobs, tilts and settles on its own after the body moves.
+  - Each one is attached at a point (the crown of the head, the bridge of the nose (unseen, between the eyes), the neck, a shoulder, the hip) and follows it with a little lag and overshoot, so it swings, bobs, tilts and settles on its own after the body moves.
   - Weight decides the motion: light things (feathers, ribbons, earrings, ponytails, scarves) swing wide and settle slowly; heavy things (bags, swords, helmets) move less and stop with a thud and a small bounce.
-  - They react to forces: wind lifts scarves and capes, a run makes bags bounce against the hip, a jump makes a hat lift slightly and land back, a big reaction makes glasses slide down the face.
+  - They react to forces: wind lifts scarves and capes, a run makes bags bounce against the hip, a jump makes a hat lift slightly and land back, a big reaction makes glasses slide down the (unseen) nose.
   - Characters can use them: tip or lift a hat, push glasses up, adjust a tie, hold a bag strap, take something off and put it down. Hats and loose things can fly off on a big moment and land with physics.
   - They turn with the character (see the turning rule), get the same light, shadows and rim light, and never pass through the body or the head.
 - Props: a flag, notebook, bags, carts and bicycles are held and drawn with the figure.
@@ -387,7 +387,7 @@ Designed characters. A world full of detail. A camera that holds still and only 
 
 - Common sense: every contact and action has the result it would have in real life (cartoon-exaggerated, never ignored). Before animating any touch, grab, hit or squeeze, ask "what would really happen to both things?" and show it:
   - Soft things deform where they are touched and stay deformed while held: a grabbed shirt, sack or pillow bunches into wrinkles around the fingers; a cushion sinks under someone sitting; a poked cheek dents; a squeezed sponge squishes; bread squashes when bitten.
-  - Bodies too: a pinched cheek squashes and narrows while it is pinched (a crab on the face, fingers pinching), a pulled cheek stretches, a hugged character gets squeezed narrower, a sat-on hat flattens. When released, it springs back with a small overshoot, or stays dented if the material would (clay, snow, a crushed can).
+  - Bodies too: a pinched nose squashes the face around it while it is pinched (a crab on the nose, fingers pinching; the nose itself stays undrawn), a pulled cheek stretches, a hugged character gets squeezed narrower, a sat-on hat flattens. When released, it springs back with a small overshoot, or stays dented if the material would (clay, snow, a crushed can).
   - Springy things stretch and rebound (rubber, ropes, branches, diving boards); rigid things do not bend but tilt, slide, topple or break; fragile things crack or shatter; liquids splash, spill and drip; powders puff up.
   - Force goes both ways: pulling something heavy leans the puller back, pushing a door moves the pusher's arm and body, a hit knocks the hitter's hand back, catching something heavy bends the catcher's knees.
   - Consequences stay: a bump on the head swells and stays for the scene, wet clothes drip and cling, a torn sleeve stays torn, a spilled drink leaves a puddle, mud on boots leaves prints.

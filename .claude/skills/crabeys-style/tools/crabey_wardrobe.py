@@ -974,11 +974,11 @@ def ears(c, img, rnd):
 
 
 def nose_and_marks(c, img, rnd):
-    """face marks and teeth styles (no noses, no ears: user rule)"""
+    """face marks and teeth styles (the nose exists but is never drawn; no ears: user rule)"""
     a, b, hx, hy, f, lt = c.a, c.b, c.hx, c.hy, c.facing, c.light
     cx = hx + f * a * 0.48
     _set(lt, rnd, a)
-    # user rule: no noses in this style (any `nose=` value is ignored)
+    # user rule: characters have a nose but it is never drawn (any `nose=` value is ignored)
     for m in c.marks:
         G, gd = _new(img)
         if m == 'mole':
