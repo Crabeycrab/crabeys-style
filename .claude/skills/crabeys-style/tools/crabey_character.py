@@ -1122,24 +1122,39 @@ class Crabey:
         img.alpha_composite(behind, (ox, oy))
 
     # ------------------------------------------------------------ limbs
-    def _arm(self, d, side, pose, rnd):
+    ARM_REL = {
+        'down': [(0.3, 0.5), (0.24, 1.0)], 'droop': [(0.14, 0.6), (0.08, 1.12)],
+        'hip': [(0.62, 0.38), (0.12, 0.78)], 'wave': [(0.65, -0.2), (0.8, -0.95)],
+        'up': [(0.4, -0.7), (0.5, -1.4)], 'point': [(0.7, 0.05), (1.35, -0.1)],
+        'cross': [(0.3, 0.5), (-0.55, 0.38)], 'fists': [(0.6, 0.38), (0.32, 0.02)],
+        'shrug': [(0.62, 0.12), (0.98, -0.25)], 'hold': [(0.62, 0.5), (0.42, 0.22)],
+        'present': [(0.6, 0.3), (1.05, 0.05)],
+    }
+    EXTRA_ARMS = {}   # story poses: name -> f(self, side, sx, sy) -> (elbow, hand)
+
+    def _arm_pts(self, side, pose):
+        """Elbow and hand for a pose. A pose may be an in-between 'a>b@t' (0..1): the joints travel along an
+        eased arc from a to b, the elbow swinging out a little mid-way, so gestures move like a rigged puppet."""
         a, b = self.a, self.b
         sx, sy = self._shoulder(side)
-        rel = {
-            'down': [(0.3, 0.5), (0.24, 1.0)], 'droop': [(0.14, 0.6), (0.08, 1.12)],
-            'hip': [(0.62, 0.38), (0.12, 0.78)], 'wave': [(0.65, -0.2), (0.8, -0.95)],
-            'up': [(0.4, -0.7), (0.5, -1.4)], 'point': [(0.7, 0.05), (1.35, -0.1)],
-            'cross': [(0.3, 0.5), (-0.55, 0.38)], 'fists': [(0.6, 0.38), (0.32, 0.02)],
-            'shrug': [(0.62, 0.12), (0.98, -0.25)], 'hold': [(0.62, 0.5), (0.42, 0.22)],
-            'present': [(0.6, 0.3), (1.05, 0.05)],
-        }
+        if '>' in pose:
+            pa, rest = pose.split('>'); pb, t = rest.split('@'); t = float(t)
+            (e0, h0), (e1, h1) = self._arm_pts(side, pa), self._arm_pts(side, pb)
+            sw = math.sin(math.pi * t) * a * 0.14
+            el = (e0[0] + (e1[0] - e0[0]) * t + side * sw, e0[1] + (e1[1] - e0[1]) * t + sw * 0.4)
+            hand = (h0[0] + (h1[0] - h0[0]) * t + side * sw * 0.6, h0[1] + (h1[1] - h0[1]) * t)
+            return el, hand
+        if pose in self.EXTRA_ARMS: return self.EXTRA_ARMS[pose](self, side, sx, sy)
         if pose == 'chin':
-            el = (sx + side * a * 0.45, sy + a * 0.45); hand = (self.hx + self.facing * a * 0.4 + side * a * 0.22, self.hy + self.b * 0.88)
-        elif pose == 'cheeks':
-            el = (sx + side * a * 0.6, sy + a * 0.15); hand = (self.hx + side * a * 0.9, self.hy + self.b * 0.35)
-        else:
-            (ex, ey), (hx_, hy_) = rel[pose]
-            el = (sx + side * a * ex, sy + a * ey); hand = (sx + side * a * hx_, sy + a * hy_)
+            return (sx + side * a * 0.45, sy + a * 0.45), (self.hx + self.facing * a * 0.4 + side * a * 0.22, self.hy + self.b * 0.88)
+        if pose == 'cheeks':
+            return (sx + side * a * 0.6, sy + a * 0.15), (self.hx + side * a * 0.9, self.hy + self.b * 0.35)
+        (ex, ey), (hx_, hy_) = self.ARM_REL[pose]
+        return (sx + side * a * ex, sy + a * ey), (sx + side * a * hx_, sy + a * hy_)
+
+    def _arm(self, d, side, pose, rnd):
+        sx, sy = self._shoulder(side)
+        el, hand = self._arm_pts(side, pose)
         stroke(d, [(sx, sy), el, hand], self.lw, rnd, taper=False, light=self.light)
         r = self.lw * 1.05
         prop = self.props.get('R' if side > 0 else 'L')

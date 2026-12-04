@@ -511,5 +511,50 @@
   "seed": 180922,
   "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'build': 'kid', 'body': '#e8402a', 'hair': '#2a1c14', 'hair_style': 'fringe', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'big', 'brows': 'wedge', 'head_w': 500, 'crown': 0.1, 'jaw': 0.06, 'chin': 0.12, 'square': 1.95, 'outfit': [('striped_tee', '#e8402a', '#f4f0e6')], 'head_extras': [], 'props': {'R': 'phone_review'}, 'shoes': '#2a6ac8', 'age': 'kid'}",
   "signature": "#e8402a|None|None|#2a1c14|fringe|('striped_tee', '#e8402a', '#f4f0e6')|phone_review|None|None||None|None|wedge|big|None|1.0"
+ },
+ {
+  "story": "The Mud Blade",
+  "date": "2026-12-04",
+  "name": "Kaito Mori",
+  "role": "builder",
+  "seed": 27377,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'bean', 'body': '#5a6672', 'hair': '#1c1614', 'hair_style': 'buzz', 'hat': None, 'glasses': None, 'mustache': None, 'beard': 'full', 'beard_color': '#1c1614', 'eyes': 'heavy', 'brows': 'short', 'head_w': 470, 'crown': 0.12, 'jaw': 0.08, 'chin': 0.12, 'square': 2.02, 'outfit': [('samue', '#5a6672'), ('smith_apron', '#8a5a34')], 'head_extras': [], 'props': {'R': 'hammer'}, 'shoes': '#2a2220'}",
+  "signature": "#5a6672|None|None|#1c1614|buzz|('samue', '#5a6672'),('smith_apron', '#8a5a34')|hammer|full|None||None|None|short|heavy|None|1.0"
+ },
+ {
+  "story": "The Mud Blade",
+  "date": "2026-12-04",
+  "name": "Goro Tanabe",
+  "role": "builder",
+  "seed": 590656,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'round', 'body': '#2a3e6a', 'hair': '#2a1a10', 'hair_style': 'slick', 'hat': None, 'glasses': None, 'mustache': 'handlebar', 'beard': None, 'eyes': 'narrow', 'brows': 'bushy', 'head_w': 520, 'crown': 0.1, 'jaw': 0.12, 'chin': 0.08, 'square': 2.16, 'outfit': [('noragi', '#2a3e6a', '#e0a830')], 'head_extras': [], 'props': {'R': 'gold_hammer'}, 'shoes': '#3a2a1a'}",
+  "signature": "#2a3e6a|None|None|#2a1a10|slick|('noragi', '#2a3e6a', '#e0a830')|gold_hammer|None|handlebar||None|None|bushy|narrow|None|1.3"
+ },
+ {
+  "story": "The Mud Blade",
+  "date": "2026-12-04",
+  "name": "Daisuke Oda",
+  "role": "knight",
+  "seed": 437696,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'stocky', 'body': '#b8242a', 'hair': '#141014', 'hair_style': 'side', 'hat': 'kabuto', 'hat_color': '#2a2a32', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'brows': 'wedge', 'head_w': 490, 'crown': 0.14, 'jaw': 0.05, 'chin': 0.16, 'square': 1.98, 'outfit': [('jinbaori', '#b8242a', '#f2c040')], 'head_extras': [], 'props': {}, 'shoes': '#1a1a1e'}",
+  "signature": "#b8242a|kabuto|#2a2a32|#141014|side|('jinbaori', '#b8242a', '#f2c040')||None|None||None|None|wedge|round|None|1.3"
+ },
+ {
+  "story": "The Mud Blade",
+  "date": "2026-12-04",
+  "name": "Ren Kuroda",
+  "role": "knight",
+  "seed": 974577,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'tall', 'body': '#2a5a44', 'hair': '#120e12', 'hair_style': 'side', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'narrow', 'brows': 'thin', 'head_w': 440, 'crown': 0.16, 'jaw': 0.04, 'chin': 0.18, 'square': 2.06, 'outfit': [('hitatare', '#2a5a44', '#1e2a4a')], 'head_extras': [], 'props': {}, 'shoes': '#1a1a1e'}",
+  "signature": "#2a5a44|None|None|#120e12|side|('hitatare', '#2a5a44', '#1e2a4a')||None|None||None|None|thin|narrow|None|0.9"
+ },
+ {
+  "story": "The Mud Blade",
+  "date": "2026-12-04",
+  "name": "Lord Hidemasa",
+  "role": "king",
+  "seed": 655375,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'bean', 'body': '#d8a838', 'hair': '#b8b8c4', 'hair_style': 'receding', 'hat': None, 'glasses': None, 'mustache': 'thin', 'beard_color': '#b8b8c4', 'beard': None, 'eyes': 'heavy', 'brows': 'thin', 'brow_color': '#b8b8c4', 'head_w': 455, 'crown': 0.1, 'jaw': 0.1, 'chin': 0.1, 'square': 2.0, 'outfit': [('dobuku', '#d8a838', '#5a2a7a')], 'head_extras': [], 'props': {'R': 'gunbai'}, 'shoes': '#2a1a2a', 'age': 'old'}",
+  "signature": "#d8a838|None|None|#b8b8c4|receding|('dobuku', '#d8a838', '#5a2a7a')|gunbai|None|thin||None|None|thin|heavy|None|1.0"
  }
 ]
