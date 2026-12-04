@@ -4,6 +4,7 @@ TOOLS = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../.claud
 sys.path.insert(0, TOOLS)
 from crabey_character import Crabey
 from crabey_wardrobe import make
+import story_wardrobe  # this story's own props
 
 # height in metres (feet to the top of the head)
 def build(name):
