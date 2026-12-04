@@ -159,10 +159,11 @@ export function buildWorld() {
     tr.add(box(1.3, 1.2, 0.08, new THREE.MeshStandardMaterial({ map: grT, metalness: 0.9, roughness: 0.2 }), 0, 1.6, 1.52)); tr.add(box(1.4, 0.1, 0.1, chrome, 0, 2.25, 1.5));
     for (const s of [-1, 1]) { const fm = body.clone(); fm.side = THREE.DoubleSide; const f = mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.5, 20, 1, true, -Math.PI / 2, Math.PI), fm, s * 1.05, 0.58, 0.2, { rot: [0, 0, Math.PI / 2] }); tr.add(f);
       const hl = lamp(0.36, 0.2, '#fff8e8'); hl.position.set(s * 0.95, 1.18, 1.56); tr.add(hl); tr.userData['hl' + s] = hl; const ind = lamp(0.14, 0.1, '#ffa020', 0.2); ind.position.set(s * 1.18, 1.18, 1.5); tr.add(ind);
-      tr.add(cyl(0.11, 0.11, 2.4, chrome, s * 1.2, 2.0, -1.7)); tr.add(cyl(0.2, 0.2, 0.6, chrome, s * 1.2, 1.9, -1.7)); const tank = mesh(new THREE.CylinderGeometry(0.33, 0.33, 1.5, 22), alu, s * 1.15, 0.85, -2.6, { rot: [Math.PI / 2, 0, 0] }); tr.add(tank);
+      tr.add(cyl(0.11, 0.11, 2.6, chrome, s * 1.0, 1.6, -4.0)); tr.add(cyl(0.2, 0.2, 0.6, chrome, s * 1.0, 1.9, -4.0)); const tank = mesh(new THREE.CylinderGeometry(0.33, 0.33, 1.5, 22), alu, s * 1.15, 0.85, -2.6, { rot: [Math.PI / 2, 0, 0] }); tr.add(tank);
       tr.add(box(0.5, 0.06, 0.4, alu, s * 1.15, 0.45, -1.3)); tr.add(box(0.5, 0.06, 0.4, alu, s * 1.15, 0.85, -1.3)); }
     // cab and sleeper, windscreen, side windows, mirrors, roof lights, visor
-    tr.add(boxB(2.45, 1.75, 1.6, body, 0, 1.55, -1.3)); tr.add(boxB(2.45, 2.25, 1.8, body, 0, 1.25, -3.0)); tr.add(box(2.4, 0.26, 1.6, body, 0, 3.4, -3.0)); tr.add(boxB(2.2, 0.5, 0.06, M('#2a2a2e'), 0, 1.5, -3.92));
+    tr.add(boxB(2.45, 0.78, 1.6, body, 0, 1.55, -1.3)); tr.add(box(2.45, 0.1, 1.6, body, 0, 3.27, -1.3)); tr.add(boxB(2.45, 1.0, 0.08, body, 0, 2.3, -2.06)); tr.add(boxB(0.06, 1.0, 1.6, body, 1.195, 2.3, -1.3));   // the cab: lower body, roof, back wall, passenger wall; the driver's window is a real opening
+    for (const z of [-0.55, -2.0]) tr.add(boxB(0.1, 1.0, 0.12, body, -1.17, 2.3, z)); tr.add(boxB(2.45, 0.12, 0.1, body, 0, 3.15, -0.52)); tr.add(boxB(2.45, 2.25, 1.8, body, 0, 1.25, -3.0)); tr.add(box(2.4, 0.26, 1.6, body, 0, 3.4, -3.0)); tr.add(boxB(2.2, 0.5, 0.06, M('#2a2a2e'), 0, 1.5, -3.92));
     const ws = mesh(new THREE.PlaneGeometry(2.2, 1.0), glassM, 0, 2.75, -0.48, { rot: [-0.22, 0, 0], cast: false }); ws.userData.ink = false; tr.add(ws); tr.add(box(2.3, 0.08, 0.12, chrome, 0, 3.25, -0.55));
     for (const s of [-1, 1]) { const sw = mesh(new THREE.PlaneGeometry(1.1, 0.8), glassM, s * 1.231, 2.75, -1.25, { rot: [0, s * Math.PI / 2, 0], cast: false }); sw.userData.ink = false; if (s > 0) tr.add(sw);
       tr.add(box(0.05, 0.9, 0.04, chrome, s * 1.55, 2.6, -0.4)); tr.add(box(0.1, 0.42, 0.2, M('#1a1a1e', { metal: 0.5, rough: 0.2 }), s * 1.58, 2.75, -0.42)); tr.add(box(0.36, 0.04, 0.04, chrome, s * 1.4, 3.05, -0.42)); tr.add(box(0.36, 0.04, 0.04, chrome, s * 1.4, 2.4, -0.42)); }
@@ -189,8 +190,8 @@ export function buildWorld() {
     for (const s of [-1, 1]) tl.add(box(0.06, 0.6, 0.02, rubber, s * 0.85, 0.42, -19.3));
     // real lights: two headlight spots and a dash glow in the cab
     const spots = [-1, 1].map(s => { const L_ = new THREE.SpotLight('#fff2d8', 0, 160, 0.32, 0.55, 1.4); L_.position.set(s * 0.95, 1.2, 1.7); L_.target.position.set(s * 0.6, 0, 40); tr.add(L_, L_.target); return L_; });
-    const dash = new THREE.PointLight('#6ad8ff', 0, 1.6, 1.5); dash.position.set(-0.55, 2.3, -0.7); tr.add(dash);
-    root.userData = { tr, tl, wheels: tw, spots, dash, body, tapeM };
+    const dash = new THREE.PointLight('#6ad8ff', 0, 1.6, 1.5); dash.position.set(-0.55, 2.3, -0.7); tr.add(dash); const foot = new THREE.PointLight('#ffd8a0', 0, 1.4, 1.5); foot.position.set(-0.6, 1.75, -1.1); tr.add(foot);
+    root.userData = { tr, tl, wheels: tw, spots, dash, foot, body, tapeM };
     root.traverse(o => { if (o.isMesh) { o.castShadow = o.castShadow ?? true; o.receiveShadow = true; } });
     return root; }
   const truck = semi('#1e4a8a', '#f2f0ea', { logo: canvasTex('logo', 1024, 160, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#1e4a8a'; c.font = 'bold 110px DejaVu Sans'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('RENNICK FREIGHT', w / 2, h / 2 + 4); }, { repeat: [1, 1] }) });
@@ -287,7 +288,7 @@ export function buildWorld() {
       truck.visible = !!st.truck; const TU = truck.userData;
       if (st.truck) { const T = st.truck; placeSemi(truck, T.s, T.off ?? -LANE); const lit = T.lights ?? night > 0.5;
         TU.spots.forEach(L_ => (L_.intensity = lit ? 70 : 0)); for (const s of [-1, 1]) { TU.tr.userData['hl' + s].material.emissiveIntensity = lit ? 6 : 0; TU.tl.userData['tl' + s].material.emissiveIntensity = lit ? 3 : 0.3; }
-        TU.tapeM.emissiveIntensity = 0; TU.dash.intensity = T.cab ? 1.2 : 0; cab.visible = !!T.cab; if (T.cab) { drawSpeedo(T.speed ?? 120, T.ghost); const fo = st.foot ?? 0; cab.userData.gas.rotation.x = 0.25 * (1 - Math.min(1, Math.max(0, fo))); cab.userData.leg.visible = !!T.leg; cab.userData.leg.position.y = 1.62 + 0.09 * Math.max(0, fo); cab.userData.leg.position.x = fo < 0 ? -0.53 : -0.41; cab.userData.steer.rotation.z = Math.sin(t * 0.7) * 0.04; } }
+        TU.tapeM.emissiveIntensity = 0; TU.dash.intensity = T.cab ? 1.2 : 0; TU.foot.intensity = T.leg ? 2.5 : 0; cab.visible = !!T.cab; if (T.cab) { drawSpeedo(T.speed ?? 120, T.ghost); const fo = st.foot ?? 0; cab.userData.gas.rotation.x = 0.25 * (1 - Math.min(1, Math.max(0, fo))); cab.userData.leg.visible = !!T.leg; cab.userData.leg.position.y = 1.62 + 0.09 * Math.max(0, fo); cab.userData.leg.position.x = fo < 0 ? -0.53 : -0.41; cab.userData.steer.rotation.z = Math.sin(t * 0.7) * 0.04; } }
       else TU.spots.forEach(L_ => (L_.intensity = 0));
       // the fence boards lie down into stripes; count numbers pop over the boards
       const bd = st.boards || 0; boards.forEach((b, i) => { const k = Math.max(0, Math.min(1, bd * 1.6 - i / boards.length * 0.6)); b.rotation.set(0, Math.PI / 2, 0); b.rotateX(-k * Math.PI / 2); });

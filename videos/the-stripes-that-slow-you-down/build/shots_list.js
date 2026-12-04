@@ -102,7 +102,7 @@ const LIST = [
   { at: (f, w) => { const s = truckS(f); const z = 3000 - s; const pos = [5.8, 0.9, z - 46]; return { cam: camera(f, L(19), L(20), { pos, tgt: [-1.8, 1.6, z + 10], fov: 46 }, { pos: [0, 3, 0] }, {}, { noPush: true, still: true }),
       state: { ...NIGHT, ladder: 200, truck: { s, lights: true } }, chars: {}, opts: O(40, 40), sun: [0, 0, z, 60] }; } },
   // 21 — "three hours into nothing, eyes [heavy]." : in the cab: the dash glow on his face, the thermos, eyelids drooping
-  { at: (f, w) => { const s = truckS(f); const pos = TW(s, -2.4, 2.75, -1.38); return { cam: camera(f, L(20), L(21), { pos, tgt: aim(TW(s, -0.55, 2.5, -1.4), pos, 50, 0.5, 0.42), fov: 50, near: 0.05 }, { pos: [0, 0.2, 0] }, {}, { noPush: true, driftMax: 0.05 }),
+  { at: (f, w) => { const s = truckS(f); const pos = TW(s, -3.4, 2.9, -1.38); return { cam: camera(f, L(20), L(21), { pos, tgt: aim(TW(s, -0.55, 2.5, -1.4), pos, 44, 0.5, 0.44), fov: 44, near: 0.05 }, { pos: [0, 0.2, 0] }, {}, { noPush: true, driftMax: 0.05 }),
       state: { ...NIGHT, ladder: 200, truck: { s, lights: true, cab: true, speed: kmh(f) } },
       chars: { dutch: DUTCH(s, { e: { tired: 1 }, blink: f > F(138) ? (Math.floor(f / 20) % 3 === 0 ? 1 : 0.5) : undefined, a: ['hold', 'hold'], faceCam: 0.4, tl: 6 * Math.sin(f / 40) }) },
       opts: O(1.2, 2) }; } },
@@ -120,10 +120,10 @@ const LIST = [
   { at: (f, w) => { const s = truckS(f); const pos = TW(s, -0.55, 2.95, -1.7); return { cam: camera(f, L(24), L(25), { pos, tgt: TW(s, -0.4, 0.2, 30), fov: 62, near: 0.05 }, {}, {}, { noPush: true, still: true }),
       state: { ...NIGHT, ladder: 200, truck: { s, lights: true, cab: true, speed: kmh(f) } }, chars: {}, opts: O(16, 20, { dof: 0.3 }) }; } },
   // 26 — "His foot [lifts] off the gas." : down in the footwell: the boot rises off the pedal
-  { at: (f, w) => { const s = truckS(f); const pos = TW(s, -1.05, 1.85, -1.9); return { cam: camera(f, L(25), L(26), { pos, tgt: TW(s, -0.42, 1.4, -1.3), fov: 44, near: 0.01 }, {}, {}, { noPush: true, still: true }),
-      state: { ...NIGHT, ladder: 200, truck: { s, lights: true, cab: true, speed: kmh(f), leg: true }, foot: clamp((f - F(164)) / 10) }, chars: {}, opts: O(0.4, 0.6, { dof: 0.3 }) }; } },
+  { at: (f, w) => { const s = truckS(f); const pos = TW(s, -3.0, 0.9, 11); return { cam: camera(f, L(25), L(26), { pos, tgt: TW(s, -0.2, 1.9, -0.5), fov: 48, near: 0.05 }, {}, {}, { noPush: true, still: true }),
+      state: { ...NIGHT, ladder: 200, truck: { s, lights: true, cab: true, speed: kmh(f), leg: true }, foot: clamp((f - F(164)) / 10) }, chars: {}, opts: O(11, 10) }; } },
   // 27 — "He doesn't know [why]." : his face: puzzled, awake now
-  { at: (f, w) => { const s = truckS(f); const pos = TW(s, -2.1, 2.8, -1.4); return { cam: camera(f, L(26), L(27), { pos, tgt: aim(TW(s, -0.55, 2.55, -1.4), pos, 44, 0.5, 0.4), fov: 44, near: 0.05 }, {}, {}, { noPush: true, driftMax: 0.04 }),
+  { at: (f, w) => { const s = truckS(f); const pos = TW(s, -3.1, 2.85, -1.4); return { cam: camera(f, L(26), L(27), { pos, tgt: aim(TW(s, -0.55, 2.5, -1.4), pos, 40, 0.5, 0.42), fov: 40, near: 0.05 }, {}, {}, { noPush: true, driftMax: 0.04 }),
       state: { ...NIGHT, ladder: 200, truck: { s, lights: true, cab: true, speed: kmh(f) } },
       chars: { dutch: DUTCH(s, { e: beat(f, [[0, { confused: 0.5, surprised: 0.5 }], [F(171), { confused: 1 }]]), a: ['hold', 'hold'], faceCam: 0.45, look: [0.2, 0], hl: hop(f, F(168), 0.03) }) },
       opts: O(1.2, 2) }; } },
@@ -140,7 +140,7 @@ const LIST = [
         pepa: ch('pepa', [-0.8, 0, 41.2], [-1.8, 20], { e: { confused: 1 }, a: ['chin', 'down'], faceCam: 0.4 }) },
       opts: O(5.4, 8), sun: [-2, 0, 42, 14] }; } },
   // 31 — "You see, your brain doesn't measure speed with a [speedometer]." : daylight in the cab: the dial says one thing; the eyes are out on the road
-  { at: (f, w) => { const s = sOfZ(1400) + (f - L(30)) / 30 * 33; const pos = TW(s, -2.4, 2.75, -1.38); return { cam: camera(f, L(30), L(31), { pos, tgt: aim(TW(s, -0.55, 2.45, -1.3), pos, 52, 0.5, 0.45), fov: 52, near: 0.05 }, {}, {}, { noPush: true, driftMax: 0.04 }),
+  { at: (f, w) => { const s = sOfZ(1400) + (f - L(30)) / 30 * 33; const pos = TW(s, -3.4, 2.9, -1.38); return { cam: camera(f, L(30), L(31), { pos, tgt: aim(TW(s, -0.55, 2.45, -1.3), pos, 52, 0.5, 0.45), fov: 52, near: 0.05 }, {}, {}, { noPush: true, driftMax: 0.04 }),
       state: { ...DAY, ladder: 200, truck: { s, lights: false, cab: true, speed: 120 } },
       chars: { dutch: DUTCH(s, { e: { neutral: 0.5, dreamy: 0.5 }, a: ['hold', 'hold'], faceCam: 0.35, look: [0.3, -0.1] }) }, opts: O(1.0, 2) }; } },
   // 32 — "It measures how fast things [pass] you." : at the roadside the apprentice holds his hat as a truck roars past an arm's length away
@@ -165,7 +165,7 @@ const LIST = [
   { at: (f, w) => { const k = VK(f, L(35) - 4, L(36)); const pos = [FENCE.x + lerp(5, 2.5, k), lerp(2.5, 22, k), FENCE.z + lerp(-14, -6, k)]; return { cam: camera(f, L(35), L(36), { pos, tgt: [FENCE.x + 0.4, 0, FENCE.z + 4], fov: 54 }, {}, {}, { noPush: true }),
       state: { ...DAY, boards: clamp((f - F(244)) / 40) }, chars: {}, opts: O(18, 20), sun: [FENCE.x, 0, FENCE.z, 40] }; } },
   // 37 — "so when they bunch up, your body feels like it's [flying] and brakes by itself." : night again in the cab: the bars rush in, his foot finds the brake by itself
-  { at: (f, w) => { const s = truckS(F(160)) + (f - L(36)) / 30 * 22; const pos = TW(s, -2.4, 2.75, -1.38); return { cam: camera(f, L(36), L(37), { pos, tgt: aim(TW(s, -0.55, 2.5, -1.4), pos, 50, 0.5, 0.42), fov: 50, near: 0.05 }, {}, {}, { noPush: true, driftMax: 0.04 }),
+  { at: (f, w) => { const s = truckS(F(160)) + (f - L(36)) / 30 * 22; const pos = TW(s, -3.4, 2.9, -1.38); return { cam: camera(f, L(36), L(37), { pos, tgt: aim(TW(s, -0.55, 2.5, -1.4), pos, 44, 0.5, 0.44), fov: 44, near: 0.05 }, {}, {}, { noPush: true, driftMax: 0.04 }),
       state: { ...NIGHT, ladder: 200, truck: { s, lights: true, cab: true, speed: 95 } },
       chars: { dutch: DUTCH(s, { e: beat(f, [[0, { surprised: 1 }], [F(258), { scared: 0.5, surprised: 0.5 }], [F(259), { neutral: 0.5, smug: 0.5 }]]), a: ['hold', 'hold'], faceCam: 0.4, hl: hop(f, F(257), 0.04) }) }, opts: O(1.2, 2) }; } },
   // 38 — "A year later, the signs are still [standing] in the sand." : sun-bleached signs, sand drifted round their posts
