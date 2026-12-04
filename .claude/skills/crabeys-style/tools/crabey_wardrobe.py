@@ -881,7 +881,8 @@ def make(role, seed=0, age=None, **over):
     if role == 'random': role = r.choice(sorted(ROLES))
     kw = ROLES[role](r)
     age = age or kw.pop('age', 'adult'); kw.pop('age', None)
-    base = dict(hair=r.choice(_SKINLESS_HAIR), hair_style=r.choice(['fringe', 'side', 'slick', 'bun', 'fringe']), part=r.choice([-1, 1]),
+    base = dict(hair=r.choice(_SKINLESS_HAIR), hair_style=r.choice(['fringe', 'side', 'slick', 'bun', 'spiky', 'curly', 'receding', 'buzz', 'bob', 'ponytail',
+                                                                    'pigtails', 'bald', 'mohawk', 'combed']), part=r.choice([-1, 1]),
                 facing=r.uniform(-0.4, 0.4), head_w=r.uniform(430, 500), crown=r.uniform(0.05, 0.18), jaw=r.uniform(0.02, 0.12),
                 chin=r.uniform(0.08, 0.2), square=r.uniform(1.95, 2.15), body_w=r.uniform(0.92, 1.25), shoes=r.choice(['#2a1c14', '#4a2e1c', '#2b2b33', '#c93a32']),
                 freckles=r.random() < 0.15, seed=seed)
@@ -899,9 +900,21 @@ def make(role, seed=0, age=None, **over):
     if touch and touch[0] not in kinds and not {'robe', 'armor', 'emblem'} & kinds: outfit.append(touch)
     kw['outfit'] = outfit
     if age != 'kid':
-        kw.setdefault('mustache', r.choice([None, None, None, 'bushy', 'thin', 'handlebar']))
-        if kw.get('mustache') is None and 'beard' not in kw: kw['beard'] = r.choice([None, None, None, 'stubble', 'goatee'])
+        kw.setdefault('mustache', r.choice([None] * 7 + ['bushy', 'thin', 'handlebar']))
+        if kw.get('mustache') is None and 'beard' not in kw: kw['beard'] = r.choice([None] * 7 + ['stubble', 'goatee', 'full'])
     kw.setdefault('cheeks', r.random() < 0.25)
+    kw.setdefault('nose', r.choice([None, None, 'dot', 'button', 'button', 'round', 'long', 'hook']))
+    kw.setdefault('ears', r.choice([None, None, 'small', 'big']))
+    kw.setdefault('brows', r.choice(['wedge', 'wedge', 'bushy', 'thin', 'short', 'unibrow']))
+    kw.setdefault('eyes', r.choice(['round', 'round', 'big', 'narrow', 'heavy', 'bags'] if age != 'kid' else ['round', 'big', 'big']))
+    marks = [m for m, pr in (('mole', 0.12), ('scar', 0.06), ('dimples', 0.15), ('plaster', 0.05)) if r.random() < pr]
+    if age == 'old': marks.append('wrinkles'); kw.setdefault('brow_color', r.choice(['#c9cbd2', '#e6e6ea', '#8a8c92']))
+    kw.setdefault('marks', marks)
+    kw.setdefault('teeth', r.choice([None, None, None, None, 'gap', 'buck']))
+    if (kw.get('mustache') or over.get('mustache') or kw.get('beard') or over.get('beard')) and 'teeth' not in over: kw['teeth'] = None
+    build = over.pop('build', None) or kw.pop('build', None) or r.choice(['bean', 'bean', 'round', 'tall', 'stocky', 'skinny', 'pear'])
+    if age != 'kid':
+        bw, bh, ht = BUILDS[build]; base.update(body_w=bw * r.uniform(0.95, 1.05), body_h=bh, height=ht)
     base.update(kw); base.update(over)
     return Crabey(**base)
 
@@ -922,7 +935,7 @@ def _signature(c):
     col = lambda v: '#%02x%02x%02x' % tuple(v[:3]) if v else None
     return '|'.join(str(x) for x in (col(c.body), c.hat, col(c.hat_color) if c.hat else None, col(c.hair), c.hair_style,
                                       ','.join(sorted(repr(i) for i in c.outfit)), ','.join(sorted(map(str, c.props.values()))),
-                                      c.beard, c.mustache, ','.join(sorted(map(str, c.head_extras)))))
+                                      c.beard, c.mustache, ','.join(sorted(map(str, c.head_extras))), c.nose, c.ears, c.brows, c.eyes, c.teeth, round(c.body_w, 1)))
 
 
 def new_cast(story, people, record=True):
@@ -954,3 +967,101 @@ def new_cast(story, people, record=True):
     if record:
         with open(CAST_LOG, 'w') as f: json.dump(log + new, f, indent=1)
     return cast
+
+
+# =====================================================================================  EARS, NOSES, MARKS, TEETH
+def ears(c, img, rnd):
+    """ears sit behind the head (the head is drawn over their inner half); the ear on the side the face turns
+    toward slides back and hides on a strong turn"""
+    if not c.ears: return
+    a, b, hx, hy, f = c.a, c.b, c.hx, c.hy, c.facing
+    big = c.ears == 'big'; rx, ry = a * (0.2 if big else 0.13), a * (0.27 if big else 0.18)
+    for s_ in (-1, 1):
+        if abs(f) > 0.35 and s_ * f > 0: continue
+        x, y = hx + s_ * a * (0.98 - 0.12 * f * s_), hy + b * 0.08
+        P = circ(x, y, rx, ry, 30)
+        o, i = brush_ring(P, c.ink_w * 0.9, c.light, rnd)
+        d = ImageDraw.Draw(img); d.polygon(i, fill=shade(c.skin, 0.94)); paste_ring(img, o, i)
+        stroke(d, [(x + s_ * rx * 0.35, y - ry * 0.5), (x + s_ * rx * 0.55, y), (x + s_ * rx * 0.3, y + ry * 0.45)], c.ink_w * 0.45, rnd, color=shade(c.skin, 0.6))
+
+
+def nose_and_marks(c, img, rnd):
+    a, b, hx, hy, f, lt = c.a, c.b, c.hx, c.hy, c.facing, c.light
+    cx = hx + f * a * 0.48
+    _set(lt, rnd, a)
+    if c.nose:
+        G, gd = _new(img); ny = hy + b * 0.33; skin = (min(255, int(c.skin[0])), int(c.skin[1] * 0.9), int(c.skin[2] * 0.86), 255)   # warm nose tone
+        if c.nose == 'dot':
+            gd.ellipse((cx - a * 0.035, ny - a * 0.03, cx + a * 0.035, ny + a * 0.03), fill=INK)
+        elif c.nose in ('button', 'round', 'red'):
+            r = a * {'button': 0.075, 'round': 0.12, 'red': 0.12}[c.nose]
+            col = (230, 60, 60, 255) if c.nose == 'red' else shade(skin, 0.95)
+            _dome(gd, cx, ny, r, col, lt, outline=False, hi=200 if c.nose == 'red' else 140)
+            brush_line(gd, [(cx + r * math.cos(t), ny + r * math.sin(t)) for t in np.linspace(0.15, math.pi - 0.15, 14)] if c.nose == 'button'
+                       else circ(cx, ny, r, r, 32) + [circ(cx, ny, r, r, 32)[0]], c.ink_w * 0.75, lt, rnd, INK)
+        elif c.nose == 'long':
+            P = smooth([(cx - a * 0.04, ny - a * 0.18), (cx + a * 0.04, ny - a * 0.18), (cx + a * 0.1, ny + a * 0.02), (cx, ny + a * 0.09), (cx - a * 0.1, ny + a * 0.02)], closed=True, n=5)
+            gd.polygon(P, fill=shade(skin, 0.95)); brush_line(gd, P + [P[0]], c.ink_w * 0.7, lt, rnd, INK)
+        elif c.nose == 'hook':
+            s_ = 1 if f >= 0 else -1
+            brush_line(gd, [(cx, ny - a * 0.16), (cx + s_ * a * 0.1, ny - a * 0.02), (cx + s_ * a * 0.08, ny + a * 0.06), (cx - s_ * a * 0.03, ny + a * 0.05)], c.ink_w * 0.8, lt, rnd, INK, closed=False)
+        wear(img, G, lt, a, rnd, shade_=False, dist=0.03, blur=0.02, k=0.25)
+    for m in c.marks:
+        G, gd = _new(img)
+        if m == 'mole':
+            x, y = cx + a * 0.36, hy + b * 0.42; gd.ellipse((x - a * 0.025, y - a * 0.025, x + a * 0.025, y + a * 0.025), fill=(80, 50, 40, 255))
+        elif m == 'scar':
+            x0, y0, x1, y1 = cx - a * 0.55, hy - b * 0.05, cx - a * 0.32, hy + b * 0.4
+            gd.line((x0, y0, x1, y1), fill=(200, 110, 110, 255), width=max(2, int(a * 0.025)))
+            for t in (0.25, 0.5, 0.75):
+                x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                gd.line((x - a * 0.04, y + a * 0.02, x + a * 0.04, y - a * 0.02), fill=(170, 90, 90, 255), width=max(2, int(a * 0.012)))
+        elif m == 'wrinkles':
+            for k, yy in enumerate((0.38, 0.47)):
+                gd.arc((cx - a * 0.35, hy - b * yy - a * 0.06, cx + a * 0.35, hy - b * yy + a * 0.1), 200, 340, fill=shade(c.skin, 0.62), width=max(2, int(a * 0.014)))
+            for ex, ey, rx, inner, *_ in c._eyes:
+                o = ex - inner * rx * 1.25
+                for dy in (-0.25, 0.05, 0.35): gd.line((o, ey + rx * dy, o - inner * a * 0.08, ey + rx * dy * 1.6), fill=shade(c.skin, 0.62), width=max(2, int(a * 0.012)))
+        elif m == 'dimples' and getattr(c, '_mouth_geo', None):
+            mx, my, mw, *_ = c._mouth_geo
+            for s_ in (-1, 1): gd.arc((mx + s_ * mw * 0.62 - a * 0.03, my - a * 0.04, mx + s_ * mw * 0.62 + a * 0.03, my + a * 0.04), 60 if s_ > 0 else 120, 300 if s_ > 0 else 420, fill=shade(c.skin, 0.6), width=max(2, int(a * 0.014)))
+        elif m == 'plaster':
+            x, y = cx + a * 0.5, hy - b * 0.25
+            p = Image.new('RGBA', (int(a * 0.5), int(a * 0.24)), (0, 0, 0, 0)); pd = ImageDraw.Draw(p)
+            pd.rounded_rectangle((2, 2, p.width - 3, p.height - 3), radius=a * 0.08, fill=(236, 196, 150, 255), outline=KIT, width=max(2, int(a * 0.014)))
+            pd.rectangle((p.width * 0.35, 4, p.width * 0.65, p.height - 5), fill=(246, 222, 190, 255))
+            p = p.rotate(-25, expand=True, resample=Image.BICUBIC); G.alpha_composite(p, (int(x - p.width / 2), int(y - p.height / 2)))
+        wear(img, G, lt, a, rnd, shade_=False, shadow=(m == 'plaster'), dist=0.02, k=0.35, clip=c._hm)
+    t = c.teeth; geo = getattr(c, '_mouth_geo', None)
+    if t and geo:
+        mx, my, mw, mh, mo, teeth = geo; G, gd = _new(img)
+        if t == 'buck':                                         # two big front teeth over the lower lip
+            yt = my + (mh if mo < 0.08 else -mh * 0.6 - a * 0.34 * mo * 0.3 + a * 0.01)
+            for x0 in (mx - a * 0.085, mx + a * 0.005):
+                gd.rounded_rectangle((x0, yt - a * 0.01, x0 + a * 0.08, yt + a * 0.1), radius=a * 0.02, fill=(250, 248, 240, 255), outline=INK, width=max(2, int(a * 0.012)))
+        elif t in ('gap', 'missing') and mo >= 0.08 and teeth > 0.3:
+            depth = a * 0.34 * mo; yt = my - mh * 0.6 - depth * 0.3
+            x = mx + (0 if t == 'gap' else mw * 0.18)
+            gd.rectangle((x - a * 0.02, yt, x + a * 0.02, yt + depth * 0.25), fill=(110, 30, 40, 255))
+        wear(img, G, lt, a, rnd, shade_=False, shadow=False)
+
+
+# =====================================================================================  BODY BUILDS + CAST SHEET
+BUILDS = {   # body width, body height (head-heights), total height (head-heights)
+    'bean': (1.0, 1.08, 3.0), 'round': (1.32, 1.0, 2.9), 'tall': (0.9, 1.3, 3.35), 'stocky': (1.38, 0.95, 2.8),
+    'skinny': (0.8, 1.15, 3.15), 'pear': (1.18, 1.15, 3.0), 'kid': (0.92, 0.85, 2.55),
+}
+
+
+def cast_sheet(cast, path, exprs=('neutral', 'happy', 'angry', 'surprised', 'sad', 'smug'), h=560):
+    """lineup of a cast + an expression strip per character, for checking a new cast before animating"""
+    rows = []
+    for name, c in cast.items():
+        ims = [c.render(None, e, ('down', 'hold') if c.props.get('R') else ('down', 'down'), out_h=h) for e in exprs]
+        rows.append((name, ims))
+    W = max(sum(i.width for i in ims) for _, ims in rows) + 260
+    S = Image.new('RGB', (W, len(rows) * (h + 20) + 20), (232, 225, 214)); D = ImageDraw.Draw(S)
+    for r_, (name, ims) in enumerate(rows):
+        y = 10 + r_ * (h + 20); D.text((20, y + h // 2), name, fill=(40, 30, 30), font=_font(34), anchor='lm'); x = 240
+        for i in ims: S.paste(i, (x, y), i); x += i.width
+    S.save(path); return path
