@@ -60,21 +60,26 @@ A = V + '/audio/'; mix = out + '.mix.wav'
 def T(s): return int(s * 1000)
 # every file is first levelled: hits to a -3 dBFS peak, ambiences to a -30 dBFS rms bed; cue gains are relative to that
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
-cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — calm effects on the story's beats; every chirp on its board
-  ('sfx_hammer', 0.0, -13, 0, 1.2, 0.3), ('sfx_chirp', 1.05, -6, 0, 0.9, 0.2), ('sfx_chirp', 1.52, -10, 0, 0.9, 0.2), ('sfx_laugh', 3.6, -10, 0, 2.0, 0.4),
-  ('amb_night', 5.8, -4, 0, 5.2, 0.8), ('sfx_tags', 14.3, -11, 0, 1.2, 0.2), ('sfx_coins', 15.45, -10, 0, 1.4, 0.3),
-  ('sfx_hammer', 18.2, -15, 1.2, 1.6, 0.3), ('sfx_laugh', 22.1, -8, 0, 2.2, 0.4), ('sfx_laugh', 24.9, -12, 0.5, 1.2, 0.3),
-  ('sfx_chirp', 30.4, -6, 0, 0.6, 0.15), ('sfx_chirp', 30.95, -6, 0, 0.6, 0.15), ('sfx_chirp', 31.63, -6, 0, 0.6, 0.15),
-  ('sfx_chirpwalk', 32.1, -9, 0, 2.6, 0.4), ('sfx_chirp', 37.52, -5, 0, 0.8, 0.2), ('sfx_chirpwalk', 39.35, -5, 2, 2.2, 0.3),
-  ('amb_night', 41.6, -3, 5, 21.6, 1.2), ('sfx_chirp', 52.85, -4, 0, 0.8, 0.2), ('sfx_chirp', 54.55, -6, 0, 0.5, 0.1), ('sfx_chirp', 54.95, -6, 0, 0.5, 0.1),
-  ('sfx_chirpwalk', 55.6, -6, 0, 1.8, 0.3), ('sfx_alarm', 56.5, -9, 0, 3.2, 0.8), ('sfx_door', 73.1, -9, 0, 2.6, 0.5),
-  ('sfx_chirp', 75.97, -12, 0, 0.6, 0.15), ('sfx_chirp', 77.3, -10, 0, 0.6, 0.15), ('sfx_chirpwalk', 79.8, -13, 1, 4.2, 0.8),
-  ('amb_night', 84.8, -4, 12, 5.1, 1.0), ('sfx_snore', 85.0, -12, 0, 2.4, 0.6), ('sfx_chirp', 88.64, -8, 0, 0.9, 0.3),
+cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — every effect on its story beat (word times from narration.lines.json)
+  ('amb_street', 0.0, -3, 0, 2.6, 0.6), ('sfx_doors', 1.25, -14, 0, 2.2, 0.5), ('amb_casino', 1.9, -6, 0, 20.0, 1.0),
+  ('sfx_spin', 5.16, -13, 0, 1.4, 0.2), ('sfx_jackpot', 6.16, -13, 0, 1.6, 0.4), ('sfx_spin', 7.77, -13, 0, 1.3, 0.2),
+  ('sfx_spin', 9.5, -15, 0, 0.7, 0.1), ('sfx_spin', 10.23, -15, 0, 0.7, 0.1), ('sfx_spin', 10.97, -15, 0, 0.7, 0.1), ('sfx_spin', 11.7, -15, 0, 0.7, 0.1), ('sfx_spin', 12.43, -15, 0, 0.7, 0.1),
+  ('sfx_laugh', 13.75, -8, 0, 2.0, 0.4), ('amb_street', 21.9, -4, 3, 2.4, 0.6), ('sfx_doors', 21.9, -16, 0.6, 1.4, 0.4),
+  ('sfx_typing', 24.6, -12, 0, 3.6, 0.6), ('amb_casino', 27.6, -7, 2, 15.6, 1.0), ('sfx_beeps', 28.6, -9, 0, 3.6, 0.3),
+  ('sfx_spin', 28.67, -11, 0, 2.4, 0.2), ('sfx_jackpot', 31.1, -9, 0, 2.4, 0.5), ('sfx_jackpot', 38.8, -7, 0, 2.6, 0.5),
+  ('sfx_jackpot', 40.2, -7, 0, 0.9, 0.2), ('sfx_jackpot', 40.86, -7, 0, 0.8, 0.2), ('sfx_jackpot', 41.4, -6, 0, 1.6, 0.4),
+  ('amb_casino', 43.2, -10, 6, 6.0, 1.0), ('sfx_tapes', 49.7, -9, 0, 2.5, 0.3), ('sfx_tapes', 51.0, -12, 0.4, 1.8, 0.3),
+  ('amb_casino', 52.4, -16, 9, 5.4, 0.8), ('sfx_spin', 57.8, -9, 0, 1.4, 0.2), ('sfx_jackpot', 58.37, -9, 0, 0.6, 0.15),
+  ('sfx_whoosh', 64.4, -8, 0, 1.5, 0.3), ('sfx_jackpot', 74.6, -13, 0, 1.0, 0.4),
+  ('amb_casino', 75.3, -9, 12, 2.7, 0.6), ('sfx_spin', 75.6, -12, 0, 1.0, 0.2), ('sfx_jackpot', 76.32, -11, 0, 1.4, 0.4),
+  ('sfx_police', 77.6, -6, 0, 3.0, 0.4), ('amb_street', 77.9, -5, 5, 3.2, 0.5), ('sfx_cuffs', 80.05, -6, 0, 1.6, 0.3),
+  ('amb_casino', 81.0, -10, 3, 1.9, 0.4), ('amb_street', 82.7, -7, 8, 4.4, 0.8), ('amb_casino', 87.0, -12, 14, 3.0, 0.6),
+  ('amb_street', 89.8, -6, 1, 3.8, 0.8), ('sfx_spin', 90.08, -10, 0, 2.2, 0.2), ('sfx_jackpot', 92.14, -9, 0, 1.4, 0.5),
 ]
 inputs, filt = [], []
-inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_koto.mp3']
+inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_slot.mp3']
 # music: the final chord rings out at the last frame; ducks a little on "Wait," then returns
-filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,59.1),1,if(lt(t,61.6),1-0.4*min(1,(t-59.1)/0.3),0.6+0.4*min(1,(t-61.6)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
+filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,58.9),1,if(lt(t,62.9),1-0.45*min(1,(t-58.9)/0.25),0.55+0.45*min(1,(t-62.9)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
 labels = ['[0:a]', '[mus]']
 def lvl_gain(name):
     kind, tgt = LEVEL['amb' if name.startswith('amb') else 'sfx']

@@ -20,16 +20,13 @@ const solids = []; scene.traverse(o => { let fx = false; for (let p = o; p; p = 
 const ray = new THREE.Raycaster(); ray.far = 45; // the same reach as the sun's shadow map around the shot
 // light on the characters follows the time of day: key (in sun/moon light), shade (sky light only), rim colour and strength
 const LIGHTS = {
-  day: { key: [1.06, 1.0, 0.9], shade: [0.76, 0.76, 0.86], rim: [255, 222, 160], rk: 0.85, grad: 0.75 },
-  afternoon: { key: [1.04, 0.98, 0.9], shade: [0.62, 0.65, 0.8], rim: [255, 222, 170], rk: 0.6 },
-  park: { key: [1.02, 1.0, 0.95], shade: [0.64, 0.69, 0.82], rim: [255, 244, 225], rk: 0.45 },
-  dusk: { key: [1.08, 0.92, 0.8], shade: [0.6, 0.57, 0.74], rim: [255, 160, 90], rk: 0.95, grad: 0.7 },
-  night: { key: [0.74, 0.82, 1.0], shade: [0.44, 0.48, 0.68], rim: [170, 200, 255], rk: 0.7, grad: 0.45 },
-  storm: { key: [0.66, 0.74, 0.92], shade: [0.42, 0.46, 0.62], rim: [190, 210, 255], rk: 0.6 },
-  indoor: { key: [1.02, 0.98, 0.92], shade: [0.72, 0.72, 0.78], rim: [255, 220, 170], rk: 0.5 },
-  modern: { key: [1.05, 1.0, 0.92], shade: [0.76, 0.77, 0.87], rim: [255, 230, 175], rk: 0.75, grad: 0.7 },
+  street: { key: [0.86, 0.82, 1.02], shade: [0.5, 0.46, 0.7], rim: [255, 90, 210], rk: 0.75, grad: 0.4 },
+  hall: { key: [1.08, 0.98, 0.86], shade: [0.74, 0.62, 0.62], rim: [255, 200, 130], rk: 0.6, grad: 0.55 },
+  apt: { key: [1.04, 0.94, 0.84], shade: [0.56, 0.52, 0.72], rim: [255, 190, 120], rk: 0.6, grad: 0.5 },
+  cctv: { key: [0.82, 0.9, 1.06], shade: [0.46, 0.52, 0.7], rim: [140, 190, 255], rk: 0.7, grad: 0.45 },
+  loop: { key: [0.94, 0.86, 1.06], shade: [0.54, 0.46, 0.76], rim: [190, 140, 255], rk: 0.7, grad: 0.45 },
 };
-const LT = () => (w.state && w.state.indoor ? LIGHTS.indoor : LIGHTS[w.state && w.state.time] || LIGHTS.day);
+const LT = () => LIGHTS[w.state && w.state.time] || LIGHTS.hall;
 const KEY = new THREE.Color(), SHADE = new THREE.Color();
 function sunVis(points) { let v = 0; for (const p of points) { ray.set(p.clone().addScaledVector(w.sunDir, 0.08), w.sunDir); const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); v += hit ? 0 : 1; } return v / points.length; }
 // lamps (fixed and carried) light the characters: each adds its own colour, falling off with distance, blocked by walls;
@@ -41,9 +38,9 @@ function lampLight(cd, meta, key) { if (!w.lightsNow) return; const P = cd.world
       const hit = ray.intersectObjects(solids.filter(o => o.visible && visibleUp(o)), false).find(h => !h.object.isPoints); ray.far = 45; if (hit) continue; }
     k += a; add.add(L.col.clone().lerp(LAMPKEY, 0.75).multiplyScalar(a)); }
   if (k <= 0.002) return; const m = Math.min(0.85, k); const target = add.multiplyScalar(1 / Math.max(k, 1e-3)); cd.mat.color.lerp(target, m); }
-const HOLDS = { goro: { R: 'chochin' } };   // props a character carries by default (cast.py), for lights they carry
+const HOLDS = {};   // props a character carries by default (cast.py), for lights they carry
 function visibleUp(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
-const HEIGHT = { jinbei: 1.68, lord: 1.66, okubo: 1.78, goro: 1.62, heishiro: 1.86, kiku: 1.5, bunta: 1.76, kuro: 1.7, mei: 1.62, haru: 1.66 };
+const HEIGHT = { ilya: 1.82, sal: 1.7, pruitt: 1.58, teo: 1.72, bram: 1.9, kip: 1.7, vance: 1.74, odile: 1.8, reyes: 1.76 };
 const SEED = n => [...n].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 997;
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 const q = (x, s) => Math.round(x / s) * s;
@@ -81,7 +78,7 @@ function request(name, cs, f) {
   const L0 = LT(); const kSun = q(vis * L0.rk * Math.min(1, 0.95 * back + 0.35 * side * (1 - back)), 0.1); // only when the light is beside or behind them
   if (kSun > 0.05 && !Q.has('thumb') && !(cs.noRim)) rims.push([lt[0], lt[1], ...L0.rim, +kSun.toFixed(1)]);
   for (const p of w.practicals) { const d = p.pos.clone().sub(new THREE.Vector3(pos.x, gy + H0 * 0.7, pos.z)); const dist = d.length(); const kL = q(Math.max(0, 1 - dist / (p.range * 1.6)) * 0.9, 0.1);
-    if (kL > 0.05) { const c2 = d.transformDirection(cam.matrixWorldInverse); const a2 = q(Math.atan2(-c2.y, c2.x), PI12); rims.push([+Math.cos(a2).toFixed(3), +Math.sin(a2).toFixed(3), 255, 200, 120, +kL.toFixed(1)]); } }
+    if (kL > 0.05) { const c2 = d.transformDirection(cam.matrixWorldInverse); const a2 = q(Math.atan2(-c2.y, c2.x), PI12); const pc = p.col ? [Math.round(Math.min(1, p.col.r) * 255), Math.round(Math.min(1, p.col.g) * 255), Math.round(Math.min(1, p.col.b) * 255)] : [255, 200, 120]; rims.push([+Math.cos(a2).toFixed(3), +Math.sin(a2).toFixed(3), ...pc.map(v => q(v, 32)), +kL.toFixed(1)]); } }
   if (rims.length) r.rim = rims;
   r.k = cs.c + '_' + hash(JSON.stringify(r));
   return r;
@@ -153,11 +150,12 @@ async function renderShot(shot, f, target) {
   const { st, placed } = await prepare(shot, f, true);
   const { faces } = frameCheck(placed, f); if (faces.length) window.FACES[f] = (window.FACES[f] || []).concat(faces);
   // each time of day has its own colour grade unless the shot sets one (the flashback keeps its own)
-  const GR = { day: { tint: [1.04, 1.0, 0.94], sat: 1.12, contrast: 1.03, lift: [0.035, 0.03, 0.03], vig: 0.84 }, park: { tint: [1.02, 1.0, 0.97], sat: 1.12, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.82 },
-    afternoon: { tint: [1.04, 1.0, 0.93], sat: 1.08, contrast: 1.04, vig: 0.78 }, dusk: { tint: [1.06, 0.97, 0.9], sat: 1.06, contrast: 1.05, lift: [0.03, 0.02, 0.02], vig: 0.6 },
-    night: { tint: [0.86, 0.93, 1.1], sat: 0.9, contrast: 1.08, lift: [0.01, 0.015, 0.035], vig: 0.52, exposure: 0.95 }, storm: { tint: [0.88, 0.94, 1.06], sat: 0.85, contrast: 1.1, lift: [0.015, 0.02, 0.035], vig: 0.5 },
-    modern: { tint: [1.03, 1.0, 0.96], sat: 1.1, contrast: 1.03, lift: [0.03, 0.03, 0.03], vig: 0.84 }, indoorNight: { tint: [1.0, 0.97, 0.95], sat: 1.02, contrast: 1.06, lift: [0.01, 0.012, 0.03], vig: 0.55 }, indoorDay: { tint: [1.02, 1.0, 0.97], sat: 1.08, contrast: 1.05, lift: [0.02, 0.02, 0.025], vig: 0.75 } };
-  const o = { ...(st.opts || {}) }; if (!o.grade) o.grade = GR[w.state.indoor ? (w.state.time === 'night' || w.state.time === 'storm' ? 'indoorNight' : 'indoorDay') : w.state.time] || GR.day;
+  const GR = { street: { tint: [0.96, 0.92, 1.08], sat: 1.12, contrast: 1.08, lift: [0.02, 0.01, 0.04], vig: 0.55 },
+    hall: { tint: [1.05, 0.98, 0.9], sat: 1.12, contrast: 1.06, lift: [0.03, 0.015, 0.02], vig: 0.62 },
+    apt: { tint: [1.02, 0.96, 1.0], sat: 1.06, contrast: 1.06, lift: [0.015, 0.01, 0.035], vig: 0.55 },
+    cctv: { tint: [0.9, 0.98, 1.08], sat: 0.92, contrast: 1.08, lift: [0.01, 0.02, 0.04], vig: 0.5 },
+    loop: { tint: [0.98, 0.94, 1.08], sat: 1.1, contrast: 1.08, lift: [0.02, 0.01, 0.05], vig: 0.5 } };
+  const o = { ...(st.opts || {}) }; if (!o.grade) o.grade = GR[w.state.time] || GR.hall;
   pipe.render(scene, cam, o, target);
 }
 window.renderFrame = async (f, jpg) => {
