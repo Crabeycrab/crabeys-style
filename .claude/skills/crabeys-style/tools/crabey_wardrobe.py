@@ -904,7 +904,6 @@ def make(role, seed=0, age=None, **over):
         if kw.get('mustache') is None and 'beard' not in kw: kw['beard'] = r.choice([None] * 7 + ['stubble', 'goatee', 'full'])
     kw.setdefault('cheeks', r.random() < 0.25)
     kw.setdefault('nose', r.choice([None, None, 'dot', 'button', 'button', 'round', 'long', 'hook']))
-    kw.setdefault('ears', r.choice([None, None, 'small', 'big']))
     kw.setdefault('brows', r.choice(['wedge', 'wedge', 'bushy', 'thin', 'short', 'unibrow']))
     kw.setdefault('eyes', r.choice(['round', 'round', 'big', 'narrow', 'heavy', 'bags'] if age != 'kid' else ['round', 'big', 'big']))
     marks = [m for m, pr in (('mole', 0.12), ('scar', 0.06), ('dimples', 0.15), ('plaster', 0.05)) if r.random() < pr]
@@ -971,9 +970,8 @@ def new_cast(story, people, record=True):
 
 # =====================================================================================  EARS, NOSES, MARKS, TEETH
 def ears(c, img, rnd):
-    """ears sit behind the head (the head is drawn over their inner half); the ear on the side the face turns
-    toward slides back and hides on a strong turn"""
-    if not c.ears: return
+    """user rule: characters in this style have NO ears. Kept as a no-op so old code calling it still works."""
+    return
     a, b, hx, hy, f = c.a, c.b, c.hx, c.hy, c.facing
     big = c.ears == 'big'; rx, ry = a * (0.2 if big else 0.13), a * (0.27 if big else 0.18)
     for s_ in (-1, 1):
