@@ -3,7 +3,7 @@
 // every phrase; every fact gets a prop; arms travel through eased in-betweens (main.html) like a rigged puppet.
 import * as THREE from 'three';
 import { K, E, S, clamp, lerp, bounce, nod, blink, FPS } from './lib/anim.js';
-import { KF, GF, HEARTH, ANVIL, TROUGH, BENCH, GHEARTH, GANVIL, COINS, TEST, DAIS } from './sets/world.js';
+import { KF, GF, HEARTH, ANVIL, TROUGH, BENCH, GHEARTH, GANVIL, COINS, TEST, DAIS, DUMMY } from './sets/world.js';
 
 const WS = [0.0, 0.24, 0.5, 0.78, 1.12, 1.46, 1.66, 2.3, 2.44, 2.76, 2.94, 3.14, 3.34, 3.92, 4.12, 4.32, 4.66, 4.94, 5.28, 5.48, 6.16, 6.36, 6.6, 6.98, 7.2, 7.38, 7.58, 7.86, 8.28, 8.56, 9.4, 9.64, 9.9, 10.3, 10.9, 11.1, 11.22, 12.1, 12.4, 12.68, 13.46, 13.58, 13.82, 14.06, 14.34, 14.56, 15.14, 15.24, 15.5, 16.08, 16.2, 16.4, 17.04, 17.5, 18.08, 18.32, 19.18, 19.46, 20.32, 20.52, 21.26, 21.52, 21.74, 21.98, 22.24, 22.84, 23.14, 23.34, 23.54, 23.78, 23.92, 24.08, 24.26, 24.7, 24.82, 24.96, 25.2, 25.48, 25.66, 25.8, 26.1, 26.56, 27.08, 27.9, 28.04, 28.24, 28.52, 28.76, 29.0, 29.32, 29.62, 30.4, 30.54, 30.8, 31.04, 31.34, 32.18, 32.28, 32.38, 32.54, 33.18, 33.28, 34.08, 34.24, 34.48, 35.16, 35.18, 35.3, 35.54, 36.38, 36.46, 36.78, 36.98, 37.24, 37.54, 37.68, 38.06, 38.82, 38.94, 39.54, 39.72, 39.92, 40.26, 40.92, 41.12, 41.54, 41.74, 42.22, 42.68, 42.96, 43.64, 43.74, 43.94, 44.56, 44.66, 44.96, 45.16, 45.6, 46.0, 46.16, 46.32, 46.92, 47.06, 47.38, 47.94, 48.24, 48.68, 49.32, 49.64, 50.04, 50.3, 50.88, 51.08, 51.44, 51.68, 51.96, 52.14, 52.5, 53.16, 53.5, 53.86, 54.06, 54.26, 54.48, 55.02, 55.24, 55.68, 55.9, 56.22, 57.18, 57.52, 57.74, 58.02, 58.26, 58.54, 59.16, 59.66, 59.98, 60.9, 61.1, 61.44, 62.18, 62.46, 62.7, 63.04, 63.34, 63.62, 63.86, 64.08, 64.48, 65.02, 65.72, 66.12, 66.4, 66.5, 66.8, 67.5, 67.76, 68.06, 68.24, 68.58, 69.1, 69.88, 69.88, 70.24, 70.6, 70.82, 71.02, 71.44, 71.98, 72.16, 72.36, 72.78, 73.0, 73.18, 73.52, 74.14, 74.3, 74.54, 74.78, 74.94, 75.06, 75.34, 75.58, 75.78, 75.92, 76.62, 76.76, 76.94, 77.22, 77.54, 77.96, 78.14, 78.94, 79.12, 79.34, 79.62, 79.76, 79.88, 80.2, 80.54, 80.72, 81.16, 81.38, 81.58, 81.92, 82.22, 82.72, 82.96, 83.64, 83.78, 83.9, 84.04, 84.64, 84.88, 85.08, 85.9, 86.18, 86.5, 87.34, 87.56, 87.88, 88.1, 88.28, 88.74, 88.92, 89.28, 89.52, 89.74, 90.64, 91.38, 92.08, 92.52, 92.9, 93.14, 93.32, 93.9, 94.1, 94.32, 94.48, 94.64, 94.9, 95.76, 95.98, 96.22, 96.38, 96.52, 96.66, 96.92, 97.28, 97.48];
 const WE_ = [0.24, 0.5, 0.78, 1.12, 1.46, 1.66, 1.98, 2.44, 2.76, 2.94, 3.14, 3.34, 3.66, 4.12, 4.32, 4.66, 4.94, 5.28, 5.48, 5.84, 6.36, 6.6, 6.98, 7.2, 7.38, 7.58, 7.86, 8.28, 8.56, 9.0, 9.64, 9.9, 10.3, 10.76, 11.1, 11.22, 11.7, 12.4, 12.68, 13.14, 13.58, 13.82, 14.06, 14.34, 14.56, 14.76, 15.24, 15.5, 16.08, 16.2, 16.4, 16.7, 17.5, 17.76, 18.32, 18.82, 19.46, 20.08, 20.52, 20.96, 21.52, 21.74, 21.98, 22.24, 22.64, 23.14, 23.34, 23.54, 23.78, 23.92, 24.08, 24.26, 24.5, 24.82, 24.96, 25.2, 25.48, 25.66, 25.8, 26.1, 26.56, 27.08, 27.62, 28.04, 28.24, 28.52, 28.76, 29.0, 29.32, 29.62, 30.04, 30.54, 30.8, 31.04, 31.34, 31.94, 32.28, 32.38, 32.54, 32.88, 33.28, 33.9, 34.24, 34.48, 34.76, 35.18, 35.3, 35.54, 36.08, 36.46, 36.78, 36.98, 37.24, 37.54, 37.68, 38.06, 38.6, 38.94, 39.54, 39.72, 39.92, 40.26, 40.66, 41.12, 41.54, 41.74, 42.22, 42.68, 42.96, 43.3, 43.74, 43.94, 44.24, 44.66, 44.96, 45.16, 45.6, 46.0, 46.16, 46.32, 46.64, 47.06, 47.38, 47.78, 48.24, 48.68, 49.32, 49.64, 50.04, 50.3, 50.58, 51.08, 51.44, 51.68, 51.96, 52.14, 52.5, 53.0, 53.5, 53.86, 54.06, 54.26, 54.48, 54.72, 55.24, 55.68, 55.9, 56.22, 56.9, 57.52, 57.74, 58.02, 58.26, 58.54, 59.16, 59.66, 59.98, 60.46, 61.1, 61.44, 61.94, 62.46, 62.7, 62.98, 63.34, 63.62, 63.86, 64.08, 64.48, 65.02, 65.36, 65.94, 66.4, 66.5, 66.8, 67.24, 67.76, 68.06, 68.24, 68.58, 69.1, 69.32, 69.88, 70.24, 70.6, 70.82, 71.02, 71.44, 71.76, 72.16, 72.36, 72.78, 73.0, 73.18, 73.52, 73.88, 74.3, 74.54, 74.78, 74.94, 75.06, 75.34, 75.58, 75.78, 75.92, 76.44, 76.76, 76.94, 77.22, 77.54, 77.96, 78.14, 78.58, 79.12, 79.34, 79.62, 79.76, 79.88, 80.2, 80.54, 80.72, 81.1, 81.38, 81.58, 81.92, 82.22, 82.72, 82.96, 83.48, 83.78, 83.9, 84.04, 84.32, 84.88, 85.08, 85.6, 86.18, 86.5, 87.02, 87.56, 87.88, 88.1, 88.28, 88.56, 88.92, 89.28, 89.52, 89.74, 90.22, 90.9, 91.66, 92.3, 92.9, 93.14, 93.32, 93.6, 94.1, 94.32, 94.48, 94.64, 94.9, 95.46, 95.98, 96.22, 96.38, 96.52, 96.66, 96.92, 97.28, 97.48, 97.86];
@@ -38,7 +38,7 @@ function camera(f, land, next, hold, inn = {}, out = {}, extra = {}) {
   let pos = add(hold.pos, inn.pos, out.pos), tgt = add(hold.tgt, inn.tgt, out.tgt);
   let fov = hold.fov + (inn.fov || 0) * ein + (out.fov || 0) * eout;
   // camera speed follows the narrator's voice: it advances only while he speaks, faster on fast phrases, and stops on pauses
-  if (!extra.push && !extra.noPush && next - land > 24) extra = { ...extra, push: [land - 4, next, NODRIFT ? 0.12 : 0.2] };
+  if (!extra.push && !extra.noPush && next - land > 24) extra = { ...extra, push: [land - 4, next, NODRIFT ? 0.12 : 0.3] };
   if (extra.push) { for (const [f0, f1, amt] of (Array.isArray(extra.push[0]) ? extra.push : [extra.push])) { const k = VK(f, f0, f1);
     const d = tgt.map((x, i) => x - pos[i]); const len = Math.hypot(...d) || 1; const step = Math.min(len * amt, extra.pushMax ?? (len < 15 ? len * amt : 2.5)) * k; pos = pos.map((x, i) => x + d[i] / len * step); } }
   if (extra.tilt) { const [f0, f1, d] = extra.tilt; const k = VK(f, f0, f1); tgt = tgt.map((x, i) => x + d[i] * k); }
@@ -68,6 +68,7 @@ const COAL_BLADE = [-9.45, 0.9, -6.6];
 const IRON = [TEST.x + 1.3, 0, TEST.z];
 const DS = [-5.4, 0, 0.9], RS = [-4.2, 0, 1.2];               // the samurai at Kaito's door
 const LORD = [DAIS.x, 0.55, DAIS.z - 0.2];
+const REN_D = [DUMMY.x + 0.85, 0, DUMMY.z + 0.6];       // Ren at the practice dummy
 const ease = u => u * u * (3 - 2 * u);
 const ramp = (f, f0, n) => ease(clamp((f - f0) / n));
 // a sword swing: arms from raised to follow-through, the blade angle with them (0 = up, + = to the camera's right)
@@ -92,28 +93,31 @@ const LIST = [
         ren: ch('ren', RS, [-6, -4], { e: { surprised: 0.5, suspicious: 0.5 }, a: ['cross', 'cross'], faceCam: 0.4 }) },
       opts: O(5.2, 6), sun: [-4.8, 0, 1, 8] }; } },
   // 4 — "The best warriors in the land keep losing their [swords]." : in the yard a samurai holds a snapped sword over a cloth of broken blades
-  { at: (f, w) => { const pos = [-2.2, 1.5, 9.6]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([-3.8, 1.2, 6.8], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1.5, 0.6, 1.5] }),
+  { at: (f, w) => { const pos = [-1.1, 1.5, 10.3]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([-1.6, 1.15, 7.3], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1.5, 0.6, 1.5] }),
       state: { ...DAY },
-      chars: { ren: ch('ren', [-3.6, 0, 7.0], [-2.2, 9.6], { e: beat(f, [[0, { sad: 0.75, tired: 0.25 }], [F(27), { sad: 1 }]]), a: ['down', 'hold'], p: { R: 'broken_sword' }, faceCam: 0.5, tl: -4 }) },
-      opts: O(3.2, 6), sun: [-3.8, 0, 7, 10] }; } },
-  // 5 — "Hard steel stays sharp, but it [snaps]." : a straight blade comes down on the iron block and shatters
-  { at: (f, w) => { const pos = [2.3, 1.65, 11.2]; const fH = F(36); const u = ramp(f, fH - 8, 8);
-    return { cam: camera(f, L(4), L(5), { pos, tgt: [IRON[0] - 0.15, 1.15, IRON[2]], fov: 40 }, { pos: [0.4, 0.3, 0.5] }, {}, { driftMax: 0.15 }),
-      state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0.0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [0.3, 0, 0.4] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 30]], pile: false },
-      chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
-  // 6 — "Soft steel [bends], but it never holds an edge." : another blade presses on the iron and folds up like a ribbon
-  { at: (f, w) => { const pos = [0.4, 1.6, 11.1]; return { cam: camera(f, L(5), L(6), { pos, tgt: [IRON[0] - 0.1, 1.15, IRON[2]], fov: 40 }, { pos: [-0.4, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
-      state: { ...DAY, blade: { pos: [IRON[0] - 0.4, 1.035, IRON[2]], rot: [0, 0, 0], curve: 4.5 * ramp(f, F(39) - 6, 18) }, pile: false },
-      chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
+      chars: { ren: ch('ren', REN_D, [-1.1, 10.3], { e: beat(f, [[0, { sad: 0.75, tired: 0.25 }], [F(27), { sad: 1 }]]), a: ['down', 'hold'], p: { R: 'broken_sword' }, faceCam: 0.5, tl: -4 }) },
+      opts: O(3.2, 6), sun: [-1.6, 0, 7.2, 10] }; } },
+  // 5 — "Hard steel stays sharp, but it [snaps]." : Ren swings a straight hard blade at the practice dummy's helmet: it shatters
+  { at: (f, w) => { const fH = F(36); const u = ramp(f, fH - 7, 7); const pos = [DUMMY.x + 0.7, 1.6, DUMMY.z + 3.5];
+    return { cam: camera(f, L(4), L(5), { pos, tgt: aim([DUMMY.x + 0.5, 1.45, DUMMY.z + 0.3], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [0.6, 0.2, 0.8] }),
+      state: { ...DAY, shatter: { at: [DUMMY.x + 0.12, 1.85, DUMMY.z + 0.1], f0: fH, dir: [0.6, 0, 0.3] }, sparks: [[DUMMY.x + 0.12, 1.85, DUMMY.z + 0.1, fH, 26]] },
+      chars: { ren: ch('ren', REN_D, [DUMMY.x, DUMMY.z], { e: f < fH ? { determined: 1 } : { surprised: 0.75, scared: 0.25 }, a: f < fH - 7 ? ['down', 'swing_hi'] : ['down', 'present'], faceCam: 0.35, hl: hop(f, fH, 0.05) }) },
+      after: (w, P) => { if (f < fH) w.holdBlade('r', P.ren, 'near', lerp(0.5, -1.3, u), {}); }, opts: O(3.4, 5), sun: [DUMMY.x, 0, DUMMY.z, 8] }; } },
+  // 6 — "Soft steel [bends], but it never holds an edge." : a soft blade hits the same helmet and folds over in his hands
+  { at: (f, w) => { const fH = F(39); const u = ramp(f, fH - 7, 7); const pos = [DUMMY.x + 0.1, 1.55, DUMMY.z + 3.3];
+    return { cam: camera(f, L(5), L(6), { pos, tgt: aim([DUMMY.x + 0.45, 1.45, DUMMY.z + 0.3], pos, 48, 0.5, 0.42), fov: 48 }, { pos: [-0.4, 0.2, 0.4] }),
+      state: { ...DAY, sparks: [[DUMMY.x + 0.12, 1.85, DUMMY.z + 0.1, fH, 10]] },
+      chars: { ren: ch('ren', REN_D, [DUMMY.x, DUMMY.z], { e: f < fH ? { determined: 1 } : { confused: 0.75, sad: 0.25 }, a: f < fH - 7 ? ['down', 'swing_hi'] : ['down', 'present'], faceCam: 0.4, tl: f > fH ? -5 : 0 }) },
+      after: (w, P) => w.holdBlade('b', P.ren, 'near', lerp(0.5, -1.3, u), { curve: 2.6 * ramp(f, fH, 10) }), opts: O(3.2, 5), sun: [DUMMY.x, 0, DUMMY.z, 8] }; } },
   // 7 — "The other swordsmiths have a plan. Harder steel, hotter [fires]," : next door, Goro works the bellows; two hearths roar
   { at: (f, w) => { const pos = [6.6, 1.6, -1.6]; return { cam: camera(f, L(6), L(7), { pos, tgt: aim([4.0, 1.3, -5.6], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [2, 0.5, 2] }),
-      state: { ...DAY, sparks: [[GHEARTH.x, 1.1, GHEARTH.z, F(55) - 3, 30], [GHEARTH.x + 2.6, 1.1, GHEARTH.z, F(55), 30]] },
-      chars: { goro: ch('goro', [4.4, 0, -4.9], [4.2, -6.6], { e: beat(f, [[0, { smug: 0.75, happy: 0.25 }], [F(52), { determined: 0.5, smug: 0.5 }]]), a: Math.floor(f / 12) % 2 ? ['down', 'smear'] : ['down', 'hold'], faceCam: 0.45 }) },
+      state: { ...DAY, bar: { at: [GHEARTH.x + 0.3, 0.9, GHEARTH.z + 0.1], heat: 0.6 + 0.4 * ramp(f, F(54), 20) }, sparks: [[GHEARTH.x, 1.1, GHEARTH.z, F(55) - 3, 30], [GHEARTH.x + 2.6, 1.1, GHEARTH.z, F(55), 30]] },
+      chars: { goro: ch('goro', [4.4, 0, -4.9], [4.2, -6.6], { e: beat(f, [[0, { smug: 0.75, happy: 0.25 }], [F(52), { determined: 0.5, smug: 0.5 }]]), a: Math.floor(f / 12) % 2 ? ['down', 'smear'] : ['down', 'hold'], p: { R: 'tongs' }, faceCam: 0.45 }) },
       opts: O(4.2, 6), sun: [4, 0, -5, 8] }; } },
   // 8 — "Longer [hammering]. More money." : he pounds away at the anvil, then turns to his chest of gold, rubbing his hands
-  { at: (f, w) => { const pos = [6.9, 1.5, -1.8]; const beatF = k => F(56) + k * 14 + 6; const money = f >= F(58);
+  { at: (f, w) => { const pos = [6.9, 1.5, -1.8]; const beatF = k => F(56) + k * 14 + 11; const money = f >= F(58);
     return { cam: camera(f, L(7), L(8), { pos, tgt: aim([5.9, 1.25, -3.6], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [0.6, 0.3, 0.8] }),
-      state: { ...DAY, sparks: money ? [] : [0, 1, 2].map(k => [GANVIL.x, 0.97, GANVIL.z, beatF(k), 14]) },
+      state: { ...DAY, bar: { at: [GANVIL.x, 0.985, GANVIL.z], heat: 1, hits: [0, 1].map(beatF) }, sparks: [0, 1].map(k => [GANVIL.x, 1.0, GANVIL.z, beatF(k), 16]) },
       chars: { goro: ch('goro', [5.2, 0, -3.4], money ? [7.8, -3] : [5.2, -4.2], { e: money ? { happy: 0.5, smug: 0.5 } : { determined: 1 }, a: money ? ['grip', 'grip'] : ((f - F(56)) % 14 < 7 ? ['down', 'swing_hi'] : ['down', 'smear']), p: money ? {} : undefined, faceCam: money ? 0.7 : 0.3, hl: money ? hop(f, F(58), 0.05) : 0 }) },
       opts: O(3.4, 5), sun: [6, 0, -3.5, 8] }; } },
   // 9 — "He has a different [plan]." : back in his own forge, Kaito turns the clay spatula over, calm
@@ -155,7 +159,7 @@ const LIST = [
   // 16 — "then [plunges] it into cold water." : the glowing blade drives down into the trough
   { at: (f, w) => { const pos = [-2.6, 1.2, -3.6]; const u = ramp(f, F(118), 10);
     return { cam: camera(f, L(15), L(16), { pos, tgt: aim([-3.75, 0.9, -5.6], pos, 50, 0.5, 0.45), fov: 50 }, { pos: [0.6, 0.3, 0.6] }),
-      state: { ...DAY, blade: { pos: [-4.25, lerp(1.25, 0.42, u), -5.8], rot: [0, 0, 0], clay: [1, 1], heat: [1 - 0.6 * u, 1 - 0.4 * u] }, steam: { at: [-3.6, 0.6, -5.8], k: 0.35 * ramp(f, F(119), 8), f0: F(119) } },
+      state: { ...DAY, blade: { pos: [-4.25, lerp(1.25, 0.42, u), -5.8], rot: [0, 0, 0], clay: [1, 1], heat: [1 - 0.6 * u, 1 - 0.4 * u] }, steam: { at: [-3.6, 0.6, -5.8], k: 0.35 * ramp(f, F(119), 8), f0: F(119) }, splash: [[-3.75, 0.62, -5.8, F(118) + 5]] },
       chars: { kaito: ch('kaito', KT, [-3.6, -5.8], { e: { determined: 1 }, a: f < F(118) ? ['down', 'smear'] : ['down', 'plunge'], faceCam: 0.3 }) },
       opts: O(2.0, 4), sun: [-3.7, 0, -5.6, 6] }; } },
   // 17 — "A scream of [steam] fills the forge." : steam blasts out of the trough and rolls to the door; the samurai cover their faces
@@ -199,7 +203,7 @@ const LIST = [
   // 23 — "Then it hits the iron and [shatters] into pieces." : the same blade meets the iron block and explodes into shards
   { at: (f, w) => { const pos = [0.5, 1.6, 11.2]; const fH = F(175); const u = ramp(f, fH - 7, 7);
     return { cam: camera(f, L(22), L(23), { pos, tgt: [IRON[0] - 0.15, 1.15, IRON[2]], fov: 40 }, { pos: [-0.3, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
-      state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [-0.2, 0, 0.5] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 34]], pile: false },
+      state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [-0.2, 0, 0.5] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 34]] },
       chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
   // 24 — "His blade [cuts]. Hits the iron." : now Kaito's curved blade: a clean cut, then a ringing strike on the iron
   { at: (f, w) => { const pos = [1.7, 1.5, 12.8]; const s1 = swing(f, F(180), -1), s2 = swing(f, F(182) + 2, 1); const second = f > F(180) + 6; const sw = second ? s2 : s1;
@@ -257,6 +261,25 @@ const LIST = [
 function L(i) { return LANDS[i]; }
 const LANDS = [0, 7, 13, 20, 30, 37, 46, 56, 60, 65, 80, 83, 91, 100, 105, 117, 123, 130, 141, 146, 151, 164, 169, 178, 184, 191, 200, 216, 233, 249, 259, 269, 276].map((w, i) => (i ? F(w) : 0));
 const withBeat = at => (f, w) => { const r = at(f, w); const k = r.chars && Object.keys(r.chars)[0]; if (k && !NODRIFT && !r.chars[k].noBeat && r.chars[k].l !== 'sit') r.chars[k] = { ...r.chars[k], hl: (r.chars[k].hl || 0) + VBEAT(f) }; return r; };
-export const SHOTS = LIST.map((s, i) => ({ id: String(i + 1).padStart(2, '0'), ...s, at: withBeat(s.at), land: LANDS[i], from: i === 0 ? 0 : LANDS[i] - 9, to: i === LIST.length - 1 ? TOTAL - 1 : LANDS[i + 1] - 2 }));
+// one place = one continuous camera: inside a place the camera flies from where it is to what the narrator names next (no cut);
+// cuts only between places (user rule). Everyone already there stays on screen; a character who moves walks over during the flight.
+const PLACE = [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6];
+const TRAV = 30;
+const lv = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+function continuous(i, at) {
+  if (i === 0 || PLACE[i] !== PLACE[i - 1]) return at;
+  const prev = LIST[i - 1].at, land = LANDS[i];
+  return (f, w) => { const r = at(f, w); const u = clamp((f - (land - 10)) / TRAV); if (u >= 1) return r;
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * u); const p = prev(land - 10, w).cam;
+    r.cam = { ...r.cam, pos: lv(p.pos, r.cam.pos, e), tgt: lv(p.tgt, r.cam.tgt, e), fov: p.fov + (r.cam.fov - p.fov) * e, near: Math.min(p.near ?? 0.1, r.cam.near ?? 0.1) };
+    const pc = prev(land - 10, w).chars || {}; const out = { ...pc };
+    for (const [k, c] of Object.entries(r.chars || {})) { const o = pc[k];
+      if (o && Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) > 0.3) out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: steps(f, 6), faceCam: 0, a: ['down', 'down'], p: c.p };
+      else out[k] = c; }
+    r.chars = out; return r; };
+}
+export const SHOTS = LIST.map((s, i) => ({ id: String(i + 1).padStart(2, '0'), ...s, at: withBeat(continuous(i, s.at)), land: LANDS[i],
+  from: i === 0 ? 0 : (PLACE[i] === PLACE[i - 1] ? LANDS[i] - 10 : LANDS[i] - 9),
+  to: i === LIST.length - 1 ? TOTAL - 1 : (PLACE[i + 1] === PLACE[i] ? LANDS[i + 1] - 11 : LANDS[i + 1] - 2) }));
 export const THUMB = null;
 export { WS, WE_, TEXT, words };

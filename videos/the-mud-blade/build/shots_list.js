@@ -9,6 +9,7 @@ const COAL_BLADE = [-9.45, 0.9, -6.6];
 const IRON = [TEST.x + 1.3, 0, TEST.z];
 const DS = [-5.4, 0, 0.9], RS = [-4.2, 0, 1.2];               // the samurai at Kaito's door
 const LORD = [DAIS.x, 0.55, DAIS.z - 0.2];
+const REN_D = [DUMMY.x + 0.85, 0, DUMMY.z + 0.6];       // Ren at the practice dummy
 const ease = u => u * u * (3 - 2 * u);
 const ramp = (f, f0, n) => ease(clamp((f - f0) / n));
 // a sword swing: arms from raised to follow-through, the blade angle with them (0 = up, + = to the camera's right)
@@ -33,28 +34,31 @@ const LIST = [
         ren: ch('ren', RS, [-6, -4], { e: { surprised: 0.5, suspicious: 0.5 }, a: ['cross', 'cross'], faceCam: 0.4 }) },
       opts: O(5.2, 6), sun: [-4.8, 0, 1, 8] }; } },
   // 4 — "The best warriors in the land keep losing their [swords]." : in the yard a samurai holds a snapped sword over a cloth of broken blades
-  { at: (f, w) => { const pos = [-2.2, 1.5, 9.6]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([-3.8, 1.2, 6.8], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1.5, 0.6, 1.5] }),
+  { at: (f, w) => { const pos = [-1.1, 1.5, 10.3]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([-1.6, 1.15, 7.3], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1.5, 0.6, 1.5] }),
       state: { ...DAY },
-      chars: { ren: ch('ren', [-3.6, 0, 7.0], [-2.2, 9.6], { e: beat(f, [[0, { sad: 0.75, tired: 0.25 }], [F(27), { sad: 1 }]]), a: ['down', 'hold'], p: { R: 'broken_sword' }, faceCam: 0.5, tl: -4 }) },
-      opts: O(3.2, 6), sun: [-3.8, 0, 7, 10] }; } },
-  // 5 — "Hard steel stays sharp, but it [snaps]." : a straight blade comes down on the iron block and shatters
-  { at: (f, w) => { const pos = [2.3, 1.65, 11.2]; const fH = F(36); const u = ramp(f, fH - 8, 8);
-    return { cam: camera(f, L(4), L(5), { pos, tgt: [IRON[0] - 0.15, 1.15, IRON[2]], fov: 40 }, { pos: [0.4, 0.3, 0.5] }, {}, { driftMax: 0.15 }),
-      state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0.0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [0.3, 0, 0.4] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 30]], pile: false },
-      chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
-  // 6 — "Soft steel [bends], but it never holds an edge." : another blade presses on the iron and folds up like a ribbon
-  { at: (f, w) => { const pos = [0.4, 1.6, 11.1]; return { cam: camera(f, L(5), L(6), { pos, tgt: [IRON[0] - 0.1, 1.15, IRON[2]], fov: 40 }, { pos: [-0.4, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
-      state: { ...DAY, blade: { pos: [IRON[0] - 0.4, 1.035, IRON[2]], rot: [0, 0, 0], curve: 4.5 * ramp(f, F(39) - 6, 18) }, pile: false },
-      chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
+      chars: { ren: ch('ren', REN_D, [-1.1, 10.3], { e: beat(f, [[0, { sad: 0.75, tired: 0.25 }], [F(27), { sad: 1 }]]), a: ['down', 'hold'], p: { R: 'broken_sword' }, faceCam: 0.5, tl: -4 }) },
+      opts: O(3.2, 6), sun: [-1.6, 0, 7.2, 10] }; } },
+  // 5 — "Hard steel stays sharp, but it [snaps]." : Ren swings a straight hard blade at the practice dummy's helmet: it shatters
+  { at: (f, w) => { const fH = F(36); const u = ramp(f, fH - 7, 7); const pos = [DUMMY.x + 0.7, 1.6, DUMMY.z + 3.5];
+    return { cam: camera(f, L(4), L(5), { pos, tgt: aim([DUMMY.x + 0.5, 1.45, DUMMY.z + 0.3], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [0.6, 0.2, 0.8] }),
+      state: { ...DAY, shatter: { at: [DUMMY.x + 0.12, 1.85, DUMMY.z + 0.1], f0: fH, dir: [0.6, 0, 0.3] }, sparks: [[DUMMY.x + 0.12, 1.85, DUMMY.z + 0.1, fH, 26]] },
+      chars: { ren: ch('ren', REN_D, [DUMMY.x, DUMMY.z], { e: f < fH ? { determined: 1 } : { surprised: 0.75, scared: 0.25 }, a: f < fH - 7 ? ['down', 'swing_hi'] : ['down', 'present'], faceCam: 0.35, hl: hop(f, fH, 0.05) }) },
+      after: (w, P) => { if (f < fH) w.holdBlade('r', P.ren, 'near', lerp(0.5, -1.3, u), {}); }, opts: O(3.4, 5), sun: [DUMMY.x, 0, DUMMY.z, 8] }; } },
+  // 6 — "Soft steel [bends], but it never holds an edge." : a soft blade hits the same helmet and folds over in his hands
+  { at: (f, w) => { const fH = F(39); const u = ramp(f, fH - 7, 7); const pos = [DUMMY.x + 0.1, 1.55, DUMMY.z + 3.3];
+    return { cam: camera(f, L(5), L(6), { pos, tgt: aim([DUMMY.x + 0.45, 1.45, DUMMY.z + 0.3], pos, 48, 0.5, 0.42), fov: 48 }, { pos: [-0.4, 0.2, 0.4] }),
+      state: { ...DAY, sparks: [[DUMMY.x + 0.12, 1.85, DUMMY.z + 0.1, fH, 10]] },
+      chars: { ren: ch('ren', REN_D, [DUMMY.x, DUMMY.z], { e: f < fH ? { determined: 1 } : { confused: 0.75, sad: 0.25 }, a: f < fH - 7 ? ['down', 'swing_hi'] : ['down', 'present'], faceCam: 0.4, tl: f > fH ? -5 : 0 }) },
+      after: (w, P) => w.holdBlade('b', P.ren, 'near', lerp(0.5, -1.3, u), { curve: 2.6 * ramp(f, fH, 10) }), opts: O(3.2, 5), sun: [DUMMY.x, 0, DUMMY.z, 8] }; } },
   // 7 — "The other swordsmiths have a plan. Harder steel, hotter [fires]," : next door, Goro works the bellows; two hearths roar
   { at: (f, w) => { const pos = [6.6, 1.6, -1.6]; return { cam: camera(f, L(6), L(7), { pos, tgt: aim([4.0, 1.3, -5.6], pos, 54, 0.5, 0.42), fov: 54 }, { pos: [2, 0.5, 2] }),
-      state: { ...DAY, sparks: [[GHEARTH.x, 1.1, GHEARTH.z, F(55) - 3, 30], [GHEARTH.x + 2.6, 1.1, GHEARTH.z, F(55), 30]] },
-      chars: { goro: ch('goro', [4.4, 0, -4.9], [4.2, -6.6], { e: beat(f, [[0, { smug: 0.75, happy: 0.25 }], [F(52), { determined: 0.5, smug: 0.5 }]]), a: Math.floor(f / 12) % 2 ? ['down', 'smear'] : ['down', 'hold'], faceCam: 0.45 }) },
+      state: { ...DAY, bar: { at: [GHEARTH.x + 0.3, 0.9, GHEARTH.z + 0.1], heat: 0.6 + 0.4 * ramp(f, F(54), 20) }, sparks: [[GHEARTH.x, 1.1, GHEARTH.z, F(55) - 3, 30], [GHEARTH.x + 2.6, 1.1, GHEARTH.z, F(55), 30]] },
+      chars: { goro: ch('goro', [4.4, 0, -4.9], [4.2, -6.6], { e: beat(f, [[0, { smug: 0.75, happy: 0.25 }], [F(52), { determined: 0.5, smug: 0.5 }]]), a: Math.floor(f / 12) % 2 ? ['down', 'smear'] : ['down', 'hold'], p: { R: 'tongs' }, faceCam: 0.45 }) },
       opts: O(4.2, 6), sun: [4, 0, -5, 8] }; } },
   // 8 — "Longer [hammering]. More money." : he pounds away at the anvil, then turns to his chest of gold, rubbing his hands
-  { at: (f, w) => { const pos = [6.9, 1.5, -1.8]; const beatF = k => F(56) + k * 14 + 6; const money = f >= F(58);
+  { at: (f, w) => { const pos = [6.9, 1.5, -1.8]; const beatF = k => F(56) + k * 14 + 11; const money = f >= F(58);
     return { cam: camera(f, L(7), L(8), { pos, tgt: aim([5.9, 1.25, -3.6], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [0.6, 0.3, 0.8] }),
-      state: { ...DAY, sparks: money ? [] : [0, 1, 2].map(k => [GANVIL.x, 0.97, GANVIL.z, beatF(k), 14]) },
+      state: { ...DAY, bar: { at: [GANVIL.x, 0.985, GANVIL.z], heat: 1, hits: [0, 1].map(beatF) }, sparks: [0, 1].map(k => [GANVIL.x, 1.0, GANVIL.z, beatF(k), 16]) },
       chars: { goro: ch('goro', [5.2, 0, -3.4], money ? [7.8, -3] : [5.2, -4.2], { e: money ? { happy: 0.5, smug: 0.5 } : { determined: 1 }, a: money ? ['grip', 'grip'] : ((f - F(56)) % 14 < 7 ? ['down', 'swing_hi'] : ['down', 'smear']), p: money ? {} : undefined, faceCam: money ? 0.7 : 0.3, hl: money ? hop(f, F(58), 0.05) : 0 }) },
       opts: O(3.4, 5), sun: [6, 0, -3.5, 8] }; } },
   // 9 — "He has a different [plan]." : back in his own forge, Kaito turns the clay spatula over, calm
@@ -96,7 +100,7 @@ const LIST = [
   // 16 — "then [plunges] it into cold water." : the glowing blade drives down into the trough
   { at: (f, w) => { const pos = [-2.6, 1.2, -3.6]; const u = ramp(f, F(118), 10);
     return { cam: camera(f, L(15), L(16), { pos, tgt: aim([-3.75, 0.9, -5.6], pos, 50, 0.5, 0.45), fov: 50 }, { pos: [0.6, 0.3, 0.6] }),
-      state: { ...DAY, blade: { pos: [-4.25, lerp(1.25, 0.42, u), -5.8], rot: [0, 0, 0], clay: [1, 1], heat: [1 - 0.6 * u, 1 - 0.4 * u] }, steam: { at: [-3.6, 0.6, -5.8], k: 0.35 * ramp(f, F(119), 8), f0: F(119) } },
+      state: { ...DAY, blade: { pos: [-4.25, lerp(1.25, 0.42, u), -5.8], rot: [0, 0, 0], clay: [1, 1], heat: [1 - 0.6 * u, 1 - 0.4 * u] }, steam: { at: [-3.6, 0.6, -5.8], k: 0.35 * ramp(f, F(119), 8), f0: F(119) }, splash: [[-3.75, 0.62, -5.8, F(118) + 5]] },
       chars: { kaito: ch('kaito', KT, [-3.6, -5.8], { e: { determined: 1 }, a: f < F(118) ? ['down', 'smear'] : ['down', 'plunge'], faceCam: 0.3 }) },
       opts: O(2.0, 4), sun: [-3.7, 0, -5.6, 6] }; } },
   // 17 — "A scream of [steam] fills the forge." : steam blasts out of the trough and rolls to the door; the samurai cover their faces
@@ -140,7 +144,7 @@ const LIST = [
   // 23 — "Then it hits the iron and [shatters] into pieces." : the same blade meets the iron block and explodes into shards
   { at: (f, w) => { const pos = [0.5, 1.6, 11.2]; const fH = F(175); const u = ramp(f, fH - 7, 7);
     return { cam: camera(f, L(22), L(23), { pos, tgt: [IRON[0] - 0.15, 1.15, IRON[2]], fov: 40 }, { pos: [-0.3, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
-      state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [-0.2, 0, 0.5] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 34]], pile: false },
+      state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [-0.2, 0, 0.5] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 34]] },
       chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
   // 24 — "His blade [cuts]. Hits the iron." : now Kaito's curved blade: a clean cut, then a ringing strike on the iron
   { at: (f, w) => { const pos = [1.7, 1.5, 12.8]; const s1 = swing(f, F(180), -1), s2 = swing(f, F(182) + 2, 1); const second = f > F(180) + 6; const sw = second ? s2 : s1;
@@ -198,6 +202,25 @@ const LIST = [
 function L(i) { return LANDS[i]; }
 const LANDS = [0, 7, 13, 20, 30, 37, 46, 56, 60, 65, 80, 83, 91, 100, 105, 117, 123, 130, 141, 146, 151, 164, 169, 178, 184, 191, 200, 216, 233, 249, 259, 269, 276].map((w, i) => (i ? F(w) : 0));
 const withBeat = at => (f, w) => { const r = at(f, w); const k = r.chars && Object.keys(r.chars)[0]; if (k && !NODRIFT && !r.chars[k].noBeat && r.chars[k].l !== 'sit') r.chars[k] = { ...r.chars[k], hl: (r.chars[k].hl || 0) + VBEAT(f) }; return r; };
-export const SHOTS = LIST.map((s, i) => ({ id: String(i + 1).padStart(2, '0'), ...s, at: withBeat(s.at), land: LANDS[i], from: i === 0 ? 0 : LANDS[i] - 9, to: i === LIST.length - 1 ? TOTAL - 1 : LANDS[i + 1] - 2 }));
+// one place = one continuous camera: inside a place the camera flies from where it is to what the narrator names next (no cut);
+// cuts only between places (user rule). Everyone already there stays on screen; a character who moves walks over during the flight.
+const PLACE = [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6];
+const TRAV = 30;
+const lv = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+function continuous(i, at) {
+  if (i === 0 || PLACE[i] !== PLACE[i - 1]) return at;
+  const prev = LIST[i - 1].at, land = LANDS[i];
+  return (f, w) => { const r = at(f, w); const u = clamp((f - (land - 10)) / TRAV); if (u >= 1) return r;
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * u); const p = prev(land - 10, w).cam;
+    r.cam = { ...r.cam, pos: lv(p.pos, r.cam.pos, e), tgt: lv(p.tgt, r.cam.tgt, e), fov: p.fov + (r.cam.fov - p.fov) * e, near: Math.min(p.near ?? 0.1, r.cam.near ?? 0.1) };
+    const pc = prev(land - 10, w).chars || {}; const out = { ...pc };
+    for (const [k, c] of Object.entries(r.chars || {})) { const o = pc[k];
+      if (o && Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) > 0.3) out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: steps(f, 6), faceCam: 0, a: ['down', 'down'], p: c.p };
+      else out[k] = c; }
+    r.chars = out; return r; };
+}
+export const SHOTS = LIST.map((s, i) => ({ id: String(i + 1).padStart(2, '0'), ...s, at: withBeat(continuous(i, s.at)), land: LANDS[i],
+  from: i === 0 ? 0 : (PLACE[i] === PLACE[i - 1] ? LANDS[i] - 10 : LANDS[i] - 9),
+  to: i === LIST.length - 1 ? TOTAL - 1 : (PLACE[i + 1] === PLACE[i] ? LANDS[i + 1] - 11 : LANDS[i + 1] - 2) }));
 export const THUMB = null;
 export { WS, WE_, TEXT, words };

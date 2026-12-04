@@ -14,7 +14,7 @@ import { uTime } from './nature.js';
 export const KF = { x0: -11, x1: -1, d: 9 }, GF = { x0: 0, x1: 10, d: 9 };
 export const HEARTH = new THREE.Vector3(-9.0, 0, -6.6), ANVIL = new THREE.Vector3(-6.4, 0, -4.4), TROUGH = new THREE.Vector3(-3.6, 0, -5.8), BENCH = new THREE.Vector3(-6.2, 0, -8.0);
 export const GHEARTH = new THREE.Vector3(3.0, 0, -6.4), GANVIL = new THREE.Vector3(5.2, 0, -4.2), COINS = new THREE.Vector3(7.8, 0, -3.0);
-export const TEST = new THREE.Vector3(0, 0, 9.5), DAIS = new THREE.Vector3(0, 0, 17.5);
+export const TEST = new THREE.Vector3(0, 0, 9.5), DAIS = new THREE.Vector3(0, 0, 17.5), DUMMY = new THREE.Vector3(-1.6, 0, 6.6);
 export function ground() { return 0; }
 const hash = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -97,7 +97,7 @@ export function buildWorld() {
     g.add(boxB(0.72, 0.07, 0.3, M('#4a4c52', { metal: 0.8, rough: 0.3 }), 0, 0.89, 0)); return g; }
   anvil(ANVIL); anvil(GANVIL);
   { const t = new THREE.Group(); t.position.copy(TROUGH); add(t); t.add(boxB(1.7, 0.62, 0.7, woodL, 0, 0, 0)); for (const s of [-1, 1]) t.add(boxB(0.05, 0.64, 0.74, beamM, s * 0.7, 0, 0));
-    const water = plane(1.58, 0.58, new THREE.MeshPhysicalMaterial({ color: '#2a4a5a', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.85 }), 0, 0.56, 0, { rot: [-Math.PI / 2, 0, 0] }); water.userData.ink = false; t.add(water); t.userData.water = water; S.userData.trough = t; }
+    const water = plane(1.58, 0.58, new THREE.MeshPhysicalMaterial({ color: '#4a9ac0', roughness: 0.02, metalness: 0.0, transparent: true, opacity: 0.92, envMapIntensity: 1.6, emissive: '#1a4a66', emissiveIntensity: 0.35 }), 0, 0.6, 0, { rot: [-Math.PI / 2, 0, 0] }); water.userData.ink = false; t.add(water); t.userData.water = water; S.userData.trough = t; }
   { const b = new THREE.Group(); b.position.copy(BENCH); add(b); b.add(boxB(2.4, 0.1, 0.8, woodL, 0, 0.85, 0)); for (const [x, z] of [[-1.1, -0.3], [1.1, -0.3], [-1.1, 0.3], [1.1, 0.3]]) b.add(boxB(0.1, 0.85, 0.1, beamM, x, 0, z));
     const bucket = new THREE.Group(); bucket.position.set(0.7, 0.95, 0.05); b.add(bucket); bucket.add(cyl(0.2, 0.17, 0.32, woodL, 0, 0, 0)); bucket.add(cyl(0.18, 0.18, 0.02, clayM, 0, 0.28, 0)); for (const y of [0.06, 0.24]) bucket.add(cyl(0.205, 0.205, 0.025, ironM, 0, y, 0));
     b.add(boxB(0.5, 0.04, 0.06, ironM, -0.6, 0.95, 0.1)); b.add(boxB(0.12, 0.1, 0.08, ironM, -0.9, 0.95, 0.1)); }
@@ -130,9 +130,16 @@ export function buildWorld() {
   const iron = new THREE.Group(); iron.position.copy(TEST).add(new THREE.Vector3(1.3, 0, 0)); add(iron); iron.add(cyl(0.3, 0.34, 0.7, M(planks(1340, { base: '#6a4a30', n: 4 })), 0, 0, 0)); iron.add(boxB(0.42, 0.3, 0.42, ironM, 0, 0.7, 0)); for (const [x, z] of [[-0.15, 0.22], [0.15, 0.22]]) iron.add(sph(0.025, ironM, x, 0.85, z));
   { const rk = new THREE.Group(); rk.position.set(-2.6, 0, 9.8); add(rk); rk.add(boxB(1.6, 0.08, 0.4, woodL, 0, 0.9, 0)); for (const s of [-1, 1]) rk.add(boxB(0.08, 1.2, 0.4, beamM, s * 0.75, 0, 0)); for (let k = 0; k < 5; k++) { const t = cyl(0.07, 0.07, 1.0, strawM, -0.6 + k * 0.3, 0, -0.1); t.rotation.z = 0.12; rk.add(t); } }
   // broken swords on a cloth in the yard (the warriors' losses)
-  const pile = new THREE.Group(); pile.position.set(-4.2, 0.02, 6.2); add(pile); pile.add(plane(1.6, 1.0, M('#e8e0d0', { rough: 0.9 }), 0, 0.01, 0, { rot: [-Math.PI / 2, 0, 0] }));
+  const pile = new THREE.Group(); pile.position.set(-2.7, 0.02, 7.7); add(pile); pile.add(plane(1.6, 1.0, M('#e8e0d0', { rough: 0.9 }), 0, 0.01, 0, { rot: [-Math.PI / 2, 0, 0] }));
   { const st = M('#b8bec6', { metal: 1, rough: 0.25 }); for (let k = 0; k < 7; k++) { const b = box(0.2 + hash(k, 1) * 0.35, 0.012, 0.035, st, (hash(k, 2) - 0.5) * 1.2, 0.03, (hash(k, 3) - 0.5) * 0.7); b.rotation.y = hash(k, 4) * 3; pile.add(b); const hd = box(0.18, 0.03, 0.035, M('#2a1a12'), 0, 0, 0); hd.position.set((hash(k, 5) - 0.5) * 1.2, 0.03, (hash(k, 6) - 0.5) * 0.7); hd.rotation.y = hash(k, 7) * 3; pile.add(hd); } }
 
+  // the armoured practice dummy: a post, straw body, crossbar arms, a dented old helmet, a faded red tabard
+  const dummy = new THREE.Group(); dummy.position.copy(DUMMY); add(dummy); dummy.add(boxB(0.5, 0.06, 0.5, woodL, 0, 0, 0)); dummy.add(cyl(0.06, 0.06, 1.0, beamM, 0, 0, 0)); dummy.add(cyl(0.22, 0.2, 0.75, M(strawT, { rough: 0.9 }), 0, 0.9, 0));
+  dummy.add(box(1.1, 0.08, 0.08, beamM, 0, 1.45, 0)); for (const s of [-1, 1]) dummy.add(cyl(0.07, 0.07, 0.25, M(strawT), s * 0.55, 1.33, 0));
+  dummy.add(plane(0.36, 0.5, M('#9a3a34', { rough: 0.9, side: THREE.DoubleSide }), 0, 1.18, 0.225)); dummy.add(sph(0.16, M(strawT), 0, 1.78, 0));
+  { const hm = M('#3a3c42', { metal: 0.6, rough: 0.45 }); const dome = mesh(new THREE.SphereGeometry(0.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), hm, 0, 1.82, 0); dummy.add(dome); dummy.add(cyl(0.27, 0.3, 0.06, hm, 0, 1.74, 0)); dummy.add(box(0.03, 0.12, 0.02, M('#c89a40', { metal: 0.8, rough: 0.3 }), 0, 1.98, 0.18)); }
+  const hotM = new THREE.MeshStandardMaterial({ color: '#4a2a1a', emissive: '#ff6a18', emissiveIntensity: 2.4, roughness: 0.6 }); const bar = box(0.42, 0.025, 0.05, hotM, 0, 0, 0); bar.visible = false; add(bar);
+  const dropsW = Array.from({ length: 30 }, () => { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#cfeaff', transparent: true, depthWrite: false })); s2.userData.fx = true; s2.visible = false; add(s2); return s2; });
   // ---------- the sword rig ----------
   function sword(name) { const g = new THREE.Group(); g.name = name; add(g); const LEN = 0.75, SEG = 48;
     const mk = (hw, th, y0) => { const geo = new THREE.BoxGeometry(LEN, hw, th, SEG, 1, 1); geo.translate(LEN / 2, y0 + hw / 2, 0); const p = geo.attributes.position; const base = Float32Array.from(p.array);
@@ -170,11 +177,11 @@ export function buildWorld() {
   function aimSun(target, size) { sun.target.position.set(...target); sun.position.copy(sun.target.position).add(state.sunDir.clone().multiplyScalar(200)); Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 10, far: 600 }); sun.shadow.camera.updateProjectionMatrix(); }
   let FR = 0;
   function placeBlade(b, o) { b.visible = o.vis !== false; if (!b.visible) return; if (o.pos) b.position.set(...o.pos); if (o.rot) b.rotation.set(...o.rot); b.userData.set(o); }
-  const world = { scene: S, sun, state, aimSun, ground, practicals: [], blade, rblade, bamboo, iron, pile,
+  const world = { scene: S, sun, state, aimSun, ground, practicals: [], blade, rblade, bamboo, iron, pile, dummy,
     get sunDir() { return state.sunDir; },
     groundAt() { return 0; },
     setTime() {},
-    reset() { blade.visible = false; rblade.visible = false; shards.forEach(s => (s.visible = false)); sparks.forEach(s => (s.visible = false)); steams.forEach(s => (s.visible = false)); bTop.position.set(0, 1.2, 0); bTop.rotation.set(0, 0, 0); bTop.visible = true; pile.visible = true; },
+    reset() { blade.visible = false; rblade.visible = false; shards.forEach(s => (s.visible = false)); sparks.forEach(s => (s.visible = false)); steams.forEach(s => (s.visible = false)); bTop.position.set(0, 1.2, 0); bTop.rotation.set(0, 0, 0); bTop.visible = true; pile.visible = true; bar.visible = false; dropsW.forEach(d => (d.visible = false)); },
     // st: blade / rblade {pos, rot, curve, clay [edge, back], heat [edge, back], glass, nick, vis}; shatter {at [x,y,z], f0, dir};
     //     sparks [[x,y,z,f0,n]]; steam {at [x,y,z], k 0..1, f0}; cut f0 (the target's top slides off); pile (bool)
     apply(st, f) { FR = f;
@@ -188,7 +195,9 @@ export function buildWorld() {
       if (st.steam) { const { at, k = 1, f0 = 0 } = st.steam; steams.forEach((s, i) => { const tt = ((f - f0) / 30 * 0.35 + i / steams.length) % 1; s.visible = k > 0.02 && f >= f0; if (!s.visible) return; const sp = 0.6 + 3.4 * k;
         s.position.set(at[0] + Math.sin(i * 2.7) * sp * tt, at[1] + tt * (0.8 + 2.6 * k), at[2] + Math.cos(i * 1.9) * sp * tt * 0.8); const sz = (0.25 + 1.5 * tt) * (0.45 + 0.8 * k); s.scale.set(sz, sz, sz); s.material.opacity = Math.min(1, k * 1.1) * 0.42 * (1 - tt * 0.8); }); }
       if (st.cut !== undefined) { const t = clamp01((f - st.cut) / 20); bTop.position.set(0.25 * t, 1.2 + 0.02 * t - 1.3 * Math.max(0, t - 0.4) ** 2, 0.05 * t); bTop.rotation.z = -0.9 * t * t; bTop.visible = true; }
-      if (st.pile === false) pile.visible = false; },
+      if (st.pile === false) pile.visible = false;
+      if (st.bar) { const { at, heat = 1, hits = [] } = st.bar; bar.visible = true; bar.position.set(...at); let sq = 0; for (const h of hits) { const t = f - h; if (t >= 0 && t < 8) sq = Math.max(sq, 1 - t / 8); } bar.scale.set(1 + 0.08 * sq, 1 - 0.35 * sq, 1 + 0.15 * sq); hotM.emissiveIntensity = 2.6 * heat + 1.2 * sq; }
+      for (const [x, y, z, f0] of (st.splash || [])) { const t = (f - f0) / 30; if (t < 0 || t > 0.9) continue; dropsW.forEach((d, k) => { const a = hash(k, 21) * 6.28, up = 1.5 + hash(k, 22) * 2.2, sp = 0.4 + hash(k, 23) * 0.9; d.visible = true; d.position.set(x + Math.cos(a) * sp * t, Math.max(y, y + up * t - 4.9 * t * t), z + Math.sin(a) * sp * t * 0.5); const sz = 0.03 * (1 - t); d.scale.set(sz, sz, sz); }); } },
     setHeld() {},
     // a blade in a character's hand: it follows the hand, pointing ang (radians, 0 = up, + = toward the camera's right)
     holdBlade(which, placed, side = 'near', ang = 0.3, o = {}) { const b = which === 'r' ? rblade : blade; if (!placed || !placed.cd) return; const m = placed.meta, cd = placed.cd; const hp = cd.worldPoint(m.hands[side][0], m.hands[side][1]);

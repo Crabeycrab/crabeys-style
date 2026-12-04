@@ -62,8 +62,8 @@ def T(s): return int(s * 1000)
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
 cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — only a few calm effects on the story's key moments (SKILL.md §10)
   ('sfx_fireflare', 3.2, -14, 0, 1.5, 0.4),                                          # the blade lands in the fire
-  ('sfx_snap', 11.23, -11, 0, 1.2, 0.3),                                             # hard steel snaps
-  ('sfx_anvil', 19.4, -15, 0, 0.8, 0.2), ('sfx_anvil', 19.87, -15, 0, 0.8, 0.2), ('sfx_anvil', 20.33, -16, 0, 0.8, 0.2),   # Goro's hammering
+  ('sfx_snap', 11.23, -11, 0, 1.2, 0.3), ('sfx_clang', 12.7, -16, 0, 1.0, 0.4),                                             # hard steel snaps
+  ('sfx_anvil', 19.53, -15, 0, 0.8, 0.2), ('sfx_anvil', 20.0, -15, 0, 0.8, 0.2),   # Goro's hammering
   ('sfx_quench', 39.1, -10, 0, 3.6, 0.8),                                            # the plunge and the scream of steam
   ('sfx_slice', 55.9, -11, 0, 1.2, 0.3),                                             # the rival's clean cut
   ('sfx_shatter', 59.17, -10, 0, 1.8, 0.4),                                          # it shatters on the iron
