@@ -373,9 +373,9 @@ class Crabey:
         lx, ly = self.light
         cx, cy = hx + lx * a * 0.3, hy + ly * b * 0.3
         dd = np.sqrt(((xx - cx) / a) ** 2 + ((yy - cy) / b) ** 2)
-        sh = np.clip((dd - 0.35) / 0.95, 0, 1) ** 1.6 * 0.34
+        sh = (np.clip((dd - 0.12) / 1.05, 0, 1) ** 1.25 * 0.46) if CLEAN else np.clip((dd - 0.35) / 0.95, 0, 1) ** 1.6 * 0.34
         sh += np.clip((yy - hy) / b - 0.25, 0, 1) * 0.1                          # chin falls off
-        base = np.array(self.skin[:3], np.float32); dark = np.array([150, 156, 182], np.float32)
+        base = np.array(self.skin[:3], np.float32); dark = np.array([138, 146, 178] if CLEAN else [150, 156, 182], np.float32)
         col = base[None, None] * (1 - sh[..., None]) + dark[None, None] * sh[..., None]
         patch = Image.fromarray(np.concatenate([col, np.full(sh.shape + (1,), 255, np.float32)], -1).astype(np.uint8))
         img.paste(patch, (x0, y0), hm.crop((x0, y0, x1, y1)))
@@ -432,7 +432,16 @@ class Crabey:
             tx, ty = hx + a * 0.95 * math.cos(ang), hy + b * 0.95 * math.sin(ang)
             ex, ey = px + (tx - px) * t_end, py + (ty - py) * t_end
             return [(px, py), ((px + ex) / 2 + u * a * bend, (py + ey) / 2 - b * bend * 0.5), (ex, ey)]
-        if CLEAN:                                       # clean hair: solid colour, soft shade, one soft broad highlight, no strokes
+        if CLEAN:                                       # clean hair: solid colour lit like a volume (bright toward the light, dark away), one soft highlight
+            x0_, y0_, x1_, y1_ = int(hx - a * 1.3), int(hy - b * 1.3), int(hx + a * 1.3), int(hy + b * 0.7)
+            yy_, xx_ = np.mgrid[y0_:y1_, x0_:x1_].astype(np.float32)
+            g_ = ((xx_ - hx) / a) * self.light[0] + ((yy_ - hy + b * 0.5) / b) * self.light[1]
+            lt_ = np.clip(g_ * 0.9, 0, 1) ** 1.2; dk_ = np.clip(-g_ * 0.8, 0, 1) ** 1.1
+            hc = np.array(hcol[:3], np.float32); hi = np.minimum(255, hc * 1.55 + 18); lo = hc * 0.55
+            colh = hc[None, None] * (1 - lt_ - dk_)[..., None] + hi[None, None] * lt_[..., None] + lo[None, None] * dk_[..., None]
+            gp = Image.fromarray(np.concatenate([np.clip(colh, 0, 255), np.full(lt_.shape + (1,), 255, np.float32)], -1).astype(np.uint8))
+            layer.paste(gp, (x0_, y0_))
+            sh2 = Image.new('L', img.size, 0); ImageDraw.Draw(sh2).line(smooth(line, n=6), fill=120, width=int(a * 0.14)); layer.paste(Image.new('RGBA', img.size, shade(self.hair, 0.5)), (0, 0), sh2.filter(ImageFilter.GaussianBlur(a * 0.06)))
             hlm = Image.new('L', img.size, 0); ImageDraw.Draw(hlm).ellipse((hx - lit * a * 0.25 - a * 0.42, hy - b * 1.02, hx - lit * a * 0.25 + a * 0.42, hy - b * 0.72), fill=55)
             layer.paste(Image.new('RGBA', img.size, (255, 255, 255, 255)), (0, 0), hlm.filter(ImageFilter.GaussianBlur(a * 0.12)))
             notches, tips = [], []; st_draw = False

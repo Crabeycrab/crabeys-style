@@ -50,7 +50,7 @@ def garment(w, kind, args):
         G, gd = new(); gd.line([wrap(0.0, 0.02), wrap(0.0, 1.0)], fill=shade(col, 0.7), width=A(0.02))
         for v in (0.3, 0.5, 0.7): x, y = wrap(0.07, v); gd.ellipse((x - a * 0.04, y - a * 0.04, x + a * 0.04, y + a * 0.04), fill=shade(col, 1.3), outline=shade(col, 0.5), width=A(0.008))
         pocket(gd, 0.26, 0.88, 0.2, 0.52, col, pen=(40, 70, 170, 255))
-        name_patch(gd, -0.56, 0.36, name, fg=c2(1, '#c8302a'))
+        name_patch(gd, -0.4, 0.36, name, fg=c2(1, '#c8302a'))
         put(G, dist=0.02, k=0.4, roll=0.15)
         G, gd = new()
         for s in (-1, 1): C = [wrap(s * 0.04, -0.04), wrap(s * 0.62, -0.06), wrap(s * 0.36, 0.22)]; gd.polygon(C, fill=shade(col, 0.92)); gd.line(C + [C[0]], fill=shade(col, 0.5), width=A(0.014))
@@ -120,6 +120,9 @@ def garment(w, kind, args):
         G, gd = new(); C = band(-0.5, 0.5, -0.06, 0.05, 8); gd.polygon(C, fill=acc); put(G, edge=C + [C[0]], dist=0.03, k=0.45, roll=0.2); return True
     return _orig_garment(w, kind, args)
 
+def c2h(c, d):
+    return hexc(getattr(c, 'hat_color2', None) or d)
+
 def hat(c, img, rnd):
     a, b, hx, hy, f, lt = c.a, c.b, c.hx, c.hy, c.facing, c.light
     col = c.hat_color; iw = c.ink_w; t = c.hat
@@ -131,6 +134,39 @@ def hat(c, img, rnd):
         gd.polygon(P, fill=col); gd.polygon([(x0 - a * 0.48, y0 - b * 0.02), (x0 + a * 0.48, y0 - b * 0.02), (x0 + a * 0.48, y0 + b * 0.06), (x0 - a * 0.48, y0 + b * 0.06)], fill=shade(col, 0.7))
         stroke(gd, [(x0 + a * 0.3, y0 - b * 0.1), (x0 + a * 0.55, y0 - b * 0.4), (x0 + a * 0.7, y0 - b * 0.55)], a * 0.04, rnd, color=(240, 236, 226, 255), taper=True)
         W(G, edge=P + [P[0]], roll=0.35, lip=0.5, dist=0.05, k=0.45); return
+    if t == 'shopcap':                                  # a six-panel shop cap: stitched panel seams, a top button, an embroidered patch, a stitched curved brim
+        y0 = hy - b * 0.5; fx = hx + f * a * 0.3
+        G, gd = _new(img); C = smooth([(hx - a * 1.07, y0 + b * 0.06), (hx - a * 1.0, y0 - b * 0.45), (hx - a * 0.5, y0 - b * 0.78), (hx + a * 0.5, y0 - b * 0.78), (hx + a * 1.0, y0 - b * 0.45), (hx + a * 1.07, y0 + b * 0.06)], closed=True, n=8)
+        gd.polygon(C, fill=col); tb = (fx, y0 - b * 0.8)
+        for u in (-0.55, 0.0, 0.55):
+            bx_ = fx + u * a * 0.95; seam = smooth([tb, (fx + u * a * 0.6, y0 - b * 0.45), (bx_, y0 + b * 0.04)], n=8)
+            gd.line(seam, fill=shade(col, 0.62), width=max(2, int(a * 0.022)))
+            dashed(gd, [(x + a * 0.035, y) for x, y in seam], (255, 255, 255, 120), max(1, int(a * 0.01)), a * 0.03, a * 0.025)
+        gd.ellipse((tb[0] - a * 0.06, tb[1] - a * 0.05, tb[0] + a * 0.06, tb[1] + a * 0.05), fill=shade(col, 0.8), outline=INK, width=max(2, int(a * 0.018)))
+        px_, py_ = fx, y0 - b * 0.28; gd.rounded_rectangle((px_ - a * 0.2, py_ - a * 0.13, px_ + a * 0.2, py_ + a * 0.13), radius=a * 0.05, fill=(242, 238, 226, 255), outline=c2h(c, '#c8302a'), width=max(2, int(a * 0.02)))
+        gd.line((px_ - a * 0.12, py_ + a * 0.07, px_ + a * 0.08, py_ - a * 0.06), fill=(90, 94, 104, 255), width=max(2, int(a * 0.035))); gd.ellipse((px_ + a * 0.04, py_ - a * 0.11, px_ + a * 0.14, py_ - a * 0.02), outline=(90, 94, 104, 255), width=max(2, int(a * 0.03)))
+        W(G, edge=C + [C[0]], roll=0.3, lip=0.4, dist=0.05, k=0.45)
+        G, gd = _new(img); bx_ = hx + f * a * 0.55; Bm = smooth([(bx_ - a * 0.66, y0 + b * 0.0), (bx_, y0 - b * 0.03), (bx_ + a * 0.66, y0 + b * 0.0), (bx_ + a * 0.55, y0 + b * 0.2), (bx_, y0 + b * 0.25), (bx_ - a * 0.55, y0 + b * 0.2)], closed=True, n=8)
+        gd.polygon(Bm, fill=shade(col, 0.88))
+        for k in (0.35, 0.65): dashed(gd, smooth([(bx_ - a * (0.8 - 0.1 * k), y0 + b * (0.05 + 0.18 * k)), (bx_, y0 + b * (0.03 + 0.25 * k)), (bx_ + a * (0.8 - 0.1 * k), y0 + b * (0.05 + 0.18 * k))], n=8), (255, 255, 255, 110), max(1, int(a * 0.01)), a * 0.03, a * 0.025)
+        W(G, edge=Bm + [Bm[0]], roll=0.3, lip=0.55, dist=0.12, k=0.55); return
+    if t == 'trilby':                                   # a felt trilby: pinched crown with a centre dent, a dark grosgrain band, a short brim snapped down at the front
+        y0 = hy - b * 0.55
+        G, gd = _new(img); Br = smooth([(hx - a * 1.32, y0 + b * 0.02), (hx, y0 - b * 0.06), (hx + a * 1.32, y0 + b * 0.02), (hx + a * 1.12, y0 + b * 0.2), (hx, y0 + b * 0.26), (hx - a * 1.12, y0 + b * 0.2)], closed=True, n=8)
+        gd.polygon(Br, fill=shade(col, 0.9)); W(G, edge=Br + [Br[0]], roll=0.3, lip=0.45, dist=0.1, k=0.5)
+        G, gd = _new(img); Cr = smooth([(hx - a * 0.82, y0 + b * 0.02), (hx - a * 0.78, y0 - b * 0.52), (hx - a * 0.3, y0 - b * 0.66), (hx, y0 - b * 0.56), (hx + a * 0.3, y0 - b * 0.66), (hx + a * 0.78, y0 - b * 0.52), (hx + a * 0.82, y0 + b * 0.02)], closed=True, n=8)
+        gd.polygon(Cr, fill=col); gd.polygon([(hx - a * 0.83, y0 - b * 0.16), (hx + a * 0.83, y0 - b * 0.16), (hx + a * 0.83, y0 + b * 0.0), (hx - a * 0.83, y0 + b * 0.0)], fill=(40, 30, 28, 255))
+        gd.line(smooth([(hx - a * 0.2, y0 - b * 0.6), (hx, y0 - b * 0.42), (hx + a * 0.2, y0 - b * 0.6)], n=6), fill=shade(col, 0.6), width=max(2, int(a * 0.025)))
+        W(G, edge=Cr + [Cr[0]], roll=0.32, lip=0.45, dist=0.06, k=0.45); return
+    if t == 'scrubcap':                                 # a printed scrub cap gathered at the back, tie ends hanging at one side, a pattern of little white crosses
+        y0 = hy - b * 0.42
+        G, gd = _new(img); C = smooth([(hx - a * 1.06, y0 + b * 0.05), (hx - a * 1.05, y0 - b * 0.45), (hx - a * 0.5, y0 - b * 0.72), (hx + a * 0.5, y0 - b * 0.72), (hx + a * 1.05, y0 - b * 0.45), (hx + a * 1.06, y0 + b * 0.05)], closed=True, n=8)
+        gd.polygon(C, fill=col)
+        for i, (u, v) in enumerate([(-0.6, -0.4), (-0.15, -0.55), (0.35, -0.48), (0.75, -0.25), (-0.85, -0.12), (0.05, -0.2), (0.5, -0.08), (-0.4, -0.05)]):
+            x, y = hx + u * a, y0 + v * b; r_ = a * 0.05; gd.rectangle((x - r_ * 0.35, y - r_, x + r_ * 0.35, y + r_), fill=(250, 250, 250, 255)); gd.rectangle((x - r_, y - r_ * 0.35, x + r_, y + r_ * 0.35), fill=(250, 250, 250, 255))
+        gd.polygon([(hx - a * 1.08, y0 - b * 0.06), (hx + a * 1.08, y0 - b * 0.06), (hx + a * 1.08, y0 + b * 0.06), (hx - a * 1.08, y0 + b * 0.06)], fill=shade(col, 0.82))
+        W(G, edge=C + [C[0]], roll=0.3, lip=0.4, dist=0.05, k=0.45)
+        return
     return _orig_hat(c, img, rnd)
 
 def head_extras(c, img, rnd):
@@ -175,8 +211,14 @@ def prop(c, layer, kind, hand, side, rnd):
         P = [(x - a * 0.24, y - a * 0.05), (x + a * 0.24, y - a * 0.05), (x + a * 0.28, y + a * 0.32), (x - a * 0.28, y + a * 0.32)]; gd.polygon(P, fill=(140, 40, 70, 255))
         gd.arc((x - a * 0.16, y - a * 0.28, x + a * 0.16, y + a * 0.06), 180, 360, fill=(110, 30, 55, 255), width=max(2, int(a * 0.035))); gd.rectangle((x - a * 0.05, y + a * 0.02, x + a * 0.05, y + a * 0.08), fill=(226, 186, 80, 255)); O(P)
     elif kind == 'hanky':                               # a white handkerchief with a lace edge, for the tears
-        P = [(x - a * 0.14, y - a * 0.18), (x + a * 0.16, y - a * 0.14), (x + a * 0.12, y + a * 0.14), (x - a * 0.16, y + a * 0.1)]; gd.polygon(P, fill=(252, 252, 250, 255)); O(P)
-        for k in range(5): gd.ellipse((x - a * 0.14 + k * a * 0.07 - a * 0.02, y + a * 0.1, x - a * 0.14 + k * a * 0.07 + a * 0.02, y + a * 0.14), outline=(200, 200, 210, 255))
+        P = smooth([(x - a * 0.1, y - a * 0.04), (x + a * 0.12, y - a * 0.02), (x + a * 0.3, y + a * 0.38), (x + a * 0.06, y + a * 0.6), (x - a * 0.26, y + a * 0.42)], closed=True, n=6)
+        gd.polygon(P, fill=(252, 252, 250, 255))
+        gd.line(smooth([(x - a * 0.0, y + a * 0.02), (x - a * 0.04, y + a * 0.3), (x + a * 0.04, y + a * 0.55)], n=6), fill=(212, 212, 222, 255), width=max(2, int(a * 0.03)))
+        for k in range(6):
+            t = k / 5; px_, py_ = x + a * (0.3 - 0.24 * t), y + a * (0.38 + 0.22 * t); r_ = a * 0.035
+            gd.ellipse((px_ - r_, py_ - r_, px_ + r_, py_ + r_), fill=(196, 170, 232, 255))
+        fx_, fy_ = x + a * 0.06, y + a * 0.44; gd.ellipse((fx_ - a * 0.04, fy_ - a * 0.04, fx_ + a * 0.04, fy_ + a * 0.04), fill=(220, 90, 130, 255))
+        O(P)
     elif kind == 'coffee':                              # a paper coffee cup with a sleeve and a lid
         P = [(x - a * 0.12, y - a * 0.3), (x + a * 0.12, y - a * 0.3), (x + a * 0.09, y + a * 0.08), (x - a * 0.09, y + a * 0.08)]; gd.polygon(P, fill=(250, 250, 248, 255)); gd.polygon([(x - a * 0.11, y - a * 0.16), (x + a * 0.11, y - a * 0.16), (x + a * 0.1, y - a * 0.04), (x - a * 0.1, y - a * 0.04)], fill=(170, 110, 60, 255))
         gd.rounded_rectangle((x - a * 0.14, y - a * 0.36, x + a * 0.14, y - a * 0.29), radius=a * 0.02, fill=(60, 60, 66, 255)); O(P)
