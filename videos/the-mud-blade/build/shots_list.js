@@ -82,14 +82,14 @@ const LIST = [
       chars: { daisuke: ch('daisuke', DS, [-5, 3], { e: beat(f, [[0, { smug: 0.5, happy: 0.5 }], [F(89), { delighted: 1 }]]), a: Math.floor(f / 10) % 2 ? ['hip', 'point'] : ['hip', 'present'], talk: [83, 90], faceCam: 0.7, hl: hop(f, F(89), 0.05) }) },
       opts: O(2.2, 4), sun: [DS[0], 0, DS[2], 6] }; } },
   // 13 — "Mud doesn't make steel [sharper]," one of them says. : the tall one, arms folded, flat and sure
-  { at: (f, w) => { const pos = [-3.6, 1.7, 3.3]; return { cam: camera(f, L(12), L(13), { pos, tgt: aim([RS[0], 1.75, RS[2]], pos, 46, 0.5, 0.4), fov: 46 }, { pos: [-0.6, 0.2, 0.6] }),
+  { at: (f, w) => { const pos = [-4.6, 1.7, 3.3]; return { cam: camera(f, L(12), L(13), { pos, tgt: aim([RS[0], 1.75, RS[2]], pos, 46, 0.5, 0.4), fov: 46 }, { pos: [-0.6, 0.2, 0.6] }),
       state: { ...DAY },
-      chars: { ren: ch('ren', RS, [-3.6, 3.3], { e: { suspicious: 0.75, stern: 0.25 }, a: ['cross', 'cross'], talk: [91, 95], faceCam: 0.7, tl: 4 }) },
+      chars: { ren: ch('ren', RS, [-4.6, 3.3], { e: { suspicious: 0.75, stern: 0.25 }, a: ['cross', 'cross'], talk: [91, 95], faceCam: 0.7, tl: 4 }) },
       opts: O(2.2, 4), sun: [RS[0], 0, RS[2], 6] }; } },
   // 14 — "He [shrugs]. Watch the water." : Kaito shrugs, then points at the quench trough
-  { at: (f, w) => { const pos = [-3.2, 1.5, -2.2]; return { cam: camera(f, L(13), L(14), { pos, tgt: aim([-4.2, 1.2, -5.0], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1, 0.3, 1] }),
+  { at: (f, w) => { const pos = [-4.4, 1.5, -2.0]; return { cam: camera(f, L(13), L(14), { pos, tgt: aim([-4.2, 1.2, -5.0], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1, 0.3, 1] }),
       state: { ...DAY },
-      chars: { kaito: ch('kaito', KT, [-3.2, -2.2], { e: beat(f, [[0, { neutral: 0.5, smug: 0.5 }], [F(102), { smug: 1 }]]), a: f < F(102) ? ['shrug', 'shrug'] : ['down', 'point'], faceCam: 0.75, hl: hop(f, F(101), 0.04) }) },
+      chars: { kaito: ch('kaito', KT, [-4.4, -2.0], { e: beat(f, [[0, { neutral: 0.5, smug: 0.5 }], [F(102), { smug: 1 }]]), a: f < F(102) ? ['shrug', 'shrug'] : ['down', 'point'], faceCam: 0.75, hl: hop(f, F(101), 0.04) }) },
       opts: O(2.8, 4), sun: [-4, 0, -5, 6] }; } },
   // 15 — "But it gets weirder. He heats the blade until it glows [orange]," : the clay-coated blade in the coals, glowing up
   { at: (f, w) => { const pos = [-6.8, 1.45, -3.8]; const h = 0.15 + 0.85 * ramp(f, F(110), F(116) - F(110) + 6);
@@ -98,8 +98,8 @@ const LIST = [
       chars: { kaito: ch('kaito', KH, [-9, -6.6], { e: { determined: 1 }, a: Math.floor(f / 9) % 2 ? ['down', 'smear'] : ['down', 'hold'], p: { R: 'tongs' }, faceCam: 0.35 }) },
       opts: O(2.6, 4), sun: [-8.5, 0, -6, 6] }; } },
   // 16 — "then [plunges] it into cold water." : the glowing blade drives down into the trough
-  { at: (f, w) => { const pos = [-2.6, 1.2, -3.6]; const u = ramp(f, F(118), 10);
-    return { cam: camera(f, L(15), L(16), { pos, tgt: aim([-3.75, 0.9, -5.6], pos, 50, 0.5, 0.45), fov: 50 }, { pos: [0.6, 0.3, 0.6] }),
+  { at: (f, w) => { const pos = [-2.7, 1.75, -3.9]; const u = ramp(f, F(118), 10);
+    return { cam: camera(f, L(15), L(16), { pos, tgt: aim([-3.8, 0.75, -5.75], pos, 50, 0.5, 0.5), fov: 50 }, { pos: [0.6, 0.3, 0.6] }),
       state: { ...DAY, blade: { pos: [-4.25, lerp(1.25, 0.42, u), -5.8], rot: [0, 0, 0], clay: [1, 1], heat: [1 - 0.6 * u, 1 - 0.4 * u] }, steam: { at: [-3.6, 0.6, -5.8], k: 0.35 * ramp(f, F(119), 8), f0: F(119) }, splash: [[-3.75, 0.62, -5.8, F(118) + 5]] },
       chars: { kaito: ch('kaito', KT, [-3.6, -5.8], { e: { determined: 1 }, a: f < F(118) ? ['down', 'smear'] : ['down', 'plunge'], faceCam: 0.3 }) },
       opts: O(2.0, 4), sun: [-3.7, 0, -5.6, 6] }; } },
@@ -211,8 +211,8 @@ function continuous(i, at) {
   if (i === 0 || PLACE[i] !== PLACE[i - 1]) return at;
   const prev = LIST[i - 1].at, land = LANDS[i];
   return (f, w) => { const r = at(f, w); const u = clamp((f - (land - 10)) / TRAV); if (u >= 1) return r;
-    const e = 0.5 - 0.5 * Math.cos(Math.PI * u); const p = prev(land - 10, w).cam;
-    r.cam = { ...r.cam, pos: lv(p.pos, r.cam.pos, e), tgt: lv(p.tgt, r.cam.tgt, e), fov: p.fov + (r.cam.fov - p.fov) * e, near: Math.min(p.near ?? 0.1, r.cam.near ?? 0.1) };
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * u), eT = 0.5 - 0.5 * Math.cos(Math.PI * clamp(u / 0.45)); const p = prev(land - 10, w).cam;   // look at the new subject first, then fly there
+    r.cam = { ...r.cam, pos: lv(p.pos, r.cam.pos, e), tgt: lv(p.tgt, r.cam.tgt, eT), fov: p.fov + (r.cam.fov - p.fov) * e, near: Math.min(p.near ?? 0.1, r.cam.near ?? 0.1) };
     const pc = prev(land - 10, w).chars || {}; const out = { ...pc };
     for (const [k, c] of Object.entries(r.chars || {})) { const o = pc[k];
       if (o && Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) > 0.3) out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: steps(f, 6), faceCam: 0, a: ['down', 'down'], p: c.p };
