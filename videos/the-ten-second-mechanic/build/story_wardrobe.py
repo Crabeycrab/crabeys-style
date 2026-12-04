@@ -48,9 +48,9 @@ def garment(w, kind, args):
         name = args[2] if len(args) > 2 and not str(args[2]).startswith('#') else 'OTTO'
         G, gd = new(); gd.polygon(band(-1.3, 1.3, -0.04, 1.0), fill=col); put(G, shadow=False, roll=0.3)
         G, gd = new(); gd.line([wrap(0.0, 0.02), wrap(0.0, 1.0)], fill=shade(col, 0.7), width=A(0.02))
-        for v in (0.2, 0.38, 0.56, 0.74, 0.92): x, y = wrap(0.07, v); gd.ellipse((x - a * 0.03, y - a * 0.03, x + a * 0.03, y + a * 0.03), fill=shade(col, 1.25), outline=shade(col, 0.55), width=A(0.006))
-        pocket(gd, 0.24, 0.9, 0.16, 0.5, col, pen=(40, 70, 170, 255)); pocket(gd, -0.9, -0.24, 0.16, 0.5, col)
-        name_patch(gd, -0.56, 0.64, name, fg=c2(1, '#c8302a'))
+        for v in (0.3, 0.5, 0.7): x, y = wrap(0.07, v); gd.ellipse((x - a * 0.04, y - a * 0.04, x + a * 0.04, y + a * 0.04), fill=shade(col, 1.3), outline=shade(col, 0.5), width=A(0.008))
+        pocket(gd, 0.26, 0.88, 0.2, 0.52, col, pen=(40, 70, 170, 255))
+        name_patch(gd, -0.56, 0.36, name, fg=c2(1, '#c8302a'))
         put(G, dist=0.02, k=0.4, roll=0.15)
         G, gd = new()
         for s in (-1, 1): C = [wrap(s * 0.04, -0.04), wrap(s * 0.62, -0.06), wrap(s * 0.36, 0.22)]; gd.polygon(C, fill=shade(col, 0.92)); gd.line(C + [C[0]], fill=shade(col, 0.5), width=A(0.014))
@@ -67,12 +67,12 @@ def garment(w, kind, args):
         for s in (-1, 1): C = [wrap(s * 0.06, -0.05), wrap(s * 0.55, -0.07), wrap(s * 0.3, 0.16)]; gd.polygon(C, fill=shade(col, 0.9)); gd.line(C + [C[0]], fill=shade(col, 0.5), width=A(0.014))
         put(G, dist=0.05, k=0.5, roll=0.3); return True
     if kind == 'toolbelt':                              # a leather tool belt: brass buckle, two stitched pouches with screwdriver handles and a tape measure
-        lea = col or hexc('#8a5a32'); G, gd = new(); B = band(-1.3, 1.3, 0.76, 0.85); gd.polygon(B, fill=lea); dashed(gd, band(-1.3, 1.3, 0.785, 0.785)[:25], STITCH, A(0.007), a * 0.03, a * 0.022)
-        x, y = wrap(0.0, 0.805); gd.rounded_rectangle((x - a * 0.09, y - a * 0.065, x + a * 0.09, y + a * 0.065), radius=a * 0.02, outline=(226, 186, 80, 255), width=A(0.022))
-        for u0, tools in ((0.38, [(220, 50, 40, 255), (240, 200, 40, 255)]), (-0.86, [(40, 120, 200, 255)])):
-            for k, tc in enumerate(tools): x, y = wrap(u0 + 0.12 + k * 0.14, 0.8); gd.rounded_rectangle((x - a * 0.03, y - a * 0.14, x + a * 0.03, y), radius=a * 0.015, fill=tc, outline=INK, width=A(0.006))
-            P = band(u0, u0 + 0.46, 0.8, 1.04, 5); gd.polygon(P, fill=shade(lea, 0.9)); gd.line(P + [P[0]], fill=shade(lea, 0.5), width=A(0.014))
-            dashed(gd, band(u0 + 0.04, u0 + 0.42, 0.83, 1.0, 5)[5:], STITCH, A(0.007), a * 0.03, a * 0.022)
+        lea = col or hexc('#8a5a32'); G, gd = new(); B = band(-1.3, 1.3, 0.7, 0.79); gd.polygon(B, fill=lea); dashed(gd, band(-1.3, 1.3, 0.725, 0.725)[:25], STITCH, A(0.007), a * 0.03, a * 0.022)
+        x, y = wrap(0.0, 0.745); gd.rounded_rectangle((x - a * 0.09, y - a * 0.065, x + a * 0.09, y + a * 0.065), radius=a * 0.02, outline=(226, 186, 80, 255), width=A(0.022))
+        for u0, tools in ((0.42, [(220, 50, 40, 255), (240, 200, 40, 255)]),):
+            for k, tc in enumerate(tools): x, y = wrap(u0 + 0.12 + k * 0.14, 0.76); gd.rounded_rectangle((x - a * 0.03, y - a * 0.14, x + a * 0.03, y), radius=a * 0.015, fill=tc, outline=INK, width=A(0.006))
+            P = band(u0, u0 + 0.46, 0.75, 0.95, 5); gd.polygon(P, fill=shade(lea, 0.9)); gd.line(P + [P[0]], fill=shade(lea, 0.5), width=A(0.014))
+            dashed(gd, band(u0 + 0.04, u0 + 0.42, 0.78, 0.92, 5)[5:], STITCH, A(0.007), a * 0.03, a * 0.022)
         put(G, dist=0.04, k=0.5, roll=0.25); return True
     if kind == 'sweater_vest':                          # an argyle sweater vest over a collared shirt and tie, ribbed hem
         shirt, tie = c2(1, '#bcd4ee'), c2(2, '#7a1e2a'); G, gd = new(); gd.polygon(band(-1.3, 1.3, -0.04, 1.0), fill=shirt); put(G, shadow=False, roll=0.25)
@@ -80,7 +80,7 @@ def garment(w, kind, args):
         G, gd = new()
         for sd in (-1, 1): Pv = [wrap(sd * 0.95, 0.12), wrap(sd * 1.3, 0.02)] + [wrap(sd * 1.3, v) for v in np.linspace(0.05, 1.0, 6)] + [wrap(sd * u, 1.0) for u in np.linspace(1.3, 0.0, 6)] + [wrap(0.0, 0.78)]; gd.polygon(Pv, fill=col)
         for u in (-0.9, -0.55, 0.55, 0.9): gd.line([wrap(u, 0.12 + 0.3 * (1 - abs(u))), wrap(u, 0.88)], fill=shade(col, 0.82), width=A(0.016))
-        for v in np.arange(0.89, 0.99, 0.03): gd.line(band(-1.3, 1.3, v, v)[:25], fill=shade(col, 0.78), width=A(0.008))
+        gd.polygon(band(-1.3, 1.3, 0.88, 1.0), fill=shade(col, 0.86))
         gd.line([wrap(-0.95, 0.12), wrap(0.0, 0.78), wrap(0.95, 0.12)], fill=shade(col, 0.7), width=A(0.035))
         put(G, dist=0.04, k=0.5, roll=0.3)
         G, gd = new(); x, y = wrap(0, 0.0)

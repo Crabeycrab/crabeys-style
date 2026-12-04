@@ -14,7 +14,7 @@ sys.path.insert(0, TOOLS)
 from crabey_wardrobe import new_cast, make
 import story_wardrobe  # this story's own clothing, hats and props
 STORY = 'The Ten-Second Mechanic'
-CLEAN = dict(cheeks=False, freckles=False, teeth=None, marks=[], lashes=False)
+CLEAN = dict(cheeks=False, freckles=False, teeth=None, marks=[], lashes=False, clean=True, tuft=False)
 PEOPLE = [
   ('Otto Kessel', 'builder', dict(CLEAN, build='stocky', body='#b8302a', hair='#16121a', hair_style='slick', hat=None, glasses=None, mustache=None, beard=None, eyes='heavy', brows='bushy',
       head_w=500, crown=0.08, jaw=0.11, chin=0.09, square=2.08, outfit=[('work_shirt', '#b8302a', '#1a3a6a', 'OTTO'), ('toolbelt', '#7a4a2a')], head_extras=[], props={'R': 'socket_wrench'}, shoes='#1c1a1e')),
