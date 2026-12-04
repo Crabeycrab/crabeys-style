@@ -13,16 +13,16 @@ import story_wardrobe  # this story's own clothing, hats and props
 STORY = 'The Mud Blade'
 CLEAN = dict(cheeks=False, freckles=False, teeth=None, marks=[], lashes=False, clean=True, tuft=False)
 PEOPLE = [
-  ('Kaito Mori', 'builder', dict(CLEAN, build='bean', body='#5a6672', hair='#1c1614', hair_style='spiky', hat=None, glasses=None, mustache=None, beard=None, eyes='heavy', brows='wedge',
-      head_w=470, crown=0.12, jaw=0.08, chin=0.12, square=2.02, outfit=[('samue', '#5a6672'), ('smith_apron', '#8a5a34')], head_extras=[], props={'R': 'hammer'}, shoes='#2a2220')),
-  ('Goro Tanabe', 'builder', dict(CLEAN, build='round', body='#2a3e6a', hair='#2a1a10', hair_style='slick', hat=None, glasses=None, mustache='handlebar', beard=None, eyes='narrow', brows='bushy',
-      head_w=520, crown=0.1, jaw=0.12, chin=0.08, square=2.16, outfit=[('noragi', '#2a3e6a', '#e0a830')], head_extras=[], props={'R': 'gold_hammer'}, shoes='#3a2a1a')),
-  ('Daisuke Oda', 'knight', dict(CLEAN, build='stocky', body='#b8242a', hair='#141014', hair_style='side', hat='kabuto', hat_color='#2a2a32', glasses=None, mustache=None, beard=None, eyes='round', brows='wedge',
-      head_w=490, crown=0.14, jaw=0.05, chin=0.16, square=1.98, outfit=[('jinbaori', '#b8242a', '#f2c040')], head_extras=[], props={}, shoes='#1a1a1e')),
-  ('Ren Kuroda', 'knight', dict(CLEAN, build='tall', body='#2a5a44', hair='#120e12', hair_style='side', hat=None, glasses=None, mustache=None, beard=None, eyes='narrow', brows='thin',
-      head_w=440, crown=0.16, jaw=0.04, chin=0.18, square=2.06, outfit=[('hitatare', '#2a5a44', '#1e2a4a')], head_extras=[], props={}, shoes='#1a1a1e')),
-  ('Lord Hidemasa', 'king', dict(CLEAN, build='bean', body='#d8a838', hair='#b8b8c4', hair_style='receding', hat=None, glasses=None, mustache='thin', beard_color='#b8b8c4', beard=None, eyes='heavy', brows='thin', brow_color='#b8b8c4',
-      head_w=455, crown=0.1, jaw=0.1, chin=0.1, square=2.0, outfit=[('dobuku', '#d8a838', '#5a2a7a')], head_extras=[], props={'R': 'gunbai'}, shoes='#2a1a2a', age='old')),
+  ('Kaito Mori', 'builder', dict(CLEAN, build='bean', body='#f2efe6', hair='#1c1614', hair_style='slick', tuft='bun', hat=None, glasses=None, mustache=None, beard='goatee', beard_color='#1c1614', eyes='heavy', brows='short',
+      head_w=470, crown=0.12, jaw=0.08, chin=0.12, square=2.02, outfit=[('smith_robe', '#f2efe6'), ('leather_apron', '#8a5430')], head_extras=[], props={'R': 'hammer'}, shoes='#2a2220')),
+  ('Goro Tanabe', 'builder', dict(CLEAN, build='round', body='#5a2a8a', hair='#2a1a10', hair_style='slick', tuft='bun', hat=None, glasses=None, mustache='handlebar', beard=None, eyes='narrow', brows='bushy',
+      head_w=520, crown=0.1, jaw=0.12, chin=0.08, square=2.16, outfit=[('silk_haori', '#5a2a8a')], head_extras=[], props={'R': 'gold_hammer'}, shoes='#3a2a1a')),
+  ('Daisuke Oda', 'knight', dict(CLEAN, build='stocky', body='#b8242a', hair='#141014', hair_style='side', hat='kabuto_moon', hat_color='#2a2a32', glasses=None, mustache=None, beard=None, eyes='round', brows='bushy',
+      head_w=490, crown=0.14, jaw=0.05, chin=0.16, square=1.98, outfit=[('yoroi', '#b8242a', '#1a1a20', '#f2c040')], head_extras=[], props={}, shoes='#1a1a1e')),
+  ('Ren Kuroda', 'knight', dict(CLEAN, build='tall', body='#22252e', hair='#120e12', hair_style='side', hat='kabuto_horn', hat_color='#1a1c22', glasses=None, mustache=None, beard=None, eyes='narrow', brows='thin',
+      head_w=440, crown=0.16, jaw=0.04, chin=0.18, square=2.06, outfit=[('yoroi', '#22252e', '#3c6ec8', '#c8ced6')], head_extras=[], props={}, shoes='#1a1a1e')),
+  ('Lord Hidemasa', 'king', dict(CLEAN, build='bean', body='#d8a838', hair='#d8d8e0', hair_style='receding', hat='kammuri', hat_color='#16161a', glasses=None, mustache=None, beard='goatee', beard_color='#ececf2', eyes='heavy', brows='bushy', brow_color='#d8d8e0',
+      head_w=455, crown=0.1, jaw=0.1, chin=0.1, square=2.0, outfit=[('court_robe', '#d8a838')], head_extras=[], props={'R': 'gunbai'}, shoes='#2a1a2a', age='old')),
 ]
 HEIGHT = {'Kaito Mori': 1.72, 'Goro Tanabe': 1.8, 'Daisuke Oda': 1.78, 'Ren Kuroda': 1.9, 'Lord Hidemasa': 1.56}
 KEY = {'kaito': 'Kaito Mori', 'goro': 'Goro Tanabe', 'daisuke': 'Daisuke Oda', 'ren': 'Ren Kuroda', 'lord': 'Lord Hidemasa'}

@@ -148,3 +148,135 @@ CC.Crabey.EXTRA_ARMS.update({
     'scratch': _p((0.95, -0.35), lambda s, side, sx, sy: (s.hx + side * s.a * 0.35, s.hy - s.b * 0.92)),          # a hand on top of the head
     'whisper': _p((0.65, 0.25), lambda s, side, sx, sy: (s.hx + s.facing * s.a * 0.75, s.hy + s.b * 0.35)),     # a hand beside the mouth
 })
+
+# =====================================================================  FANCY REDESIGN (user: "VERY VERY FANCY AND DETAILED", dressed for the story)
+_g1, _h1 = CW.garment, CW.hat
+GOLD = (236, 186, 64, 255); GOLD_D = (150, 104, 30, 255); WHITE = (246, 242, 232, 255)
+def garment2(w, kind, args):
+    a, wrap, band, put, new, A = w.a, w.wrap, w.band, w.put, w.new, w.A
+    _set(w.light, w.rnd, w.a)
+    col = hexc(args[0]) if args and isinstance(args[0], str) and args[0].startswith('#') else None
+    c2 = lambda i, d: hexc(args[i]) if len(args) > i and isinstance(args[i], str) and args[i].startswith('#') else hexc(d)
+    def poly_u(u0, u1, v0, v1, n=10):   # a panel between two wrap columns (wrap spacing, not band spacing)
+        return [wrap(u0, v0 + (v1 - v0) * k / n) for k in range(n + 1)] + [wrap(u1, v1 - (v1 - v0) * k / n) for k in range(n + 1)]
+    def collar(gd, c_out, c_in=None, trim=None, v_end=0.56, wd=0.22):   # a crossed collar: wide band, optional inner layer and piping
+        for s in (1, -1):
+            P = [wrap(-s * 0.02, -0.05), wrap(-s * 0.02 + s * wd, -0.05), wrap(s * 0.75 + s * wd * 0.2, v_end), wrap(s * 0.75 - s * wd * 0.9, v_end + 0.06)]
+            if c_in:
+                Q = [wrap(-s * 0.02, -0.06), wrap(-s * 0.02 + s * wd * 1.5, -0.06), wrap(s * 0.75 + s * wd * 0.6, v_end + 0.02), wrap(s * 0.75 - s * wd * 0.5, v_end + 0.08)]
+                gd.polygon(Q, fill=c_in)
+            gd.polygon(P, fill=c_out); gd.line(P + [P[0]], fill=shade(c_out, 0.45), width=A(0.012))
+            if trim: gd.line([P[1], P[2]], fill=trim, width=A(0.018))
+    def tassel(gd, x, y, c):
+        gd.line((x, y, x, y + a * 0.2), fill=c, width=A(0.02)); gd.ellipse((x - a * 0.05, y + a * 0.18, x + a * 0.05, y + a * 0.28), fill=c, outline=shade(c, 0.5), width=A(0.008))
+        gd.polygon([(x - a * 0.05, y + a * 0.26), (x + a * 0.05, y + a * 0.26), (x + a * 0.07, y + a * 0.42), (x - a * 0.07, y + a * 0.42)], fill=c); gd.line((x - a * 0.07, y + a * 0.42, x + a * 0.07, y + a * 0.42), fill=shade(c, 0.5), width=A(0.01))
+    def tomoe(gd, x, y, r, c):           # a three-comma crest
+        gd.ellipse((x - r, y - r, x + r, y + r), fill=c)
+        for k in range(3):
+            ang = k * 2.094; cx, cy = x + math.cos(ang) * r * 0.42, y + math.sin(ang) * r * 0.42
+            gd.ellipse((cx - r * 0.3, cy - r * 0.3, cx + r * 0.3, cy + r * 0.3), fill=shade(c, 0.35))
+            tx, ty = x + math.cos(ang + 1.2) * r * 0.62, y + math.sin(ang + 1.2) * r * 0.62; gd.line((cx, cy, tx, ty), fill=shade(c, 0.35), width=max(2, int(r * 0.22)))
+    if kind == 'smith_robe':                            # the master smith's white robe: navy collar piped in gold, a woven red-gold belt with a knotted tassel cord, a navy hem border
+        G, gd = new(); gd.polygon(band(-1.3, 1.3, -0.04, 1.0), fill=col); put(G, shadow=False, roll=0.3)
+        G, gd = new(); collar(gd, (34, 46, 86, 255), None, GOLD, 0.56, 0.2)
+        B = band(-1.25, 1.25, 0.56, 0.68, 10); gd.polygon(B, fill=(176, 36, 42, 255)); gd.line(B + [B[0]], fill=(90, 20, 20, 255), width=A(0.012))
+        for k in range(-5, 6): x, y = wrap(k * 0.17, 0.62); gd.polygon([(x, y - a * 0.04), (x + a * 0.04, y), (x, y + a * 0.04), (x - a * 0.04, y)], fill=GOLD)
+        x, y = wrap(0.62, 0.62); gd.ellipse((x - a * 0.07, y - a * 0.06, x + a * 0.07, y + a * 0.06), fill=(176, 36, 42, 255), outline=(90, 20, 20, 255), width=A(0.01)); tassel(gd, x - a * 0.03, y + a * 0.04, GOLD); tassel(gd, x + a * 0.06, y + a * 0.04, GOLD)
+        H = band(-1.25, 1.25, 0.93, 1.0, 10); gd.polygon(H, fill=(34, 46, 86, 255)); gd.line(band(-1.25, 1.25, 0.945, 0.945, 10)[:11], fill=GOLD, width=A(0.01))
+        put(G, dist=0.03, k=0.45, roll=0.2); return True
+    if kind == 'leather_apron':                         # a riveted leather forge apron below the belt: stitched border, brass rivets, scorch marks, a pocket with tongs
+        G, gd = new(); P = poly_u(-0.55, 0.55, 0.68, 1.04); gd.polygon(P, fill=col)
+        dashed(gd, poly_u(-0.48, 0.48, 0.72, 1.0)[:11] + poly_u(-0.48, 0.48, 0.72, 1.0)[11:], (232, 204, 150, 255), A(0.009), a * 0.04, a * 0.03)
+        for u, v in ((-0.48, 0.71), (0.48, 0.71), (-0.48, 0.99), (0.48, 0.99)): x, y = wrap(u, v); gd.ellipse((x - a * 0.035, y - a * 0.035, x + a * 0.035, y + a * 0.035), fill=(214, 172, 70, 255), outline=(110, 80, 20, 255), width=A(0.008))
+        for (u, v, r) in ((-0.22, 0.9, 0.11), (0.3, 0.8, 0.07)): x, y = wrap(u, v); gd.ellipse((x - a * r, y - a * r * 0.6, x + a * r, y + a * r * 0.6), fill=shade(col, 0.62))
+        Q = poly_u(0.08, 0.42, 0.76, 0.9, 4); gd.polygon(Q, fill=shade(col, 0.85)); gd.line(Q + [Q[0]], fill=shade(col, 0.5), width=A(0.01))
+        x, y = wrap(0.25, 0.76); gd.line((x - a * 0.03, y + a * 0.02, x - a * 0.06, y - a * 0.22), fill=(60, 62, 70, 255), width=A(0.03)); gd.line((x + a * 0.03, y + a * 0.02, x + a * 0.05, y - a * 0.22), fill=(60, 62, 70, 255), width=A(0.03))
+        put(G, edge=P + [P[0]], dist=0.04, k=0.5, roll=0.3); return True
+    if kind == 'silk_haori':                            # the rich rival's purple silk jacket: white inner collar, gold-embroidered collar bands, two gold crests, a gold cord tie with tassels, a gold wave hem
+        G, gd = new(); gd.polygon(band(-1.3, 1.3, -0.04, 1.0), fill=col); put(G, shadow=False, roll=0.3)
+        G, gd = new(); V = [wrap(-0.32, -0.05), wrap(0.0, 0.44), wrap(0.32, -0.05)]; gd.polygon(V, fill=WHITE)
+        for s in (-1, 1):
+            P = poly_u(s * 0.2, s * 0.46, -0.05, 1.0)
+            gd.polygon(P, fill=(40, 24, 56, 255)); gd.line(P + [P[0]], fill=GOLD_D, width=A(0.012))
+            for k in range(9): x, y = wrap(s * 0.33, 0.06 + k * 0.105); gd.ellipse((x - a * 0.025, y - a * 0.025, x + a * 0.025, y + a * 0.025), fill=GOLD)
+            x, y = wrap(s * 0.85, 0.24); tomoe(gd, x, y, a * 0.14, GOLD)
+        x0, y0 = wrap(-0.2, 0.42); x1, y1 = wrap(0.2, 0.42); gd.line((x0, y0, x1, y1), fill=GOLD, width=A(0.03)); xm, ym = (x0 + x1) / 2, (y0 + y1) / 2; gd.ellipse((xm - a * 0.06, ym - a * 0.05, xm + a * 0.06, ym + a * 0.05), fill=GOLD, outline=GOLD_D, width=A(0.01)); tassel(gd, xm - a * 0.04, ym, GOLD); tassel(gd, xm + a * 0.05, ym, GOLD)
+        for k in range(-7, 8):
+            x, y = wrap(k * 0.17, 0.97); gd.arc((x - a * 0.09, y - a * 0.09, x + a * 0.09, y + a * 0.09), 180, 360, fill=GOLD, width=A(0.018))
+        put(G, dist=0.03, k=0.45, roll=0.2); return True
+    if kind == 'yoroi':                                 # lacquered samurai armour: a chest plate with a crest, rows of laced plates, shoulder guards, a white sash with two sword hilts
+        lace = c2(1, '#1a1a20'); trim = c2(2, '#f2c040')
+        G, gd = new(); gd.polygon(band(-1.3, 1.3, -0.04, 1.0), fill=col); put(G, shadow=False, roll=0.3)
+        G, gd = new()
+        C = poly_u(-0.62, 0.62, 0.02, 0.3, 6); gd.polygon(C, fill=shade(col, 1.12)); gd.line(C + [C[0]], fill=trim, width=A(0.02))
+        x, y = wrap(0.0, 0.16); gd.ellipse((x - a * 0.11, y - a * 0.11, x + a * 0.11, y + a * 0.11), fill=trim, outline=shade(trim, 0.5), width=A(0.01)); gd.ellipse((x - a * 0.05, y - a * 0.05, x + a * 0.05, y + a * 0.05), fill=shade(col, 0.6))
+        for r_ in range(4):
+            v0 = 0.33 + r_ * 0.155; R_ = band(-1.25, 1.25, v0, v0 + 0.13, 10); gd.polygon(R_, fill=shade(col, 0.95 - 0.04 * (r_ % 2))); gd.line(band(-1.25, 1.25, v0, v0, 10)[:11], fill=trim, width=A(0.014))
+            for k in range(-9, 10):
+                x, y = wrap(k * 0.13, v0 + 0.065); gd.line((x, y - a * 0.045, x, y + a * 0.045), fill=lace, width=A(0.022))
+        for s in (-1, 1):
+            for r_ in range(3):
+                S_ = poly_u(s * 0.95, s * 1.28, 0.02 + r_ * 0.1, 0.11 + r_ * 0.1, 3); gd.polygon(S_, fill=shade(col, 0.82)); gd.line(S_ + [S_[0]], fill=trim, width=A(0.01))
+        SH = band(-1.25, 1.25, 0.6, 0.66, 10); gd.polygon(SH, fill=WHITE); gd.line(SH + [SH[0]], fill=(150, 146, 140, 255), width=A(0.01))
+        x, y = wrap(-0.72, 0.62)
+        for (dx, ln) in ((0.0, 0.62), (0.12, 0.42)):
+            gd.line((x + a * dx, y, x + a * dx - a * ln, y - a * ln * 0.5), fill=(236, 232, 222, 255), width=A(0.06)); gd.line((x + a * dx, y, x + a * dx - a * ln, y - a * ln * 0.5), fill=(30, 26, 26, 255), width=A(0.02))
+            gd.ellipse((x + a * dx - a * 0.06, y - a * 0.06, x + a * dx + a * 0.06, y + a * 0.06), fill=trim, outline=shade(trim, 0.5), width=A(0.008))
+        put(G, dist=0.04, k=0.5, roll=0.3); return True
+    if kind == 'court_robe':                            # the lord's layered court robes: white, red and purple collars, a gold robe with a wavy court pattern, a red sash tied in a bow, a purple hem with gold waves
+        G, gd = new(); gd.polygon(band(-1.3, 1.3, -0.04, 1.0), fill=col)
+        for k in range(-6, 7):
+            pts = [wrap(k * 0.2 + 0.05 * math.sin(v * 12), v) for v in [i / 16 for i in range(17)]]; gd.line(pts, fill=shade(col, 0.82), width=A(0.014))
+        put(G, shadow=False, roll=0.3)
+        G, gd = new(); collar(gd, (90, 40, 130, 255), WHITE, GOLD, 0.5, 0.16)
+        for s in (-1, 1): Q = [wrap(-s * 0.02, -0.05), wrap(-s * 0.02 + s * 0.09, -0.05), wrap(s * 0.6, 0.44), wrap(s * 0.55, 0.48)]; gd.polygon(Q, fill=(200, 40, 50, 255))
+        B = band(-1.25, 1.25, 0.58, 0.68, 10); gd.polygon(B, fill=(200, 40, 50, 255)); gd.line(B + [B[0]], fill=(110, 20, 26, 255), width=A(0.012))
+        x, y = wrap(0.0, 0.63)
+        for s in (-1, 1): gd.polygon([(x, y), (x + s * a * 0.26, y - a * 0.12), (x + s * a * 0.26, y + a * 0.12)], fill=(220, 50, 60, 255), outline=(110, 20, 26, 255))
+        gd.ellipse((x - a * 0.06, y - a * 0.06, x + a * 0.06, y + a * 0.06), fill=(180, 30, 40, 255)); gd.line((x, y, x - a * 0.1, y + a * 0.3), fill=(200, 40, 50, 255), width=A(0.04)); gd.line((x, y, x + a * 0.08, y + a * 0.32), fill=(200, 40, 50, 255), width=A(0.04))
+        H = band(-1.25, 1.25, 0.9, 1.0, 10); gd.polygon(H, fill=(90, 40, 130, 255))
+        for k in range(-7, 8): x2, y2 = wrap(k * 0.17, 0.98); gd.arc((x2 - a * 0.08, y2 - a * 0.08, x2 + a * 0.08, y2 + a * 0.08), 180, 360, fill=GOLD, width=A(0.016))
+        put(G, dist=0.03, k=0.45, roll=0.2); return True
+    return _g1(w, kind, args)
+
+def hat2(c, img, rnd):
+    a, b, hx, hy, f, lt = c.a, c.b, c.hx, c.hy, c.facing, c.light
+    col = c.hat_color; iw = c.ink_w; t = c.hat
+    _set(lt, rnd, a)
+    W = lambda G, **k: wear(img, G, lt, a, rnd, ink_w=iw, **k)
+    if t in ('kabuto_moon', 'kabuto_horn'):            # an iron helmet: laced neck guard, a ribbed bowl with gold rivets, a brow plate; a gold crescent or silver antlers
+        y0 = hy - b * 0.5; lace = (232, 120, 40, 255) if t == 'kabuto_moon' else (60, 110, 200, 255); crest = (242, 196, 64, 255) if t == 'kabuto_moon' else (214, 220, 228, 255)
+        G, gd = _new(img); NG = smooth([(hx - a * 1.18, y0 + b * 0.55), (hx - a * 1.06, y0 - b * 0.08), (hx + a * 1.06, y0 - b * 0.08), (hx + a * 1.18, y0 + b * 0.55), (hx + a * 0.98, y0 + b * 0.5), (hx - a * 0.98, y0 + b * 0.5)], closed=True, n=6)
+        gd.polygon(NG, fill=shade(col, 0.85))
+        for k in (0.14, 0.3, 0.46):
+            gd.line([(hx - a * (1.08 + k * 0.2), y0 + b * k), (hx + a * (1.08 + k * 0.2), y0 + b * k)], fill=shade(col, 0.6), width=max(2, int(a * 0.02)))
+            for u in range(-5, 6): x = hx + u * a * 0.2; gd.line((x, y0 + b * (k - 0.06), x, y0 + b * (k + 0.06)), fill=lace, width=max(2, int(a * 0.025)))
+        W(G, edge=NG + [NG[0]], roll=0.3, lip=0.4, dist=0.08, k=0.5)
+        G, gd = _new(img); B = smooth([(hx - a * 1.02, y0 + b * 0.02), (hx - a * 0.98, y0 - b * 0.5), (hx, y0 - b * 0.84), (hx + a * 0.98, y0 - b * 0.5), (hx + a * 1.02, y0 + b * 0.02)], closed=True, n=8)
+        gd.polygon(B, fill=col)
+        for u in (-0.6, -0.2, 0.2, 0.6):
+            gd.line([(hx + u * a * 0.3, y0 - b * 0.8), (hx + u * a * 1.0, y0 - b * 0.02)], fill=shade(col, 0.62), width=max(2, int(a * 0.022)))
+            for k in (0.25, 0.5): x, y = hx + u * a * (0.3 + 0.7 * k), y0 - b * (0.8 - 0.78 * k); gd.ellipse((x - a * 0.025, y - a * 0.025, x + a * 0.025, y + a * 0.025), fill=(232, 190, 80, 255))
+        gd.ellipse((hx - a * 0.09, y0 - b * 0.92, hx + a * 0.09, y0 - b * 0.74), fill=(232, 190, 80, 255))
+        BP = [(hx - a * 1.02, y0 - b * 0.02), (hx + a * 1.02, y0 - b * 0.02), (hx + a * 0.95, y0 + b * 0.12), (hx - a * 0.95, y0 + b * 0.12)]; gd.polygon(BP, fill=shade(col, 1.2)); gd.line([BP[2], BP[3]], fill=(232, 190, 80, 255), width=max(2, int(a * 0.02)))
+        W(G, edge=B + [B[0]], roll=0.35, lip=0.45, dist=0.05, k=0.45)
+        G, gd = _new(img); cx_ = hx + f * a * 0.3
+        if t == 'kabuto_moon':
+            Cr = smooth([(cx_ - a * 0.95, y0 - b * 1.05), (cx_ - a * 0.35, y0 - b * 0.42), (cx_, y0 - b * 0.3), (cx_ + a * 0.35, y0 - b * 0.42), (cx_ + a * 0.95, y0 - b * 1.05), (cx_ + a * 0.25, y0 - b * 0.55), (cx_, y0 - b * 0.48), (cx_ - a * 0.25, y0 - b * 0.55)], closed=True, n=6)
+            gd.polygon(Cr, fill=crest); W(G, edge=Cr + [Cr[0]], roll=0.3, lip=0.5, dist=0.05, k=0.5)
+        else:
+            for s in (-1, 1):
+                Cr = [(cx_ + s * a * 0.12, y0 - b * 0.1), (cx_ + s * a * 0.5, y0 - b * 0.7), (cx_ + s * a * 0.45, y0 - b * 1.25), (cx_ + s * a * 0.6, y0 - b * 1.3), (cx_ + s * a * 0.68, y0 - b * 0.75), (cx_ + s * a * 0.9, y0 - b * 0.95), (cx_ + s * a * 0.95, y0 - b * 0.85), (cx_ + s * a * 0.3, y0 - b * 0.05)]
+                gd.polygon(Cr, fill=crest)
+            W(G, roll=0.3, lip=0.5, dist=0.05, k=0.5)
+        return
+    if t == 'kammuri':                                  # the lord's court cap: black lacquer, a raised back with a standing tail, a gold pin
+        y0 = hy - b * 0.62
+        G, gd = _new(img); P = smooth([(hx - a * 0.75, y0 + b * 0.06), (hx - a * 0.72, y0 - b * 0.28), (hx, y0 - b * 0.4), (hx + a * 0.72, y0 - b * 0.28), (hx + a * 0.75, y0 + b * 0.06)], closed=True, n=6)
+        gd.polygon(P, fill=col); T = [(hx - f * a * 0.2 - a * 0.16, y0 - b * 0.3), (hx - f * a * 0.2 + a * 0.16, y0 - b * 0.3), (hx - f * a * 0.2 + a * 0.12, y0 - b * 1.25), (hx - f * a * 0.2 - a * 0.12, y0 - b * 1.25)]; gd.polygon(T, fill=col)
+        gd.line([(hx - a * 0.74, y0 - b * 0.02), (hx + a * 0.74, y0 - b * 0.02)], fill=(232, 190, 80, 255), width=max(2, int(a * 0.03)))
+        gd.line([(hx + f * a * 0.3 - a * 0.5, y0 - b * 0.18), (hx + f * a * 0.3 + a * 0.5, y0 - b * 0.18)], fill=(232, 190, 80, 255), width=max(2, int(a * 0.035))); gd.ellipse((hx + f * a * 0.3 - a * 0.06, y0 - b * 0.24, hx + f * a * 0.3 + a * 0.06, y0 - b * 0.12), fill=(40, 160, 110, 255))
+        W(G, edge=P + [P[0]], roll=0.3, lip=0.45, dist=0.05, k=0.45); return
+    return _h1(c, img, rnd)
+
+CW.garment, CW.hat = garment2, hat2

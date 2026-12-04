@@ -186,7 +186,7 @@ export function buildWorld() {
           s.visible = true; s.position.set(x + Math.cos(a) * sp * t, y + e * sp * t - 4.9 * t * t, z + Math.sin(a) * sp * t * 0.6); const sz = 0.05 * (1 - t / 0.8); s.scale.set(sz, sz, sz); } }
       for (const [hP, rate] of [[HEARTH, 6], [GHEARTH, 9]]) for (let k = 0; k < rate && si < sparks.length; k++) { const tt = ((f / 30) * 0.5 + k / rate) % 1; const s = sparks[si++]; s.visible = true; s.position.set(hP.x + (hash(k, 3) - 0.5) * 0.8 + Math.sin(tt * 6 + k) * 0.1, 1.0 + tt * 1.6, hP.z + 0.2 + (hash(k, 4) - 0.5) * 0.5); const sz = 0.03 * (1 - tt); s.scale.set(sz, sz, sz); }
       if (st.steam) { const { at, k = 1, f0 = 0 } = st.steam; steams.forEach((s, i) => { const tt = ((f - f0) / 30 * 0.35 + i / steams.length) % 1; s.visible = k > 0.02 && f >= f0; if (!s.visible) return; const sp = 0.6 + 3.4 * k;
-        s.position.set(at[0] + Math.sin(i * 2.7) * sp * tt, at[1] + tt * (0.8 + 2.6 * k), at[2] + Math.cos(i * 1.9) * sp * tt * 0.8); const sz = (0.4 + 2.6 * tt) * (0.4 + k); s.scale.set(sz, sz, sz); s.material.opacity = Math.min(1, k * 1.2) * (1 - tt * 0.7); }); }
+        s.position.set(at[0] + Math.sin(i * 2.7) * sp * tt, at[1] + tt * (0.8 + 2.6 * k), at[2] + Math.cos(i * 1.9) * sp * tt * 0.8); const sz = (0.25 + 1.5 * tt) * (0.45 + 0.8 * k); s.scale.set(sz, sz, sz); s.material.opacity = Math.min(1, k * 1.1) * 0.42 * (1 - tt * 0.8); }); }
       if (st.cut !== undefined) { const t = clamp01((f - st.cut) / 20); bTop.position.set(0.25 * t, 1.2 + 0.02 * t - 1.3 * Math.max(0, t - 0.4) ** 2, 0.05 * t); bTop.rotation.z = -0.9 * t * t; bTop.visible = true; }
       if (st.pile === false) pile.visible = false; },
     setHeld() {},

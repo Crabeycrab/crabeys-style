@@ -75,13 +75,13 @@ const swing = (f, fHit, side = 1) => { const u = ramp(f, fHit - 7, 7); return { 
 
 const LIST = [
   // 1 — "He covers a perfect sword in [mud]," : at his bench, he smears grey clay down a bright new blade
-  { at: (f, w) => { const pos = [-5.0, 1.55, -5.3]; const k = ramp(f, 0, 60);
-    return { cam: camera(f, -30, L(1), { pos, tgt: aim([-6.3, 1.1, -7.5], pos, 50, 0.5, 0.45), fov: 50 }, {}, {}, { push: [0, L(1), 0.2] }),
+  { at: (f, w) => { const pos = [-4.7, 1.6, -4.7]; const k = ramp(f, 0, 60);
+    return { cam: camera(f, -30, L(1), { pos, tgt: aim([-6.45, 1.15, -7.35], pos, 50, 0.5, 0.45), fov: 50 }, {}, {}, { push: [0, L(1), 0.2] }),
       state: { ...DAY, blade: { pos: BENCH_BLADE, rot: FLAT, clay: [k, k] } },
       chars: { kaito: ch('kaito', KB, [-6.4, -8], { e: { neutral: 0.5, smug: 0.5 }, a: Math.floor(f / 10) % 2 ? ['down', 'smear'] : ['down', 'hold'], p: { R: 'spatula' }, faceCam: 0.45 }) },
       opts: O(2.3, 4), sun: [-6, 0, -7, 8] }; } },
   // 2 — "then throws it into a [fire]," : the clay-caked blade lands on the coals; the fire spits sparks
-  { at: (f, w) => { const pos = [-6.6, 1.5, -3.6]; return { cam: camera(f, L(1), L(2), { pos, tgt: aim([-8.6, 1.1, -6.2], pos, 52, 0.5, 0.45), fov: 52 }, { pos: [1.2, 0.3, 1.0] }),
+  { at: (f, w) => { const pos = [-6.0, 1.6, -2.7]; return { cam: camera(f, L(1), L(2), { pos, tgt: aim([-8.4, 1.1, -6.1], pos, 52, 0.5, 0.45), fov: 52 }, { pos: [1.2, 0.3, 1.0] }),
       state: { ...DAY, blade: { pos: COAL_BLADE, rot: FLAT, clay: [1, 1], heat: [0.3 * ramp(f, F(10), 20), 0.3 * ramp(f, F(10), 20)] }, sparks: [[-9.0, 1.0, -6.4, F(12) - 4, 30]] },
       chars: { kaito: ch('kaito', KH, [-9, -6.6], { e: beat(f, [[0, { determined: 1 }], [F(12), { smug: 0.5, neutral: 0.5 }]]), a: f < F(11) ? ['down', 'smear'] : ['down', 'hold'], p: { R: 'tongs' }, faceCam: 0.3 }) },
       opts: O(3.2, 5), sun: [-8, 0, -6, 8] }; } },
@@ -97,12 +97,12 @@ const LIST = [
       chars: { ren: ch('ren', [-3.6, 0, 7.0], [-2.2, 9.6], { e: beat(f, [[0, { sad: 0.75, tired: 0.25 }], [F(27), { sad: 1 }]]), a: ['down', 'hold'], p: { R: 'broken_sword' }, faceCam: 0.5, tl: -4 }) },
       opts: O(3.2, 6), sun: [-3.8, 0, 7, 10] }; } },
   // 5 — "Hard steel stays sharp, but it [snaps]." : a straight blade comes down on the iron block and shatters
-  { at: (f, w) => { const pos = [1.95, 1.35, 10.6]; const fH = F(36); const u = ramp(f, fH - 8, 8);
-    return { cam: camera(f, L(4), L(5), { pos, tgt: [IRON[0] - 0.05, 1.1, IRON[2]], fov: 42 }, { pos: [0.4, 0.3, 0.5] }, {}, { driftMax: 0.15 }),
+  { at: (f, w) => { const pos = [2.3, 1.65, 11.2]; const fH = F(36); const u = ramp(f, fH - 8, 8);
+    return { cam: camera(f, L(4), L(5), { pos, tgt: [IRON[0] - 0.15, 1.15, IRON[2]], fov: 40 }, { pos: [0.4, 0.3, 0.5] }, {}, { driftMax: 0.15 }),
       state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0.0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [0.3, 0, 0.4] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 30]], pile: false },
       chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
   // 6 — "Soft steel [bends], but it never holds an edge." : another blade presses on the iron and folds up like a ribbon
-  { at: (f, w) => { const pos = [0.55, 1.3, 10.55]; return { cam: camera(f, L(5), L(6), { pos, tgt: [IRON[0] - 0.1, 1.1, IRON[2]], fov: 42 }, { pos: [-0.4, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
+  { at: (f, w) => { const pos = [0.4, 1.6, 11.1]; return { cam: camera(f, L(5), L(6), { pos, tgt: [IRON[0] - 0.1, 1.15, IRON[2]], fov: 40 }, { pos: [-0.4, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
       state: { ...DAY, blade: { pos: [IRON[0] - 0.4, 1.035, IRON[2]], rot: [0, 0, 0], curve: 4.5 * ramp(f, F(39) - 6, 18) }, pile: false },
       chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
   // 7 — "The other swordsmiths have a plan. Harder steel, hotter [fires]," : next door, Goro works the bellows; two hearths roar
@@ -122,7 +122,7 @@ const LIST = [
       chars: { kaito: ch('kaito', [-6.4, 0, -3.6], [-5.2, -1.4], { e: beat(f, [[0, { neutral: 1 }], [F(63), { smug: 1 }]]), a: ['down', 'hold'], p: { R: 'spatula' }, faceCam: 0.7, hl: hop(f, F(63), 0.03) }) },
       opts: O(2.5, 4), sun: [-6.4, 0, -3.6, 8] }; } },
   // 10 — "A thin coat of clay on the [edge], and a thick coat on the back." : macro: a thin grey line runs down the edge, then a thick ridge along the spine
-  { at: (f, w) => { const pos = [-5.95, 1.38, -7.2]; return { cam: camera(f, L(9), L(10), { pos, tgt: [-6.18, 0.99, -7.85], fov: 40, near: 0.02 }, { pos: [0.3, 0.2, 0.2] }, {}, { driftMax: 0.08 }),
+  { at: (f, w) => { const pos = [-6.0, 1.26, -7.45]; return { cam: camera(f, L(9), L(10), { pos, tgt: [-6.15, 0.99, -7.85], fov: 42, near: 0.02 }, { pos: [0.3, 0.2, 0.2] }, {}, { driftMax: 0.08 }),
       state: { ...DAY, blade: { pos: BENCH_BLADE, rot: FLAT, clay: [ramp(f, F(66), F(72) - F(66) + 6), ramp(f, F(74), F(79) - F(74) + 8)] } },
       chars: {}, opts: O(0.75, 1.2, { dof: 0.5 }), sun: [-6.2, 0, -7.8, 4] }; } },
   // 11 — "The samurai [laugh]." : at the door the two of them crack up
@@ -147,8 +147,8 @@ const LIST = [
       chars: { kaito: ch('kaito', KT, [-3.2, -2.2], { e: beat(f, [[0, { neutral: 0.5, smug: 0.5 }], [F(102), { smug: 1 }]]), a: f < F(102) ? ['shrug', 'shrug'] : ['down', 'point'], faceCam: 0.75, hl: hop(f, F(101), 0.04) }) },
       opts: O(2.8, 4), sun: [-4, 0, -5, 6] }; } },
   // 15 — "But it gets weirder. He heats the blade until it glows [orange]," : the clay-coated blade in the coals, glowing up
-  { at: (f, w) => { const pos = [-7.3, 1.3, -4.3]; const h = 0.15 + 0.85 * ramp(f, F(110), F(116) - F(110) + 6);
-    return { cam: camera(f, L(14), L(15), { pos, tgt: aim([-8.5, 1.05, -6.1], pos, 48, 0.5, 0.5), fov: 48 }, { pos: [0.8, 0.3, 0.8] }),
+  { at: (f, w) => { const pos = [-6.8, 1.45, -3.8]; const h = 0.15 + 0.85 * ramp(f, F(110), F(116) - F(110) + 6);
+    return { cam: camera(f, L(14), L(15), { pos, tgt: aim([-8.2, 1.1, -5.9], pos, 48, 0.5, 0.48), fov: 48 }, { pos: [0.8, 0.3, 0.8] }),
       state: { ...DAY, blade: { pos: COAL_BLADE, rot: FLAT, clay: [1, 1], heat: [h, h] }, sparks: [[-9.0, 1.0, -6.4, F(115), 18]] },
       chars: { kaito: ch('kaito', KH, [-9, -6.6], { e: { determined: 1 }, a: Math.floor(f / 9) % 2 ? ['down', 'smear'] : ['down', 'hold'], p: { R: 'tongs' }, faceCam: 0.35 }) },
       opts: O(2.6, 4), sun: [-8.5, 0, -6, 6] }; } },
@@ -171,10 +171,10 @@ const LIST = [
       chars: { kaito: ch('kaito', [-4.5, 0, -4.7], [-3.5, -2.3], { e: beat(f, [[0, { neutral: 1 }], [F(136), { smug: 1 }]]), a: ['down', 'up'], faceCam: 0.75, hl: hop(f, F(136), 0.03) }) },
       after: (w, P) => w.holdBlade('b', P.kaito, 'near', 0.45, { curve: cv }), opts: O(2.5, 4), sun: [-4.4, 0, -4.7, 6] }; } },
   // 19 — "He broke it," someone [whispers]. : the tall samurai leans in to the big one's ear
-  { at: (f, w) => { const pos = [-4.6, 1.6, 3.2]; return { cam: camera(f, L(18), L(19), { pos, tgt: aim([-4.8, 1.55, 1.0], pos, 46, 0.5, 0.42), fov: 46 }, { pos: [-0.6, 0.2, 0.6] }),
+  { at: (f, w) => { const pos = [-4.75, 1.6, 4.0]; return { cam: camera(f, L(18), L(19), { pos, tgt: aim([-4.8, 1.5, 1.0], pos, 48, 0.5, 0.42), fov: 48 }, { pos: [-0.6, 0.2, 0.6] }),
       state: { ...DAY },
-      chars: { ren: ch('ren', [-4.35, 0, 1.0], [-5.3, 1.1], { e: { suspicious: 0.5, scared: 0.5 }, a: ['down', 'whisper'], talk: [141, 143], ln: 6, faceCam: 0.2 }),
-        daisuke: ch('daisuke', [-5.3, 0, 1.15], [-4.6, 3.2], { e: { surprised: 0.75, scared: 0.25 }, a: ['hip', 'down'], faceCam: 0.8, look: [0.3, 0] }) },
+      chars: { ren: ch('ren', [-4.3, 0, 1.0], [-5.3, 1.1], { e: { suspicious: 0.5, scared: 0.5 }, a: ['down', 'whisper'], talk: [141, 143], ln: 6, faceCam: 0.2 }),
+        daisuke: ch('daisuke', [-5.3, 0, 1.15], [-4.75, 4.0], { e: { surprised: 0.75, scared: 0.25 }, a: ['hip', 'down'], faceCam: 0.8, look: [0.3, 0] }) },
       opts: O(2.3, 4), sun: [-4.8, 0, 1, 6] }; } },
   // 20 — "The lord orders a [test]." : on his dais under the crest curtain, the lord points his war fan
   { at: (f, w) => { const pos = [0.9, 1.75, 13.4]; return { cam: camera(f, L(19), L(20), { pos, tgt: aim([LORD[0], 1.95, LORD[2]], pos, 46, 0.5, 0.42), fov: 46 }, { pos: [1.5, 1, -2] }),
@@ -191,14 +191,14 @@ const LIST = [
         lord: ch('lord', LORD, [0, 9.5], { e: { stern: 1 }, a: ['down', 'hold'] }) },
       opts: O(7, 10), sun: [0.6, 0, 10.5, 12] }; } },
   // 22 — "The rival's blade cuts [beautifully]." : the samurai swings Goro's straight blade: the top of the target slides clean off
-  { at: (f, w) => { const pos = [0.5, 1.45, 12.7]; const sw = swing(f, F(167), -1);
+  { at: (f, w) => { const pos = [0.6, 1.5, 13.6]; const sw = swing(f, F(167), -1);
     return { cam: camera(f, L(21), L(22), { pos, tgt: aim([0.3, 1.25, 9.9], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1, 0.3, 1] }),
       state: { ...DAY, cut: F(167) },
-      chars: { daisuke: ch('daisuke', [0.6, 0, 10.1], [0.5, 12.7], { e: beat(f, [[0, { determined: 1 }], [F(168), { smug: 0.5, happy: 0.5 }]]), a: sw.a, faceCam: 0.6, hl: hop(f, F(167), 0.04) }) },
+      chars: { daisuke: ch('daisuke', [0.6, 0, 10.1], [0.6, 13.6], { e: beat(f, [[0, { determined: 1 }], [F(168), { smug: 0.5, happy: 0.5 }]]), a: sw.a, faceCam: 0.6, hl: hop(f, F(167), 0.04) }) },
       after: (w, P) => w.holdBlade('r', P.daisuke, 'near', sw.ang, {}), opts: O(2.8, 4), sun: [0.3, 0, 9.9, 6] }; } },
   // 23 — "Then it hits the iron and [shatters] into pieces." : the same blade meets the iron block and explodes into shards
-  { at: (f, w) => { const pos = [0.75, 1.32, 10.65]; const fH = F(175); const u = ramp(f, fH - 7, 7);
-    return { cam: camera(f, L(22), L(23), { pos, tgt: [IRON[0] - 0.05, 1.1, IRON[2]], fov: 42 }, { pos: [-0.3, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
+  { at: (f, w) => { const pos = [0.5, 1.6, 11.2]; const fH = F(175); const u = ramp(f, fH - 7, 7);
+    return { cam: camera(f, L(22), L(23), { pos, tgt: [IRON[0] - 0.15, 1.15, IRON[2]], fov: 40 }, { pos: [-0.3, 0.2, 0.4] }, {}, { driftMax: 0.15 }),
       state: { ...DAY, rblade: { vis: f < fH, pos: [IRON[0] - 0.41, lerp(1.55, 1.03, u), IRON[2]], rot: [0, 0, 0] }, shatter: { at: [IRON[0], 1.05, IRON[2]], f0: fH, dir: [-0.2, 0, 0.5] }, sparks: [[IRON[0], 1.03, IRON[2], fH, 34]], pile: false },
       chars: {}, opts: O(1.2, 2, { dof: 0.5 }), sun: [IRON[0], 0, IRON[2], 6] }; } },
   // 24 — "His blade [cuts]. Hits the iron." : now Kaito's curved blade: a clean cut, then a ringing strike on the iron
@@ -215,27 +215,27 @@ const LIST = [
   // 26 — "Wait. It's the same steel. Why didn't his [break]?" : Goro scratches his head
   { at: (f, w) => { const pos = [-1.4, 1.6, 13.9]; return { cam: camera(f, L(25), L(26), { pos, tgt: aim([-2.3, 1.55, 11.5], pos, 46, 0.5, 0.42), fov: 46 }, { pos: [0.6, 0.2, 0.6] }),
       state: { ...DAY },
-      chars: { goro: ch('goro', [-2.3, 0, 11.5], [-1.4, 13.9], { e: beat(f, [[0, { confused: 1 }], [F(196), { confused: 0.5, suspicious: 0.5 }]]), a: ['down', 'scratch'], faceCam: 0.8, hl: hop(f, F(191), 0.04), tl: -5 }) },
+      chars: { goro: ch('goro', [-2.3, 0, 11.5], [-1.4, 13.9], { e: beat(f, [[0, { confused: 1 }], [F(196), { confused: 0.5, suspicious: 0.5 }]]), a: ['down', 'scratch'], p: {}, faceCam: 0.8, hl: hop(f, F(191), 0.04), tl: -5 }) },
       opts: O(2.6, 4), sun: [-2.3, 0, 11.5, 6] }; } },
   // 27 — "You see, steel turns hard when it cools [fast], and stays soft when it cools slowly." : the hot blade over the water: the edge goes dark at once, the back glows on
   { at: (f, w) => { const pos = [-3.5, 1.24, -5.0]; const he = 1 - ramp(f, F(207), 8), hb = 1 - ramp(f, F(210), F(215) - F(210) + 12);
     return { cam: camera(f, L(26), L(27), { pos, tgt: [-3.95, 1.08, -5.8], fov: 40, near: 0.02 }, { pos: [0.3, 0.2, 0.3] }, {}, { driftMax: 0.08 }),
-      state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [he, hb] }, steam: { at: [-3.6, 0.6, -5.8], k: 0.3, f0: 0 } },
+      state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [he, hb] } },
       chars: {}, opts: O(0.9, 1.2, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
   // 28 — "The thin clay on the edge lets it cool fast, so the edge becomes hard as [glass]." : the thin coat sheds its heat; the edge turns bright and glassy
   { at: (f, w) => { const pos = [-3.2, 1.3, -5.25]; const he = 1 - ramp(f, F(224), 8);
     return { cam: camera(f, L(27), L(28), { pos, tgt: [-3.92, 1.1, -5.8], fov: 40, near: 0.02 }, { pos: [-0.3, 0.2, 0.3] }, {}, { driftMax: 0.08 }),
-      state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [he, 1], clay: [1 - ramp(f, F(226), 10), 0], glass: ramp(f, F(229), 14) }, steam: { at: [-3.6, 0.6, -5.8], k: 0.25, f0: 0 } },
+      state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [he, 1], clay: [1 - ramp(f, F(226), 10), 0], glass: ramp(f, F(229), 14) } },
       chars: {}, opts: O(0.9, 1.2, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
   // 29 — "The thick clay on the back slows it down, so the spine stays soft and [springy]." : the thick coat holds the glow; then the blade flexes and springs back
   { at: (f, w) => { const pos = [-3.0, 1.42, -5.0]; const t = f - F(247); const wob = t > 0 ? 0.45 * Math.sin(t / 2.6) * Math.exp(-t / 16) : 0; const hb = 1 - 0.75 * ramp(f, F(239), F(248) - F(239));
     return { cam: camera(f, L(28), L(29), { pos, tgt: [-3.95, 1.12, -5.8], fov: 42, near: 0.02 }, { pos: [0.3, 0.2, -0.3] }, {}, { driftMax: 0.08 }),
-      state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [0, hb], clay: [0, 1 - ramp(f, F(244), 10)], curve: 1 + wob, glass: 1 }, steam: { at: [-3.6, 0.6, -5.8], k: 0.2, f0: 0 } },
+      state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [0, hb], clay: [0, 1 - ramp(f, F(244), 10)], curve: 1 + wob, glass: 1 } },
       chars: {}, opts: O(1.0, 1.2, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
   // 30 — "Think of a helmet. Hard shell outside, soft cushion [inside]." : the big samurai raps his iron helmet, then pats it fondly
-  { at: (f, w) => { const pos = [1.5, 1.75, 12.3]; return { cam: camera(f, L(29), L(30), { pos, tgt: aim([0.65, 1.7, 10.4], pos, 44, 0.5, 0.4), fov: 44 }, { pos: [0.8, 0.2, 0.8] }),
+  { at: (f, w) => { const pos = [1.65, 1.7, 13.0]; return { cam: camera(f, L(29), L(30), { pos, tgt: aim([0.65, 1.7, 10.4], pos, 44, 0.5, 0.4), fov: 44 }, { pos: [0.8, 0.2, 0.8] }),
       state: { ...DAY },
-      chars: { daisuke: ch('daisuke', [0.65, 0, 10.4], [1.5, 12.3], { e: beat(f, [[0, { smug: 0.5, happy: 0.5 }], [F(256), { dreamy: 0.5, happy: 0.5 }]]), a: f > F(252) && f < F(255) ? ['hip', 'scratch'] : f >= F(255) ? ['hip', 'scratch'] : ['hip', 'hip'], faceCam: 0.8, hl: hop(f, F(253), 0.05) + hop(f, F(254), 0.04) }) },
+      chars: { daisuke: ch('daisuke', [0.65, 0, 10.4], [1.65, 13.0], { e: beat(f, [[0, { smug: 0.5, happy: 0.5 }], [F(256), { dreamy: 0.5, happy: 0.5 }]]), a: f > F(252) && f < F(255) ? ['hip', 'scratch'] : f >= F(255) ? ['hip', 'scratch'] : ['hip', 'hip'], faceCam: 0.8, hl: hop(f, F(253), 0.05) + hop(f, F(254), 0.04) }) },
       opts: O(2.3, 4), sun: [0.65, 0, 10.4, 6] }; } },
   // 31 — "A hard edge to cut. A soft back to [survive]." : in his doorway in the sun, Kaito raises the finished curved blade
   { at: (f, w) => { const pos = [-4.6, 1.4, 3.7]; return { cam: camera(f, L(30), L(31), { pos, tgt: aim([-5.5, 1.5, 0.9], pos, 46, 0.5, 0.4), fov: 46 }, { pos: [0.6, -0.2, 1] }),
