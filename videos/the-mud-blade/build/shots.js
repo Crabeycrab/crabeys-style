@@ -122,11 +122,11 @@ const LIST = [
       chars: { kaito: ch('kaito', [-6.4, 0, -3.6], [-5.2, -1.4], { e: beat(f, [[0, { neutral: 1 }], [F(63), { smug: 1 }]]), a: ['down', 'hold'], p: { R: 'spatula' }, faceCam: 0.7, hl: hop(f, F(63), 0.03) }) },
       opts: O(2.5, 4), sun: [-6.4, 0, -3.6, 8] }; } },
   // 10 — "A thin coat of clay on the [edge], and a thick coat on the back." : macro: a thin grey line runs down the edge, then a thick ridge along the spine
-  { at: (f, w) => { const pos = [-6.0, 1.26, -7.45]; return { cam: camera(f, L(9), L(10), { pos, tgt: [-6.15, 0.99, -7.85], fov: 42, near: 0.02 }, { pos: [0.3, 0.2, 0.2] }, {}, { driftMax: 0.08 }),
+  { at: (f, w) => { const pos = [-6.12, 1.19, -7.66]; return { cam: camera(f, L(9), L(10), { pos, tgt: [-6.17, 0.99, -7.85], fov: 42, near: 0.02 }, { pos: [0.3, 0.2, 0.2] }, {}, { driftMax: 0.08 }),
       state: { ...DAY, blade: { pos: BENCH_BLADE, rot: FLAT, clay: [ramp(f, F(66), F(72) - F(66) + 6), ramp(f, F(74), F(79) - F(74) + 8)] } },
-      chars: {}, opts: O(0.75, 1.2, { dof: 0.5 }), sun: [-6.2, 0, -7.8, 4] }; } },
+      chars: {}, opts: O(0.27, 0.4, { dof: 0.5 }), sun: [-6.2, 0, -7.8, 4] }; } },
   // 11 — "The samurai [laugh]." : at the door the two of them crack up
-  { at: (f, w) => { const pos = [-4.4, 1.5, 4.4]; return { cam: camera(f, L(10), L(11), { pos, tgt: aim([-4.8, 1.4, 1.0], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1, 0.4, 1.5] }),
+  { at: (f, w) => { const pos = [-4.6, 1.5, 5.6]; return { cam: camera(f, L(10), L(11), { pos, tgt: aim([-4.8, 1.4, 1.0], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [1, 0.4, 1.5] }),
       state: { ...DAY },
       chars: { daisuke: ch('daisuke', DS, [RS[0], RS[2]], { e: { delighted: 1 }, a: ['hip', 'hip'], faceCam: 0.55, hl: hop(f, F(82), 0.07), vis: 'O' }),
         ren: ch('ren', RS, [DS[0], DS[2]], { e: { happy: 0.75, smug: 0.25 }, a: ['cross', 'cross'], faceCam: 0.5, hl: hop(f, F(82) + 4, 0.05) }) },
@@ -148,7 +148,7 @@ const LIST = [
       opts: O(2.8, 4), sun: [-4, 0, -5, 6] }; } },
   // 15 — "But it gets weirder. He heats the blade until it glows [orange]," : the clay-coated blade in the coals, glowing up
   { at: (f, w) => { const pos = [-6.8, 1.45, -3.8]; const h = 0.15 + 0.85 * ramp(f, F(110), F(116) - F(110) + 6);
-    return { cam: camera(f, L(14), L(15), { pos, tgt: aim([-8.2, 1.1, -5.9], pos, 48, 0.5, 0.48), fov: 48 }, { pos: [0.8, 0.3, 0.8] }),
+    return { cam: camera(f, L(14), L(15), { pos, tgt: aim([-7.9, 1.15, -5.75], pos, 50, 0.5, 0.46), fov: 48 }, { pos: [0.8, 0.3, 0.8] }),
       state: { ...DAY, blade: { pos: COAL_BLADE, rot: FLAT, clay: [1, 1], heat: [h, h] }, sparks: [[-9.0, 1.0, -6.4, F(115), 18]] },
       chars: { kaito: ch('kaito', KH, [-9, -6.6], { e: { determined: 1 }, a: Math.floor(f / 9) % 2 ? ['down', 'smear'] : ['down', 'hold'], p: { R: 'tongs' }, faceCam: 0.35 }) },
       opts: O(2.6, 4), sun: [-8.5, 0, -6, 6] }; } },
@@ -161,8 +161,8 @@ const LIST = [
   // 17 — "A scream of [steam] fills the forge." : steam blasts out of the trough and rolls to the door; the samurai cover their faces
   { at: (f, w) => { const pos = [-3.0, 1.55, 2.8]; return { cam: camera(f, L(16), L(17), { pos, tgt: aim([-3.6, 1.2, -4.5], pos, 52, 0.5, 0.45), fov: 52 }, { pos: [0, 0.3, 1.2] }),
       state: { ...DAY, steam: { at: [-3.6, 0.6, -5.8], k: 0.4 + 0.6 * ramp(f, F(123), 30), f0: F(119) } },
-      chars: { daisuke: ch('daisuke', [-4.7, 0, 0.6], [-4, -5], { e: f > F(126) ? { scared: 0.5, surprised: 0.5 } : { surprised: 1 }, a: f > F(125) ? ['cover', 'hip'] : ['hip', 'hip'], faceCam: 0.45 }),
-        ren: ch('ren', [-2.0, 0, 0.7], [-3.6, -5], { e: { scared: 0.5, surprised: 0.5 }, a: f > F(126) ? ['cover', 'cross'] : ['cross', 'cross'], faceCam: 0.45 }) },
+      chars: { daisuke: ch('daisuke', [-3.75, 0, 0.45], [-4, -5], { e: f > F(126) ? { scared: 0.5, surprised: 0.5 } : { surprised: 1 }, a: f > F(125) ? ['cover', 'hip'] : ['hip', 'hip'], faceCam: 0.45 }),
+        ren: ch('ren', [-2.65, 0, 0.25], [-3.6, -5], { e: { scared: 0.5, surprised: 0.5 }, a: f > F(126) ? ['cover', 'cross'] : ['cross', 'cross'], faceCam: 0.45 }) },
       opts: O(3.6, 6), sun: [-3, 0, 0, 8] }; } },
   // 18 — "When it clears, the blade has [curved] all on its own." : out of the thinning steam he lifts it: a graceful curve
   { at: (f, w) => { const pos = [-3.5, 1.55, -2.3]; const cv = 0.15 + 0.85 * ramp(f, F(134), 16);
@@ -171,10 +171,10 @@ const LIST = [
       chars: { kaito: ch('kaito', [-4.5, 0, -4.7], [-3.5, -2.3], { e: beat(f, [[0, { neutral: 1 }], [F(136), { smug: 1 }]]), a: ['down', 'up'], faceCam: 0.75, hl: hop(f, F(136), 0.03) }) },
       after: (w, P) => w.holdBlade('b', P.kaito, 'near', 0.45, { curve: cv }), opts: O(2.5, 4), sun: [-4.4, 0, -4.7, 6] }; } },
   // 19 — "He broke it," someone [whispers]. : the tall samurai leans in to the big one's ear
-  { at: (f, w) => { const pos = [-4.75, 1.6, 4.0]; return { cam: camera(f, L(18), L(19), { pos, tgt: aim([-4.8, 1.5, 1.0], pos, 48, 0.5, 0.42), fov: 48 }, { pos: [-0.6, 0.2, 0.6] }),
+  { at: (f, w) => { const pos = [-4.8, 1.6, 5.3]; return { cam: camera(f, L(18), L(19), { pos, tgt: aim([-4.8, 1.5, 1.0], pos, 48, 0.5, 0.42), fov: 48 }, { pos: [-0.6, 0.2, 0.6] }),
       state: { ...DAY },
       chars: { ren: ch('ren', [-4.3, 0, 1.0], [-5.3, 1.1], { e: { suspicious: 0.5, scared: 0.5 }, a: ['down', 'whisper'], talk: [141, 143], ln: 6, faceCam: 0.2 }),
-        daisuke: ch('daisuke', [-5.3, 0, 1.15], [-4.75, 4.0], { e: { surprised: 0.75, scared: 0.25 }, a: ['hip', 'down'], faceCam: 0.8, look: [0.3, 0] }) },
+        daisuke: ch('daisuke', [-5.3, 0, 1.15], [-4.8, 5.3], { e: { surprised: 0.75, scared: 0.25 }, a: ['hip', 'down'], faceCam: 0.8, look: [0.3, 0] }) },
       opts: O(2.3, 4), sun: [-4.8, 0, 1, 6] }; } },
   // 20 — "The lord orders a [test]." : on his dais under the crest curtain, the lord points his war fan
   { at: (f, w) => { const pos = [0.9, 1.75, 13.4]; return { cam: camera(f, L(19), L(20), { pos, tgt: aim([LORD[0], 1.95, LORD[2]], pos, 46, 0.5, 0.42), fov: 46 }, { pos: [1.5, 1, -2] }),
@@ -218,20 +218,20 @@ const LIST = [
       chars: { goro: ch('goro', [-2.3, 0, 11.5], [-1.4, 13.9], { e: beat(f, [[0, { confused: 1 }], [F(196), { confused: 0.5, suspicious: 0.5 }]]), a: ['down', 'scratch'], p: {}, faceCam: 0.8, hl: hop(f, F(191), 0.04), tl: -5 }) },
       opts: O(2.6, 4), sun: [-2.3, 0, 11.5, 6] }; } },
   // 27 — "You see, steel turns hard when it cools [fast], and stays soft when it cools slowly." : the hot blade over the water: the edge goes dark at once, the back glows on
-  { at: (f, w) => { const pos = [-3.5, 1.24, -5.0]; const he = 1 - ramp(f, F(207), 8), hb = 1 - ramp(f, F(210), F(215) - F(210) + 12);
+  { at: (f, w) => { const pos = [-3.75, 1.17, -5.43]; const he = 1 - ramp(f, F(207), 8), hb = 1 - ramp(f, F(210), F(215) - F(210) + 12);
     return { cam: camera(f, L(26), L(27), { pos, tgt: [-3.95, 1.08, -5.8], fov: 40, near: 0.02 }, { pos: [0.3, 0.2, 0.3] }, {}, { driftMax: 0.08 }),
       state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [he, hb] } },
-      chars: {}, opts: O(0.9, 1.2, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
+      chars: {}, opts: O(0.42, 0.6, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
   // 28 — "The thin clay on the edge lets it cool fast, so the edge becomes hard as [glass]." : the thin coat sheds its heat; the edge turns bright and glassy
-  { at: (f, w) => { const pos = [-3.2, 1.3, -5.25]; const he = 1 - ramp(f, F(224), 8);
+  { at: (f, w) => { const pos = [-3.62, 1.2, -5.5]; const he = 1 - ramp(f, F(224), 8);
     return { cam: camera(f, L(27), L(28), { pos, tgt: [-3.92, 1.1, -5.8], fov: 40, near: 0.02 }, { pos: [-0.3, 0.2, 0.3] }, {}, { driftMax: 0.08 }),
       state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [he, 1], clay: [1 - ramp(f, F(226), 10), 0], glass: ramp(f, F(229), 14) } },
-      chars: {}, opts: O(0.9, 1.2, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
+      chars: {}, opts: O(0.42, 0.6, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
   // 29 — "The thick clay on the back slows it down, so the spine stays soft and [springy]." : the thick coat holds the glow; then the blade flexes and springs back
-  { at: (f, w) => { const pos = [-3.0, 1.42, -5.0]; const t = f - F(247); const wob = t > 0 ? 0.45 * Math.sin(t / 2.6) * Math.exp(-t / 16) : 0; const hb = 1 - 0.75 * ramp(f, F(239), F(248) - F(239));
+  { at: (f, w) => { const pos = [-3.82, 1.26, -5.42]; const t = f - F(247); const wob = t > 0 ? 0.45 * Math.sin(t / 2.6) * Math.exp(-t / 16) : 0; const hb = 1 - 0.75 * ramp(f, F(239), F(248) - F(239));
     return { cam: camera(f, L(28), L(29), { pos, tgt: [-3.95, 1.12, -5.8], fov: 42, near: 0.02 }, { pos: [0.3, 0.2, -0.3] }, {}, { driftMax: 0.08 }),
       state: { ...DAY, blade: { pos: [-4.4, 1.08, -5.8], rot: [0, 0, 0], heat: [0, hb], clay: [0, 1 - ramp(f, F(244), 10)], curve: 1 + wob, glass: 1 } },
-      chars: {}, opts: O(1.0, 1.2, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
+      chars: {}, opts: O(0.45, 0.6, { dof: 0.5 }), sun: [-3.9, 0, -5.8, 4] }; } },
   // 30 — "Think of a helmet. Hard shell outside, soft cushion [inside]." : the big samurai raps his iron helmet, then pats it fondly
   { at: (f, w) => { const pos = [1.65, 1.7, 13.0]; return { cam: camera(f, L(29), L(30), { pos, tgt: aim([0.65, 1.7, 10.4], pos, 44, 0.5, 0.4), fov: 44 }, { pos: [0.8, 0.2, 0.8] }),
       state: { ...DAY },

@@ -39,7 +39,7 @@ export function buildWorld() {
   const woodD = M(planks(1302, { base: '#4a3424', n: 8, vertical: true, nails: false }), { rough: 0.8 }), woodL = M(planks(1303, { base: '#8a6440', n: 6, nails: false }), { rough: 0.7 });
   const beamM = M('#3a281c', { rough: 0.7 }), tileM = M(roofTiles(1304, { base: '#4a4e58', rows: 16, cols: 12 }), { rough: 0.55, metal: 0.1 }), plasterM = M(plasterT, { rough: 0.9 });
   const ironM = M('#2e3034', { metal: 0.7, rough: 0.45 }), clayM = M('#9a8a72', { rough: 0.95 }), hearthM = M(painted(1305, '#8a6a52', { grimeAmt: 0.5 }), { rough: 0.95 }), strawT = canvasTex('mStraw', 256, 256, (c, w, h) => { const rr = rng(13); c.fillStyle = '#c8b070'; c.fillRect(0, 0, w, h); for (let i = 0; i < 600; i++) { c.strokeStyle = `rgba(${120 + rr() * 80},${100 + rr() * 60},40,0.5)`; c.beginPath(); const y = rr() * h; c.moveTo(0, y); c.lineTo(w, y + (rr() - 0.5) * 8); c.stroke(); } }, { repeat: [3, 2] });
-  const steelM = () => new THREE.MeshStandardMaterial({ color: '#c8ced6', metalness: 1, roughness: 0.18, emissive: '#000000' });
+  const steelM = () => new THREE.MeshStandardMaterial({ color: '#c8ced6', metalness: 0.85, roughness: 0.28, emissive: '#000000', envMapIntensity: 0.45 });
 
   // ---------- ground: earth floors in the forges, raked gravel in the courtyard, a stone path to the dais ----------
   { const g = add(mesh(new THREE.PlaneGeometry(60, 30), M(gravelT, { rough: 0.95 }), 0, 0, 10, { rot: [-Math.PI / 2, 0, 0], cast: false })); g.userData.ink = false;
@@ -141,7 +141,7 @@ export function buildWorld() {
     const E = mk(0.018, 0.004, -0.018), B = mk(0.014, 0.009, 0);
     const eM = steelM(), bM = steelM(); bM.color.set('#a8b0ba'); const eMesh = mesh(E.geo, eM, 0, 0, 0), bMesh = mesh(B.geo, bM, 0, 0, 0); g.add(eMesh, bMesh);
     const hamon = mesh(new THREE.BoxGeometry(LEN * 0.86, 0.004, 0.0105, SEG, 1, 1).translate(LEN * 0.43, -0.002, 0), M('#eef2f6', { metal: 0.6, rough: 0.3 }), 0, 0, 0); g.add(hamon); hamon.userData.ink = false;
-    const cE = mesh(new THREE.BoxGeometry(LEN, 0.01, 0.009, SEG, 1, 1).translate(LEN / 2, -0.013, 0), clayM, 0, 0, 0), cB = mesh(new THREE.BoxGeometry(LEN, 0.022, 0.024, SEG, 1, 1).translate(LEN / 2, 0.009, 0), clayM, 0, 0, 0); g.add(cE, cB);
+    const cE = mesh(new THREE.BoxGeometry(LEN, 0.016, 0.008, SEG, 1, 1).translate(LEN / 2, -0.011, 0), clayM, 0, 0, 0), cB = mesh(new THREE.BoxGeometry(LEN, 0.02, 0.026, SEG, 1, 1).translate(LEN / 2, 0.007, 0), M('#857560', { rough: 0.95 }), 0, 0, 0); g.add(cE, cB);
     const tsuba = cyl(0.045, 0.045, 0.012, M('#2a2a2e', { metal: 0.7, rough: 0.4 }), 0, -0.006, 0, { seg: 18 }); tsuba.rotation.z = Math.PI / 2; tsuba.position.set(0, 0, 0); g.add(tsuba);
     const wrapT = canvasTex('tsuka', 256, 64, (c, w, h) => { c.fillStyle = '#e8e0d0'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a22'; for (let k = 0; k < 8; k++) { c.beginPath(); c.moveTo(k * 32, 0); c.lineTo(k * 32 + 16, h / 2); c.lineTo(k * 32, h); c.lineTo(k * 32 + 10, h); c.lineTo(k * 32 + 26, h / 2); c.lineTo(k * 32 + 10, 0); c.fill(); } });
     const tsuka = mesh(new THREE.BoxGeometry(0.24, 0.032, 0.024).translate(-0.12, 0, 0), M(wrapT, { rough: 0.8 }), 0, 0, 0); g.add(tsuka);
@@ -151,7 +151,7 @@ export function buildWorld() {
         for (const m of [hamon, cE, cB]) { const p = m.geometry.attributes.position; if (!m.userData.base) m.userData.base = Float32Array.from(p.array); const bs = m.userData.base; for (let i = 0; i < p.count; i++) { const x = bs[i * 3]; p.array[i * 3 + 1] = bs[i * 3 + 1] + c * 0.09 * (x / LEN) ** 2; } p.needsUpdate = true; }
         const [ce, cb] = o.clay || [0, 0]; cE.visible = ce > 0.01; cB.visible = cb > 0.01; cE.scale.x = Math.max(0.01, ce); cB.scale.x = Math.max(0.01, cb);
         const [he, hb] = o.heat || [0, 0]; const glow = (m, h) => { m.emissive.setRGB(1.0 * h, 0.42 * h * h, 0.08 * h * h); m.emissiveIntensity = 2.6 * h; m.color.set(h > 0.4 ? '#6a3a2a' : m === bM ? '#a8b0ba' : '#c8ced6'); }; glow(eM, he); glow(bM, hb);
-        const gl = o.glass || 0; eM.roughness = 0.18 - 0.14 * gl; eM.envMapIntensity = 1 + 2 * gl; if (gl > 0) eM.emissive.lerp(new THREE.Color(0.25, 0.5, 0.7), gl * 0.5), eM.emissiveIntensity = Math.max(eM.emissiveIntensity, gl * 0.6);
+        const gl = o.glass || 0; eM.roughness = 0.18 - 0.14 * gl; eM.envMapIntensity = 0.45 + 1.5 * gl; if (gl > 0) eM.emissive.lerp(new THREE.Color(0.25, 0.5, 0.7), gl * 0.5), eM.emissiveIntensity = Math.max(eM.emissiveIntensity, gl * 0.6);
         hamon.visible = c > 0.5 && !(he > 0.2); nick.visible = !!o.nick; nick.position.y = -0.018 + c * 0.09 * 0.55 ** 2; } };
     g.userData.set({}); return g; }
   const blade = sword('blade'), rblade = sword('rblade');
