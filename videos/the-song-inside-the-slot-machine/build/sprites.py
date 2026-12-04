@@ -31,6 +31,8 @@ def hand_pos(c, side, pose, lean):  # where the user's tool puts the hand (same 
     a = c.a; sx, sy = c._shoulder(side)
     if pose == 'chin': x, y = c.hx + c.facing * a * 0.4 + side * a * 0.22, c.hy + c.b * 0.88
     elif pose == 'cheeks': x, y = c.hx + side * a * 0.9, c.hy + c.b * 0.35
+    elif pose == 'scratch': x, y = c.hx + side * a * 0.35, c.hy - c.b * 0.92          # story pose (story_wardrobe.py)
+    elif pose == 'phone': x, y = c.hx + c.facing * a * 0.35 + side * a * 0.3, sy + a * 0.22
     else: hx_, hy_ = REL[pose]; x, y = sx + side * a * hx_, sy + a * hy_
     if lean:
         cx, cy = c.hx, c.bbot - c.Hh * 0.08; t = math.radians(-lean); dx, dy = x - cx, y - cy
