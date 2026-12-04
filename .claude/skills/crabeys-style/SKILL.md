@@ -7,6 +7,8 @@ description: Crabey's style - the user's own animation style for vertical story 
 
 The look and design, from the user's own instructions plus measurements of the reference shorts they supplied. The user's rules win over any reference number that conflicts with them.
 
+How a video is built step by step, the tools, and every production lesson so far: see `PIPELINE.md` next to this file.
+
 ## 0. Everything fresh, every video (never repeat)
 - Every new video gets its own new setting, built from scratch for that story. Never reuse a town, street, building layout, landmark (clock tower or church at the end of a street, lamp rows, bunting), room or landscape from an earlier video or session.
 - Every new video gets new characters: new head shapes within the style, new outfits, hats, colours, props and names. Never reuse a character design or outfit from an earlier video.
