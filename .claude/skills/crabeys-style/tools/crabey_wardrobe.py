@@ -903,7 +903,6 @@ def make(role, seed=0, age=None, **over):
         kw.setdefault('mustache', r.choice([None] * 7 + ['bushy', 'thin', 'handlebar']))
         if kw.get('mustache') is None and 'beard' not in kw: kw['beard'] = r.choice([None] * 7 + ['stubble', 'goatee', 'full'])
     kw.setdefault('cheeks', r.random() < 0.25)
-    kw.setdefault('nose', r.choice([None, None, 'dot', 'button', 'button', 'round', 'long', 'hook']))
     kw.setdefault('brows', r.choice(['wedge', 'wedge', 'bushy', 'thin', 'short', 'unibrow']))
     kw.setdefault('eyes', r.choice(['round', 'round', 'big', 'narrow', 'heavy', 'bags'] if age != 'kid' else ['round', 'big', 'big']))
     marks = [m for m, pr in (('mole', 0.12), ('scar', 0.06), ('dimples', 0.15), ('plaster', 0.05)) if r.random() < pr]
@@ -975,26 +974,11 @@ def ears(c, img, rnd):
 
 
 def nose_and_marks(c, img, rnd):
+    """face marks and teeth styles (no noses, no ears: user rule)"""
     a, b, hx, hy, f, lt = c.a, c.b, c.hx, c.hy, c.facing, c.light
     cx = hx + f * a * 0.48
     _set(lt, rnd, a)
-    if c.nose:
-        G, gd = _new(img); ny = hy + b * 0.33; skin = (min(255, int(c.skin[0])), int(c.skin[1] * 0.9), int(c.skin[2] * 0.86), 255)   # warm nose tone
-        if c.nose == 'dot':
-            gd.ellipse((cx - a * 0.035, ny - a * 0.03, cx + a * 0.035, ny + a * 0.03), fill=INK)
-        elif c.nose in ('button', 'round', 'red'):
-            r = a * {'button': 0.075, 'round': 0.12, 'red': 0.12}[c.nose]
-            col = (230, 60, 60, 255) if c.nose == 'red' else shade(skin, 0.95)
-            _dome(gd, cx, ny, r, col, lt, outline=False, hi=200 if c.nose == 'red' else 140)
-            brush_line(gd, [(cx + r * math.cos(t), ny + r * math.sin(t)) for t in np.linspace(0.15, math.pi - 0.15, 14)] if c.nose == 'button'
-                       else circ(cx, ny, r, r, 32) + [circ(cx, ny, r, r, 32)[0]], c.ink_w * 0.75, lt, rnd, INK)
-        elif c.nose == 'long':
-            P = smooth([(cx - a * 0.04, ny - a * 0.18), (cx + a * 0.04, ny - a * 0.18), (cx + a * 0.1, ny + a * 0.02), (cx, ny + a * 0.09), (cx - a * 0.1, ny + a * 0.02)], closed=True, n=5)
-            gd.polygon(P, fill=shade(skin, 0.95)); brush_line(gd, P + [P[0]], c.ink_w * 0.7, lt, rnd, INK)
-        elif c.nose == 'hook':
-            s_ = 1 if f >= 0 else -1
-            brush_line(gd, [(cx, ny - a * 0.16), (cx + s_ * a * 0.1, ny - a * 0.02), (cx + s_ * a * 0.08, ny + a * 0.06), (cx - s_ * a * 0.03, ny + a * 0.05)], c.ink_w * 0.8, lt, rnd, INK, closed=False)
-        wear(img, G, lt, a, rnd, shade_=False, dist=0.03, blur=0.02, k=0.25)
+    # user rule: no noses in this style (any `nose=` value is ignored)
     for m in c.marks:
         G, gd = _new(img)
         if m == 'mole':
