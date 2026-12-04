@@ -184,7 +184,7 @@ export function buildWorld() {
   const clad = M(painted(9101, '#2a1a3a', { grimeAmt: 0.15, streak: 0.03 }), { rough: 0.55, metal: 0.2 });
   const cladLight = M(painted(9102, '#3a2a4e', { grimeAmt: 0.1 }), { rough: 0.5, metal: 0.25 });
   // side blocks of the casino building and the roof over the hall
-  fac.add(boxB(13, 15, 56, clad, -15.5, 0, -28)); fac.add(boxB(13, 15, 56, clad, 15.5, 0, -28)); fac.add(boxB(18, 10.2, 56, clad, 0, HALL.h, -28)); fac.add(boxB(18, 4.8, 6, clad, 0, 0, -53));
+  fac.add(boxB(13, 15, 56, clad, -15.5, 0, -28)); fac.add(boxB(13, 15, 56, clad, 15.5, 0, -28)); const roofG = new THREE.Group(); fac.add(roofG); roofG.add(boxB(18, 10.2, 56, clad, 0, HALL.h, -28)); fac.add(boxB(18, 4.8, 6, clad, 0, 0, -53));
   // the front: glass storefront into the hall (x -8.6..8.6), lit poster boxes on the solid parts, cladding above
   fac.add(boxB(13.4, 4.4, 0.4, cladLight, -15.5, 0, -0.2)); fac.add(boxB(13.4, 4.4, 0.4, cladLight, 15.5, 0, -0.2)); fac.add(boxB(44, 10.6, 0.4, clad, 0, 4.4, -0.2));
   const glassM = new THREE.MeshPhysicalMaterial({ color: '#ffe0b0', roughness: 0.05, metalness: 0, transmission: 0, transparent: true, opacity: 0.16, envMapIntensity: 1.4, depthWrite: false });
@@ -200,7 +200,7 @@ export function buildWorld() {
   // marquee canopy over the doors: bulbs underneath, a lit fascia sign on the front with a chasing border
   const canopy = new THREE.Group(); fac.add(canopy);
   canopy.add(boxB(17, 0.9, 4.2, M('#3a1a44', { rough: 0.4, metal: 0.4 }), 0, 4.45, 2.1)); canopy.add(boxB(17.2, 0.12, 4.4, gold, 0, 5.35, 2.1)); canopy.add(boxB(17.2, 0.12, 0.16, gold, 0, 4.4, 4.22));
-  const underM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.9, 1.1) }); const under = (plane(16.6, 3.8, underM, 0, 4.44, 2.1, { rot: [Math.PI / 2, 0, 0] })); under.castShadow = false; canopy.add(under);
+  const underM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.1, 0.65) }); const under = (plane(16.6, 3.8, underM, 0, 4.44, 2.1, { rot: [Math.PI / 2, 0, 0] })); under.castShadow = false; canopy.add(under);
   for (const x of [-7.6, 7.6]) canopy.add(cyl(0.12, 0.14, 4.45, gold, x, 0, 4.0));
   const fasciaM = new THREE.MeshBasicMaterial({ map: neonTex('fascia', [['1000 SLOTS  ·  OPEN 24 HRS', 'bold 104px DejaVu Sans', '#ffe066']], { w: 2048, h: 192, bg: '#2a0a3a', col: '#ffe066' }), color: new THREE.Color(2.2, 2.2, 2.2) });
   const fascia = G(plane(16, 0.62, fasciaM, 0, 4.9, 4.26)); fascia.castShadow = false; canopy.add(fascia);
@@ -211,7 +211,7 @@ export function buildWorld() {
       c.shadowColor = '#ffd060'; c.shadowBlur = 40; c.fillStyle = '#fff8e0'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 22 : 52; c.lineTo(980 + Math.cos(a) * rr, 106 + Math.sin(a) * rr); } c.fill(); c.shadowBlur = 0;
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'bold 230px DejaVu Sans'; for (const [sb, lw, st] of [[50, 22, '#ffb020'], [18, 12, '#ffcf50'], [0, 4, '#fffbe8']]) { c.shadowColor = '#ffb020'; c.shadowBlur = sb; c.strokeStyle = st; c.lineWidth = lw; c.strokeText('GOLDEN COMET', w / 2, h * 0.62); }
       c.shadowBlur = 0; c.font = 'bold 60px DejaVu Sans'; c.fillStyle = '#ff7ad8'; c.fillText('★  CASINO  ★', w / 2, h * 0.88); }, { repeat: [1, 1] }), color: new THREE.Color(2.4, 2.4, 2.4) });
-  const nameSign = G(plane(18, 4.5, nameM, 0, 8.0, 0.08)); nameSign.castShadow = false; fac.add(nameSign); fac.add(box(18.4, 4.9, 0.2, gold, 0, 8.0, -0.02)); L(0, 7, 3, '#ffc040', 4, 12);
+  const nameSign = G(plane(18, 4.5, nameM, 0, 8.0, 0.08)); nameSign.castShadow = false; fac.add(nameSign); fac.add(box(18.4, 4.9, 0.2, gold, 0, 8.0, -0.05)); L(0, 7, 3, '#ffc040', 4, 12);
   // LED strips up the cladding (cyan and magenta), gold fins
   for (const [y, c_] of [[10.6, '#30e8ff'], [11.2, '#ff3ad0'], [14.6, '#30e8ff']]) { const s = G(box(44, 0.09, 0.06, new THREE.MeshBasicMaterial({ color: new THREE.Color(c_).multiplyScalar(2.6) }), 0, y, 0.05)); s.castShadow = false; fac.add(s); }
   for (let x = -21; x <= 21.01; x += 3) if (Math.abs(x) > 9.5) fac.add(boxB(0.18, 6, 0.3, gold, x, 4.6, 0.1));
@@ -230,7 +230,7 @@ export function buildWorld() {
   const arrowShape = new THREE.Shape([[-2.2, -0.35], [1.0, -0.35], [1.0, -0.8], [2.2, 0], [1.0, 0.8], [1.0, 0.35], [-2.2, 0.35]].map(([x, y]) => new THREE.Vector2(x, y)));
   arrow.add(mesh(new THREE.ExtrudeGeometry(arrowShape, { depth: 0.2, bevelEnabled: false }), M('#e83a2a', { rough: 0.35, emissive: '#ff3020', ei: 0.9 }), 0, 0, 0)); L(6.8, 8, 1.5, '#ff5030', 3, 8);
   // hotel tower above the casino with lit windows and a glowing crown
-  const towerM = windowsMaterial('#2c2a40', { lit: 0.55, from: 15 }); fac.add(boxB(26, 46, 26, towerM, 0, 15, -30)); const crown = G(box(26.4, 0.6, 26.4, new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 0.6, 2.4) }), 0, 61.3, -30)); fac.add(crown);
+  const towerM = windowsMaterial('#2c2a40', { lit: 0.55, from: 15 }); roofG.add(boxB(26, 46, 26, towerM, 0, 15, -30)); const crown = G(box(26.4, 0.6, 26.4, new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 0.6, 2.4) }), 0, 61.3, -30)); roofG.add(crown);
   // neighbours along the casino side: shops with their own neon
   const shopM = windowsMaterial('#3a3448', { lit: 0.5 });
   for (const [x0, x1, h_, sign, sc] of [[-60, -40, 18, 'PAWN · GOLD', '#3aff8a'], [-40, -22.2, 11, 'NOODLES 24H', '#ff4a3a'], [22.2, 38, 13, 'COCKTAILS', '#30e8ff'], [38, 62, 22, 'HOTEL', '#ffb030']]) {
@@ -249,7 +249,7 @@ export function buildWorld() {
   for (const x of [2.5, 4.5, 6.5]) opp.add(boxB(0.08, 2.0, 0.1, M('#d8d0c0'), x, 5.7, APT.z + 0.02)); opp.add(boxB(4, 0.08, 0.1, M('#d8d0c0'), 4.5, 6.7, APT.z + 0.02));
   const aptGlass = plane(4, 2.0, new THREE.MeshPhysicalMaterial({ color: '#c0d0ff', transparent: true, opacity: 0.12, roughness: 0.05, depthWrite: false, envMapIntensity: 1.2 }), 4.5, 6.7, APT.z + 0.04, { rot: [0, Math.PI, 0] }); aptGlass.castShadow = false; aptGlass.userData.ink = false; opp.add(aptGlass);
   const wash = new THREE.MeshBasicMaterial({ map: neonTex('wash', ['WASH · 24'], { w: 1024, h: 192, col: '#5affd0', font: 'bold 120px DejaVu Sans' }), color: new THREE.Color(2.2, 2.2, 2.2), transparent: true, depthWrite: false, side: THREE.DoubleSide });
-  { const p = G(plane(6, 1.1, wash, 5, 3.8, 21.0, { rot: [0, Math.PI, 0] })); p.castShadow = false; p.userData.ink = false; opp.add(p); opp.add(boxB(12, 3.2, 0.1, new THREE.MeshStandardMaterial({ color: '#1a2a2a', emissive: '#40c8a0', emissiveIntensity: 0.35 }), 5, 0.1, 21.05)); L(5, 3.5, 20, '#5affd0', 2.5, 7, { rim: true }); }
+  { const p = G(plane(4.2, 0.8, wash, 10.2, 3.9, 21.0, { rot: [0, Math.PI, 0] })); p.castShadow = false; p.userData.ink = false; opp.add(p); opp.add(boxB(12, 3.2, 0.1, new THREE.MeshStandardMaterial({ color: '#1a2a2a', emissive: '#40c8a0', emissiveIntensity: 0.35 }), 5, 0.1, 21.05)); L(10.2, 3.5, 20, '#5affd0', 2.5, 7, { rim: true }); }
   for (const [x0, x1, h_, sign, sc] of [[-60, -30, 20, 'KARAOKE', '#ff4ab0'], [-30, -2, 14, 'DINER', '#ff6a3a'], [12, 34, 16, 'ARCADE', '#7a7aff'], [34, 62, 26, null, null]]) {
     opp.add(boxB(x1 - x0 - 0.3, h_, 12, shopM, (x0 + x1) / 2, 0, 27.2)); if (!sign) continue;
     const sm = new THREE.MeshBasicMaterial({ map: neonTex('opp' + sign, [sign], { w: 1024, h: 192, col: sc, font: 'bold 130px DejaVu Sans' }), color: new THREE.Color(2.2, 2.2, 2.2), transparent: true, depthWrite: false, side: THREE.DoubleSide });
@@ -327,7 +327,7 @@ export function buildWorld() {
     c.strokeStyle = '#e3b23c'; c.lineWidth = 14; c.strokeRect(10, 10, w - 20, h - 20); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'bold 110px DejaVu Sans'; c.shadowColor = '#ff3ad0'; c.shadowBlur = 30; c.fillStyle = '#ff7ae0'; c.fillText('GRAND JACKPOT', w / 2, 110);
     c.font = 'bold 230px DejaVu Sans Mono'; const cl = red ? '#ff3a2a' : '#ffd040'; c.shadowColor = cl; c.shadowBlur = 40; c.fillStyle = cl; c.fillText('$' + Math.max(0, Math.round(v)).toLocaleString('en-US'), w / 2, 330); c.shadowBlur = 0; jackT.needsUpdate = true; }
   drawJack(1204377, false);
-  const jackM = new THREE.MeshBasicMaterial({ map: jackT, color: new THREE.Color(2.2, 2.2, 2.2) }); const jackS = plane(9, 2.25, jackM, 0, 3.2, HALL.z1 + 0.06); jackS.castShadow = false; hall.add(jackS); hall.add(box(9.4, 2.6, 0.12, gold, 0, 3.2, HALL.z1 + 0.02)); L(0, 3, HALL.z1 + 2, '#ffc040', 4, 10, { rim: true });
+  const jackM = new THREE.MeshBasicMaterial({ map: jackT, color: new THREE.Color(2.2, 2.2, 2.2) }); const jackS = plane(9, 2.25, jackM, 0, 3.2, HALL.z1 + 0.1); jackS.castShadow = false; hall.add(jackS); hall.add(box(9.4, 2.6, 0.12, gold, 0, 3.2, HALL.z1 + 0.02)); L(0, 3, HALL.z1 + 2, '#ffc040', 4, 10, { rim: true });
   // the cashier cage (back left)
   const cage = new THREE.Group(); cage.position.set(-6.2, 0, -44); hall.add(cage);
   { cage.add(boxB(5.2, 1.1, 1.0, M('#4a0e22', { rough: 0.5 }), 0, 0, 0)); cage.add(boxB(5.4, 0.08, 1.2, gold, 0, 1.1, 0)); for (let x = -2.5; x <= 2.51; x += 0.25) cage.add(cyl(0.015, 0.015, 1.5, gold, x, 1.18, -0.45)); cage.add(boxB(5.4, 0.12, 0.2, gold, 0, 2.66, -0.45));
@@ -467,7 +467,7 @@ export function buildWorld() {
     c.fillStyle = 'rgba(255,255,255,0.6)'; c.font = '26px DejaVu Sans'; c.fillText(press ? 'NOW' : 'next payout in', w / 2, 620); phoneT.needsUpdate = true; }
   drawPhone(3, false);
   const phone = new THREE.Group(); phone.visible = false; add(phone);
-  { phone.add(box(0.075, 0.155, 0.009, M('#1a1a22', { metal: 0.6, rough: 0.3 }), 0, 0, 0)); const s = plane(0.068, 0.142, new THREE.MeshBasicMaterial({ map: phoneT, color: new THREE.Color(1.7, 1.7, 1.7) }), 0, 0, 0.0047); s.castShadow = false; phone.add(s); }
+  { phone.add(box(0.075, 0.155, 0.009, M('#1a1a22', { metal: 0.6, rough: 0.3 }), 0, 0, 0)); const s = plane(0.068, 0.142, new THREE.MeshBasicMaterial({ map: phoneT, color: new THREE.Color(1.05, 1.05, 1.05) }), 0, 0, 0.0047); s.castShadow = false; phone.add(s); }
   const phoneL = new THREE.PointLight('#8ae8ff', 0, 1.2, 1.5); add(phoneL);
 
   // ---------- light pools on the wet ground: warm spill from the doors and the marquee, sodium pools under the streetlights ----------
@@ -475,7 +475,7 @@ export function buildWorld() {
     const lp = (x, z, sx, sz, col, k, y = 0.012) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolT, color: new THREE.Color(col).multiplyScalar(k), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.scale.set(sx, sz, 1); m.userData.fx = true; m.renderOrder = 2; add(m); };
     lp(0, 2.6, 18, 7, '#ffc078', 0.55); lp(0, 7.5, 14, 5, '#ffb060', 0.3, ROADY + 0.012); lp(-15.5, 3, 12, 6, '#ff60c0', 0.35); lp(13.6, 2.6, 5, 6, '#ff40c8', 0.4); lp(-12, 1.3, 3, 2.4, '#c8186a', 0.4); lp(12, 1.3, 3, 2.4, '#e85a14', 0.4);
     for (const z of [4.5, 17.5]) for (let x = -63; x <= 63; x += 14) { const s = z < 10 ? 1 : -1; lp(x, z + s * 1.5, 9, 9, '#ffa040', 0.32, z < 10 ? ROADY + 0.012 : ROADY + 0.012); }
-    lp(5, 20, 9, 3.5, '#5affd0', 0.3); for (const x of [-45, -16, 23]) lp(x, 20, 10, 3.5, ['#ff4ab0', '#ff6a3a', '#7a7aff'][[-45, -16, 23].indexOf(x)], 0.32); }
+    lp(10.2, 20, 7, 3.5, '#5affd0', 0.3); for (const x of [-45, -16, 23]) lp(x, 20, 10, 3.5, ['#ff4ab0', '#ff6a3a', '#7a7aff'][[-45, -16, 23].indexOf(x)], 0.32); }
   // ---------- the reflections in the wet road: mirrored, stretched copies of every glowing piece ----------
   S.updateMatrixWorld(true);
   const refl = new THREE.Group(); refl.matrixAutoUpdate = false; add(refl);
@@ -520,7 +520,7 @@ export function buildWorld() {
               p = new THREE.Vector3(vx * tt, Math.max(0.01 + (i % 5) * 0.006, 0.62 + vy * tt - 4.9 * tt * tt), 0.45 + vz * tt); if (ti > tl) p.y = 0.01 + (i % 7) * 0.006; else if (y < 0.03) p.y = 0.03; }
             q.setFromEuler(new THREE.Euler(hash(i, 4) * 6 + ti * 9, hash(i, 5) * 6, ti * 7)); mm.compose(p, q, new THREE.Vector3(1, 1, 1)); h.coins.setMatrixAt(i, mm); } h.coins.instanceMatrix.needsUpdate = true; } });
       if (st.jack) drawJack(st.jack.v, !!st.jack.red);
-      markM.opacity = (st.marks || 0) * (0.65 + 0.35 * Math.sin(t * 6)); ceil.visible = !st.noCeil;
+      markM.opacity = (st.marks || 0) * (0.65 + 0.35 * Math.sin(t * 6)); ceil.visible = !st.noCeil; roofG.visible = !st.noCeil;
       phoneGlows.forEach((s, i) => { s.visible = !!st.phones && (st.marks || 0) > 0.05; if (!s.visible) return; const m = marked[(i * 4 + Math.floor(t * 0.5)) % marked.length]; const [x, z] = st.phones[i] || [m.x - Math.sin(m.ry) * -0.8, m.z]; s.position.set(x, 1.6, z); s.scale.setScalar(1.3 * st.marks * (0.85 + 0.15 * Math.sin(t * 8 + i))); });
       police.visible = !!st.police; polOn = 0; if (st.police) { const P = st.police; police.position.set(P.x, ROADY, P.z); police.rotation.y = P.ry || 0; polOn = P.on ? 1 : 0; const ph = Math.floor(f / 5) % 2;
         pRed.color.setRGB(polOn && ph ? 4 : 0.5, 0.1, 0.1); pBlue.color.setRGB(0.1, 0.2, polOn && !ph ? 4.5 : 0.6);

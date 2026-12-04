@@ -12,7 +12,7 @@ const CCTV = { tint: [0.82, 1.06, 0.92], sat: 0.22, contrast: 1.18, lift: [0.02,
 
 const LIST = [
   // 1 — "A man walks into a [casino]" : night street, the camera glides down out of the neon onto the wet sidewalk as Ilya walks to the doors
-  { at: (f, w) => { const k = VK(f, 0, L(1) - 4); const x = Math.min(-1.0, -7.5 + f / 30 * 1.45); const pos = [lerp(9, 4.6, k), lerp(9.5, 2.3, k), lerp(19, 12.2, k)];
+  { at: (f, w) => { const k = VK(f, 0, L(1) - 4); const x = Math.min(-1.0, -7.5 + f / 30 * 1.45); const pos = [lerp(7, 3.4, k), lerp(6, 1.9, k), lerp(16, 9.8, k)];
     return { cam: camera(f, -30, L(1), { pos, tgt: aim([x + 0.8, 1.2, 2.6], pos, 58, 0.5, 0.42), fov: 58 }, {}, {}, { noPush: true, driftMax: 0.4 }),
       state: { ...STREET, doors: clamp((f - 38) / 20) },
       chars: { ilya: ch('ilya', [x, 0, 2.7], f < 44 ? [x + 5, 2.7] : [0, -2], { l: f < 44 ? steps(f, 9) : 'stand', hl: f < 44 ? stepBob(f, 9) : 0, e: beat(f, [[0, { determined: 0.5, smug: 0.5 }], [30, { smug: 1 }]]), a: ['down', 'hold'], small: true }) },
@@ -30,17 +30,17 @@ const LIST = [
         pruitt: ch('pruitt', [SX, 0, HZ[2]], [3.25, HZ[2]], { e: { hopeful: 0.5, determined: 0.5 }, a: ['down', 'hold'], faceCam: 0.4, tl: 4 * Math.sin(f / 9) }) },
       opts: O(3.6, 6) }; } },
   // 4 — "He sees a [pattern]." : from inside the glass of his machine: his eyes narrow; the numbers rise off the reels in a wave
-  { at: (f, w) => { const pos = [2.78, 1.6, -12.55]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([SX, 1.62, HZ[0]], pos, 50, 0.5, 0.36), fov: 50 }, { pos: [-1.5, 0.3, 1] }, {}, { driftMax: 0.15, pushMax: 0.25 }),
+  { at: (f, w) => { const pos = [1.3, 1.6, -11.0]; return { cam: camera(f, L(3), L(4), { pos, tgt: aim([SX, 1.62, HZ[0]], pos, 50, 0.5, 0.36), fov: 50 }, { pos: [-1.5, 0.3, 1] }, {}, { driftMax: 0.15, pushMax: 0.4 }),
       state: { ...HALLS, heroes: [{ spin: spinN(F(23) - 8, 14, [3, 7, 2]) }], notes: [[2.95, 1.45, HZ[0] + 0.1, F(24), 'num', 6, 0.7, 44], [2.95, 1.6, HZ[0] - 0.2, F(25), 'num', 4, 0.6, 40]] },
-      chars: { ilya: ch('ilya', [SX, 0, HZ[0]], [3.25, HZ[0]], { e: beat(f, [[0, { suspicious: 0.75, neutral: 0.25 }], [F(26), { smug: 0.5, determined: 0.5 }]]), a: ['down', 'hold'], look: [0.1, -0.05], noRim: false }) },
-      opts: O(0.8, 2.5, { dof: 1 }) }; } },
+      chars: { ilya: ch('ilya', [SX, 0, HZ[0]], [3.25, HZ[0]], { e: beat(f, [[0, { suspicious: 0.75, neutral: 0.25 }], [F(26), { smug: 0.5, determined: 0.5 }]]), a: ['down', 'hold'], faceCam: 0.6, look: [0.1, -0.05] }) },
+      opts: O(1.4, 3) }; } },
   // 5 — "For [weeks], he watches and records spin after spin." : spin after spin, his pencil going; the camera dollies past along the aisle
   { at: (f, w) => { const pos = [0.4, 1.55, -15.2]; const s0 = cyc(f, F(27), 22); return { cam: camera(f, L(4), L(5), { pos, tgt: aim([SX, 1.3, HZ[0]], pos, 52, 0.48, 0.42), fov: 52 }, { pos: [-2, 0.4, -3] }),
       state: { ...HALLS, heroes: [{ spin: spinN(s0, 12, [(s0 / 22 * 3) % 8, (s0 / 22 * 5 + 1) % 8, (s0 / 22 * 7 + 2) % 8]) }], notes: [[2.9, 1.5, HZ[0], s0 + 14, 'num', 2, 0.5, 26]] },
       chars: { ilya: ch('ilya', [SX, 0, HZ[0]], [3.25, HZ[0]], { e: { determined: 0.75, neutral: 0.25 }, a: Math.floor(f / 6) % 2 ? ['hold', 'hold'] : ['chin', 'hold'], faceCam: 0.35, look: [0.15, 0.1] }) },
       opts: O(3.8, 6) }; } },
   // 6 — "The other gamblers [laugh]." : in a row down the bank: the old lady and the big man double up laughing, he keeps writing
-  { at: (f, w) => { const pos = [0.5, 1.5, -18.0]; return { cam: camera(f, L(5), L(6), { pos, tgt: aim([2.2, 1.25, -13.6], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [2, 1, 2] }),
+  { at: (f, w) => { const pos = [0.1, 1.5, -18.8]; return { cam: camera(f, L(5), L(6), { pos, tgt: aim([2.3, 1.25, -14.0], pos, 52, 0.5, 0.42), fov: 52 }, { pos: [2, 1, 2] }),
       state: { ...HALLS, heroes: [{ sym: [3, 5, 2] }, { sym: [1, 6, 0] }, { sym: [2, 2, 5] }] },
       chars: { pruitt: ch('pruitt', [SX, 0, HZ[2]], [SX, HZ[0]], { e: { laugh: 0.75, smug: 0.25 }, a: ['cheeks', 'down'], hl: hop(f, F(38), 0.07), ln: Math.round(3 * Math.sin(f / 4)) }),
         sal: ch('sal', [SX, 0, HZ[1]], [SX, HZ[0]], { e: { laugh: 1 }, a: ['point', 'cheeks'], hl: hop(f, F(37), 0.1), ln: Math.round(4 * Math.sin(f / 3.5)) }),
@@ -63,12 +63,12 @@ const LIST = [
       chars: { ilya: ch('ilya', [SX, 0, HZ[0]], [3.25, HZ[0]], { e: beat(f, [[0, { smug: 0.5, neutral: 0.5 }], [F(57), { smug: 1 }], [F(59), { dreamy: 0.5, smug: 0.5 }]]), a: f > F(57) && f < F(59) + 6 ? ['shrug', 'shrug'] : ['down', 'hold'], hl: hop(f, F(57), 0.06), talk: [59, 60], faceCam: 0.6, wink: f > F(60) && f < F(60) + 12 }) },
       opts: O(2.0, 4) }; } },
   // 10 — "But it gets [weirder]." : out on the street, he walks out of the glow and the camera rises with the billboard reels
-  { at: (f, w) => { const t = Math.max(0, f - L(9)); const z = Math.min(4.2, 0.6 + t / 30 * 1.3); const pos = [6.5, 2.0, 15.5]; return { cam: camera(f, L(9), L(10), { pos, tgt: aim([0.8, 2.2, z], pos, 58, 0.5, 0.5), fov: 58 }, { pos: [-4, 3, -4] }, {}, { tilt: [L(9), L(10), [0, 2.4, 0]] }),
+  { at: (f, w) => { const t = Math.max(0, f - L(9)); const z = Math.min(4.2, 0.6 + t / 30 * 1.3); const pos = [2.6, 1.5, 8.4]; return { cam: camera(f, L(9), L(10), { pos, tgt: aim([0.8, 2.2, z], pos, 58, 0.5, 0.5), fov: 58 }, { pos: [-4, 3, -4] }, {}, { tilt: [L(9), L(10), [0, 2.4, 0]] }),
       state: { ...STREET, doors: clamp(1 - t / 25) },
-      chars: { ilya: ch('ilya', [0.8, 0, z], z < 4.1 ? [0.8, 10] : [6.5, 15.5], { l: z < 4.1 ? steps(f, 9) : 'stand', hl: z < 4.1 ? stepBob(f, 9) : 0, e: { determined: 0.5, smug: 0.5 }, a: ['down', 'hold'], small: true }) },
+      chars: { ilya: ch('ilya', [0.8, 0, z], z < 4.1 ? [0.8, 10] : [2.6, 8.4], { l: z < 4.1 ? steps(f, 9) : 'stand', hl: z < 4.1 ? stepBob(f, 9) : 0, e: { determined: 0.5, smug: 0.5 }, a: ['down', 'hold'], small: true }) },
       opts: O(13, 14), sun: [0, 0, 4, 20] }; } },
   // 11 — "He takes the numbers [home]," : across the street the camera floats up to his lit window; he's already at the desk
-  { at: (f, w) => { const k = VK(f, L(10) - 6, L(11)); const pos = [lerp(4.0, 4.4, k), lerp(1.9, 6.4, k), lerp(12.5, 17.6, k)];
+  { at: (f, w) => { const k = VK(f, L(10) - 6, L(11)); const pos = [lerp(4.2, 4.5, k), lerp(2.4, 6.5, k), lerp(12.0, 18.9, k)];
     return { cam: camera(f, L(10), L(11), { pos, tgt: aim([4.5, AY + 1.25, 22.6], pos, 52, 0.5, 0.42), fov: 52 }, {}, {}, { noPush: true }),
       state: { time: 'apt' },
       chars: { ilya: ch('ilya', [4.6, AY, 22.65], [4.4, 17], { e: { determined: 0.75, tired: 0.25 }, a: ['hold', 'down'], small: true, look: [0, 0.15] }) },
@@ -79,12 +79,12 @@ const LIST = [
       chars: { ilya: ch('ilya', [4.6, AY, 22.65], [4.1, 21.9], { e: beat(f, [[0, { tired: 0.75, determined: 0.25 }], [F(73), { tired: 1 }]]), blink: f > F(73) ? 0.5 : undefined, a: Math.floor(f / 7) % 2 ? ['hold', 'chin'] : ['hold', 'hold'], tl: 4 * Math.sin(f / 30), faceCam: 0.35 }) },
       opts: O(2.6, 4) }; } },
   // 13 — "and builds a small program for his [phone]." : the phone on the desk: the app wakes up — HUM ♪ — a melody and a countdown
-  { at: (f, w) => { const P = [4.0, AY + 0.86, 22.05]; const pos = [4.12, AY + 0.98, 22.42]; return { cam: camera(f, L(12), L(13), { pos, tgt: aim(P, pos, 38, 0.5, 0.45), fov: 38 }, { pos: [0.1, 0.3, 0.4] }, {}, { driftMax: 0.05, pushMax: 0.06 }),
-      state: { time: 'apt', phone: { pos: P, rot: [-0.35, Math.PI, 0], count: 3 - clamp((f - F(78)) / 45) * 2.99, light: 0.8 } },
-      chars: { ilya: ch('ilya', [4.4, AY, 22.9], [4.0, 22.05], { e: { smug: 0.75, determined: 0.25 }, a: ['phone', 'down'], p: { R: 'slotphone' }, detail: true, small: true }) },
-      opts: O(0.4, 0.6, { dof: 1 }) }; } },
+  { at: (f, w) => { const P = [2.92, AY + 0.87, 22.1]; const pos = [3.02, AY + 1.02, 22.52]; return { cam: camera(f, L(12), L(13), { pos, tgt: aim(P, pos, 34, 0.5, 0.45), fov: 34 }, { pos: [0.1, 0.3, 0.4] }, {}, { driftMax: 0.05, pushMax: 0.06 }),
+      state: { time: 'apt', phone: { pos: P, rot: [-0.3, 0.25, 0], count: 3 - clamp((f - F(78)) / 45) * 2.99, light: 0.8 } },
+      chars: {},
+      opts: O(0.6, 2, { dof: 0.3, bloom: 0.25 }) }; } },
   // 14 — "It tells him the exact moment a machine is about to [pay out]." : at the machine: 3 … 2 … 1 … PRESS — and the reels land
-  { at: (f, w) => { const fp = F(93); const P = [1.95, 1.28, -11.62]; const pos = [1.45, 1.42, -11.0]; return { cam: camera(f, L(13), L(14), { pos, tgt: aim([2.9, 1.35, -12.05], pos, 50, 0.55, 0.45), fov: 50 }, { pos: [-1, 0.3, 2] }, {}, { driftMax: 0.1, pushMax: 0.35 }),
+  { at: (f, w) => { const fp = F(93); const P = [1.95, 1.28, -11.62]; const pos = [0.85, 1.5, -10.45]; return { cam: camera(f, L(13), L(14), { pos, tgt: aim([2.9, 1.35, -12.05], pos, 50, 0.55, 0.45), fov: 50 }, { pos: [-1, 0.3, 2] }, {}, { driftMax: 0.1, pushMax: 0.35 }),
       state: { ...HALLS, phone: { pos: P, rot: [0, -0.55, 0.05], count: Math.max(0.01, 3 * (1 - (f - F(84)) / (fp - F(84)))), press: f >= fp, light: 0.9 }, heroes: [{ spin: { f0: F(86), stops: [fp - 10, fp - 5, fp], to: [4, 4, 4], from: [2, 5, 1] }, flash: fp + 2, press: fp }] },
       chars: { ilya: ch('ilya', [SX, 0, HZ[0] + 0.15], [3.25, HZ[0]], { e: beat(f, [[0, { determined: 1 }], [fp + 2, { smug: 1 }]]), a: ['phone', 'down'], p: { R: 'slotphone' }, detail: true }) },
       opts: O(1.2, 2.5) }; } },
@@ -106,7 +106,7 @@ const LIST = [
         bram: ch('bram', [LX, 0, z - 5.7], [-3.25, z - 5.7], { e: { determined: 1 }, a: ['down', 'phone'], small: true }) },
       opts: O(1.9, 4) }; } },
   // 18 — "The jackpots start [rolling]." : 7-7-7 on the screen, the lamp goes wild, the coins pour out
-  { at: (f, w) => { const fj = F(121); const pos = [1.55, 0.95, -16.7]; return { cam: camera(f, L(17), L(18), { pos, tgt: aim([2.6, 1.3, HZ[2]], pos, 54, 0.5, 0.45), fov: 54 }, { pos: [-1, 1, 1] }),
+  { at: (f, w) => { const fj = F(121); const pos = [1.55, 0.95, -16.7]; return { cam: camera(f, L(17), L(18), { pos, tgt: aim([2.3, 1.3, HZ[2] + 0.2], pos, 54, 0.55, 0.42), fov: 54 }, { pos: [-1, 1, 1] }),
       state: { ...HALLS, heroes: [null, null, { spin: { f0: F(119) - 10, stops: [fj - 8, fj - 4, fj], to: [4, 4, 4], from: [2, 5, 1] }, flash: fj, spill: fj + 2, press: F(119) - 10 }] },
       chars: { kip: ch('kip', [SX - 0.1, 0, HZ[2] + 0.2], [3.25, HZ[2]], { e: beat(f, [[0, { hopeful: 1 }], [fj, { delighted: 1 }]]), a: f > fj ? ['up', 'up'] : ['phone', 'down'], hl: hop(f, fj + 2, 0.14), faceCam: 0.5 }) },
       opts: O(1.6, 3) }; } },
@@ -119,7 +119,7 @@ const LIST = [
         kip: ch('kip', [SX, 0, HZ[2]], [3.25, HZ[2]], { e: f > W3[2] ? { laugh: 1 } : { delighted: 0.5, hopeful: 0.5 }, a: f > W3[2] ? ['up', 'up'] : ['down', 'phone'], hl: hop(f, W3[2] + 1, 0.12), faceCam: 0.4 }) },
       opts: O(2.6, 4) }; } },
   // 20 — "The staff scratch their [heads]." : the floor manager and the security chief under the jackpot meter, baffled
-  { at: (f, w) => { const pos = [0.7, 1.62, -40.2]; return { cam: camera(f, L(19), L(20), { pos, tgt: aim([-0.2, 1.5, -44.2], pos, 52, 0.5, 0.4), fov: 52 }, { pos: [3, 1, 6] }),
+  { at: (f, w) => { const pos = [0.6, 1.25, -39.6]; return { cam: camera(f, L(19), L(20), { pos, tgt: aim([-0.1, 2.1, -44.6], pos, 54, 0.5, 0.45), fov: 54 }, { pos: [3, 1, 6] }),
       state: { ...HALLS, jack: { v: 1204377 - (f - L(19)) * 2100 } },
       chars: { vance: ch('vance', [-0.8, 0, -44.4], [0, -10], { e: { confused: 1 }, a: f > F(127) ? ['down', 'scratch'] : ['down', 'down'], faceCam: 0.7, hl: hop(f, F(128), 0.04) }),
         odile: ch('odile', [0.55, 0, -44.9], [0, -10], { e: { confused: 0.5, suspicious: 0.5 }, a: f > F(128) ? ['scratch', 'down'] : ['cross', 'cross'], faceCam: 0.6 }) },
@@ -132,16 +132,16 @@ const LIST = [
   // 22 — "The machines are [bleeding] money." : the giant jackpot meter falls and falls in red; he clutches his face
   { at: (f, w) => { const pos = [1.4, 2.0, -38.6]; return { cam: camera(f, L(21), L(22), { pos, tgt: aim([0, 2.7, -49.8], pos, 50, 0.5, 0.42), fov: 50 }, { pos: [-3, 0.5, 3] }),
       state: { ...HALLS, jack: { v: 940000 - Math.pow(Math.max(0, f - L(21)), 1.5) * 300, red: true }, heroes: [{ sym: [4, 4, 4], flash: 1 }] },
-      chars: { vance: ch('vance', [1.9, 0, -41.2], [0, -50], { e: { scared: 1 }, a: ['cheeks', 'cheeks'], faceCam: 0.7, hl: hop(f, F(142), 0.08) }) },
+      chars: { vance: ch('vance', [0.7, 0, -42.6], [0, -50], { e: { scared: 1 }, a: ['cheeks', 'cheeks'], faceCam: 0.7, hl: hop(f, F(142), 0.08) }) },
       opts: O(3.0, 10) }; } },
   // 23 — "They pull the camera [footage]." : the security room, blue with monitors: she brings the tapes up
-  { at: (f, w) => { const pos = [SEC.x + 0.4, 1.55, SEC.z - 2.55]; return { cam: camera(f, L(22), L(23), { pos, tgt: aim(sx(-0.1, -0.9).map((v, i) => i === 1 ? 1.45 : v), pos, 56, 0.5, 0.42), fov: 56 }, { pos: [0.3, 0.5, 1.5] }),
+  { at: (f, w) => { const pos = [SEC.x + 0.6, 1.6, SEC.z - 2.85]; return { cam: camera(f, L(22), L(23), { pos, tgt: aim(sx(0.25, 0.4).map((v, i) => i === 1 ? 1.45 : v), pos, 60, 0.5, 0.4), fov: 60 }, { pos: [0.3, 0.5, 1.5] }),
       state: { time: 'cctv', tapes: clamp((f - F(146)) / 50) * 0.3 },
-      chars: { odile: ch('odile', sx(-0.6, -1.2), [SEC.x, SEC.z - 3], { e: { determined: 0.75, tired: 0.25 }, a: ['hold', 'down'], faceCam: 0.65 }),
-        vance: ch('vance', sx(0.95, -0.7), [SEC.x, SEC.z - 3], { e: { suspicious: 1 }, a: ['cross', 'cross'], faceCam: 0.5 }) },
+      chars: { odile: ch('odile', sx(-0.3, 0.2), [SEC.x, SEC.z - 3], { e: { determined: 0.75, tired: 0.25 }, a: ['hold', 'down'], faceCam: 0.65 }),
+        vance: ch('vance', sx(0.85, 0.8), [SEC.x, SEC.z - 3], { e: { suspicious: 1 }, a: ['cross', 'cross'], faceCam: 0.5 }) },
       opts: O(2.0, 4) }; } },
   // 24 — "[Tape] after tape, the same men," : over her shoulder: every screen, the same faces; the tapes pile up
-  { at: (f, w) => { const pos = [SEC.x + 0.35, 1.7, SEC.z + 0.6]; return { cam: camera(f, L(23), L(24), { pos, tgt: [SEC.x - 0.3, 1.55, SEC.z - 3.1], fov: 54 }, { pos: [0.5, 0.2, 1] }),
+  { at: (f, w) => { const pos = [SEC.x + 0.9, 1.7, SEC.z + 0.9]; return { cam: camera(f, L(23), L(24), { pos, tgt: [SEC.x - 0.3, 1.55, SEC.z - 3.1], fov: 54 }, { pos: [0.5, 0.2, 1] }),
       state: { time: 'cctv', tapes: 0.3 + 0.7 * clamp((f - L(23)) / (L(24) - L(23))) },
       chars: { odile: ch('odile', sx(-0.75, -1.25), [SEC.x - 0.4, SEC.z - 3], { e: { suspicious: 0.75, determined: 0.25 }, a: ['hold', 'down'], small: true }) },
       opts: O(1.8, 3) }; } },
@@ -156,10 +156,10 @@ const LIST = [
       chars: { bram: ch('bram', [SX - 0.15, 0, HZ[1] - 0.25], [3.25, HZ[1]], { e: beat(f, [[0, { determined: 1 }], [fp + 17, { smug: 1 }]]), a: ['down', 'phone'], detail: true }) },
       opts: O(0.7, 1.6, { dof: 1 }) }; } },
   // 27 — "[Wait]." ... "A machine is supposed to run on luck. How can a phone predict it?" : she freezes; then both stare at the screens
-  { at: (f, w) => { const k = VK(f, F(173), F(186)); const pos = [SEC.x + lerp(-0.3, 0.5, k), 1.6, SEC.z - lerp(2.4, 2.7, k)]; return { cam: camera(f, L(26), L(27), { pos, tgt: aim(sx(lerp(-0.6, 0.1, k), lerp(-1.2, -0.9, k)).map((v, i) => i === 1 ? 1.55 : v), pos, lerp(44, 56, k), 0.5, 0.4), fov: lerp(44, 56, k) }, { pos: [0.1, 0.1, 0.4] }, {}, { noPush: true }),
+  { at: (f, w) => { const k = VK(f, F(173), F(186)); const pos = [SEC.x + lerp(0.0, 0.6, k), 1.6, SEC.z - lerp(2.4, 2.85, k)]; return { cam: camera(f, L(26), L(27), { pos, tgt: aim(sx(lerp(-0.3, 0.25, k), lerp(0.2, 0.4, k)).map((v, i) => i === 1 ? 1.55 : v), pos, lerp(50, 60, k), 0.5, 0.4), fov: lerp(50, 60, k) }, { pos: [0.1, 0.1, 0.4] }, {}, { noPush: true }),
       state: { time: 'cctv', tapes: 1 },
-      chars: { odile: ch('odile', sx(-0.6, -1.2), [SEC.x, SEC.z - 3], { e: beat(f, [[0, { surprised: 1 }], [F(181), { confused: 1 }]]), a: f > F(181) ? ['chin', 'down'] : ['up', 'down'], faceCam: 0.75, hl: hop(f, F(172), 0.06) }),
-        vance: ch('vance', sx(0.95, -0.7), [SEC.x, SEC.z - 3], { e: beat(f, [[0, { suspicious: 1 }], [F(178), { confused: 1 }]]), a: f > F(181) ? ['down', 'scratch'] : ['cross', 'cross'], faceCam: 0.6 }) },
+      chars: { odile: ch('odile', sx(-0.3, 0.2), [SEC.x, SEC.z - 3], { e: beat(f, [[0, { surprised: 1 }], [F(181), { confused: 1 }]]), a: f > F(181) ? ['chin', 'down'] : ['up', 'down'], faceCam: 0.75, hl: hop(f, F(172), 0.06) }),
+        vance: ch('vance', sx(0.85, 0.8), [SEC.x, SEC.z - 3], { e: beat(f, [[0, { suspicious: 1 }], [F(178), { confused: 1 }]]), a: f > F(181) ? ['down', 'scratch'] : ['cross', 'cross'], faceCam: 0.6 }) },
       opts: O(1.6, 4) }; } },
   // 28 — "You see, a slot machine can't make [luck]." : back on the floor the camera pushes into the machine's glass…
   { at: (f, w) => { const k = VK(f, L(27) - 4, L(28)); const pos = [lerp(0.9, 2.95, Math.pow(k, 1.6)), 1.45, lerp(-12.3, -12.05, k)]; return { cam: camera(f, L(27), L(28), { pos, tgt: SCR(0), fov: lerp(52, 40, k) }, {}, {}, { noPush: true, still: true, near: 0.02 }),
@@ -182,28 +182,28 @@ const LIST = [
       state: { time: 'loop', loopRot: ringAt(f), chorus: clamp((f - F(226)) / 10), notes: [lp(0, 2.6, 3.5).concat([F(229), 'note', 8, 1.8, 40]), lp(0, 2.6, 3.5).concat([F(229) + 3, 'num', 4, 1.4, 40])] },
       chars: {}, opts: O(4, 6) }; } },
   // 33 — "He heard the [chorus] before anyone else." : back at his machine, eyes closed, headphones on, humming; the reels obey
-  { at: (f, w) => { const pos = [1.05, 1.62, -11.3]; const fp = F(234); return { cam: camera(f, L(32), L(33), { pos, tgt: aim([SX, 1.62, HZ[0]], pos, 48, 0.5, 0.36), fov: 48 }, { pos: [-1, 0.5, 2] }),
+  { at: (f, w) => { const pos = [0.75, 1.6, -10.95]; const fp = F(234); return { cam: camera(f, L(32), L(33), { pos, tgt: aim([SX, 1.62, HZ[0]], pos, 48, 0.5, 0.36), fov: 48 }, { pos: [-1, 0.5, 2] }),
       state: { ...HALLS, heroes: [{ spin: { f0: fp - 22, stops: [fp - 10, fp - 5, fp], to: [7, 7, 7], from: [1, 3, 6] }, flash: fp }], notes: [[SX, 1.85, HZ[0], F(231), 'note', 7, 1.0, 46]] },
-      chars: { ilya: ch('ilya', [SX, 0, HZ[0]], [3.25, HZ[0]], { e: { dreamy: 0.75, smug: 0.25 }, blink: 1, a: ['down', 'chin'], tl: 6 * Math.sin(f / 11), faceCam: 0.55 }) },
+      chars: { ilya: ch('ilya', [SX, 0, HZ[0]], [3.25, HZ[0]], { e: { dreamy: 0.75, smug: 0.25 }, blink: 1, a: ['down', 'down'], tl: 6 * Math.sin(f / 11), faceCam: 0.55 }) },
       opts: O(1.9, 4) }; } },
   // 34 — "The [police] show up." : red and blue wash over the casino front; the car pulls in; the crew come out into it
-  { at: (f, w) => { const u = clamp((f - (L(33) - 12)) / 60); const px = lerp(34, 5, 1 - Math.pow(1 - u, 2.4)); const pos = [11.5, 1.7, 13.5]; return { cam: camera(f, L(33), L(34), { pos, tgt: aim([2.5, 1.4, 4.5], pos, 56, 0.5, 0.42), fov: 56 }, { pos: [4, 3, 2] }),
+  { at: (f, w) => { const u = clamp((f - (L(33) - 12)) / 60); const px = lerp(22, 5.5, 1 - Math.pow(1 - clamp(u * 1.5), 2.4)); const pos = [9.0, 3.2, 13.0]; return { cam: camera(f, L(33), L(34), { pos, tgt: aim([2.5, 1.2, 4.2], pos, 58, 0.5, 0.45), fov: 58 }, { pos: [4, 3, 2] }),
       state: { ...STREET, police: { x: px, z: 7.1, ry: PI, on: true }, doors: 1 },
       chars: { ilya: ch('ilya', [0.6, 0, 2.4], [px, 7], { e: beat(f, [[0, { smug: 0.5, neutral: 0.5 }], [F(238) + 6, { surprised: 1 }]]), a: ['down', 'hold'] }),
-        teo: ch('teo', [-0.9, 0, 1.6], [px, 7], { e: { scared: 1 }, a: ['down', 'phone'], hl: hop(f, F(238) + 8, 0.06) }),
+        teo: ch('teo', [0.0, 0, 2.0], [px, 7], { e: { scared: 1 }, a: ['down', 'phone'], hl: hop(f, F(238) + 8, 0.06) }),
         reyes: ch('reyes', [px + 0.8, 0, 5.2], [0.6, 2.4], { e: { stern: 1 }, a: ['down', 'down'], small: true }) },
       opts: O(10, 10), sun: [2, 0, 4, 18] }; } },
   // 35 — "Phones taken. [Handcuffs] on." : the officer holds up a confiscated phone, then the cuffs; he just smiles
-  { at: (f, w) => { const pos = [2.1, 1.65, 8.2]; return { cam: camera(f, L(34), L(35), { pos, tgt: aim([1.2, 1.5, 3.3], pos, 52, 0.5, 0.4), fov: 52 }, { pos: [2, 0.6, 2] }),
-      state: { ...STREET, police: { x: 5, z: 7.1, ry: PI, on: true }, doors: 1 },
-      chars: { reyes: ch('reyes', [2.4, 0, 3.9], [0.4, 3.0], { e: { stern: 0.75, smug: 0.25 }, a: f < F(243) ? ['down', 'up'] : ['down', 'present'], p: { R: f < F(243) ? 'slotphone' : 'handcuffs' }, faceCam: 0.45 }),
-        ilya: ch('ilya', [0.4, 0, 3.0], [2.4, 3.9], { e: beat(f, [[0, { neutral: 0.5, smug: 0.5 }], [F(244), { smug: 1 }]]), a: f > F(243) ? ['cross', 'cross'] : ['down', 'down'], faceCam: 0.4 }),
-        teo: ch('teo', [-1.2, 0, 2.2], [2.4, 3.9], { e: { sad: 1 }, a: ['up', 'up'], small: true }) },
+  { at: (f, w) => { const pos = [0.4, 1.6, 8.0]; return { cam: camera(f, L(34), L(35), { pos, tgt: aim([1.3, 1.35, 3.4], pos, 56, 0.5, 0.4), fov: 56 }, { pos: [2, 0.6, 2] }),
+      state: { ...STREET, police: { x: 5.5, z: 7.1, ry: PI, on: true }, doors: 1 },
+      chars: { reyes: ch('reyes', [2.2, 0, 3.4], [0.6, 3.4], { e: { stern: 0.75, smug: 0.25 }, a: f < F(243) ? ['down', 'up'] : ['down', 'present'], p: { R: f < F(243) ? 'slotphone' : 'handcuffs' }, faceCam: 0.45 }),
+        ilya: ch('ilya', [0.6, 0, 3.4], [2.2, 3.4], { e: beat(f, [[0, { neutral: 0.5, smug: 0.5 }], [F(244), { smug: 1 }]]), a: f > F(243) ? ['cross', 'cross'] : ['down', 'down'], faceCam: 0.4 }),
+        teo: ch('teo', [-0.7, 0, 2.0], [2.2, 3.4], { e: { sad: 1 }, a: ['up', 'up'], small: true }) },
       opts: O(4.6, 6), sun: [1, 0, 3, 14] }; } },
   // 36 — "The casino [fixes] its machines." : the cabinet door open on the circuit board; the manager points at the little RNG chip
-  { at: (f, w) => { const pos = [1.75, 0.95, -10.9]; return { cam: camera(f, L(35), L(36), { pos, tgt: aim([2.9, 0.45, -12.0], pos, 50, 0.45, 0.55), fov: 50 }, { pos: [-1, 1, 1] }),
+  { at: (f, w) => { const pos = [-0.6, 1.4, -12.3]; return { cam: camera(f, L(35), L(36), { pos, tgt: aim([2.85, 0.7, -12.0], pos, 50, 0.55, 0.5), fov: 50 }, { pos: [-1, 1, 1] }),
       state: { ...HALLS, heroes: [{ sym: [0, 0, 0], door: clamp((f - L(35) + 6) / 20) }] },
-      chars: { vance: ch('vance', [SX - 0.3, 0, HZ[0] - 1.0], [3.0, HZ[0]], { e: { determined: 0.75, smug: 0.25 }, a: ['point', 'down'], faceCam: 0.45 }) },
+      chars: { vance: ch('vance', [2.05, 0, HZ[0] - 0.5], [3.0, HZ[0]], { e: { determined: 0.75, smug: 0.25 }, a: ['point', 'down'], faceCam: 0.45 }) },
       opts: O(1.8, 3) }; } },
   // 37 — "But somewhere [tonight], a few are still playing the same old song." : up and away over the neon city; a few notes still rising
   { at: (f, w) => { const k = VK(f, L(36) - 6, L(37) + 6); const pos = [lerp(6, 34, k), lerp(2.5, 70, k), lerp(14, 95, k)]; const nn = (x, z, d) => [x, 16, z, L(36) + d, 'note', 4, 14, 90];
@@ -215,9 +215,9 @@ const LIST = [
       state: { ...HALLS, noCeil: true, marks: clamp((f - F(264)) / 10), phones: f > F(262) ? [] : undefined, notes: [[0, 2.5, -25, F(266), 'note', 1, 8, 60]] },
       chars: {}, opts: O(24, 20, { dof: 0.4 }) }; } },
   // 39 — "A machine never runs on luck. It runs on [math]." : out front, the billboard's reels stop on three notes; the old lady looks up, converted
-  { at: (f, w) => { const pos = [-9.2, 1.4, 9.5]; const fs = F(276); return { cam: camera(f, L(38), TOTAL + 40, { pos, tgt: aim([-14, 6.5, 0.4], pos, 60, 0.5, 0.42), fov: 60 }, { pos: [6, 12, 10] }, {}, { push: [L(38), F(277), 0.12] }),
+  { at: (f, w) => { const pos = [-8.8, 1.7, 10.4]; const fs = F(276); return { cam: camera(f, L(38), TOTAL + 40, { pos, tgt: aim([-12.8, 4.2, 1.5], pos, 62, 0.5, 0.42), fov: 62 }, { pos: [6, 12, 10] }, {}, { push: [L(38), F(277), 0.12] }),
       state: { ...STREET, bill: { spin: { f0: F(268), stops: [fs - 12, fs - 6, fs], to: [7, 7, 7], from: [1, 4, 2] }, flash: f > fs } },
-      chars: { pruitt: ch('pruitt', [-11.6, 0, 4.2], [-15.5, 0], { e: beat(f, [[0, { suspicious: 0.75, stern: 0.25 }], [fs + 2, { surprised: 0.75, hopeful: 0.25 }]]), a: f > fs ? ['up', 'down'] : ['hip', 'hip'], look: [0, -0.4], hl: hop(f, fs + 2, 0.06) }) },
+      chars: { pruitt: ch('pruitt', [-10.6, 0, 6.0], [-15.5, 0], { e: beat(f, [[0, { suspicious: 0.75, stern: 0.25 }], [fs + 2, { surprised: 0.75, hopeful: 0.25 }]]), a: f > fs ? ['up', 'down'] : ['hip', 'hip'], look: [0, -0.4], hl: hop(f, fs + 2, 0.06) }) },
       opts: O(4.2, 14), sun: [-12, 0, 3, 16] }; } },
 ];
 function L(i) { return LANDS[i]; }
