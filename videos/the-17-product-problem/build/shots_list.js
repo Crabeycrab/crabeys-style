@@ -137,10 +137,10 @@ const DEFS = [
       opts: O(1.8, 3), sun: [1.5, 0, -2.4, 4] }) }),
   // ===== LIVING, dusk: the friends laugh =====
   // 30 — "Her friends [laugh]." : wide: Jess and Theo on the velvet sofa, cracking up; Mina holds up the tube
-  i => ({ at: (f, w) => ({ cam: C(f, i, [LV + 1.6, 1.5, 0.4], [LV, 1.0, -2.6], 52, 0.5, 0.45, { pos: [1.5, 0.5, 1.5] }),
-      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.43, -2.78], [LV + 0.3, -1.6], { e: { laugh: 1 }, a: ['hip', 'point'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244), 0.07), vis: 'O' }),
-        theo: ch('theo', [LV + 0.5, 0.43, -2.78], [LV + 0.3, -1.6], { e: { laugh: 0.75, smug: 0.25 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244) + 4, 0.05), tl: 6 }),
-        mina: mina('mina', [LV + 0.3, 0, -1.6], [LV, -3.2], { e: be(f, [[0, { hopeful: 1 }], [F(244), { confused: 0.5, sad: 0.5 }]]), a: ['down', 'up'], p: { R: 'tube' }, faceCam: 0.3 }) },
+  i => ({ at: (f, w) => ({ cam: C(f, i, [LV - 0.5, 1.5, 0.9], [LV + 0.35, 1.0, -2.4], 52, 0.5, 0.45, { pos: [1.5, 0.5, 1.5] }),
+      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.43, -2.78], [LV + 0.95, -1.75], { e: { laugh: 1 }, a: ['hip', 'point'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244), 0.07), vis: 'O' }),
+        theo: ch('theo', [LV + 0.5, 0.43, -2.78], [LV + 0.95, -1.75], { e: { laugh: 0.75, smug: 0.25 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244) + 4, 0.05), tl: 6 }),
+        mina: mina('mina', [LV + 0.95, 0, -1.75], [LV - 0.1, -2.78], { e: be(f, [[0, { hopeful: 1 }], [F(244), { confused: 0.5, sad: 0.5 }]]), a: ['down', 'up'], p: { R: 'tube' }, faceCam: 0.3 }) },
       opts: O(3.0, 5), sun: [LV, 0, -2.6, 5] }) }),
   // 31 — "Is that skincare? Or a science experiment? Where's the glass [skin]?" : close on Jess, laughing, pointing
   i => ({ at: (f, w) => ({ cam: C(f, i, [LV - 0.2, 1.2, -1.6], [LV - 0.6, 1.1, -2.78], 44, 0.5, 0.42),
