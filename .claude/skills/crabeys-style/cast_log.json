@@ -556,5 +556,41 @@
   "seed": 655375,
   "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'bean', 'body': '#d8a838', 'hair': '#b8b8c4', 'hair_style': 'receding', 'hat': None, 'glasses': None, 'mustache': 'thin', 'beard_color': '#b8b8c4', 'beard': None, 'eyes': 'heavy', 'brows': 'thin', 'brow_color': '#b8b8c4', 'head_w': 455, 'crown': 0.1, 'jaw': 0.1, 'chin': 0.1, 'square': 2.0, 'outfit': [('dobuku', '#d8a838', '#5a2a7a')], 'head_extras': [], 'props': {'R': 'gunbai'}, 'shoes': '#2a1a2a', 'age': 'old'}",
   "signature": "#d8a838|None|None|#b8b8c4|receding|('dobuku', '#d8a838', '#5a2a7a')|gunbai|None|thin||None|None|thin|heavy|None|1.0"
+ },
+ {
+  "story": "The 17-Product Problem",
+  "date": "2026-12-10",
+  "name": "Mina Cho",
+  "role": "student",
+  "seed": 381735,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'bean', 'body': '#f4a6c0', 'hair': '#1c1418', 'hair_style': 'bob', 'hat': 'towel_turban', 'hat_color': '#f6f2ec', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'big', 'brows': 'short', 'head_w': 470, 'crown': 0.12, 'jaw': 0.06, 'chin': 0.14, 'square': 1.98, 'outfit': [('satin_pj', '#f4a6c0', '#ffffff')], 'head_extras': ['skin_bad'], 'props': {}, 'shoes': '#f6d8e0'}",
+  "signature": "#f4a6c0|towel_turban|#f6f2ec|#1c1418|bob|('satin_pj', '#f4a6c0', '#ffffff')||None|None|skin_bad|None|None|short|big|None|0.9"
+ },
+ {
+  "story": "The 17-Product Problem",
+  "date": "2026-12-10",
+  "name": "Dr. Amara Osei",
+  "role": "doctor",
+  "seed": 7228,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'tall', 'body': '#f6f6f2', 'hair': '#1a1210', 'hair_style': 'curly', 'hat': None, 'glasses': 'round', 'glasses_color': '#2a6a66', 'mustache': None, 'beard': None, 'eyes': 'narrow', 'brows': 'thin', 'head_w': 455, 'crown': 0.14, 'jaw': 0.05, 'chin': 0.16, 'square': 2.04, 'outfit': [('derm_coat', '#f6f6f2', '#1f9a92')], 'head_extras': [], 'props': {'R': 'rx_pad'}, 'shoes': '#2a2a30'}",
+  "signature": "#f6f6f2|None|None|#1a1210|curly|('derm_coat', '#f6f6f2', '#1f9a92')|rx_pad|None|None||None|None|thin|narrow|None|0.9"
+ },
+ {
+  "story": "The 17-Product Problem",
+  "date": "2026-12-10",
+  "name": "Jess Park",
+  "role": "student",
+  "seed": 851952,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'round', 'body': '#e8a830', 'hair': '#8a3a1e', 'hair_style': 'fringe', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'brows': 'wedge', 'head_w': 500, 'crown': 0.1, 'jaw': 0.1, 'chin': 0.1, 'square': 1.95, 'outfit': [('chunky_cardigan', '#e8a830')], 'head_extras': ['sunnies'], 'props': {}, 'shoes': '#c84a3a'}",
+  "signature": "#e8a830|None|None|#8a3a1e|fringe|('chunky_cardigan', '#e8a830')||None|None|sunnies|None|None|wedge|round|None|0.9"
+ },
+ {
+  "story": "The 17-Product Problem",
+  "date": "2026-12-10",
+  "name": "Theo Banks",
+  "role": "rockstar",
+  "seed": 907220,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'skinny', 'body': '#4a78b8', 'hair': '#2a1a12', 'hair_style': 'side', 'hat': 'beret', 'hat_color': '#7a1e3a', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'heavy', 'brows': 'bushy', 'head_w': 440, 'crown': 0.16, 'jaw': 0.04, 'chin': 0.18, 'square': 2.1, 'outfit': [('denim_patch', '#4a78b8')], 'head_extras': [], 'props': {}, 'shoes': '#1a1a1e'}",
+  "signature": "#4a78b8|beret|#7a1e3a|#2a1a12|side|('denim_patch', '#4a78b8')||None|None||None|None|bushy|heavy|None|0.8"
  }
 ]
