@@ -302,7 +302,7 @@ const DEFS = [
   // ===== REUNION =====
   // 55 — "Week 12, she walks into the [reunion]," : she walks in under the string lights in emerald; the camera backs up in front of her
   i => ({ at: (f, w) => { const k = ramp(f, F(528), F(532) - F(528) + 20), z = lerp(-0.6, -3.6, k); return { cam: C(f, i, [RU + 0.4, 1.6, z + 2.6], [RU, 1.3, z], 50, 0.5, 0.45),
-      state: { ...PARTY }, chars: { mina: mina('mina_party', [RU, 0, z], [RU + 0.4, z + 2.6], { e: be(f, [[0, { neutral: 0.5, hopeful: 0.5 }], [F(531), { smug: 0.5, happy: 0.5 }]]), l: k > 0 && k < 1 ? gait(3 * k) : 'stand', a: k > 0 && k < 1 ? ['swing@' + ((1.5 * k + 0.5) % 1).toFixed(3), 'swing@' + ((1.5 * k) % 1).toFixed(3)] : ['down', 'hip'], faceCam: 0.7 }),
+      state: { ...PARTY }, chars: { mina: mina('mina_party', [RU, 0, z], [RU + 0.4, z + 2.6], { e: be(f, [[0, { neutral: 0.5, hopeful: 0.5 }], [F(531), { smug: 0.5, happy: 0.5 }]]), l: k > 0 && k < 1 ? gait(3 * k) : 'stand', a: k > 0 && k < 1 ? ['swing@' + (Math.round(((1.5 * k + 0.5) % 1) * 8) % 8) / 8, 'swing@' + (Math.round(((1.5 * k) % 1) * 8) % 8) / 8] : ['down', 'hip'], faceCam: 0.7 }),
         jess: ch('jess', [RU - 1.3, 0, -5.0], [RU, -3.6], { e: { happy: 1 }, a: ['down', 'hold'], p: { R: 'mocktail' }, faceCam: 0.3 }), theo: ch('theo', [RU - 0.4, 0, -5.4], [RU - 1.3, -5], { e: { happy: 0.5, smug: 0.5 }, a: ['cross', 'cross'], faceCam: 0.3 }) },
       opts: O(2.6, 6), sun: [RU, 0, -3, 6] }; } }),
   // 56 — "and a friend stops [mid-sentence]." : over Mina's shoulder: Jess mid-laugh, freezes, jaw open
@@ -360,7 +360,7 @@ function continuous(i, at) {
     const pc = prev(land - 10, w).chars || {}; const out = { ...pc };
     for (const [k, c] of Object.entries(r.chars || {})) { const o = pc[k];
       const dd = o ? Math.hypot(o.pos[0] - c.pos[0], o.pos[2] - c.pos[2]) : 0;
-      if (dd > 0.3) { const walked = dd * e, ph = walked / 0.3; out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: gait(walked), hl: -0.02 * Math.abs(Math.sin(Math.PI * ph)), faceCam: 0, a: ['swing@' + ((ph / 2 + 0.5) % 1).toFixed(3), 'swing@' + ((ph / 2) % 1).toFixed(3)], p: c.p }; }   // one step per 30 cm walked: feet plant, arms swing
+      if (dd > 0.3) { const walked = dd * e, ph = walked / 0.3; out[k] = { ...c, pos: lv(o.pos, c.pos, e), face: [c.pos[0], c.pos[2]], l: gait(walked), hl: -0.02 * Math.abs(Math.sin(Math.PI * ph)), faceCam: 0, a: ['swing@' + (Math.round(((ph / 2 + 0.5) % 1) * 8) % 8) / 8, 'swing@' + (Math.round(((ph / 2) % 1) * 8) % 8) / 8], p: c.p }; }   // one step per 30 cm walked: feet plant, arms swing
       else out[k] = c; }
     r.chars = out; return r; };
 }

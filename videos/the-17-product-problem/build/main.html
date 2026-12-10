@@ -112,7 +112,7 @@ function easedArms(shot, key, f, cur) {
   for (const i of [0, 1]) {
     for (let j = 1; j <= ARM_T; j++) {
       const pc = (shot.at(f - j, w).chars || {})[key]; const prev = ((pc && pc.a) || ['down', 'down'])[i];
-      if (prev !== cur[i] && !String(prev).includes('>')) { const u = j / (ARM_T + 1); const t = Math.round((u * u * (3 - 2 * u)) * 8) / 8; if (t < 1) out[i] = `${prev}>${cur[i]}@${t}`; break; }
+      if (prev !== cur[i] && !String(prev).includes('>') && !String(prev).includes('@') && !String(cur[i]).includes('@')) { const u = j / (ARM_T + 1); const t = Math.round((u * u * (3 - 2 * u)) * 8) / 8; if (t < 1) out[i] = `${prev}>${cur[i]}@${t}`; break; }
     }
   }
   return out;

@@ -1138,7 +1138,7 @@ class Crabey:
         a, b = self.a, self.b
         sx, sy = self._shoulder(side)
         if '>' in pose:
-            pa, rest = pose.split('>'); pb, t = rest.split('@'); t = float(t)
+            pa, rest = pose.split('>', 1); pb, t = rest.rsplit('@', 1); t = float(t)
             (e0, h0), (e1, h1) = self._arm_pts(side, pa), self._arm_pts(side, pb)
             sw = math.sin(math.pi * t) * a * 0.14
             el = (e0[0] + (e1[0] - e0[0]) * t + side * sw, e0[1] + (e1[1] - e0[1]) * t + sw * 0.4)
