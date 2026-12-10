@@ -165,7 +165,7 @@ const DEFS = [
       state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [0.2, -0.7], { e: be(f, [[0, { sad: 0.5, scared: 0.5 }], [F(292), { sad: 0.75, angry: 0.25 }]]), a: ['droop', 'droop'], faceCam: 0.85, vis: f > F(293) ? 'O' : undefined, hl: hop(f, F(295), -0.05) }) },
       opts: O(1.6, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 36 — "She holds the tube over the trash can. Her thumb [hovers]." : the pedal bin open, the tube over it, her face torn
-  i => ({ at: (f, w) => ({ cam: C(f, i, [2.4, 1.45, -0.1], [1.0, 0.85, -2.2], 50, 0.5, 0.45),
+  i => ({ at: (f, w) => ({ cam: C(f, i, [-0.4, 1.5, 0.6], [1.0, 0.85, -2.2], 50, 0.5, 0.45),
       state: { ...NIGHT, bin: ramp(f, F(299), 10) }, chars: { mina: mina('mina_purge', BINP, [1.35, -2.5], { e: be(f, [[0, { angry: 0.5, sad: 0.5 }], [F(305), { scared: 0.75, sad: 0.25 }]]), a: ['down', 'over'], p: { R: 'tube' }, faceCam: 0.55, look: [0.2, 0.1] }) },
       opts: O(2.0, 3), sun: [1.2, 0, -2.3, 4] }) }),
   // ===== SKIN: purging =====
@@ -198,9 +198,9 @@ const DEFS = [
       state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [1.3, 0.3], { e: be(f, [[0, { sad: 0.5, determined: 0.5 }], [F(390), { determined: 0.75, neutral: 0.25 }]]), a: ['down', f < F(389) ? 'hold' : 'down'], p: f < F(389) ? { R: 'tube' } : {}, faceCam: 0.7, hl: hop(f, F(391), -0.04) }) },
       opts: O(2.8, 4), sun: [-0.3, 0, -2.4, 4] }) }),
   // 45 — "An extra night between [uses]." : the calendar, a little cross on the extra night
-  i => ({ at: (f, w) => ({ cam: C(f, i, [-0.2, 1.6, -0.6], CAL, 40, 0.5, 0.42),
-      state: { ...NIGHT, week: 4 }, chars: { mina: mina('mina_purge', [1.15, 0, -1.35], [2.0, -2.6], { e: { determined: 0.5, neutral: 0.5 }, a: ['down', 'point'], faceCam: 0.4 }) },
-      opts: O(1.3, 2), sun: [1.5, 0, -2.4, 3] }) }),
+  i => ({ at: (f, w) => ({ cam: CO(f, i, [CAL[0] - 2.6, 1.62, CAL[2] + 0.22], [CAL[0], 1.55, CAL[2] + 0.08], 24),
+      state: { ...NIGHT, week: 4 }, chars: {},   /* an insert on the calendar alone */
+      opts: O(2.6, 3), sun: [1.5, 0, -2.4, 3] }) }),
   // 46 — "Gentle cleanser. No scrubs. No other strong acids on [top]." : at the sink she shakes her head at the scrub jars, pushes them away
   i => ({ at: (f, w) => ({ cam: C(f, i, [-0.9, 1.45, -1.0], [MS[0] - 0.2, 1.3, MS[2]], 46, 0.5, 0.45),
       state: { ...NIGHT }, chars: { mina: mina('mina_purge', MS, [-1.0, -2.9], { e: be(f, [[0, { neutral: 1 }], [F(400), { stern: 0.5, determined: 0.5 }], [F(402), { stern: 1 }]]), a: ['down', f < F(400) ? 'cheeks' : (Math.floor(f / 6) % 2 ? 'present' : 'point')], faceCam: 0.6, tl: f > F(400) ? 5 * Math.sin(f / 3) * Math.exp(-(f - F(400)) / 20) : 0 }) },
@@ -249,8 +249,8 @@ const DEFS = [
       opts: O(2.6, 6), sun: [RU, 0, -3, 6] }; } }),
   // 56 — "and a friend stops [mid-sentence]." : over Mina's shoulder: Jess mid-laugh, freezes, jaw open
   i => ({ at: (f, w) => ({ cam: C(f, i, [RU + 0.6, 1.55, -1.8], [RU - 1.1, 1.45, -5.0], 44, 0.55, 0.42),
-      state: { ...PARTY }, chars: { mina: mina('mina_party', [RU, 0, -3.6], [RU - 1.3, -5.0], { e: { smug: 1 }, a: ['down', 'hip'], faceCam: 0.1 }),
-        jess: ch('jess', [RU - 1.3, 0, -5.0], [RU, -3.6], { e: be(f, [[0, { delighted: 1 }], [F(536), { surprised: 1 }]]), a: f < F(536) ? ['present', 'hold'] : ['down', 'hold'], p: { R: 'mocktail' }, talk: f < F(536) ? [533, 535] : undefined, vis: f > F(537) ? 'O' : undefined, faceCam: 0.6, hl: hop(f, F(536), 0.07) }),
+      state: { ...PARTY }, chars: { mina: mina('mina_party', [RU + 0.2, 0, -3.9], [RU - 1.3, -5.0], { e: { smug: 1 }, a: ['down', 'hip'], faceCam: 0.1 }),
+        jess: ch('jess', [RU - 1.3, 0, -5.0], [RU + 0.2, -3.9], { e: be(f, [[0, { delighted: 1 }], [F(536), { surprised: 1 }]]), a: f < F(536) ? ['present', 'hold'] : ['down', 'hold'], p: { R: 'mocktail' }, talk: f < F(536) ? [533, 535] : undefined, vis: f > F(537) ? 'O' : undefined, faceCam: 0.6, hl: hop(f, F(536), 0.07) }),
         theo: ch('theo', [RU - 0.4, 0, -5.4], [RU, -3.6], { e: be(f, [[0, { happy: 1 }], [F(537), { surprised: 0.75, confused: 0.25 }]]), a: ['cross', 'cross'], faceCam: 0.5 }) },
       opts: O(3.0, 4), sun: [RU - 1, 0, -4.5, 5] }) }),
   // 57 — "What did you [change]?" : close on Jess, amazed
