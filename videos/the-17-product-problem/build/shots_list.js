@@ -30,7 +30,7 @@ const DEFS = [
       opts: O(3.6, 6), sun: [-0.3, 0, -2.4, 4] }) }),
   // 2 — "and her skin has never looked [worse]." : close: she leans to the mirror, touches a spot, deflates
   i => ({ at: (f, w) => ({ cam: C(f, i, [0.3, 1.55, -0.6], [MS[0], 1.5, MS[2]], 46, 0.5, 0.4),
-      state: { ...NIGHT, week: 0 }, chars: { mina: mina('mina', MS, [-0.3, -3], { e: be(f, [[0, { worried: 0.5, sad: 0.5 }], [F(9), { sad: 1 }], [F(11), { sad: 0.5, tired: 0.5 }]]), a: ['down', 'cheek'], faceCam: 0.75, tl: -4, hl: hop(f, F(11), -0.03) }) },
+      state: { ...NIGHT, week: 0 }, chars: { mina: mina('mina', MS, [-0.3, -3], { e: be(f, [[0, { scared: 0.5, sad: 0.5 }], [F(9), { sad: 1 }], [F(11), { sad: 0.5, tired: 0.5 }]]), a: ['down', 'cheek'], faceCam: 0.75, tl: -4, hl: hop(f, F(11), -0.03) }) },
       opts: O(1.7, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 3 — "Vitamin C. Three [serums]." : macro along the counter, bottle after bottle
   i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(-1.3, 0.2, ramp(f, LANDS[i], NX(i) - LANDS[i])), 1.12, -2.25], [lerp(-1.5, 0.1, ramp(f, LANDS[i], NX(i) - LANDS[i])), 1.0, -2.95], 40, { near: 0.03 }),
@@ -45,7 +45,7 @@ const DEFS = [
       opts: O(1.6, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 6 — "and still, acne, dark marks, and the first fine lines near her [eyes]." : a slow push into her face
   i => ({ at: (f, w) => ({ cam: C(f, i, [-0.15, 1.6, -1.0], [MS[0], 1.62, MS[2]], 40, 0.5, 0.4, {}, { push: [LANDS[i], NX(i), 0.4] }),
-      state: { ...NIGHT }, chars: { mina: mina('mina', MS, [0, 0], { e: be(f, [[0, { worried: 1 }], [F(26), { scared: 0.5, worried: 0.5 }], [F(32), { sad: 0.75, worried: 0.25 }]]), a: ['down', f < F(31) ? 'cheek' : 'chin'], faceCam: 0.9, look: f > F(31) ? [0.15, -0.1] : undefined }) },
+      state: { ...NIGHT }, chars: { mina: mina('mina', MS, [0, 0], { e: be(f, [[0, { scared: 1 }], [F(26), { scared: 0.5, scared: 0.5 }], [F(32), { sad: 0.75, scared: 0.25 }]]), a: ['down', f < F(31) ? 'cheek' : 'chin'], faceCam: 0.9, look: f > F(31) ? [0.15, -0.1] : undefined }) },
       opts: O(1.1, 2), sun: [-0.3, 0, -2.4, 3] }) }),
   // 7 — "Three years and a small fortune chasing the next miracle [bottle]," : she holds a new bottle up to the light, starry-eyed
   i => ({ at: (f, w) => ({ cam: C(f, i, [0.9, 1.4, -0.9], [MS[0], 1.5, MS[2]], 48, 0.5, 0.42),
@@ -59,7 +59,7 @@ const DEFS = [
   // 9 — "The doctor looks at her face for ten [seconds]," : Dr. Osei leans in with the ring-light magnifier
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.9, 1.55, 0.6], [CL - 0.45, 1.25, -2.3], 50, 0.5, 0.44, { pos: [1.5, 0.6, 1.5] }),
       state: { ...DAY }, chars: { osei: ch('osei', [CL - 0.15, 0, -2.0], [COUCH[0], COUCH[2]], { e: be(f, [[0, { neutral: 0.5, suspicious: 0.5 }], [F(60), { suspicious: 1 }]]), a: ['down', 'present'], p: { R: 'loupe' }, ln: 6, faceCam: 0.3 }),
-        mina: mina('mina', COUCH, [CL, -1], { e: be(f, [[0, { worried: 0.5, hopeful: 0.5 }], [F(59), { scared: 0.5, worried: 0.5 }]]), a: ['down', 'down'], l: 'sit', faceCam: 0.5 }) },
+        mina: mina('mina', COUCH, [CL, -1], { e: be(f, [[0, { scared: 0.5, hopeful: 0.5 }], [F(59), { scared: 0.5, scared: 0.5 }]]), a: ['down', 'down'], l: 'sit', faceCam: 0.5 }) },
       opts: O(3.0, 5), sun: [CL - 0.5, 0, -2.4, 5] }) }),
   // 10 — "then writes two [prescriptions]. A tretinoin cream, and an azelaic acid gel." : close on the pad as she writes, then holds up two fingers
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.7, 1.6, -0.7], [OS[0], 1.5, OS[2]], 44, 0.5, 0.4),
@@ -136,13 +136,13 @@ const DEFS = [
   // ===== LIVING, dusk: the friends laugh =====
   // 30 — "Her friends [laugh]." : wide: Jess and Theo on the velvet sofa, cracking up; Mina holds up the tube
   i => ({ at: (f, w) => ({ cam: C(f, i, [LV + 1.6, 1.5, 0.4], [LV, 1.0, -2.6], 52, 0.5, 0.45, { pos: [1.5, 0.5, 1.5] }),
-      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.45, -3.2], [LV + 0.3, -1.6], { e: { delighted: 1 }, a: ['hip', 'point'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244), 0.07), vis: 'O' }),
-        theo: ch('theo', [LV + 0.5, 0.45, -3.2], [LV + 0.3, -1.6], { e: { happy: 0.75, smug: 0.25 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244) + 4, 0.05), tl: 6 }),
+      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.45, -3.2], [LV + 0.3, -1.6], { e: { laugh: 1 }, a: ['hip', 'point'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244), 0.07), vis: 'O' }),
+        theo: ch('theo', [LV + 0.5, 0.45, -3.2], [LV + 0.3, -1.6], { e: { laugh: 0.75, smug: 0.25 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244) + 4, 0.05), tl: 6 }),
         mina: mina('mina', [LV + 0.3, 0, -1.6], [LV, -3.2], { e: be(f, [[0, { hopeful: 1 }], [F(244), { confused: 0.5, sad: 0.5 }]]), a: ['down', 'up'], p: { R: 'tube' }, faceCam: 0.3 }) },
       opts: O(3.0, 5), sun: [LV, 0, -2.6, 5] }) }),
   // 31 — "Is that skincare? Or a science experiment? Where's the glass [skin]?" : close on Jess, laughing, pointing
   i => ({ at: (f, w) => ({ cam: C(f, i, [LV - 0.2, 1.2, -1.6], [LV - 0.6, 1.2, -3.2], 44, 0.5, 0.42),
-      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.45, -3.2], [LV - 0.2, -1.6], { e: be(f, [[0, { delighted: 1 }], [F(250), { smug: 0.5, delighted: 0.5 }], [F(254), { delighted: 1 }]]), a: ['hip', Math.floor(f / 9) % 2 ? 'point' : 'present'], l: 'sit', talk: [246, 257], faceCam: 0.8, hl: hop(f, F(253), 0.05) }),
+      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.45, -3.2], [LV - 0.2, -1.6], { e: be(f, [[0, { laugh: 1 }], [F(250), { smug: 0.5, delighted: 0.5 }], [F(254), { laugh: 1 }]]), a: ['hip', Math.floor(f / 9) % 2 ? 'point' : 'present'], l: 'sit', talk: [246, 257], faceCam: 0.8, hl: hop(f, F(253), 0.05) }),
         theo: ch('theo', [LV + 0.5, 0.45, -3.2], [LV - 0.6, -3.2], { e: { happy: 1 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.3, hl: hop(f, F(254), 0.04) }) },
       opts: O(1.7, 3), sun: [LV, 0, -3, 4] }) }),
   // 32 — "She [shrugs]. Ask me in three months." : Mina shrugs, cool, a little smile
@@ -152,7 +152,7 @@ const DEFS = [
   // ===== BATH, night: week three, the purge =====
   // 33 — "But it gets weirder. In week three, her skin gets worse. Way [worse]." : the calendar says WEEK 3; the camera whips to her face in the mirror light
   i => ({ at: (f, w) => ({ cam: C(f, i, [lerp(1.0, 0.3, ramp(f, F(270), 12)), 1.6, lerp(-1.4, -0.7, ramp(f, F(270), 12))], f < F(270) ? CAL : [MS[0], 1.55, MS[2]], 44, 0.5, 0.42),
-      state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [0.3, -0.7], { e: be(f, [[0, { worried: 1 }], [F(273), { scared: 1 }], [F(276), { scared: 0.5, sad: 0.5 }]]), a: ['cheeks', 'cheeks'], faceCam: 0.85, hl: hop(f, F(273), 0.08) }) },
+      state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [0.3, -0.7], { e: be(f, [[0, { scared: 1 }], [F(273), { scared: 1 }], [F(276), { scared: 0.5, sad: 0.5 }]]), a: ['cheeks', 'cheeks'], faceCam: 0.85, hl: hop(f, F(273), 0.08) }) },
       opts: O(1.8, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 34 — "New pimples everywhere. Dry, flaky [patches]." : close on her face, horrified
   i => ({ at: (f, w) => ({ cam: C(f, i, [-0.15, 1.62, -1.1], [MS[0], 1.62, MS[2]], 38, 0.5, 0.4, {}, { push: [LANDS[i], NX(i), 0.35] }),
@@ -160,11 +160,11 @@ const DEFS = [
       opts: O(1.1, 2), sun: [-0.3, 0, -2.4, 3] }) }),
   // 35 — "Her reunion is in twelve weeks, and her face looks like a [pizza]." : the camera darts to the yellow REUNION note, then back to her groan
   i => ({ at: (f, w) => ({ cam: C(f, i, [lerp(0.9, 0.2, ramp(f, F(291), 10)), 1.5, lerp(-1.5, -0.7, ramp(f, F(291), 10))], f < F(291) ? NOTE : [MS[0], 1.5, MS[2]], 42, 0.5, 0.42),
-      state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [0.2, -0.7], { e: be(f, [[0, { sad: 0.5, worried: 0.5 }], [F(292), { sad: 0.75, angry: 0.25 }]]), a: ['droop', 'droop'], faceCam: 0.85, vis: f > F(293) ? 'O' : undefined, hl: hop(f, F(295), -0.05) }) },
+      state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [0.2, -0.7], { e: be(f, [[0, { sad: 0.5, scared: 0.5 }], [F(292), { sad: 0.75, angry: 0.25 }]]), a: ['droop', 'droop'], faceCam: 0.85, vis: f > F(293) ? 'O' : undefined, hl: hop(f, F(295), -0.05) }) },
       opts: O(1.6, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 36 — "She holds the tube over the trash can. Her thumb [hovers]." : the pedal bin open, the tube over it, her face torn
   i => ({ at: (f, w) => ({ cam: C(f, i, [1.9, 1.2, -0.7], [1.15, 1.0, -2.3], 44, 0.5, 0.45),
-      state: { ...NIGHT, bin: ramp(f, F(299), 10) }, chars: { mina: mina('mina_purge', BINP, [1.35, -2.5], { e: be(f, [[0, { angry: 0.5, sad: 0.5 }], [F(305), { worried: 0.75, sad: 0.25 }]]), a: ['down', 'over'], p: { R: 'tube' }, faceCam: 0.55, look: [0.2, 0.1] }) },
+      state: { ...NIGHT, bin: ramp(f, F(299), 10) }, chars: { mina: mina('mina_purge', BINP, [1.35, -2.5], { e: be(f, [[0, { angry: 0.5, sad: 0.5 }], [F(305), { scared: 0.75, sad: 0.25 }]]), a: ['down', 'over'], p: { R: 'tube' }, faceCam: 0.55, look: [0.2, 0.1] }) },
       opts: O(2.0, 3), sun: [1.2, 0, -2.3, 4] }) }),
   // ===== SKIN: purging =====
   // 37 — "Wait, why would a treatment make her skin [worse]?" : the cutaway, waiting, a slow circle
