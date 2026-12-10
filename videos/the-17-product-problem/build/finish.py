@@ -35,10 +35,10 @@ def caption_for(f):
 def draw(im, f):
     text = caption_for(f)
     if not text: return im
-    W, H = im.size; sc = W / 1080
+    W, H = im.size; sc = min(W, H) / 1080   # the same caption size on a tall or a wide frame
     fnt = font if sc == 1 else ImageFont.truetype(font.path, int(76 * sc))
     d = ImageDraw.Draw(im); bb = d.textbbox((0, 0), text, font=fnt, stroke_width=int(6 * sc)); tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    cy = 0.70 * H
+    cy = (0.70 if H > W else 0.80) * H
     for (x, y, rx, ry) in faces.get(f, []):  # nudge so the caption never covers a face
         fx0, fx1, fy0, fy1 = (x - rx) * W, (x + rx) * W, (y - ry) * H, (y + ry) * H
         if fx1 > (W - tw) / 2 and fx0 < (W + tw) / 2 and fy0 < cy + th and fy1 > cy - th:

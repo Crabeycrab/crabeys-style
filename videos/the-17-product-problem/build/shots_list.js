@@ -26,7 +26,7 @@ const mina = (c, pos, face, o = {}) => ch(c, pos, face, o);
 /* ---- the skin cutaway (sets/skin.js): cameras in front of the cut face (z = 2) that frame a w x h region at any frame
    aspect; one belt-speed timeline for the whole video so the cells never jump; SKS builds a whole cutaway shot */
 const FZ = 2.0, FOL = ASP < 1 ? 0.85 : 0.35;                     // how much a tall frame pans to follow the fingertip
-const FC = (x, y, wd, ht, o = {}) => { const fov = o.fov ?? 40, th = Math.tan(fov * PI / 360), d = Math.min(o.dmax ?? 14, Math.max(ht / (2 * th), wd / (2 * th * ASP)));
+const FC = (x, y, wd, ht, o = {}) => { const fov = o.fov ?? 40, th = Math.tan(fov * PI / 360), d = ASP < 1 ? Math.max(ht, wd * 0.55) / (2 * th) : Math.min(o.dmax ?? 14, Math.max(ht / (2 * th), wd / (2 * th * ASP)));   /* a tall frame fills its height and lets the sides crop */
   const side = o.side ?? 0, up = o.up ?? 0.35; return { pos: [SK + x + side * d, y + up * d, FZ + d * Math.sqrt(Math.max(0.2, 1 - side * side))], tgt: [SK + x, y, FZ], fov }; };
 const SPKEYS = () => [[F(87), 0.5], [F(104), 0.75], [F(122), 0.75], [F(122) + 30, 0.1], [F(139), 0.1], [F(139) + 14, 1.6], [F(151), 1.1], [F(186), 0.8], [F(308), 0.6], [F(322), 0.6], [F(322) + 10, 1.8], [F(340), 1.0], [F(422), 0.8]];
 let _spk = null; const BELTF = f => { const K = _spk || (_spk = SPKEYS()); let ph = K[0][1] * K[0][0] / 30, sp = K[0][1]; if (f <= K[0][0]) return { ph: K[0][1] * f / 30, speed: sp };
