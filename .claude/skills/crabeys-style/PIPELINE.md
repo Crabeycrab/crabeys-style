@@ -64,7 +64,8 @@ Everything is made for THE story and voiceover being worked on: no poses, casts 
 - `finish.py`: TOTAL, cue list, music file, the duck under the twist line; mix to −14 LUFS.
 
 ## 7. Render and finish
-- 3 parallel chunks: `node render.js main.html out/frames a b ""`. A background watcher (until-loop on the frame
+- 3 parallel chunks: `node render.js main.html out/frames a b ""` (add `--jpg` for long videos: ~0.35 MB a frame
+  instead of ~2 MB, no visible loss after the encode; verify with `verify_frames.py out/frames TOTAL 3 jpg`). A background watcher (until-loop on the frame
   count) is needed because detached renders do not notify.
 - ALWAYS `python3 tools/verify_frames.py out/frames TOTAL` before encoding: missing, truncated and black frames
   (a render process can lose its GPU context and write every 3rd frame black with no error). Re-render the listed
