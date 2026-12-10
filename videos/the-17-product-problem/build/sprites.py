@@ -71,6 +71,7 @@ def render(req):
     if not hasattr(c, '_props0'): c._props0 = dict(c.props)
     c.props = dict(req['p']) if 'p' in req else dict(c._props0)
     c.facing = req.get('f', 0.25)
+    c.cel = bool(req.get('cel'))
     lx, ly = req.get('lt', [-0.6, -0.8]); n = math.hypot(lx, ly) or 1; c.light = (lx / n, ly / n)
     if 'ss' not in req: c._setup(1); req = dict(req, ss=1 if req.get('h', 900) <= c.H * 0.98 else 2)
     im = c.render(None, req.get('e', 'neutral'), tuple(req.get('a', ['down', 'down'])), legs=req.get('l', 'stand'), head_scale=req.get('hs', 1.0),

@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageFont
 INK = (42, 28, 20, 255)        # #2a1c14 brush ink
 KIT = (36, 23, 38, 255)        # #241726 kit ink (garment details)
 MOUTH = (110, 30, 40, 255)
+CEL = False                    # cel look (test after the user's 2026-12-10 reference): hard-edged two-tone shade on head and body
 CLEAN = False                  # the clean style (user rule, The Ten-Second Mechanic): smooth even ink, solid eyes, no brush noise; set per character
 TONGUE = (222, 98, 104, 255)
 
@@ -374,6 +375,7 @@ class Crabey:
         cx, cy = hx + lx * a * 0.3, hy + ly * b * 0.3
         dd = np.sqrt(((xx - cx) / a) ** 2 + ((yy - cy) / b) ** 2)
         sh = (np.clip((dd - 0.12) / 1.05, 0, 1) ** 1.25 * 0.46) if CLEAN else np.clip((dd - 0.35) / 0.95, 0, 1) ** 1.6 * 0.34
+        if CEL: sh = np.clip((dd - 0.62) / 0.06, 0, 1) * 0.5 + np.clip(dd / 1.3, 0, 1) * 0.04      # a crisp shadow crescent away from the light
         sh += np.clip((yy - hy) / b - 0.25, 0, 1) * 0.1                          # chin falls off
         base = np.array(self.skin[:3], np.float32); dark = np.array([138, 146, 178] if CLEAN else [150, 156, 182], np.float32)
         col = base[None, None] * (1 - sh[..., None]) + dark[None, None] * sh[..., None]
@@ -586,6 +588,7 @@ class Crabey:
             op, rs = (e['ol'], e['rl']) if i == 0 else (e['orr'], e['rr'])
             if self.eyes in ('heavy', 'sleepy') and op > 0.12: op = max(0.3, op - 0.2)          # heavy lids
             s *= {'big': 1.18, 'narrow': 0.9, 'small': 0.78}.get(self.eyes, 1.0)
+            if CEL: s *= 0.68                                                         # small dot eyes, like the reference
             inner = 1 if i == 0 else -1                   # direction toward the nose
             self._eye(img, d, ex, ey, re * s, op, e['es'], e['px'], e['py'], e['ps'], e['lc'], e['lt'], inner, skin_here, rnd)
             self._eyes.append((ex, ey, re * s * e['es'], inner, rs, e['bl'] if i == 0 else e['br'], op))
@@ -1107,6 +1110,7 @@ class Crabey:
         v = np.clip((yy - y0) / max(1, y1 - y0), 0, 1)
         dark = 0.26 * np.clip(np.abs(u - lit * 0.3) / 1.3, 0, 1) ** 2.2 + 0.16 * v ** 3
         dark = np.where(u * lit < -0.6, dark + 0.08, dark)
+        if CEL: dark = 0.4 * np.clip((-(u * lit) - 0.02) / 0.1, 0, 1) + 0.16 * np.clip((v - 0.84) / 0.05, 0, 1) + 0.04 * np.abs(u)   # two tones: lit side, shade side
         cs = Image.new('L', size, 0)
         ImageDraw.Draw(cs).ellipse((cx0 - a * 0.8, ct - Hh * 0.25, cx0 + a * 0.8, ct + Hh * 0.14), fill=120)
         dark = dark + np.array(cs.filter(ImageFilter.GaussianBlur(a * 0.1))) / 255.0 * 0.55
@@ -1268,10 +1272,11 @@ class Crabey:
     def render(self, path=None, expr='neutral', arms=('down', 'down'), legs='stand', head_scale=1.0, head_lift=0.0,
                head_tilt=0.0, lean=0.0, out_h=None, ss=2):
         """expr: name or {name: weight}. Returns RGBA image (transparent background)."""
-        global CLEAN
-        CLEAN = bool(getattr(self, 'clean', False))
+        global CLEAN, CEL
+        CLEAN = bool(getattr(self, 'clean', False)); CEL = bool(getattr(self, 'cel', False))
         rnd = random.Random(self.seed)
         self._setup(ss)
+        if CEL: self.ink_w *= 1.3; self.lw *= 0.8                              # bolder outline, thinner stick limbs
         e = blend(expr)
         img = Image.new('RGBA', (self.W, self.H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
         # contact shadow at the feet (only the small one; the real cast shadow comes from the 3D scene)
