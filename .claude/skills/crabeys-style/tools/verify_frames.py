@@ -1,4 +1,4 @@
-# Before encoding: every frame must exist, open, and not be black (a full disk or a lost GPU context in one render
+# Run before the encode. Every frame must exist, open, and not be black (a full disk or a lost GPU context in one render
 # process leaves truncated PNGs or every third frame black, with no error in the logs).
 # usage: python3 verify_frames.py out/frames TOTAL [chunks=3] [ext=png|jpg]  -> prints problems, writes out/bad{k}.txt for re-render
 #   then:  node render.js main.html out/frames "$(cat out/bad0.txt)" 0 ""   (one per chunk), and run this again
