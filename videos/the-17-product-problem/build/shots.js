@@ -70,14 +70,15 @@ const MS = [-0.3, 0, -2.15];                                   // Mina at her si
 const BINP = [0.8, 0, -2.0];                                   // Mina at the pedal bin
 const CAL = [2.05, 1.62, -2.6], NOTE = [2.05, 1.32, -2.3];     // the week calendar and the reunion note on the right wall
 const CL = CLINIC.x, SK = SKIN.x, FD = FIELD.x, LV = LIVING.x, RU = REUNION.x;
-const COUCH = [CL - 1.0, 0.7, -2.5], OS = [CL + 0.1, 0, -2.0], DESK = [CL + 1.0, 0, -2.9];
+const COUCH = [CL - 1.0, 0.7, -2.5], OS = [CL + 0.45, 0, -1.9], DESK = [CL + 1.0, 0, -2.9];
 const BELT = [SK - 1.6, 2.6, 2.1], PORE = [SK + 1.5, 3.7, 1.7], DERM = [SK, 2.0, 2.0], TOP = [SK + 0.5, 4.15, 0.6];
 // an orbit around a point while the narrator explains (degrees a0 -> a1 over the shot, voice-paced)
 const orbit = (c, r, h, a0, a1, f, f0, f1) => { const a = (a0 + (a1 - a0) * VK(f, f0, f1)) * Math.PI / 180; return [c[0] + r * Math.sin(a), h, c[2] + r * Math.cos(a)]; };
 let _i = 0;
 const NX = i => (i + 1 < LANDS.length ? LANDS[i + 1] : TOTAL + 40);
 // cam: a framed camera for shot i; sub = what to frame, sx/sy where it sits on screen
-const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) => camera(f, LANDS[i], NX(i), { pos, tgt: aim(sub, pos, fov, sx, sy), fov }, inn, {}, extra);
+const MIN_D = 2.4;   // big cartoon heads: a camera closer than this turns a close-up into a giant face
+const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) => { const d = Math.hypot(pos[0] - sub[0], pos[1] - sub[1], pos[2] - sub[2]); if (d < MIN_D) { const k = MIN_D / d; pos = [sub[0] + (pos[0] - sub[0]) * k, pos[1], sub[2] + (pos[2] - sub[2]) * k]; } return camera(f, LANDS[i], NX(i), { pos, tgt: aim(sub, pos, fov, sx, sy), fov }, inn, {}, extra); };
 const CO = (f, i, pos, tgt, fov = 50, extra = {}) => camera(f, LANDS[i], NX(i), { pos, tgt, fov }, {}, {}, { noPush: true, still: true, ...extra });
 const be = beat;                                                 // expression keys over time: [[frame, {expr: weight}], ...]
 const mina = (c, pos, face, o = {}) => ch(c, pos, face, o);
@@ -93,7 +94,7 @@ const DEFS = [
       state: { ...NIGHT, week: 0 }, chars: { mina: mina('mina', MS, [-0.3, -3], { e: be(f, [[0, { scared: 0.5, sad: 0.5 }], [F(9), { sad: 1 }], [F(11), { sad: 0.5, tired: 0.5 }]]), a: ['down', 'cheek'], faceCam: 0.75, tl: -4, hl: hop(f, F(11), -0.03) }) },
       opts: O(1.7, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 3 — "Vitamin C. Three [serums]." : macro along the counter, bottle after bottle
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(-1.3, 0.2, ramp(f, LANDS[i], NX(i) - LANDS[i])), 1.12, -2.25], [lerp(-1.5, 0.1, ramp(f, LANDS[i], NX(i) - LANDS[i])), 1.0, -2.95], 40, { near: 0.03 }),
+  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(-1.3, 0.2, ramp(f, LANDS[i], NX(i) - LANDS[i])), 1.3, -2.05], [lerp(-1.5, 0.1, ramp(f, LANDS[i], NX(i) - LANDS[i])), 1.0, -2.95], 40, { near: 0.03 }),
       state: { ...NIGHT, sparkle: [[-1.25, 1.1, -2.95, F(13)], [-0.9, 1.12, -2.9, F(15)]] }, chars: {}, opts: O(0.7, 0.8, { dof: 0.6 }), sun: [-0.5, 0, -2.9, 3] }) }),
   // 4 — "a jade [roller]," : she rolls the jade roller up her cheek, eyes closed in hope
   i => ({ at: (f, w) => ({ cam: C(f, i, [-0.9, 1.55, -0.9], [MS[0], 1.5, MS[2]], 44, 0.5, 0.4),
@@ -118,7 +119,7 @@ const DEFS = [
   // ===== CLINIC =====
   // 9 — "The doctor looks at her face for ten [seconds]," : Dr. Osei leans in with the ring-light magnifier
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.9, 1.55, 0.6], [CL - 0.45, 1.25, -2.3], 50, 0.5, 0.44, { pos: [1.5, 0.6, 1.5] }),
-      state: { ...DAY }, chars: { osei: ch('osei', [CL - 0.15, 0, -2.0], [COUCH[0], COUCH[2]], { e: be(f, [[0, { neutral: 0.5, suspicious: 0.5 }], [F(60), { suspicious: 1 }]]), a: ['down', 'present'], p: { R: 'loupe' }, ln: 6, faceCam: 0.3 }),
+      state: { ...DAY }, chars: { osei: ch('osei', [CL + 0.3, 0, -1.95], [COUCH[0], COUCH[2]], { e: be(f, [[0, { neutral: 0.5, suspicious: 0.5 }], [F(60), { suspicious: 1 }]]), a: ['down', 'present'], p: { R: 'loupe' }, ln: 6, faceCam: 0.3 }),
         mina: mina('mina', COUCH, [CL, -1], { e: be(f, [[0, { scared: 0.5, hopeful: 0.5 }], [F(59), { scared: 0.5, scared: 0.5 }]]), a: ['down', 'down'], l: 'sit', faceCam: 0.5 }) },
       opts: O(3.0, 5), sun: [CL - 0.5, 0, -2.4, 5] }) }),
   // 10 — "then writes two [prescriptions]. A tretinoin cream, and an azelaic acid gel." : close on the pad as she writes, then holds up two fingers
@@ -135,7 +136,7 @@ const DEFS = [
       opts: O(1.7, 3), sun: [OS[0], 0, OS[2], 4] }) }),
   // ===== SKIN: tretinoin and the conveyor belt =====
   // 13 — "Tretinoin is a form of vitamin A, and one of the most studied skin ingredients ever [made]." : the whole cutaway, teal drops falling, a slow orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.2, -35, 10, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
+  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.2, -25, 10, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
       state: { ...STUDIO, skin: { speed: 0.4, drops: 'tret', collagen: 0.3 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
   // 14 — "Your skin builds new cells deep down and pushes them up, like a conveyor [belt]." : the camera flies to the belt and rides up with a cell
   i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 1.6 + 0.6, lerp(1.6, 3.8, VK(f, LANDS[i], NX(i))), 4.4], [SK - 1.6, lerp(1.4, 3.6, VK(f, LANDS[i], NX(i))), 2.1], 46),
@@ -150,13 +151,13 @@ const DEFS = [
   i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 0.6, 3.6, 4.8], [SK - 1.6, 3.0, 2.0], 50),
       state: { ...STUDIO, skin: { speed: lerp(0.12, 1.4, ramp(f, F(139), 10)), drops: 'tret', pile: 1 - ramp(f, F(141), 20), clog: 0.35, collagen: 0.3 } }, chars: {}, opts: O(3.0, 4), sun: [SK - 1.6, 0, 2, 5] }) }),
   // 18 — "Dead cells shed [faster], pores stay clear," : flakes lift off and float away, the plug drops back out of sight
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0.8], 6.5, 5.8, 15, 40, f, LANDS[i], NX(i)), [SK + 0.3, 4.0, 0.8], 50),
+  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0.8], 6.5, 5.8, -10, 15, f, LANDS[i], NX(i)), [SK + 0.3, 4.0, 0.8], 50),
       state: { ...STUDIO, skin: { speed: 1.2, shed: true, clog: 0.35 * (1 - ramp(f, F(148), 20)), collagen: 0.3 } }, chars: {}, opts: O(6.5, 6), sun: [SK, 0, 1, 6] }) }),
   // 19 — "and over months it tells your skin to build more [collagen]." : the camera dives to the dermis; collagen ropes multiply and glow
   i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK + 1.5, SK + 0.6, VK(f, LANDS[i], NX(i))), lerp(3.4, 2.3, VK(f, LANDS[i], NX(i))), 5.2], DERM, 46),
       state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.3 + 0.7 * ramp(f, F(157), 40) } }, chars: {}, opts: O(3.2, 4), sun: [SK, 0, 2, 5] }) }),
   // 20 — "That's why one cream can go after acne, texture, and fine lines at [once]." : a wide orbit of the whole healthy cutaway, sparkles
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10.5, 6.6, 40, 75, f, LANDS[i], NX(i)), [SK, 2.8, 0.4], 50),
+  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10.5, 6.6, 10, 30, f, LANDS[i], NX(i)), [SK, 2.8, 0.4], 50),
       state: { ...STUDIO, skin: { speed: 1.0, collagen: 1 }, sparkle: [[SK - 2, 4.4, 1.5, F(169)], [SK + 1, 4.4, 1.5, F(171)], [SK + 2.5, 4.4, 0.5, F(173)]] }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
   // ===== FIELD =====
   // 21 — "Azelaic acid occurs naturally in grains like wheat and [barley]." : low through the swaying grain, sun on the heads, gliding forward
@@ -223,7 +224,7 @@ const DEFS = [
       state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [0.2, -0.7], { e: be(f, [[0, { sad: 0.5, scared: 0.5 }], [F(292), { sad: 0.75, angry: 0.25 }]]), a: ['droop', 'droop'], faceCam: 0.85, vis: f > F(293) ? 'O' : undefined, hl: hop(f, F(295), -0.05) }) },
       opts: O(1.6, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 36 — "She holds the tube over the trash can. Her thumb [hovers]." : the pedal bin open, the tube over it, her face torn
-  i => ({ at: (f, w) => ({ cam: C(f, i, [1.9, 1.2, -0.7], [1.15, 1.0, -2.3], 44, 0.5, 0.45),
+  i => ({ at: (f, w) => ({ cam: C(f, i, [2.4, 1.45, -0.1], [1.0, 0.85, -2.2], 50, 0.5, 0.45),
       state: { ...NIGHT, bin: ramp(f, F(299), 10) }, chars: { mina: mina('mina_purge', BINP, [1.35, -2.5], { e: be(f, [[0, { angry: 0.5, sad: 0.5 }], [F(305), { scared: 0.75, sad: 0.25 }]]), a: ['down', 'over'], p: { R: 'tube' }, faceCam: 0.55, look: [0.2, 0.1] }) },
       opts: O(2.0, 3), sun: [1.2, 0, -2.3, 4] }) }),
   // ===== SKIN: purging =====
@@ -240,7 +241,7 @@ const DEFS = [
   i => ({ at: (f, w) => ({ cam: CO(f, i, [PORE[0] + 1.6, 4.8, 4.8], [PORE[0], 4.1, PORE[2]], 48),
       state: { ...STUDIO, skin: { speed: 1.0, clog: 1, collagen: 0.4 } }, chars: {}, opts: O(3.4, 4), sun: [PORE[0], 0, PORE[2], 5] }) }),
   // 41 — "For most people, it settles within a few weeks to a couple of [months]." : the pimple shrinks away, the surface calms; a slow orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 9, 6.0, 20, 40, f, LANDS[i], NX(i)), [SK + 0.5, 3.2, 0.6], 50),
+  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 9, 6.0, 5, 25, f, LANDS[i], NX(i)), [SK + 0.5, 3.2, 0.6], 50),
       state: { ...STUDIO, skin: { speed: 1.0, clog: 1 - ramp(f, F(354), 50), collagen: 0.5 } }, chars: {}, opts: O(9, 10), sun: [SK, 0, 0, 8] }) }),
   // 42 — "But if your skin is burning or peeling badly, that's not a purge. That's [irritation]." : the surface flushes angry red, flakes curl up
   i => ({ at: (f, w) => ({ cam: CO(f, i, [TOP[0] + 1.5, 5.4, 4.2], [TOP[0], 4.15, TOP[2]], 48),
@@ -256,8 +257,8 @@ const DEFS = [
       state: { ...NIGHT, week: 3 }, chars: { mina: mina('mina_purge', MS, [1.3, 0.3], { e: be(f, [[0, { sad: 0.5, determined: 0.5 }], [F(390), { determined: 0.75, neutral: 0.25 }]]), a: ['down', f < F(389) ? 'hold' : 'down'], p: f < F(389) ? { R: 'tube' } : {}, faceCam: 0.7, hl: hop(f, F(391), -0.04) }) },
       opts: O(2.8, 4), sun: [-0.3, 0, -2.4, 4] }) }),
   // 45 — "An extra night between [uses]." : the calendar, a little cross on the extra night
-  i => ({ at: (f, w) => ({ cam: C(f, i, [0.9, 1.65, -1.4], CAL, 40, 0.5, 0.42),
-      state: { ...NIGHT, week: 4 }, chars: { mina: mina('mina_purge', [1.45, 0, -2.0], [2.0, -2.6], { e: { determined: 0.5, neutral: 0.5 }, a: ['down', 'point'], faceCam: 0.4 }) },
+  i => ({ at: (f, w) => ({ cam: C(f, i, [-0.2, 1.6, -0.6], CAL, 40, 0.5, 0.42),
+      state: { ...NIGHT, week: 4 }, chars: { mina: mina('mina_purge', [1.15, 0, -1.35], [2.0, -2.6], { e: { determined: 0.5, neutral: 0.5 }, a: ['down', 'point'], faceCam: 0.4 }) },
       opts: O(1.3, 2), sun: [1.5, 0, -2.4, 3] }) }),
   // 46 — "Gentle cleanser. No scrubs. No other strong acids on [top]." : at the sink she shakes her head at the scrub jars, pushes them away
   i => ({ at: (f, w) => ({ cam: C(f, i, [-0.9, 1.45, -1.0], [MS[0] - 0.2, 1.3, MS[2]], 46, 0.5, 0.45),
@@ -279,12 +280,12 @@ const DEFS = [
       opts: O(1.7, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // ===== CLINIC: one at a time; the warnings =====
   // 50 — "The doctor told her to add them one at a time, two weeks apart, so if something irritates her skin, she knows exactly which [one]." : Dr. Osei at the glowing monitor, one finger, then two
-  i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 1.6, 1.6, -0.6], [DESK[0], 1.4, DESK[2]], 46, 0.5, 0.43, { pos: [1.2, 0.5, 1.2] }),
-      state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 1.6, -0.6], { e: be(f, [[0, { neutral: 1 }], [F(457), { smug: 0.5, neutral: 0.5 }], [F(466), { happy: 0.5, smug: 0.5 }]]), a: ['down', f < F(453) ? 'up' : (f < F(460) ? 'present' : 'point')], talk: [446, 470], faceCam: 0.8, hl: hop(f, F(453), 0.03) }) },
+  i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.5, 1.6, -0.2], [DESK[0], 1.4, DESK[2]], 46, 0.5, 0.43, { pos: [1.2, 0.5, 1.2] }),
+      state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 0.5, -0.2], { e: be(f, [[0, { neutral: 1 }], [F(457), { smug: 0.5, neutral: 0.5 }], [F(466), { happy: 0.5, smug: 0.5 }]]), a: ['down', f < F(453) ? 'up' : (f < F(460) ? 'present' : 'point')], talk: [446, 470], faceCam: 0.8, hl: hop(f, F(453), 0.03) }) },
       opts: O(2.0, 3), sun: [DESK[0], 0, DESK[2], 4] }) }),
   // 51 — "One more thing. Retinoids like tretinoin are not safe during pregnancy, so if there's any chance, talk to a doctor [first]." : close, serious, one finger raised
-  i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 1.4, 1.65, -1.6], [DESK[0], 1.6, DESK[2]], 40, 0.5, 0.4),
-      state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 1.4, -1.6], { e: be(f, [[0, { stern: 0.5, neutral: 0.5 }], [F(478), { stern: 1 }], [F(487), { neutral: 0.5, happy: 0.5 }]]), a: ['down', 'up'], talk: [471, 491], faceCam: 0.9 }) },
+  i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.4, 1.65, -0.8], [DESK[0], 1.6, DESK[2]], 40, 0.5, 0.4),
+      state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 0.4, -0.8], { e: be(f, [[0, { stern: 0.5, neutral: 0.5 }], [F(478), { stern: 1 }], [F(487), { neutral: 0.5, happy: 0.5 }]]), a: ['down', 'up'], talk: [471, 491], faceCam: 0.9 }) },
       opts: O(1.5, 2), sun: [DESK[0], 0, DESK[2], 4] }) }),
   // ===== SKIN: waxing =====
   // 52 — "And no waxing over skin using tretinoin. It can thin the skin so much that it [tears]." : a wax strip on the surface rips up; a raw tear under it
@@ -321,7 +322,7 @@ const DEFS = [
       opts: O(1.4, 2), sun: [RU, 0, -3.6, 4] }) }),
   // ===== SKIN: patience =====
   // 59 — "And here's what nobody tells you. Full results take months, not [weeks]." : a slow wide orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.3, 50, 25, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
+  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.3, 25, 5, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
       state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.4 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
   // 60 — "Collagen builds slowly, and many people keep improving for six months, even a [year]." : down to the dermis; the collagen thickens, slowly
   i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK + 1.2, SK + 0.4, VK(f, LANDS[i], NX(i))), 2.4, 5.4], DERM, 46),
@@ -339,8 +340,8 @@ const DEFS = [
       state: { ...MORN, counter: 'clean', sparkle: [[-0.55, 1.12, -2.85, F(595)], [-0.28, 1.06, -2.85, F(597)], [-0.02, 1.15, -2.85, F(599)]] }, chars: {}, opts: O(0.85, 1, { dof: 0.6 }), sun: [-0.3, 0, -2.9, 3] }) }),
   // ===== CLINIC: the disclaimer =====
   // 64 — "This is general information, not medical advice. ... talk to a dermatologist about what's right for [you]." : Dr. Osei at her desk, a warm nod and a wave
-  i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 1.7, 1.6, -0.4], [DESK[0], 1.35, DESK[2]], 48, 0.5, 0.44, {}, { push: [LANDS[i], TOTAL, 0.2] }),
-      state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 1.7, -0.4], { e: be(f, [[0, { neutral: 0.5, happy: 0.5 }], [F(614), { happy: 1 }]]), a: ['down', f > F(618) ? 'wave' : 'present'], p: { R: 'rx_pad' }, faceCam: 0.85, hl: hop(f, F(618), 0.04) }) },
+  i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.5, 1.6, -0.1], [DESK[0], 1.35, DESK[2]], 48, 0.5, 0.44, {}, { push: [LANDS[i], TOTAL, 0.2] }),
+      state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 0.5, -0.1], { e: be(f, [[0, { neutral: 0.5, happy: 0.5 }], [F(614), { happy: 1 }]]), a: ['down', f > F(618) ? 'wave' : 'present'], p: { R: 'rx_pad' }, faceCam: 0.85, hl: hop(f, F(618), 0.04) }) },
       opts: O(2.2, 4), sun: [DESK[0], 0, DESK[2], 4] }) }),
 ];
 const LIST = DEFS.map((d, i) => d(i));
