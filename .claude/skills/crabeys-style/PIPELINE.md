@@ -73,5 +73,11 @@ Everything is made for THE story and voiceover being worked on: no poses, casts 
 - ALWAYS `python3 tools/verify_frames.py out/frames TOTAL` before encoding: missing, truncated and black frames
   (a render process can lose its GPU context and write every 3rd frame black with no error). Re-render the listed
   frames and verify again until clean.
+- Never run the full render while poses are still being drawn or collected (4 cores): under that load the render
+  processes lost their GPU context, wrote hundreds of black frames and then died (17-Product Problem). Draw all poses,
+  then render. `render.js … --resume` keeps finished frames and skips (logs) frames whose poses are missing.
+- The voice-driven push moves the camera 30 % closer during a shot: a minimum camera distance must also stop the push
+  (`minD`), or every medium shot ends as a giant face. `sprites/index.json` (`index_sprites.py`) lets main.html reuse a
+  bigger drawing of the same pose when the camera moves back, so a framing change needs far fewer new drawings.
 - `python3 finish.py out/frames ../final/name.mp4`, then check the file's timestamp and duration and a frame every
   4 s from the encoded mp4 before sending. Final mp4s are gitignored; commit everything else and push.
