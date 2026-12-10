@@ -18,8 +18,8 @@ const orbit = (c, r, h, a0, a1, f, f0, f1) => { const a = (a0 + (a1 - a0) * VK(f
 let _i = 0;
 const NX = i => (i + 1 < LANDS.length ? LANDS[i + 1] : TOTAL + 40);
 // cam: a framed camera for shot i; sub = what to frame, sx/sy where it sits on screen
-const MIN_D = 2.4;   // big cartoon heads: a camera closer than this turns a close-up into a giant face
-const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) => { const d = Math.hypot(pos[0] - sub[0], pos[1] - sub[1], pos[2] - sub[2]); if (d < MIN_D) { const k = MIN_D / d; pos = [sub[0] + (pos[0] - sub[0]) * k, pos[1], sub[2] + (pos[2] - sub[2]) * k]; } return camera(f, LANDS[i], NX(i), { pos, tgt: aim(sub, pos, fov, sx, sy), fov }, inn, {}, extra); };
+const MIN_D = 2.8, PUSH_MIN = 2.3;   // big cartoon heads: a camera closer than this turns a close-up into a giant face
+const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) => { const d = Math.hypot(pos[0] - sub[0], pos[1] - sub[1], pos[2] - sub[2]); if (d < MIN_D) { const k = MIN_D / d; pos = [sub[0] + (pos[0] - sub[0]) * k, pos[1], sub[2] + (pos[2] - sub[2]) * k]; } return camera(f, LANDS[i], NX(i), { pos, tgt: aim(sub, pos, fov, sx, sy), fov }, inn, {}, { minD: PUSH_MIN, ...extra }); };   /* the voice push stops at PUSH_MIN from the subject */
 const CO = (f, i, pos, tgt, fov = 50, extra = {}) => camera(f, LANDS[i], NX(i), { pos, tgt, fov }, {}, {}, { noPush: true, still: true, ...extra });
 const be = beat;                                                 // expression keys over time: [[frame, {expr: weight}], ...]
 const mina = (c, pos, face, o = {}) => ch(c, pos, face, o);
@@ -46,7 +46,7 @@ const DEFS = [
       state: { ...NIGHT }, chars: { mina: mina('mina_mask', MS, [0, 0], { e: be(f, [[0, { smug: 0.5, happy: 0.5 }], [F(23), { happy: 1 }]]), a: ['hip', 'wave'], faceCam: 0.85, hl: hop(f, F(21), 0.05) }) },
       opts: O(1.6, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 6 — "and still, acne, dark marks, and the first fine lines near her [eyes]." : a slow push into her face
-  i => ({ at: (f, w) => ({ cam: C(f, i, [-0.15, 1.6, -1.0], [MS[0], 1.62, MS[2]], 40, 0.5, 0.4, {}, { push: [LANDS[i], NX(i), 0.4] }),
+  i => ({ at: (f, w) => ({ cam: C(f, i, [-0.15, 1.6, -1.0], [MS[0], 1.62, MS[2]], 40, 0.5, 0.4, {}, { push: [LANDS[i], NX(i), 0.4], minD: 1.5 }),
       state: { ...NIGHT }, chars: { mina: mina('mina', MS, [0, 0], { e: be(f, [[0, { scared: 1 }], [F(26), { scared: 0.5, scared: 0.5 }], [F(32), { sad: 0.75, scared: 0.25 }]]), a: ['down', f < F(31) ? 'cheek' : 'chin'], faceCam: 0.9, look: f > F(31) ? [0.15, -0.1] : undefined }) },
       opts: O(1.1, 2), sun: [-0.3, 0, -2.4, 3] }) }),
   // 7 — "Three years and a small fortune chasing the next miracle [bottle]," : she holds a new bottle up to the light, starry-eyed

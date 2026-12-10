@@ -40,7 +40,7 @@ function camera(f, land, next, hold, inn = {}, out = {}, extra = {}) {
   // camera speed follows the narrator's voice: it advances only while he speaks, faster on fast phrases, and stops on pauses
   if (!extra.push && !extra.noPush && next - land > 24) extra = { ...extra, push: [land - 4, next, NODRIFT ? 0.12 : 0.3] };
   if (extra.push) { for (const [f0, f1, amt] of (Array.isArray(extra.push[0]) ? extra.push : [extra.push])) { const k = VK(f, f0, f1);
-    const d = tgt.map((x, i) => x - pos[i]); const len = Math.hypot(...d) || 1; const step = Math.min(len * amt, extra.pushMax ?? (len < 15 ? len * amt : 2.5)) * k; pos = pos.map((x, i) => x + d[i] / len * step); } }
+    const d = tgt.map((x, i) => x - pos[i]); const len = Math.hypot(...d) || 1; const step = Math.min(len * amt, extra.pushMax ?? (len < 15 ? len * amt : 2.5), Math.max(0, len - (extra.minD ?? 0))) * k; pos = pos.map((x, i) => x + d[i] / len * step); } }
   if (extra.tilt) { const [f0, f1, d] = extra.tilt; const k = VK(f, f0, f1); tgt = tgt.map((x, i) => x + d[i] * k); }
   if (!extra.still && !NODRIFT) { const d = tgt.map((x, i) => x - pos[i]); const len = Math.hypot(...d) || 1; const fw = new THREE.Vector3(...d).normalize();
     const rt = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0)).normalize(); const [a, b] = VDRIFT(f, land - 9, next);
@@ -78,8 +78,8 @@ const orbit = (c, r, h, a0, a1, f, f0, f1) => { const a = (a0 + (a1 - a0) * VK(f
 let _i = 0;
 const NX = i => (i + 1 < LANDS.length ? LANDS[i + 1] : TOTAL + 40);
 // cam: a framed camera for shot i; sub = what to frame, sx/sy where it sits on screen
-const MIN_D = 2.4;   // big cartoon heads: a camera closer than this turns a close-up into a giant face
-const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) => { const d = Math.hypot(pos[0] - sub[0], pos[1] - sub[1], pos[2] - sub[2]); if (d < MIN_D) { const k = MIN_D / d; pos = [sub[0] + (pos[0] - sub[0]) * k, pos[1], sub[2] + (pos[2] - sub[2]) * k]; } return camera(f, LANDS[i], NX(i), { pos, tgt: aim(sub, pos, fov, sx, sy), fov }, inn, {}, extra); };
+const MIN_D = 2.8, PUSH_MIN = 2.3;   // big cartoon heads: a camera closer than this turns a close-up into a giant face
+const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) => { const d = Math.hypot(pos[0] - sub[0], pos[1] - sub[1], pos[2] - sub[2]); if (d < MIN_D) { const k = MIN_D / d; pos = [sub[0] + (pos[0] - sub[0]) * k, pos[1], sub[2] + (pos[2] - sub[2]) * k]; } return camera(f, LANDS[i], NX(i), { pos, tgt: aim(sub, pos, fov, sx, sy), fov }, inn, {}, { minD: PUSH_MIN, ...extra }); };   /* the voice push stops at PUSH_MIN from the subject */
 const CO = (f, i, pos, tgt, fov = 50, extra = {}) => camera(f, LANDS[i], NX(i), { pos, tgt, fov }, {}, {}, { noPush: true, still: true, ...extra });
 const be = beat;                                                 // expression keys over time: [[frame, {expr: weight}], ...]
 const mina = (c, pos, face, o = {}) => ch(c, pos, face, o);
@@ -106,7 +106,7 @@ const DEFS = [
       state: { ...NIGHT }, chars: { mina: mina('mina_mask', MS, [0, 0], { e: be(f, [[0, { smug: 0.5, happy: 0.5 }], [F(23), { happy: 1 }]]), a: ['hip', 'wave'], faceCam: 0.85, hl: hop(f, F(21), 0.05) }) },
       opts: O(1.6, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // 6 — "and still, acne, dark marks, and the first fine lines near her [eyes]." : a slow push into her face
-  i => ({ at: (f, w) => ({ cam: C(f, i, [-0.15, 1.6, -1.0], [MS[0], 1.62, MS[2]], 40, 0.5, 0.4, {}, { push: [LANDS[i], NX(i), 0.4] }),
+  i => ({ at: (f, w) => ({ cam: C(f, i, [-0.15, 1.6, -1.0], [MS[0], 1.62, MS[2]], 40, 0.5, 0.4, {}, { push: [LANDS[i], NX(i), 0.4], minD: 1.5 }),
       state: { ...NIGHT }, chars: { mina: mina('mina', MS, [0, 0], { e: be(f, [[0, { scared: 1 }], [F(26), { scared: 0.5, scared: 0.5 }], [F(32), { sad: 0.75, scared: 0.25 }]]), a: ['down', f < F(31) ? 'cheek' : 'chin'], faceCam: 0.9, look: f > F(31) ? [0.15, -0.1] : undefined }) },
       opts: O(1.1, 2), sun: [-0.3, 0, -2.4, 3] }) }),
   // 7 — "Three years and a small fortune chasing the next miracle [bottle]," : she holds a new bottle up to the light, starry-eyed
