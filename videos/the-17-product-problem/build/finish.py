@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 V = os.path.dirname(os.path.abspath(__file__)) + '/..'
 frames_dir, out = sys.argv[1], sys.argv[2]
 every = int(sys.argv[sys.argv.index('--every') + 1]) if '--every' in sys.argv else 1
-FPS, TOTAL = 30, 2980
+FPS, TOTAL = 30, 7260
 # ---- caption words: the script's words, timed by the take's word starts ----
 script = open(V + '/narration_script.txt').read().split('\n', 1)[1].split()   # the first line is the title
 wt = json.load(open(V + '/narration/narration.lines.json'))['words']
@@ -61,19 +61,22 @@ def T(s): return int(s * 1000)
 # every file is first levelled: hits to a -3 dBFS peak, ambiences to a -30 dBFS rms bed; cue gains are relative to that
 LEVEL = {'amb': ('rms', -30), 'sfx': ('peak', -3)}
 cues = [  # (file, at_s, gain_dB, trim_from_s, length_s, fade_s) — only a few calm effects on the story's key moments (SKILL.md §10)
-  ('sfx_fireflare', 3.2, -14, 0, 1.5, 0.4),                                          # the blade lands in the fire
-  ('sfx_snap', 11.23, -11, 0, 1.2, 0.3), ('sfx_clang', 12.7, -16, 0, 1.0, 0.4),                                             # hard steel snaps
-  ('sfx_anvil', 19.53, -15, 0, 0.8, 0.2), ('sfx_anvil', 20.0, -15, 0, 0.8, 0.2),   # Goro's hammering
-  ('sfx_quench', 39.1, -10, 0, 3.6, 0.8),                                            # the plunge and the scream of steam
-  ('sfx_slice', 55.9, -11, 0, 1.2, 0.3),                                             # the rival's clean cut
-  ('sfx_shatter', 59.17, -10, 0, 1.8, 0.4),                                          # it shatters on the iron
-  ('sfx_slice', 61.43, -12, 0, 1.2, 0.3), ('sfx_clang', 62.53, -10, 0, 2.0, 0.6),    # his blade: the cut, then the ringing strike
-  ('sfx_helmet', 84.6, -13, 0, 0.8, 0.2),                                            # knocks on the helmet
+  ('sfx_clink', 0.86, -16, 0, 1.5, 0.4),
+  ('sfx_chime', 17.98, -16, 0, 1.0, 0.3),
+  ('sfx_pen', 24.56, -14, 0, 2.0, 0.4),
+  ('sfx_belt', 55.08, -15, 0, 1.8, 0.5),
+  ('sfx_bin', 118.35, -13, 0, 0.8, 0.2),
+  ('sfx_pop', 132.25, -12, 0, 0.5, 0.15),
+  ('sfx_squirt', 160.06, -14, 0, 1.2, 0.3),
+  ('sfx_rip', 193.34, -12, 0, 0.7, 0.15),
+  ('sfx_chime', 199.86, -17, 0, 1.0, 0.3),
+  ('sfx_chime', 210.06, -16, 0, 1.0, 0.3),
+  ('sfx_chime', 230.14, -16, 0, 1.0, 0.3),
 ]
 inputs, filt = [], []
-inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_mudblade.mp3']
+inputs += ['-i', V + '/narration/narration.mp3', '-i', A + 'music_17.mp3']
 # music: the final chord rings out at the last frame; ducks a little on "Wait. It's the same steel." then returns
-filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,65.6),1,if(lt(t,68.5),1-0.45*min(1,(t-65.6)/0.25),0.55+0.45*min(1,(t-68.5)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
+filt.append(f"[1:a]asetpts=PTS-STARTPTS,volume='0.06*if(lt(t,121.94),1,if(lt(t,125.28),1-0.45*min(1,(t-121.94)/0.25),0.55+0.45*min(1,(t-125.28)/1.5)))':eval=frame,afade=t=out:st={TOTAL / FPS - 1.6}:d=1.6[mus]")
 labels = ['[0:a]', '[mus]']
 def lvl_gain(name):
     kind, tgt = LEVEL['amb' if name.startswith('amb') else 'sfx']
