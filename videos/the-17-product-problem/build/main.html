@@ -19,10 +19,13 @@ const solids = []; scene.traverse(o => { let fx = false; for (let p = o; p; p = 
   if ((o.isMesh || o.isInstancedMesh) && !fx && o.castShadow && !(o.isInstancedMesh && o.count > 5000)) solids.push(o); });
 const ray = new THREE.Raycaster(); ray.far = 45; // the same reach as the sun's shadow map around the shot
 // light on the characters follows the time of day: key (in sun/moon light), shade (sky light only), rim colour and strength
-const LIGHTS = {
-  day: { key: [1.06, 1.0, 0.92], shade: [0.74, 0.75, 0.86], rim: [255, 228, 180], rk: 0.75, grad: 0.7 },
-  morning: { key: [1.05, 0.99, 0.93], shade: [0.74, 0.76, 0.88], rim: [255, 214, 170], rk: 0.8, grad: 0.7 },
-  evening: { key: [1.08, 0.94, 0.82], shade: [0.62, 0.6, 0.76], rim: [255, 170, 100], rk: 0.9, grad: 0.7 },
+const LIGHTS = {   // faces stay bright: shade is a light cool tint, never a muddy grey (SKILL.md section 10, the reference lighting)
+  day: { key: [1.06, 1.0, 0.94], shade: [0.86, 0.88, 0.98], rim: [255, 228, 180], rk: 0.7, grad: 0.55 },
+  morning: { key: [1.06, 1.0, 0.94], shade: [0.86, 0.88, 0.98], rim: [255, 214, 170], rk: 0.8, grad: 0.55 },
+  night: { key: [1.04, 0.97, 0.9], shade: [0.8, 0.84, 0.98], rim: [255, 214, 160], rk: 0.85, grad: 0.5 },
+  dusk: { key: [1.08, 0.96, 0.86], shade: [0.82, 0.8, 0.94], rim: [255, 176, 110], rk: 0.85, grad: 0.55 },
+  party: { key: [1.04, 0.96, 0.96], shade: [0.82, 0.8, 0.98], rim: [255, 190, 220], rk: 0.9, grad: 0.5 },
+  studio: { key: [1.06, 1.0, 0.98], shade: [0.88, 0.86, 0.96], rim: [255, 200, 225], rk: 0.8, grad: 0.5 },
 };
 const LT = () => LIGHTS[w.state && w.state.time] || LIGHTS.day;
 const KEY = new THREE.Color(), SHADE = new THREE.Color();
@@ -38,7 +41,7 @@ function lampLight(cd, meta, key) { if (!w.lightsNow) return; const P = cd.world
   if (k <= 0.002) return; const m = Math.min(0.85, k); const target = add.multiplyScalar(1 / Math.max(k, 1e-3)); cd.mat.color.lerp(target, m); }
 const HOLDS = {};   // props a character carries by default (cast.py), for lights they carry
 function visibleUp(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
-const HEIGHT = { kaito: 1.72, goro: 1.8, daisuke: 1.78, ren: 1.9, lord: 1.56 };
+const HEIGHT = { mina: 1.66, mina_mask: 1.66, mina_purge: 1.66, mina_mid: 1.66, mina_clear: 1.66, mina_party: 1.66, osei: 1.72, jess: 1.6, theo: 1.88 };
 const SEED = n => [...n].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 997;
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 const q = (x, s) => Math.round(x / s) * s;
@@ -195,9 +198,12 @@ async function renderShot(shot, f, target) {
   const { st, placed } = await prepare(shot, f, true);
   const { faces } = frameCheck(placed, f); if (faces.length) window.FACES[f] = (window.FACES[f] || []).concat(faces);
   // each time of day has its own colour grade unless the shot sets one (the flashback keeps its own)
-  const GR = { day: { tint: [1.03, 1.0, 0.95], sat: 1.12, contrast: 1.04, lift: [0.03, 0.03, 0.03], vig: 0.78 },
-    morning: { tint: [1.02, 1.0, 0.97], sat: 1.1, contrast: 1.04, lift: [0.03, 0.03, 0.035], vig: 0.78 },
-    evening: { tint: [1.06, 0.97, 0.9], sat: 1.08, contrast: 1.05, lift: [0.03, 0.02, 0.02], vig: 0.62 } };
+  const GR = { day: { tint: [1.03, 1.0, 0.96], sat: 1.12, contrast: 1.04, lift: [0.03, 0.03, 0.03], vig: 0.8 },
+    morning: { tint: [1.03, 1.0, 0.96], sat: 1.1, contrast: 1.04, lift: [0.035, 0.035, 0.035], vig: 0.8 },
+    night: { tint: [1.0, 0.98, 1.04], sat: 1.12, contrast: 1.06, lift: [0.02, 0.02, 0.04], vig: 0.66 },
+    dusk: { tint: [1.06, 0.98, 0.94], sat: 1.1, contrast: 1.05, lift: [0.03, 0.02, 0.03], vig: 0.7 },
+    party: { tint: [1.02, 0.98, 1.04], sat: 1.15, contrast: 1.06, lift: [0.02, 0.015, 0.04], vig: 0.64 },
+    studio: { tint: [1.04, 0.98, 1.0], sat: 1.12, contrast: 1.05, lift: [0.03, 0.02, 0.03], vig: 0.62 } };
   const o = { ...(st.opts || {}) }; if (!o.grade) o.grade = GR[w.state.time] || GR.day;
   pipe.render(scene, cam, o, target);
 }
