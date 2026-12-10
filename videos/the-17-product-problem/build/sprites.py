@@ -82,9 +82,10 @@ def render(req):
     hands['R' if far > 0 else 'L'] = hands['far']; hands['R' if near > 0 else 'L'] = hands['near']
     top = c.hy - c.b
     gy_ = c._kneel_y if getattr(c, '_kneel', False) else c.fy               # a kneeling card stands on its knees
+    if req.get('l') == 'sit': gy_ = c.bbot - c.Hh * 0.08                    # a seated card rests on its hips: the seat surface carries it, the legs hang below
     if gy_ != c.fy: hm = hm * (gy_ - top) / (c.fy - top)
     json.dump({'W': im.width, 'H': im.height, 'feet': gy_ / c.H, 'top': top / c.H, 'hx': c.hx / c.W, 'hy': c.hy / c.H, 'hr': c.a / c.H, 'm': hm,
-               'aspect': c.W / c.H, 'hands': hands}, open(png[:-4] + '.json', 'w'))
+               'aspect': c.W / c.H, 'hands': hands, **({'sit': True} if req.get('l') == 'sit' else {})}, open(png[:-4] + '.json', 'w'))
     return k
 
 if __name__ == '__main__':

@@ -10,7 +10,8 @@ const MS = [-0.3, 0, -2.15];                                   // Mina at her si
 const BINP = [0.8, 0, -2.0];                                   // Mina at the pedal bin
 const CAL = [2.05, 1.62, -2.6], NOTE = [2.05, 1.32, -2.3];     // the week calendar and the reunion note on the right wall
 const CL = CLINIC.x, SK = SKIN.x, FD = FIELD.x, LV = LIVING.x, RU = REUNION.x;
-const COUCH = [CL - 1.0, 0.7, -2.5], OS = [CL + 0.45, 0, -1.9], DESK = [CL + 1.0, 0, -2.9];
+const COUCH = [CL - 1.0, 0.7, -2.5], SEAT = [CL - 0.91, 0.71, -2.22],   /* SEAT: the couch's front edge, where a patient sits */
+      OS = [CL + 0.45, 0, -1.9], DESK = [CL + 1.0, 0, -2.9];
 const BELT = [SK - 1.6, 2.6, 2.1], PORE = [SK + 1.5, 3.7, 1.7], DERM = [SK, 2.0, 2.0], TOP = [SK + 0.5, 4.15, 0.6];
 // an orbit around a point while the narrator explains (degrees a0 -> a1 over the shot, voice-paced)
 const orbit = (c, r, h, a0, a1, f, f0, f1) => { const a = (a0 + (a1 - a0) * VK(f, f0, f1)) * Math.PI / 180; return [c[0] + r * Math.sin(a), h, c[2] + r * Math.cos(a)]; };
@@ -59,16 +60,16 @@ const DEFS = [
   // ===== CLINIC =====
   // 9 — "The doctor looks at her face for ten [seconds]," : Dr. Osei leans in with the ring-light magnifier
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.9, 1.55, 0.6], [CL - 0.45, 1.25, -2.3], 50, 0.5, 0.44, { pos: [1.5, 0.6, 1.5] }),
-      state: { ...DAY }, chars: { osei: ch('osei', [CL + 0.3, 0, -1.95], [COUCH[0], COUCH[2]], { e: be(f, [[0, { neutral: 0.5, suspicious: 0.5 }], [F(60), { suspicious: 1 }]]), a: ['down', 'present'], p: { R: 'loupe' }, ln: 6, faceCam: 0.3 }),
-        mina: mina('mina', COUCH, [CL, -1], { e: be(f, [[0, { scared: 0.5, hopeful: 0.5 }], [F(59), { scared: 0.5, scared: 0.5 }]]), a: ['down', 'down'], l: 'sit', faceCam: 0.5 }) },
+      state: { ...DAY }, chars: { osei: ch('osei', [CL + 0.3, 0, -1.95], [SEAT[0], SEAT[2]], { e: be(f, [[0, { neutral: 0.5, suspicious: 0.5 }], [F(60), { suspicious: 1 }]]), a: ['down', 'present'], p: { R: 'loupe' }, ln: 6, faceCam: 0.3 }),
+        mina: mina('mina', SEAT, [CL, -1], { e: be(f, [[0, { scared: 0.5, hopeful: 0.5 }], [F(59), { scared: 0.5, scared: 0.5 }]]), a: ['down', 'down'], l: 'sit', faceCam: 0.5 }) },
       opts: O(3.0, 5), sun: [CL - 0.5, 0, -2.4, 5] }) }),
   // 10 — "then writes two [prescriptions]. A tretinoin cream, and an azelaic acid gel." : close on the pad as she writes, then holds up two fingers
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.7, 1.6, -0.7], [OS[0], 1.5, OS[2]], 44, 0.5, 0.4),
       state: { ...DAY }, chars: { osei: ch('osei', OS, [CL + 0.7, -0.7], { e: be(f, [[0, { neutral: 1 }], [F(67), { smug: 0.5, neutral: 0.5 }]]), a: ['down', f < F(67) ? (Math.floor(f / 5) % 2 ? 'hold' : 'present') : 'up'], p: { R: 'rx_pad' }, talk: [67, 74], faceCam: 0.7 }) },
       opts: O(1.8, 3), sun: [OS[0], 0, OS[2], 4] }) }),
   // 11 — "Two? That's [it]?" : Mina, wide-eyed, two fingers up in disbelief
-  i => ({ at: (f, w) => ({ cam: C(f, i, [CL - 0.3, 1.45, -0.8], [COUCH[0], 1.6, COUCH[2]], 44, 0.5, 0.4),
-      state: { ...DAY }, chars: { mina: mina('mina', COUCH, [CL - 0.3, -0.8], { e: be(f, [[0, { surprised: 1 }], [F(76), { confused: 0.5, surprised: 0.5 }]]), a: ['down', 'up'], l: 'sit', talk: [75, 77], faceCam: 0.85, hl: hop(f, F(75), 0.06) }) },
+  i => ({ at: (f, w) => ({ cam: C(f, i, [CL - 0.3, 1.45, -0.8], [SEAT[0], 1.5, SEAT[2]], 44, 0.5, 0.4),
+      state: { ...DAY }, chars: { mina: mina('mina', SEAT, [CL - 0.3, -0.8], { e: be(f, [[0, { surprised: 1 }], [F(76), { confused: 0.5, surprised: 0.5 }]]), a: ['down', 'up'], l: 'sit', talk: [75, 77], faceCam: 0.85, hl: hop(f, F(75), 0.06) }) },
       opts: O(1.8, 3), sun: [COUCH[0], 0, COUCH[2], 4] }) }),
   // 12 — "The doctor [nods]. Throw out fifteen of your products." : a dry nod, a flick of the pen toward the door
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.6, 1.65, -0.5], [OS[0], 1.6, OS[2]], 42, 0.5, 0.4),
@@ -137,14 +138,14 @@ const DEFS = [
   // ===== LIVING, dusk: the friends laugh =====
   // 30 — "Her friends [laugh]." : wide: Jess and Theo on the velvet sofa, cracking up; Mina holds up the tube
   i => ({ at: (f, w) => ({ cam: C(f, i, [LV + 1.6, 1.5, 0.4], [LV, 1.0, -2.6], 52, 0.5, 0.45, { pos: [1.5, 0.5, 1.5] }),
-      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.45, -3.2], [LV + 0.3, -1.6], { e: { laugh: 1 }, a: ['hip', 'point'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244), 0.07), vis: 'O' }),
-        theo: ch('theo', [LV + 0.5, 0.45, -3.2], [LV + 0.3, -1.6], { e: { laugh: 0.75, smug: 0.25 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244) + 4, 0.05), tl: 6 }),
+      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.43, -2.78], [LV + 0.3, -1.6], { e: { laugh: 1 }, a: ['hip', 'point'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244), 0.07), vis: 'O' }),
+        theo: ch('theo', [LV + 0.5, 0.43, -2.78], [LV + 0.3, -1.6], { e: { laugh: 0.75, smug: 0.25 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.5, hl: hop(f, F(244) + 4, 0.05), tl: 6 }),
         mina: mina('mina', [LV + 0.3, 0, -1.6], [LV, -3.2], { e: be(f, [[0, { hopeful: 1 }], [F(244), { confused: 0.5, sad: 0.5 }]]), a: ['down', 'up'], p: { R: 'tube' }, faceCam: 0.3 }) },
       opts: O(3.0, 5), sun: [LV, 0, -2.6, 5] }) }),
   // 31 — "Is that skincare? Or a science experiment? Where's the glass [skin]?" : close on Jess, laughing, pointing
-  i => ({ at: (f, w) => ({ cam: C(f, i, [LV - 0.2, 1.2, -1.6], [LV - 0.6, 1.2, -3.2], 44, 0.5, 0.42),
-      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.45, -3.2], [LV - 0.2, -1.6], { e: be(f, [[0, { laugh: 1 }], [F(250), { smug: 0.5, delighted: 0.5 }], [F(254), { laugh: 1 }]]), a: ['hip', Math.floor(f / 9) % 2 ? 'point' : 'present'], l: 'sit', talk: [246, 257], faceCam: 0.8, hl: hop(f, F(253), 0.05) }),
-        theo: ch('theo', [LV + 0.5, 0.45, -3.2], [LV - 0.6, -3.2], { e: { happy: 1 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.3, hl: hop(f, F(254), 0.04) }) },
+  i => ({ at: (f, w) => ({ cam: C(f, i, [LV - 0.2, 1.2, -1.6], [LV - 0.6, 1.1, -2.78], 44, 0.5, 0.42),
+      state: { ...DUSK }, chars: { jess: ch('jess', [LV - 0.6, 0.43, -2.78], [LV - 0.2, -1.6], { e: be(f, [[0, { laugh: 1 }], [F(250), { smug: 0.5, delighted: 0.5 }], [F(254), { laugh: 1 }]]), a: ['hip', Math.floor(f / 9) % 2 ? 'point' : 'present'], l: 'sit', talk: [246, 257], faceCam: 0.8, hl: hop(f, F(253), 0.05) }),
+        theo: ch('theo', [LV + 0.5, 0.43, -2.78], [LV - 0.6, -2.78], { e: { happy: 1 }, a: ['cross', 'cross'], l: 'sit', faceCam: 0.3, hl: hop(f, F(254), 0.04) }) },
       opts: O(1.7, 3), sun: [LV, 0, -3, 4] }) }),
   // 32 — "She [shrugs]. Ask me in three months." : Mina shrugs, cool, a little smile
   i => ({ at: (f, w) => ({ cam: C(f, i, [LV + 0.9, 1.6, -0.2], [LV + 0.3, 1.5, -1.6], 44, 0.5, 0.4),

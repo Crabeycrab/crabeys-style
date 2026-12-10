@@ -134,7 +134,7 @@ async function prepare(shot, f, withSprites) {
     const cs2 = { ...cs, a: easedArms(shot, key, f, cs.a || ['down', 'down']), e: easedExpr(shot, key, f, cs.e) };
     const r = request(key, cs2, f); reqs.push(r); if (!withSprites) { placed[key] = { cs, r }; continue; }
     const [tex, meta] = await loadSprite(r.k); const cd = card(key);
-    cd.group.visible = true; const gp = v3(cs.pos); gp.y = standY(gp.x, gp.z, gp.y < 0.5 ? gp.y + w.groundAt(gp.x, gp.z) : gp.y); cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
+    cd.group.visible = true; const gp = v3(cs.pos); gp.y = cs.l === 'sit' ? gp.y : standY(gp.x, gp.z, gp.y < 0.5 ? gp.y + w.groundAt(gp.x, gp.z) : gp.y);   /* a sitter's hips rest on the seat height given; the card sits just past the seat edge so the hanging legs show */ cd.group.position.copy(gp); cd.set(tex, meta, cam, cs.tilt || 0, w.sunDir);
     cd.mesh.scale.y *= 1 + 0.008 * Math.sin((f + SEED(key) * 13) / 17); // breathing
     { const pc = (shot.at(f - 1, w).chars || {})[key]; const v = (cs.hl || 0) - ((pc && pc.hl) || 0); const k = Math.min(0.045, Math.abs(v) * 0.7); cd.mesh.scale.y *= 1 + k; cd.mesh.scale.x *= 1 - k * 0.6; }   // a fast hop stretches the body a little, the landing settles it
     cd.group.updateMatrixWorld(true); placed[key] = { cs, r, cd, meta };

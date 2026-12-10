@@ -55,6 +55,9 @@ Everything is made for THE story and voiceover being worked on: no poses, casts 
 - `node collect.js check 0 TOTAL out/check.json 3` → framing notes: faces at edges or under captions, cut feet,
   and `INSIDE …` (a body overlapping a wall, post or prop). Fix every flag. Feet are stood on the real surface by a
   downward ray (`standY`), with a contact shadow.
+- Sitting: a seated card (`l: 'sit'`) rests on its HIPS, not its feet (sprites.py anchors it there; `fix_sit.py` re-anchors
+  old sprites). Give the seat height as the position's y and put the card just past the seat's front edge, so the lower
+  legs hang in front of the couch, bed or sofa. A person never stands on furniture made to sit or lie on.
 - One still per shot (65 % into the shot) at scale 0.5 → a numbered sheet. Look at it yourself, fix, re-check, then
   send it to the user before the full render. Debug a blocked camera with `tools/ray_probe.js`.
 
