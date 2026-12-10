@@ -35,7 +35,9 @@ function serve() {
     let data;
     try { data = await page.evaluate(([f, jpg]) => window.renderFrame(f, jpg), [f, jpg]); }
     catch (e) { if (!skipDone) throw e; skipped.push(f); continue; }
-    fs.writeFileSync(out, Buffer.from(data.split(',')[1], 'base64'));
+    const buf = Buffer.from(data.split(',')[1], 'base64');
+    if (buf.length < 20000) { console.log(`black frame ${f}: GPU context lost, stopping this browser`); await browser.close(); srv.close(); process.exit(3); }   // a lost WebGL context draws all-black frames forever
+    fs.writeFileSync(out, buf);
   }
   if (skipped.length) { fs.appendFileSync(path.join(outDir, 'skipped.txt'), skipped.join('\n') + '\n'); console.log(`skipped ${skipped.length} frames (poses not drawn yet)`); }
   const faces = await page.evaluate(() => window.FACES || null); if (faces) { const fp = path.join(outDir, 'faces.json'); let old = {}; try { old = JSON.parse(fs.readFileSync(fp)); } catch (e) {} fs.writeFileSync(fp, JSON.stringify({ ...old, ...faces })); }

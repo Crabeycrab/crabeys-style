@@ -73,6 +73,9 @@ Everything is made for THE story and voiceover being worked on: no poses, casts 
 - ALWAYS `python3 tools/verify_frames.py out/frames TOTAL` before encoding: missing, truncated and black frames
   (a render process can lose its GPU context and write every 3rd frame black with no error). Re-render the listed
   frames and verify again until clean.
+- One browser must not render more than ~250 frames: after 500–1000 frames its WebGL context is lost and every later
+  frame is black (17-Product Problem, even with nothing else running). Render with `render_chunk.sh A B` (batches of
+  250, fresh browser each; render.js stops on a black frame and the batch is retried).
 - Never run the full render while poses are still being drawn or collected (4 cores): under that load the render
   processes lost their GPU context, wrote hundreds of black frames and then died (17-Product Problem). Draw all poses,
   then render. `render.js … --resume` keeps finished frames and skips (logs) frames whose poses are missing.
