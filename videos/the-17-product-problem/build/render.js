@@ -27,10 +27,17 @@ function serve() {
   await page.waitForFunction(() => window.READY === true, null, { timeout: 600000 });
   const t0 = Date.now();
   const list = from.includes(',') ? from.split(',').map(Number) : Array.from({ length: +to - +from + 1 }, (_, i) => +from + i);
+  const skipDone = process.argv.includes('--resume');   // --resume: leave frames already on disk, and skip (log) frames whose poses are not drawn yet
+  const skipped = [];
   for (const f of list) {
-    const data = await page.evaluate(([f, jpg]) => window.renderFrame(f, jpg), [f, jpg]);
-    fs.writeFileSync(path.join(outDir, `f${String(f).padStart(5, '0')}.${jpg ? 'jpg' : 'png'}`), Buffer.from(data.split(',')[1], 'base64'));
+    const out = path.join(outDir, `f${String(f).padStart(5, '0')}.${jpg ? 'jpg' : 'png'}`);
+    if (skipDone && fs.existsSync(out) && fs.statSync(out).size > 20000) continue;
+    let data;
+    try { data = await page.evaluate(([f, jpg]) => window.renderFrame(f, jpg), [f, jpg]); }
+    catch (e) { if (!skipDone) throw e; skipped.push(f); continue; }
+    fs.writeFileSync(out, Buffer.from(data.split(',')[1], 'base64'));
   }
+  if (skipped.length) { fs.appendFileSync(path.join(outDir, 'skipped.txt'), skipped.join('\n') + '\n'); console.log(`skipped ${skipped.length} frames (poses not drawn yet)`); }
   const faces = await page.evaluate(() => window.FACES || null); if (faces) { const fp = path.join(outDir, 'faces.json'); let old = {}; try { old = JSON.parse(fs.readFileSync(fp)); } catch (e) {} fs.writeFileSync(fp, JSON.stringify({ ...old, ...faces })); }
   console.log(`rendered ${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   await browser.close(); srv.close();
