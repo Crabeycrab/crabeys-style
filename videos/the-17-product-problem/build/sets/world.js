@@ -15,6 +15,7 @@ import { M, mesh, box, boxB, cyl, sph, plane } from '../lib/build.js';
 import { canvasTex, rng, painted, planks } from '../lib/paint.js';
 import { uTime } from './nature.js';
 import { buildSkin } from './skin.js';
+import { hpTiles, hpHex, hpPlaster, hpWood, hpVinyl, hpSky } from './handpaint.js';
 
 export const BATH = new THREE.Vector3(0, 0, 0), CLINIC = new THREE.Vector3(60, 0, 0), SKIN = new THREE.Vector3(120, 0, 0), FIELD = new THREE.Vector3(180, 0, 0), LIVING = new THREE.Vector3(240, 0, 0), REUNION = new THREE.Vector3(300, 0, 0);
 export const MIRROR = new THREE.Vector3(-0.3, 1.55, -3.05), COUNTER = new THREE.Vector3(-0.3, 0.92, -2.8), BIN = new THREE.Vector3(1.35, 0, -2.5);
@@ -29,8 +30,8 @@ export function buildWorld() {
       const rr = rng(name.length * 7); for (let i = 0; i < 26; i++) { const x = rr() * w, y = h * (0.12 + rr() * 0.3), rx = 40 + rr() * 90; const cg = c.createRadialGradient(x, y, 2, x, y, rx); cg.addColorStop(0, 'rgba(255,255,255,0.45)'); cg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = cg; c.beginPath(); c.ellipse(x, y, rx, rx * 0.35, 0, 0, 7); c.fill(); } });
     t.mapping = THREE.EquirectangularReflectionMapping; return t; };
   const TIMES = {
-    day: { dir: [-0.45, 0.62, 0.64], col: '#fff0d8', int: 3.8, hemi: ['#c8dcf4', '#a89880', 0.8], env: 0.8, sky: skyTex('day', [[0, '#3c7ed8'], [0.42, '#a6cbef'], [0.5, '#f4ead8'], [1, '#b8a888']]), fog: ['#e8e0d0', 80, 600] },
-    morning: { dir: [0.75, 0.42, 0.5], col: '#ffe2b8', int: 4.2, hemi: ['#d0e0f4', '#b8a898', 0.75], env: 0.75, sky: skyTex('morning', [[0, '#5a94dc'], [0.42, '#c4dcf2'], [0.5, '#fbe8d4'], [1, '#c8b8a0']]), fog: ['#f0e4d8', 80, 600] },
+    day: { dir: [-0.45, 0.62, 0.64], col: '#fff0d8', int: 3.8, hemi: ['#c8dcf4', '#a89880', 0.8], env: 0.8, sky: hpSky('hp17sky_day'), fog: ['#e8e0d0', 80, 600] },
+    morning: { dir: [0.75, 0.42, 0.5], col: '#ffe2b8', int: 4.2, hemi: ['#d0e0f4', '#b8a898', 0.75], env: 0.75, sky: hpSky('hp17sky_morn', { top: '#3f82dc', mid: '#9cc6f0', hor: '#fbeedd', ground: '#b8a890' }), fog: ['#f0e4d8', 80, 600] },
     night: { dir: [0.5, 0.5, 0.7], col: '#8aa8e8', int: 0.35, hemi: ['#3a4a7a', '#2a2430', 0.45], env: 0.35, sky: skyTex('night', [[0, '#0a1030'], [0.45, '#1e2a5a'], [0.52, '#3a3a6a'], [1, '#141420']]), fog: ['#1a1e34', 60, 400] },
     dusk: { dir: [0.8, 0.18, 0.55], col: '#ffa868', int: 2.6, hemi: ['#a890c0', '#6a5050', 0.6], env: 0.55, sky: skyTex('dusk', [[0, '#2a2a6a'], [0.36, '#8a5a9a'], [0.47, '#f0906a'], [0.52, '#ffc07a'], [1, '#4a3a40']]), fog: ['#c89080', 80, 600] },
     party: { dir: [0.3, 0.6, 0.6], col: '#c8b8ff', int: 0.5, hemi: ['#5a4a8a', '#3a2a3a', 0.55], env: 0.45, sky: skyTex('party', [[0, '#0c0c24'], [0.5, '#24244a'], [1, '#1a1220']]), fog: ['#1c1830', 60, 400] },
@@ -53,6 +54,11 @@ export function buildWorld() {
   T.marble = canvasTex('t17marble', 1024, 512, (c, w, h) => { c.fillStyle = '#f4f2f0'; c.fillRect(0, 0, w, h); const rr = rng(31); for (let i = 0; i < 18; i++) { c.strokeStyle = `rgba(120,120,130,${0.15 + rr() * 0.3})`; c.lineWidth = 1 + rr() * 3; c.beginPath(); let x = rr() * w, y = rr() * h; c.moveTo(x, y); for (let k = 0; k < 12; k++) { x += 30 + rr() * 60; y += (rr() - 0.5) * 50; c.lineTo(x, y); } c.stroke(); } });
   T.paintPink = painted(1701, '#f2c8c8', { grimeAmt: 0.05, streak: 0.01 });
   T.wood = planks(1702, { base: '#b07a4a', n: 8, nails: false, varnish: true });
+  // the hand-painted restyle (user, 2026-12-10): painted tiles, plaster, planks and skies replace the plain textures
+  T.tile = hpTiles('hp17tile', { base: '#d6ecdf', grout: '#9fb2a8', cols: 4, rows: 8, repeat: [3, 2] });
+  T.hex = hpHex('hp17hex', { a: '#f4f0e8', b: '#33405a', grout: '#8c8a86', n: 10, repeat: [4, 4] });
+  T.paintPink = hpPlaster('hp17pink', '#f4c2c4');
+  T.wood = hpWood('hp17wood', { base: '#b47a46', n: 8 });
 
   // =====================================================================  BATH
   { const g = new THREE.Group(); g.position.copy(BATH); add(g); const W = 4.2, D = 3.3, H = 2.8;
@@ -106,8 +112,8 @@ export function buildWorld() {
   }
   // =====================================================================  CLINIC
   { const g = new THREE.Group(); g.position.copy(CLINIC); add(g); const W = 5.0, D = 4.0, H = 2.9;
-    g.add(mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ color: '#d8e4e2', roughness: 0.2, envMapIntensity: 1.1 }), 0, 0, -D / 2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
-    const wallM = M(painted(1711, '#e6f2ee', { grimeAmt: 0.03 }), { rough: 0.6 });
+    g.add(mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: hpVinyl('hp17vinyl', { base: '#d4e6e2' }), roughness: 0.22, envMapIntensity: 1.1 }), 0, 0, -D / 2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
+    const wallM = M(hpPlaster('hp17clinic', '#dff0ea'), { rough: 0.6 });
     g.add(boxB(W, H, 0.1, wallM, 0, 0, -D)); for (const s of [-1, 1]) g.add(boxB(0.1, H, D, wallM, s * W / 2, 0, -D / 2)); g.add(boxB(W, 0.08, D, M('#f8f8f6'), 0, H, -D / 2)); g.add(boxB(W, 0.12, 0.12, glossy('#1f9a92', 0.3), 0, 0, -D + 0.06));
     // window with blinds (striped light), diplomas, a skin-layer poster
     g.add(box(0.06, 1.2, 1.4, glass('#dff0ff', 0.4), -W / 2 + 0.02, 1.65, -2.0)); for (let k = 0; k < 12; k++) g.add(box(0.03, 0.03, 1.4, glossy('#f4f4f2', 0.3), -W / 2 + 0.07, 1.1 + k * 0.1, -2.0));
@@ -150,8 +156,8 @@ export function buildWorld() {
   }
   // =====================================================================  LIVING
   { const g = new THREE.Group(); g.position.copy(LIVING); add(g); const W = 6, D = 4.5, H = 2.9;
-    g.add(mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: planks(1731, { base: '#9a6a44', n: 10, nails: false, varnish: true }), roughness: 0.25, envMapIntensity: 1.1 }), 0, 0, -D / 2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
-    const wallM = M(painted(1732, '#e8dcd0', { grimeAmt: 0.03 }), { rough: 0.7 }); for (const s of [-1, 1]) g.add(boxB(0.1, H, D, wallM, s * W / 2, 0, -D / 2)); g.add(boxB(W, 0.08, D, M('#f4eee8'), 0, H, -D / 2));
+    g.add(mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: hpWood('hp17living', { base: '#a26e44', n: 10 }), roughness: 0.25, envMapIntensity: 1.1 }), 0, 0, -D / 2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
+    const wallM = M(hpPlaster('hp17livw', '#f0dccb'), { rough: 0.7 }); for (const s of [-1, 1]) g.add(boxB(0.1, H, D, wallM, s * W / 2, 0, -D / 2)); g.add(boxB(W, 0.08, D, M('#f4eee8'), 0, H, -D / 2));
     // the big window wall with a dusk city outside (lit windows glow)
     g.add(boxB(W, 0.5, 0.1, wallM, 0, 0, -D)); g.add(boxB(W, 0.3, 0.1, wallM, 0, H - 0.3, -D)); for (const x of [-W / 2 + 0.1, -1, 1, W / 2 - 0.1]) g.add(boxB(0.12, H, 0.14, glossy('#2a2a30', 0.3), x, 0, -D));
     g.add(box(W, H - 0.8, 0.02, glass('#c8d0f0', 0.18), 0, 0.5 + (H - 0.8) / 2, -D + 0.02));
@@ -174,8 +180,8 @@ export function buildWorld() {
   // =====================================================================  REUNION
   const balloons = [];
   { const g = new THREE.Group(); g.position.copy(REUNION); add(g); const W = 14, D = 10, H = 5;
-    g.add(mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: planks(1741, { base: '#a8703a', n: 18, nails: false, varnish: true }), roughness: 0.12, envMapIntensity: 1.5 }), 0, 0, -D / 2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
-    const wallM = M(painted(1742, '#2a2a48', { grimeAmt: 0.03 }), { rough: 0.6 }); g.add(boxB(W, H, 0.12, wallM, 0, 0, -D)); for (const s of [-1, 1]) g.add(boxB(0.12, H, D, wallM, s * W / 2, 0, -D / 2)); g.add(boxB(W, 0.1, D, M('#1a1a2a'), 0, H, -D / 2));
+    g.add(mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: hpWood('hp17reu', { base: '#b0743a', n: 16 }), roughness: 0.12, envMapIntensity: 1.5 }), 0, 0, -D / 2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
+    const wallM = M(hpPlaster('hp17reuw', '#2e2e56'), { rough: 0.6 }); g.add(boxB(W, H, 0.12, wallM, 0, 0, -D)); for (const s of [-1, 1]) g.add(boxB(0.12, H, D, wallM, s * W / 2, 0, -D / 2)); g.add(boxB(W, 0.1, D, M('#1a1a2a'), 0, H, -D / 2));
     for (let k = 0; k < 7; k++) { const p = boxB(0.4, H, 0.3, glossy('#3a3a5a', 0.3), -W / 2 + 1 + k * 2, 0, -D + 0.2); g.add(p); g.add(box(0.36, 0.5, 0.04, glowM('#ffd890', 0.9), -W / 2 + 1 + k * 2, 2.6, -D + 0.37)); }
     const banner = canvasTex('banner17', 1536, 256, (c, w, h) => { c.fillStyle = '#c8203a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#f2c040'; c.lineWidth = 14; c.strokeRect(10, 10, w - 20, h - 20); c.fillStyle = '#ffffff'; c.font = 'bold 110px DejaVu Sans'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CLASS REUNION  ★  10 YEARS', w / 2, h / 2 + 4); });
     g.add(box(7, 1.1, 0.04, M(banner, { rough: 0.6 }), 0, 3.9, -D + 0.4));

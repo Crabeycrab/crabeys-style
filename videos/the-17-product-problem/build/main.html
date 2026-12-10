@@ -73,7 +73,7 @@ function request(name, cs, f) {
   const idle = cs.ln === undefined ? 1.4 * Math.sin((f + SEED(name) * 7) / 46) : 0; // a slow idle sway at the hips, never a freeze
   const r = { c: cs.c, e, a: cs.a || ['down', 'down'], l: cs.l || 'stand', ln: q((cs.ln || 0) + idle, 0.5), tl: q(cs.tl || 0, 1), hl: +q(cs.hl || 0, 0.01).toFixed(2), hs: +q(cs.hs || 1, 0.01).toFixed(2), f: facing, lt, h };
   if (cs.p) r.p = cs.p;
-  if (Q.has('cel')) r.cel = 1;   /* test of the cel look (user reference, 2026-12-10) */
+  if (!Q.has('nocel')) r.cel = 1;   /* the cel look the user chose (2026-12-10, after their reference) */
   // rim light (SKILL.md §5): the low dawn sun when it is beside or behind the character and reaches them, and the bridgehead lamp when near
   const rims = []; const gy = pos.y < 0.5 ? pos.y + w.groundAt(pos.x, pos.z) : pos.y; const H0 = HEIGHT[cs.c];
   const vis = sunVis([0.35, 0.65, 0.9].map(t => new THREE.Vector3(pos.x, gy + H0 * t, pos.z)));
@@ -127,7 +127,7 @@ function applyState(st, f) { w.apply(st, f); }
 // pose the shot: camera, world state, characters (as requests, or as lit cards with their sprites)
 async function prepare(shot, f, withSprites) {
   w.reset(); Object.values(cards).forEach(c => (c.group.visible = false)); Object.values(discs).forEach(d => (d.visible = false));
-  const st = shot.at(f, w); setCam(st.cam); applyState(st.state || {}, f); w.update(f / 30); if (w.onCam) w.onCam(cam, f); glowLights(f);
+  const st = shot.at(f, w); if (Q.has('nochars')) st.chars = {}; setCam(st.cam); applyState(st.state || {}, f); w.update(f / 30); if (w.onCam) w.onCam(cam, f); glowLights(f);
   if (st.sun) w.aimSun(st.sun.slice(0, 3), st.wide ? st.sun[3] : Math.max(40, st.sun[3])); scene.updateMatrixWorld(true);
   // lanterns carried by characters become real lights before anyone is lit or posed
   { const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); right.y = 0; right.normalize(); const held = [];
@@ -211,7 +211,7 @@ async function renderShot(shot, f, target) {
     party: { tint: [1.02, 0.98, 1.04], sat: 1.15, contrast: 1.06, lift: [0.02, 0.015, 0.04], vig: 0.64 },
     studio: { tint: [1.04, 0.98, 1.0], sat: 1.12, contrast: 1.05, lift: [0.03, 0.02, 0.03], vig: 0.62 } };
   const o = { ...(st.opts || {}) }; if (!o.grade) o.grade = GR[w.state.time] || GR.day;
-  if (Q.has('cel')) o.grade = { ...o.grade, sat: o.grade.sat * 1.14, contrast: o.grade.contrast * 1.05 };   /* the reference's punchier colour */
+  if (!Q.has('nocel')) o.grade = { ...o.grade, sat: o.grade.sat * 1.14, contrast: o.grade.contrast * 1.05 };   /* the reference's punchier colour */
   pipe.render(scene, cam, o, target);
 }
 window.renderFrame = async (f, jpg) => {
