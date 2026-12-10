@@ -13,7 +13,7 @@ poses() { # $1 reqs file, $2 extra query
   [ "$n" -gt 0 ] && PROCS=4 timeout 10000 python3 sprites.py out/_m.json 2>&1 | grep -i error | head -3
   python3 fix_sit.py "$1"; python3 index_sprites.py; }
 frames() { # $1 dir, $2 query: render 3 chunks in fresh-browser batches until every frame is good
-  mkdir -p "$1"
+  mkdir -p "$OUTD"
   for pass in 1 2 3; do
     for c in "0 2419" "2420 4839" "4840 7259"; do set -- $c; ./render_chunk.sh $1 $2 "$OUTD" "$QRY" > out/rc_$1.log 2>&1 & done; wait
     if [ -s "$OUTD/skipped.txt" ]; then log "frames skipped for missing poses: $(wc -l < $OUTD/skipped.txt)"; rm -f "$OUTD/skipped.txt"; rm -f "$RQ"; poses "$RQ" "$QX0"; fi
