@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { M, mesh, box, boxB, cyl, sph, plane } from '../lib/build.js';
 import { canvasTex, rng, painted, planks } from '../lib/paint.js';
 import { uTime } from './nature.js';
+import { buildSkin } from './skin.js';
 
 export const BATH = new THREE.Vector3(0, 0, 0), CLINIC = new THREE.Vector3(60, 0, 0), SKIN = new THREE.Vector3(120, 0, 0), FIELD = new THREE.Vector3(180, 0, 0), LIVING = new THREE.Vector3(240, 0, 0), REUNION = new THREE.Vector3(300, 0, 0);
 export const MIRROR = new THREE.Vector3(-0.3, 1.55, -3.05), COUNTER = new THREE.Vector3(-0.3, 0.92, -2.8), BIN = new THREE.Vector3(1.35, 0, -2.5);
@@ -130,41 +131,8 @@ export function buildWorld() {
   }
   // =====================================================================  SKIN (the cutaway)
   const skin = new THREE.Group(); skin.position.copy(SKIN); add(skin);
-  const belt = [], dead = [], flakes = [], bugs = [], pigDots = [], drops = [], uv = [], collagen = [];
-  let clog, clogM, shield, wax, tear, pore, skinTop;
-  { const g = skin; const W = 8, D = 4;
-    g.add(mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: '#2a1626', roughness: 0.35, envMapIntensity: 0.8 }), 0, 0, 0, { rot: [-Math.PI / 2, 0, 0], cast: false }));
-    const layer = (y0, h, col, r = 0.6) => { const m = boxB(W, h, D, new THREE.MeshStandardMaterial({ color: col, roughness: r, envMapIntensity: 0.6 }), 0, y0, 0); g.add(m); return m; };
-    layer(0, 1.2, '#f6e09a', 0.5); layer(1.2, 2.0, '#f2a8b0', 0.55); const epi = layer(3.2, 0.9, '#f6d2b8', 0.45);
-    for (let k = 0; k < 18; k++) { const b = sph(0.22 + hash(k) * 0.1, new THREE.MeshStandardMaterial({ color: '#fbe7a8', roughness: 0.3 }), -3.6 + (k % 9) * 0.9, 0.6 + (k > 8 ? 0.35 : -0.2), D / 2 - 0.15); b.scale.z = 0.4; g.add(b); }
-    // epidermis cells on the cut face: rows of rounded tiles, flatter toward the top
-    for (let r = 0; r < 4; r++) for (let k = 0; k < 18; k++) { const c = sph(0.16, glossy(['#fbe2cc', '#f6d4b4', '#f0c8a4', '#e8bc96'][3 - r], 0.35), -3.75 + k * 0.44 + (r % 2) * 0.22, 3.32 + r * 0.2, D / 2 + 0.02, { seg: 14, seg2: 10 }); c.scale.set(1.3 + r * 0.25, 0.6 - r * 0.1, 0.35); g.add(c); }   // soft round cells, flattening as they rise
-    // the surface: a soft skin top with little pore dimples, and a deep pore funnel at x = 1.5
-    skinTop = boxB(W, 0.06, D, new THREE.MeshStandardMaterial({ color: '#f8d8c4', roughness: 0.35, envMapIntensity: 0.8 }), 0, 4.1, 0); g.add(skinTop);
-    pore = mesh(new THREE.CylinderGeometry(0.28, 0.06, 1.6, 20, 1, true), new THREE.MeshStandardMaterial({ color: '#c87a7a', roughness: 0.5, side: THREE.DoubleSide }), 1.5, 3.38, D / 2 - 0.3); g.add(pore);
-    { const hair = cyl(0.03, 0.04, 2.2, M('#2a1a12', { rough: 0.4 }), 1.5, 2.6, D / 2 - 0.3); hair.rotation.z = 0.15; g.add(hair); }   // a hair growing out of the pore
-    clogM = new THREE.MeshStandardMaterial({ color: '#f2ead0', roughness: 0.4, emissive: '#000000' }); clog = sph(0.2, clogM, 1.5, 2.8, D / 2 - 0.3); clog.scale.y = 1.4; g.add(clog);
-    // collagen: wavy ropes across the dermis (they thicken and multiply with the collagen state)
-    for (let k = 0; k < 8; k++) { const pts = []; for (let i = 0; i <= 20; i++) pts.push(new THREE.Vector3(-3.8 + i * 0.38, 1.6 + k * 0.2 + 0.08 * Math.sin(i * 1.3 + k), D / 2 + 0.03 + (k % 3) * 0.03)); const tube = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.075, 10), new THREE.MeshStandardMaterial({ color: '#fffaf2', roughness: 0.25, emissive: '#ffe8f0', emissiveIntensity: 0.35 }), 0, 0, 0); tube.userData.k = k; g.add(tube); collagen.push(tube); }
-    // the conveyor belt: a rubber band with rollers rising from the base of the epidermis to the surface
-    const bx = -1.6; g.add(boxB(0.7, 3.1, 0.06, M('#3a3a44', { rough: 0.5 }), bx, 1.1, D / 2 + 0.05)); for (const y of [1.15, 4.15]) g.add(cyl(0.1, 0.1, 0.8, metal('#c8ccd2', 0.2), bx, y - 0.4, D / 2 + 0.12, { rot: [0, 0, Math.PI / 2] }));
-    for (let k = 0; k < 10; k++) { const c = sph(0.15, glossy('#f4c8a8', 0.3), bx, 1.3, D / 2 + 0.2); c.scale.z = 0.6; c.userData.k = k; g.add(c); belt.push(c); }
-    for (let k = 0; k < 14; k++) { const d = box(0.36, 0.05, 0.26, M('#d8d0c8', { rough: 0.9 }), -3.4 + (k % 7) * 0.55, 4.16, -0.6 + Math.floor(k / 7) * 0.8); d.rotation.y = hash(k) * 2; d.visible = false; g.add(d); dead.push(d); }
-    for (let k = 0; k < 10; k++) { const f = box(0.28, 0.03, 0.22, M('#e8e0d8', { rough: 0.9 }), 0, 0, 0); f.visible = false; g.add(f); flakes.push(f); }
-    // bacteria (green blobs) around the pore, pigment cells (brown stars) at the base of the epidermis spraying dots up
-    for (let k = 0; k < 6; k++) { const b = new THREE.Group(); const body = sph(0.12, glossy('#7ac84a', 0.35), 0, 0, 0); body.scale.set(1.5, 1, 1); b.add(body); for (let j = 0; j < 6; j++) b.add(cyl(0.008, 0.008, 0.12, M('#4a8a2a'), Math.cos(j) * 0.16, 0, Math.sin(j) * 0.1, { rot: [0, 0, j] })); b.userData.k = k; b.visible = false; g.add(b); bugs.push(b); }
-    const pigs = []; for (let k = 0; k < 3; k++) { const p = new THREE.Group(); p.position.set(-0.4 + k * 1.3, 3.28, D / 2 + 0.06); g.add(p); p.add(sph(0.13, glossy('#8a5a3a', 0.35), 0, 0, 0)); for (let j = 0; j < 5; j++) { const a = mesh(new THREE.ConeGeometry(0.05, 0.25, 6), glossy('#8a5a3a', 0.35), Math.cos(j * 1.25) * 0.15, Math.sin(j * 1.25) * 0.15, 0); a.rotation.z = j * 1.25 - Math.PI / 2; p.add(a); } pigs.push(p); }
-    for (let k = 0; k < 18; k++) { const d = sph(0.04, M('#6a3a1e', { rough: 0.6 }), 0, 0, 0, { seg: 8, seg2: 6 }); d.visible = false; g.add(d); pigDots.push(d); }
-    // cream drops (teal tretinoin, gold azelaic), UV rays, the sunscreen shield, a wax strip and the tear it makes
-    for (let k = 0; k < 8; k++) { const d = sph(0.11, new THREE.MeshStandardMaterial({ color: '#40d0c0', roughness: 0.1, emissive: '#20a090', emissiveIntensity: 0.6, transparent: true, opacity: 0.9 }), 0, 0, 0); d.scale.y = 1.3; d.visible = false; d.userData.glow = { color: '#40e0d0', intensity: 0.4, range: 2 }; g.add(d); drops.push(d); }
-    for (let k = 0; k < 6; k++) { const r = box(0.06, 2.2, 0.06, glowM('#b070ff', 2.2), 0, 0, 0); r.visible = false; r.userData.ink = false; r.userData.glow = { color: '#a060ff', intensity: 0.5, range: 2.5 }; g.add(r); uv.push(r); }
-    shield = mesh(new THREE.BoxGeometry(W + 0.2, 0.12, D + 0.2), new THREE.MeshPhysicalMaterial({ color: '#ffe680', roughness: 0.1, transparent: true, opacity: 0.45, emissive: '#ffd040', emissiveIntensity: 0.4, depthWrite: false }), 0, 4.22, 0); shield.visible = false; shield.userData.ink = false; g.add(shield);
-    wax = new THREE.Group(); wax.position.set(2.6, 4.14, 0.6); g.add(wax); wax.add(boxB(1.8, 0.07, 0.8, glossy('#ff7aa8', 0.2), 0.9, 0, 0)); wax.add(boxB(1.8, 0.04, 0.82, M('#ffffff', { rough: 0.6 }), 0.9, 0.07, 0)); wax.add(box(0.25, 0.1, 0.82, M('#ffffff'), 1.85, 0.12, 0)); wax.visible = false;
-    tear = mesh(new THREE.PlaneGeometry(1.3, 0.35), M('#b82a3a', { rough: 0.5 }), 3.1, 4.14, 0.6, { rot: [-Math.PI / 2, 0, 0.1] }); tear.visible = false; g.add(tear);
-    // the studio around it: soft rim lights, a dark glossy floor, floating bokeh dots
-    for (let k = 0; k < 30; k++) { const b = sph(0.06 + hash(k, 3) * 0.1, glowM(['#ff9ac0', '#ffd0a0', '#c8a0ff'][k % 3], 1.2), (hash(k) - 0.5) * 30, 2 + hash(k, 1) * 8, -8 - hash(k, 2) * 10, { seg: 8, seg2: 6 }); b.userData.ink = false; b.castShadow = false; g.add(b); }
-    L(SKIN.x - 5, 7, 6, '#ffe8f0', 4.0, 16); L(SKIN.x + 6, 5, 5, '#c8d8ff', 3.0, 14); L(SKIN.x, 6, -4, '#ff9ac0', 2.5, 12);
-  }
+  const SKN = buildSkin(skin, { glossy, glowM, hash });   // the cutaway's content and animation: sets/skin.js
+  L(SKIN.x - 5, 7, 6, '#ffe8f0', 4.0, 16); L(SKIN.x + 6, 5, 5, '#c8d8ff', 3.0, 14); L(SKIN.x, 6, -4, '#ff9ac0', 2.5, 12);
   // =====================================================================  FIELD
   const stalks = [];
   { const g = new THREE.Group(); g.position.copy(FIELD); add(g);
@@ -236,24 +204,13 @@ export function buildWorld() {
   const world = { scene: S, sun, state, setTime, aimSun, ground, practicals: [],
     get sunDir() { return state.sunDir; },
     groundAt() { return 0; },
-    reset() { const bu = S.userData.bath.userData; bu.prods.visible = true; bu.hero.visible = false; skinTop.material.color.set('#f8d8c4'); skinTop.material.emissive.set('#000000'); [...dead, ...flakes, ...bugs, ...pigDots, ...drops, ...uv, ...sparks, ...confetti].forEach(o => (o.visible = false)); shield.visible = false; wax.visible = false; tear.visible = false; this.practicals = []; },
-    // st: time; week (calendar); bin (lid 0..1); skin {speed, pile, clog (0 deep .. 1 out), collagen, bugs, pigment, drops: 'tret'|'aze', uv, shield, wax (0..1 lift), tear};
+    reset() { const bu = S.userData.bath.userData; bu.prods.visible = true; bu.hero.visible = false; SKN.reset(); [...sparks, ...confetti].forEach(o => (o.visible = false)); this.practicals = []; },
+    // st: time; week (calendar); bin (lid 0..1); skin {...} (see sets/skin.js);
     //     sparkle [[x,y,z,f0]]; confetti f0
     apply(st, f) { const t = f / 30; if (st.time) setTime(st.time); if (st.week !== undefined) drawCal(st.week);
       if (st.counter === 'clean') { S.userData.bath.userData.prods.visible = false; S.userData.bath.userData.hero.visible = true; }
       const bin = S.userData.bath.userData.bin; bin.userData.lid.rotation.x = -(st.bin || 0) * 1.1;
-      const K = st.skin || {}; if (K.irritate) { skinTop.material.color.set('#f08080'); skinTop.material.emissive.set('#c83030'); skinTop.material.emissiveIntensity = 0.35 * K.irritate; } const sp = K.speed ?? 0.4, D = 4, bx = -1.6;
-      belt.forEach(c => { const u = ((t * sp * 0.25 + c.userData.k / belt.length) % 1); c.position.set(bx, 1.3 + u * 2.75, D / 2 + 0.2); c.scale.set(1 - u * 0.4, 1 - u * 0.5, 0.6); c.material.color.setRGB(0.96 - u * 0.15, 0.78 - u * 0.12, 0.66 - u * 0.1); });
-      const pile = K.pile ?? 0; dead.forEach((d, i) => { d.visible = i < pile * dead.length; d.position.y = 4.16 + Math.floor(i / 7) * 0.05; });
-      if (K.shed) flakes.forEach((fl, i) => { const u = ((t * 0.4 + i / flakes.length) % 1); fl.visible = true; fl.position.set(-3.4 + (i % 5) * 1.5 + Math.sin(u * 6 + i) * 0.3, 4.2 + u * 2.4, -0.8 + (i % 3) * 0.7); fl.rotation.set(u * 4, i, u * 3); });
-      const cl = K.clog ?? 0; clog.position.y = 2.8 + cl * 1.5; clog.scale.setScalar(1 + cl * 0.3); clog.scale.y *= 1.4; clogM.emissive.set(cl > 0.85 ? '#c84a4a' : '#000000'); clogM.emissiveIntensity = cl > 0.85 ? 0.4 : 0;
-      const co = K.collagen ?? 0.3; collagen.forEach(c => { c.visible = c.userData.k < 3 + co * 5; c.scale.y = 0.7 + co * 0.6; c.material.emissiveIntensity = 0.15 + co * 0.4; });
-      bugs.forEach((b, i) => { b.visible = i < (K.bugs || 0) * bugs.length; const a = t * 0.8 + i; b.position.set(1.5 + Math.cos(a) * (0.5 + i * 0.08), 3.1 + Math.sin(a * 1.3) * 0.3, D / 2 - 0.1 + Math.sin(a) * 0.15); b.rotation.z = a; });
-      pigDots.forEach((d, i) => { const pg = K.pigment ?? 0; d.visible = i < pg * pigDots.length; const u = ((t * 0.3 + i / pigDots.length) % 1); d.position.set(-0.4 + (i % 3) * 1.3 + Math.sin(i) * 0.15, 3.3 + u * 0.8, D / 2 + 0.08); });
-      if (K.drops) drops.forEach((d, i) => { const u = ((t * 0.5 + i / drops.length) % 1); d.visible = true; const tret = K.drops === 'tret'; d.material.color.set(tret ? '#40d0c0' : '#f2c040'); d.material.emissive.set(tret ? '#20a090' : '#c89020'); d.userData.glow.color = tret ? '#40e0d0' : '#ffc040'; d.position.set(-3 + (i % 4) * 2 + Math.sin(i) * 0.3, 7 - u * 2.8, -0.6 + (i % 2) * 1.2); d.scale.setScalar(u > 0.9 ? 1.4 - (u - 0.9) * 8 : 1); d.scale.y *= 1.3; });
-      if (K.uv) uv.forEach((r, i) => { r.visible = true; const u = ((t * 0.9 + i / uv.length) % 1); r.position.set(-3 + i * 1.2 + 1.2 - u * 1.2, 4.2 + (K.shield ? 1.2 : 0) + 1.1 * (1 - u) + 0.8, SKIN.z); r.rotation.z = 0.5; });
-      shield.visible = !!K.shield; if (K.shield) shield.material.opacity = 0.25 + 0.2 * clamp01(K.shield);
-      wax.visible = K.wax !== undefined; if (wax.visible) wax.rotation.z = clamp01(K.wax) * 0.9; tear.visible = !!K.tear;
+      SKN.apply(st.skin || {}, t);
       sparks.forEach(s => (s.visible = false)); (st.sparkle || []).forEach(([x, y, z, f0], j) => { for (let q = 0; q < 3; q++) { const s = sparks[(j * 3 + q) % sparks.length]; const tt = ((f - f0) / 18 + q * 0.33) % 1; if (f < f0) continue; s.visible = true; s.position.set(x + (q - 1) * 0.12, y + q * 0.05, z); const k = Math.sin(tt * Math.PI) * 0.12; s.scale.set(k, k, k); } });
       if (st.confetti !== undefined) confetti.forEach((m, i) => { const tt = (f - st.confetti) / 30; if (tt < 0) return; m.visible = true; m.position.set(REUNION.x + (hash(i) - 0.5) * 8, 4.5 - ((tt * (0.5 + hash(i, 1) * 0.4)) % 4.5), REUNION.z - 5 + (hash(i, 2) - 0.5) * 6); m.rotation.set(tt * 3 + i, tt * 2, i); });
       balloons.forEach(b => { b.position.y += 0; b.rotation.z = 0.08 * Math.sin(t * 0.8 + b.userData.k); });

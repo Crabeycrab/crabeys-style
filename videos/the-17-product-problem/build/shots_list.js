@@ -12,7 +12,7 @@ const CAL = [2.05, 1.62, -2.6], NOTE = [2.05, 1.32, -2.3];     // the week calen
 const CL = CLINIC.x, SK = SKIN.x, FD = FIELD.x, LV = LIVING.x, RU = REUNION.x;
 const COUCH = [CL - 1.0, 0.7, -2.5], SEAT = [CL - 0.91, 0.71, -2.22],   /* SEAT: the couch's front edge, where a patient sits */
       OS = [CL + 0.45, 0, -1.9], DESK = [CL + 1.0, 0, -2.9];
-const BELT = [SK - 1.6, 2.6, 2.1], PORE = [SK + 1.5, 3.7, 1.7], DERM = [SK, 2.0, 2.0], TOP = [SK + 0.5, 4.15, 0.6];
+const PORE = [SK + 1.5, 3.7, 1.7], DERM = [SK, 2.0, 2.0], TOP = [SK + 0.5, 4.15, 0.6];
 // an orbit around a point while the narrator explains (degrees a0 -> a1 over the shot, voice-paced)
 const orbit = (c, r, h, a0, a1, f, f0, f1) => { const a = (a0 + (a1 - a0) * VK(f, f0, f1)) * Math.PI / 180; return [c[0] + r * Math.sin(a), h, c[2] + r * Math.cos(a)]; };
 let _i = 0;
@@ -23,6 +23,19 @@ const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) 
 const CO = (f, i, pos, tgt, fov = 50, extra = {}) => camera(f, LANDS[i], NX(i), { pos, tgt, fov }, {}, {}, { noPush: true, still: true, ...extra });
 const be = beat;                                                 // expression keys over time: [[frame, {expr: weight}], ...]
 const mina = (c, pos, face, o = {}) => ch(c, pos, face, o);
+/* ---- the skin cutaway (sets/skin.js): cameras in front of the cut face (z = 2) that frame a w x h region at any frame
+   aspect; one belt-speed timeline for the whole video so the cells never jump; SKS builds a whole cutaway shot */
+const FZ = 2.0, FOL = ASP < 1 ? 0.85 : 0.35;                     // how much a tall frame pans to follow the fingertip
+const FC = (x, y, wd, ht, o = {}) => { const fov = o.fov ?? 40, th = Math.tan(fov * PI / 360), d = Math.min(o.dmax ?? 14, Math.max(ht / (2 * th), wd / (2 * th * ASP)));
+  const side = o.side ?? 0, up = o.up ?? 0.35; return { pos: [SK + x + side * d, y + up * d, FZ + d * Math.sqrt(Math.max(0.2, 1 - side * side))], tgt: [SK + x, y, FZ], fov }; };
+const SPKEYS = () => [[F(87), 0.5], [F(104), 0.75], [F(122), 0.75], [F(122) + 30, 0.1], [F(139), 0.1], [F(139) + 14, 1.6], [F(151), 1.1], [F(186), 0.8], [F(308), 0.6], [F(322), 0.6], [F(322) + 10, 1.8], [F(340), 1.0], [F(422), 0.8]];
+let _spk = null; const BELTF = f => { const K = _spk || (_spk = SPKEYS()); let ph = K[0][1] * K[0][0] / 30, sp = K[0][1]; if (f <= K[0][0]) return { ph: K[0][1] * f / 30, speed: sp };
+  for (let j = 1; j < K.length; j++) { const [a, sa] = K[j - 1], [b, sb] = K[j], e = Math.min(f, b); if (e > a) { const se = sa + (sb - sa) * (e - a) / (b - a); ph += (sa + se) / 2 * (e - a) / 30; sp = se; } if (f <= b) return { ph, speed: sp }; }
+  const [a, sa] = K[K.length - 1]; return { ph: ph + sa * (f - a) / 30, speed: sa }; };
+const lvS = (a, b, t) => a.map((x, j) => x + (b[j] - x) * t);
+const SKS = (f, i, A, B, k, skin, extra = {}) => { const pos = lvS(A.pos, B.pos, k), tgt = lvS(A.tgt, B.tgt, k), fov = A.fov + (B.fov - A.fov) * k, dd = Math.hypot(pos[0] - tgt[0], pos[1] - tgt[1], pos[2] - tgt[2]);
+  return { cam: CO(f, i, pos, tgt, fov), state: { ...STUDIO, ...(extra.state || {}), skin: { ...BELTF(f), ...skin } }, chars: {}, opts: O(dd, Math.max(3, dd)), sun: [tgt[0], 0, 1.2, 7] }; };
+
 
 const DEFS = [
   // ===== BATH, night: the 17 products =====
@@ -76,44 +89,35 @@ const DEFS = [
       state: { ...DAY }, chars: { osei: ch('osei', OS, [CL + 0.6, -0.5], { e: be(f, [[0, { neutral: 1 }], [F(80), { smug: 0.75, neutral: 0.25 }]]), a: ['down', f < F(81) ? 'hold' : 'point'], p: { R: 'rx_pad' }, talk: [81, 86], faceCam: 0.85, hl: hop(f, F(80), -0.04) + hop(f, F(80) + 8, 0.03) }) },
       opts: O(1.7, 3), sun: [OS[0], 0, OS[2], 4] }) }),
   // ===== SKIN: tretinoin and the conveyor belt =====
-  // 13 — "Tretinoin is a form of vitamin A, and one of the most studied skin ingredients ever [made]." : the whole cutaway, teal drops falling, a slow orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.2, -25, 10, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.4, drops: 'tret', collagen: 0.3 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
-  // 14 — "Your skin builds new cells deep down and pushes them up, like a conveyor [belt]." : the camera flies to the belt and rides up with a cell
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 1.6 + 0.6, lerp(1.6, 3.8, VK(f, LANDS[i], NX(i))), 4.4], [SK - 1.6, lerp(1.4, 3.6, VK(f, LANDS[i], NX(i))), 2.1], 46),
-      state: { ...STUDIO, skin: { speed: 0.6, collagen: 0.3 } }, chars: {}, opts: O(2.4, 3), sun: [SK - 1.6, 0, 2, 5] }) }),
-  // 15 — "As you age, that belt slows [down]." : the belt crawls; the camera drifts back, slow
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 1.0, 3.4, 5.6], [SK - 1.4, 2.8, 2.0], 48),
-      state: { ...STUDIO, skin: { speed: lerp(0.6, 0.12, ramp(f, F(122), 30)), collagen: 0.25 } }, chars: {}, opts: O(3.8, 4), sun: [SK - 1.4, 0, 2, 5] }) }),
-  // 16 — "Dead cells pile up, pores clog, and skin gets dull and [rough]." : grey flakes stack on the surface, the pore plugs; the camera travels to the pore
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK - 0.5, PORE[0] + 0.6, VK(f, F(128), F(133))), 4.6, 4.6], [lerp(SK - 1, PORE[0], VK(f, F(128), F(133))), 3.8, 1.4], 48),
-      state: { ...STUDIO, skin: { speed: 0.12, pile: ramp(f, F(126), 40), clog: 0.35 * ramp(f, F(130), 20), collagen: 0.25 } }, chars: {}, opts: O(3.4, 4), sun: [SK, 0, 1, 6] }) }),
-  // 17 — "Tretinoin speeds the belt back [up]." : FAST: teal drops rain in, the belt races, a quick whip back to it
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 0.6, 3.6, 4.8], [SK - 1.6, 3.0, 2.0], 50),
-      state: { ...STUDIO, skin: { speed: lerp(0.12, 1.4, ramp(f, F(139), 10)), drops: 'tret', pile: 1 - ramp(f, F(141), 20), clog: 0.35, collagen: 0.3 } }, chars: {}, opts: O(3.0, 4), sun: [SK - 1.6, 0, 2, 5] }) }),
-  // 18 — "Dead cells shed [faster], pores stay clear," : flakes lift off and float away, the plug drops back out of sight
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0.8], 6.5, 5.8, -10, 15, f, LANDS[i], NX(i)), [SK + 0.3, 4.0, 0.8], 50),
-      state: { ...STUDIO, skin: { speed: 1.2, shed: true, clog: 0.35 * (1 - ramp(f, F(148), 20)), collagen: 0.3 } }, chars: {}, opts: O(6.5, 6), sun: [SK, 0, 1, 6] }) }),
-  // 19 — "and over months it tells your skin to build more [collagen]." : the camera dives to the dermis; collagen ropes multiply and glow
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK + 1.5, SK + 0.6, VK(f, LANDS[i], NX(i))), lerp(3.4, 2.3, VK(f, LANDS[i], NX(i))), 5.2], DERM, 46),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.3 + 0.7 * ramp(f, F(157), 40) } }, chars: {}, opts: O(3.2, 4), sun: [SK, 0, 2, 5] }) }),
-  // 20 — "That's why one cream can go after acne, texture, and fine lines at [once]." : a wide orbit of the whole healthy cutaway, sparkles
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10.5, 6.6, 10, 30, f, LANDS[i], NX(i)), [SK, 2.8, 0.4], 50),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 1 }, sparkle: [[SK - 2, 4.4, 1.5, F(169)], [SK + 1, 4.4, 1.5, F(171)], [SK + 2.5, 4.4, 0.5, F(173)]] }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
+  // 13 — "Tretinoin is a form of vitamin A, and one of the most studied skin ingredients ever [made]." : a giant fingertip brings a teal pea of cream and smears it across the skin's surface; the camera follows it
+  i => ({ at: (f, w) => { const p = ramp(f, F(88), F(102) - F(88)), fx = creamX(p) * FOL;
+      return SKS(f, i, FC(fx + 0.5, 4.0, 8, 4.6, { side: 0.3, up: 0.55 }), FC(fx, 3.9, 5.5, 3.2, { side: 0.12, up: 0.5 }), VK(f, LANDS[i], NX(i)), { cream: { c: 'tret', p }, collagen: 0.3, pile: 0.3 }); } }),
+  // 14 — "Your skin builds new cells deep down and pushes them up, like a conveyor [belt]." : close on the columns: plump pink cells are born at the base and ride their belts up, flattening; the camera rises with them
+  i => ({ at: (f, w) => SKS(f, i, FC(-1.6, 2.95, 3.4, 2.2, { up: 0.12 }), FC(-1.6, 3.75, 3.4, 2.2, { up: 0.3, side: -0.1 }), VK(f, LANDS[i], NX(i)), { collagen: 0.3 }) }),
+  // 15 — "As you age, that belt slows [down]." : the belts crawl, the cells barely move; the camera drifts back, slow
+  i => ({ at: (f, w) => SKS(f, i, FC(-1.4, 3.5, 3.6, 2.4, { up: 0.3 }), FC(-1.0, 3.45, 5.2, 3.0, { up: 0.35, side: 0.1 }), VK(f, LANDS[i], NX(i)), { collagen: 0.25 }) }),
+  // 16 — "Dead cells pile up, pores clog, and skin gets dull and [rough]." : grey dead cells stack up on the surface and it dulls; the camera travels to the pore as the plug swells inside it
+  i => ({ at: (f, w) => SKS(f, i, FC(-1.6, 4.0, 3.8, 2.4, { up: 0.75 }), FC(PX, 3.55, 3.0, 2.4, { up: 0.4 }), VK(f, F(129), F(131)), { pile: ramp(f, F(126), 40), clog: 0.45 * ramp(f, F(130), 24), collagen: 0.25 }) }),
+  // 17 — "Tretinoin speeds the belt back [up]." : FAST: the teal cream on top soaks down in glowing beads; where they land the belts race and the cells rush up; a quick whip to the columns
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.55, 3.0, 2.4, { up: 0.4 }), FC(-1.0, 3.45, 4.4, 2.8, { up: 0.3 }), clamp((f - LANDS[i]) / 14), { cream: { c: 'tret', p: 1, soak: ramp(f, LANDS[i], 26) }, pile: 1 - ramp(f, F(141), 30), clog: 0.45, collagen: 0.3 }) }),
+  // 18 — "Dead cells shed [faster], pores stay clear," : the dead cells lift off and float away; the plug sinks back and the pore opens clean
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.6, 4.0, 5.2, 3.2, { up: 0.75, side: -0.15 }), FC(PX - 0.3, 3.7, 4.0, 2.8, { up: 0.5, side: 0.1 }), VK(f, F(146), F(149)), { shed: true, pile: 0.6 * (1 - ramp(f, LANDS[i], 30)), clog: 0.45 * (1 - ramp(f, F(148), 20)), collagen: 0.3 }) }),
+  // 19 — "and over months it tells your skin to build more [collagen]." : the camera dives to the dermis; new collagen ropes grow across it, thicken and glow
+  i => ({ at: (f, w) => SKS(f, i, FC(0.4, 3.2, 4.4, 2.6, { up: 0.3 }), FC(0, 1.85, 4.6, 2.4, { up: 0.2 }), VK(f, LANDS[i], F(156)), { collagen: 0.3 + 0.7 * ramp(f, F(157), NX(i) - F(157) - 6) }) }),
+  // 20 — "That's why one cream can go after acne, texture, and fine lines at [once]." : the whole healthy slice, a wide front orbit; sparkles on acne (the pore), texture (the surface), fine lines (the collagen)
+  i => ({ at: (f, w) => { const a = lerp(-18, 16, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(0, 2.9, 8.6, 5.2, { up: 0.3 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.4];
+      return SKS(f, i, A, A, 0, { collagen: 1 }, { state: { sparkle: [[SK + PX, 4.4, 2.1, F(169)], [SK - 1.6, 4.3, 2.1, F(170)], [SK + 0.4, 2.0, 2.2, F(172)]] } }); } }),
   // ===== FIELD =====
   // 21 — "Azelaic acid occurs naturally in grains like wheat and [barley]." : low through the swaying grain, sun on the heads, gliding forward
   i => ({ at: (f, w) => ({ cam: CO(f, i, [FD + 0.4, 1.15, lerp(1.5, -3.0, VK(f, LANDS[i], NX(i)))], [FD - 0.4, 1.25, -9], 52),
       state: { ...DAY, sparkle: [[FD - 0.2, 1.3, -4, F(183)], [FD + 0.6, 1.3, -5, F(185)]] }, chars: {}, opts: O(5, 10), sun: [FD, 0, -4, 12] }) }),
   // ===== SKIN: azelaic acid =====
-  // 22 — "It calms redness and fights the bacteria behind [breakouts]." : gold drops fall on the pore; the green bacteria shrink away
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [PORE[0] + 0.9, 4.3, 4.6], [PORE[0], 3.3, 1.7], 46),
-      state: { ...STUDIO, skin: { speed: 0.8, drops: 'aze', bugs: 1 - 0.8 * ramp(f, F(190), 30), collagen: 0.6 } }, chars: {}, opts: O(3.0, 4), sun: [PORE[0], 0, 1.7, 5] }) }),
-  // 23 — "And it slows overactive pigment cells, so dark marks fade without bleaching your normal [skin]." : the camera travels to the pigment cells; their brown spray thins
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(PORE[0], SK + 0.4, VK(f, LANDS[i], F(200))), 3.9, 4.2], [SK + 0.4, 3.4, 2.0], 46),
-      state: { ...STUDIO, skin: { speed: 0.8, drops: 'aze', pigment: 1 - 0.75 * ramp(f, F(203), 40), collagen: 0.6 } }, chars: {}, opts: O(2.4, 3), sun: [SK, 0, 2, 5] }) }),
-  // 24 — "It's gentle, [too]." : a soft slow pull back, everything calm
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 9.5, 6.0, 10, 0, f, LANDS[i], NX(i)), [SK, 2.9, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.8, pigment: 0.25, collagen: 0.6 } }, chars: {}, opts: O(9.5, 10), sun: [SK, 0, 0, 8] }) }),
+  // 22 — "It calms redness and fights the bacteria behind [breakouts]." : the inflamed pore with green bacteria wriggling round it; the gold gel soaks down, the red fades and the bacteria shrink grey
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.45, 3.4, 2.6, { up: 0.45, side: 0.1 }), FC(PX, 3.35, 2.8, 2.2, { up: 0.3, side: -0.05 }), VK(f, LANDS[i], NX(i)), { cream: { c: 'aze', p: 1, soak: ramp(f, LANDS[i], 30) }, bugs: 1, red: 1 - 0.85 * ramp(f, F(187), 30), kill: ramp(f, F(190), 34), clog: 0.3, collagen: 0.6 }) }),
+  // 23 — "And it slows overactive pigment cells, so dark marks fade without bleaching your normal [skin]." : the brown pigment cells spray dark grains up into a dark mark; the spray slows and the mark fades back to her own skin tone
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.3, 3.2, 3.2, 2.4, { up: 0.3 }), FC(-0.3, 3.95, 3.6, 2.4, { up: 1.0 }), VK(f, F(201), F(204)), { pigment: 1 - 0.8 * ramp(f, F(197), 40), spot: 1 - 0.85 * ramp(f, F(202), 50), collagen: 0.6 }) }),
+  // 24 — "It's gentle, [too]." : a soft slow pull back over the calm, even surface
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.3, 3.9, 3.8, 2.4, { up: 0.9 }), FC(0, 3.4, 7.5, 4.4, { up: 0.5 }), VK(f, LANDS[i], NX(i)), { pigment: 0.2, spot: 0.15, collagen: 0.6 }) }),
   // ===== BATH, night: following the rules =====
   // 25 — "That night, she follows the [rules]." : wide, the new tube in her hand, a determined little nod
   i => ({ at: (f, w) => ({ cam: C(f, i, [1.5, 1.6, 0.8], [MS[0], 1.3, MS[2]], 52, 0.5, 0.45, { pos: [1, 0.5, 1.5] }),
@@ -169,24 +173,20 @@ const DEFS = [
       state: { ...NIGHT, bin: ramp(f, F(299), 10) }, chars: { mina: mina('mina_purge', BINP, [1.35, -2.5], { e: be(f, [[0, { angry: 0.5, sad: 0.5 }], [F(305), { scared: 0.75, sad: 0.25 }]]), a: ['down', 'over'], p: { R: 'tube' }, faceCam: 0.55, look: [0.2, 0.1] }) },
       opts: O(2.0, 3), sun: [1.2, 0, -2.3, 4] }) }),
   // ===== SKIN: purging =====
-  // 37 — "Wait, why would a treatment make her skin [worse]?" : the cutaway, waiting, a slow circle
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.2, -20, -5, f, LANDS[i], NX(i)), [SK, 2.9, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.6, clog: 0.2, collagen: 0.4 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
-  // 38 — "This is called [purging]." : the camera flies down to the pore
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [PORE[0] + 0.8, 3.9, 4.4], [PORE[0], 3.3, 1.7], 46),
-      state: { ...STUDIO, skin: { speed: 0.6, clog: 0.2, collagen: 0.4 } }, chars: {}, opts: O(2.8, 3), sun: [PORE[0], 0, 1.7, 5] }) }),
-  // 39 — "Tretinoin speeds up the belt, so clogs already forming deep in the pores get pushed up all at [once]." : FAST belt; the plug rides up the pore and pops out red
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([PORE[0], 0, PORE[2]], 3.0, lerp(3.6, 4.3, VK(f, LANDS[i], NX(i))), -10, 25, f, LANDS[i], NX(i)), [PORE[0], 3.6, PORE[2]], 46),
-      state: { ...STUDIO, skin: { speed: 1.4, drops: 'tret', clog: 0.2 + 0.8 * ramp(f, F(334), 22), collagen: 0.4 } }, chars: {}, opts: O(3.0, 3), sun: [PORE[0], 0, PORE[2], 5] }) }),
-  // 40 — "These pimples were coming anyway. Now they just arrive [early]." : the red pimple sits on the surface; pull back
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [PORE[0] + 1.6, 4.8, 4.8], [PORE[0], 4.1, PORE[2]], 48),
-      state: { ...STUDIO, skin: { speed: 1.0, clog: 1, collagen: 0.4 } }, chars: {}, opts: O(3.4, 4), sun: [PORE[0], 0, PORE[2], 5] }) }),
-  // 41 — "For most people, it settles within a few weeks to a couple of [months]." : the pimple shrinks away, the surface calms; a slow orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 9, 6.0, 5, 25, f, LANDS[i], NX(i)), [SK + 0.5, 3.2, 0.6], 50),
-      state: { ...STUDIO, skin: { speed: 1.0, clog: 1 - ramp(f, F(354), 50), collagen: 0.5 } }, chars: {}, opts: O(9, 10), sun: [SK, 0, 0, 8] }) }),
-  // 42 — "But if your skin is burning or peeling badly, that's not a purge. That's [irritation]." : the surface flushes angry red, flakes curl up
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [TOP[0] + 1.5, 5.4, 4.2], [TOP[0], 4.15, TOP[2]], 48),
-      state: { ...STUDIO, skin: { speed: 0.8, irritate: ramp(f, F(368), 20), shed: f > F(371), collagen: 0.4 } }, chars: {}, opts: O(4, 5), sun: [TOP[0], 0, TOP[2], 6] }) }),
+  // 37 — "Wait, why would a treatment make her skin [worse]?" : the slice waits, a slow front circle; a plug already sits deep in the pore
+  i => ({ at: (f, w) => { const a = lerp(-14, 6, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(0.4, 3.0, 8, 4.8, { up: 0.3 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + 0.4 + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.4];
+      return SKS(f, i, A, A, 0, { clog: 0.3, collagen: 0.4 }); } }),
+  // 38 — "This is called [purging]." : the camera flies down to the pore and the plug waiting in it
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.4, 3.2, 2.6, { up: 0.35 }), FC(PX, 3.35, 2.6, 2.2, { up: 0.3 }), VK(f, LANDS[i], NX(i)), { clog: 0.3 + 0.03 * Math.sin(f * 0.5), collagen: 0.4 }) }),
+  // 39 — "Tretinoin speeds up the belt, so clogs already forming deep in the pores get pushed up all at [once]." : FAST belts; the plug is shoved up the pore and a red pimple swells out of the surface
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.35, 2.8, 2.3, { up: 0.3, side: -0.12 }), FC(PX, 3.75, 2.9, 2.4, { up: 0.55, side: 0.15 }), VK(f, F(334), F(339)), { cream: { c: 'tret', p: 1, soak: ramp(f, LANDS[i], 20) }, clog: 0.3 + 0.7 * ramp(f, F(334), F(339) - F(334)), collagen: 0.4 }) }),
+  // 40 — "These pimples were coming anyway. Now they just arrive [early]." : the pimple sits red on the surface, then pops with a burst of white bits
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 4.05, 2.8, 2.0, { up: 0.6 }), FC(PX, 4.15, 3.6, 2.4, { up: 0.7, side: 0.1 }), VK(f, LANDS[i], NX(i)), { clog: 1, pop: clamp((f - F(347)) / 16), collagen: 0.4 }) }),
+  // 41 — "For most people, it settles within a few weeks to a couple of [months]." : the popped pimple shrinks away and the redness calms; a slow orbit
+  i => ({ at: (f, w) => { const a = lerp(-10, 14, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(PX - 0.4, 3.9, 4.4, 2.8, { up: 0.6 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + PX - 0.4 + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.3];
+      return SKS(f, i, A, A, 0, { clog: 1, pop: 1, heal: ramp(f, F(354), NX(i) - F(354) - 10), collagen: 0.5 }); } }),
+  // 42 — "But if your skin is burning or peeling badly, that's not a purge. That's [irritation]." : the whole surface flushes angry red and peels in curls
+  i => ({ at: (f, w) => SKS(f, i, FC(0, 4.0, 6, 3.4, { up: 0.8 }), FC(-0.6, 4.05, 4.2, 2.6, { up: 0.9, side: -0.1 }), VK(f, F(368), F(378)), { irritate: ramp(f, F(368), 20), shed: f > F(371), collagen: 0.4 }) }),
   // ===== CLINIC: talk to your doctor =====
   // 43 — "Back off and talk to your [doctor]." : Dr. Osei, a calm open hand
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.7, 1.6, -0.3], [OS[0], 1.55, OS[2]], 44, 0.5, 0.4),
@@ -211,9 +211,8 @@ const DEFS = [
       state: { ...MORN, week: 4, sparkle: [[MS[0] + 0.35, 1.9, MS[2] + 0.1, F(413)]] }, chars: { mina: mina('mina_purge', MS, [1.2, -0.4], { e: be(f, [[0, { happy: 0.5, determined: 0.5 }], [F(413), { smug: 0.5, happy: 0.5 }]]), a: ['down', f < F(415) ? 'up' : 'cheek'], p: { R: 'sunscreen' }, faceCam: 0.75, hl: hop(f, F(413), 0.05) }) },
       opts: O(2.2, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // ===== SKIN: UV =====
-  // 48 — "Tretinoin makes skin more sensitive to the sun, and skipping sunscreen undoes everything the cream [builds]." : violet UV rays rain on the surface; the golden shield blocks them, then vanishes and the collagen fades
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0.5], 8.5, 6.4, -15, 15, f, LANDS[i], NX(i)), [SK, 3.6, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.8, uv: true, shield: f > F(431) ? 0 : 1, collagen: f > F(433) ? 1 - 0.7 * ramp(f, F(433), 30) : 1 } }, chars: {}, opts: O(8.5, 10), sun: [SK, 0, 0.5, 8] }) }),
+  // 48 — "Tretinoin makes skin more sensitive to the sun, and skipping sunscreen undoes everything the cream [builds]." : violet UV bolts hit the golden sunscreen shield; it vanishes, the bolts strike down into the dermis and the collagen breaks away
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.5, 4.2, 6.5, 4.4, { up: 0.4 }), FC(-0.3, 2.9, 6.0, 4.6, { up: 0.3 }), VK(f, F(431), F(436)), { uv: true, shield: f > F(431) ? 0 : 1, collagen: f > F(433) ? 1 - 0.75 * ramp(f, F(433), 30) : 1 }) }),
   // ===== BATH, morning: the order =====
   // 49 — "Azelaic acid in the morning, tretinoin at [night]." : she holds up the gel in one hand, the tube in the other
   i => ({ at: (f, w) => ({ cam: C(f, i, [0.4, 1.55, -0.6], [MS[0], 1.5, MS[2]], 44, 0.5, 0.42),
@@ -229,9 +228,8 @@ const DEFS = [
       state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 0.4, -0.8], { e: be(f, [[0, { stern: 0.5, neutral: 0.5 }], [F(478), { stern: 1 }], [F(487), { neutral: 0.5, happy: 0.5 }]]), a: ['down', 'up'], talk: [471, 491], faceCam: 0.9 }) },
       opts: O(1.5, 2), sun: [DESK[0], 0, DESK[2], 4] }) }),
   // ===== SKIN: waxing =====
-  // 52 — "And no waxing over skin using tretinoin. It can thin the skin so much that it [tears]." : a wax strip on the surface rips up; a raw tear under it
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK + 4.4, 5.2, 3.4], [SK + 3.1, 4.2, 0.6], 46),
-      state: { ...STUDIO, skin: { speed: 0.8, wax: ramp(f, F(506), 8), tear: f > F(507), collagen: 0.6 } }, chars: {}, opts: O(3.6, 4), sun: [SK + 3, 0, 0.6, 5] }) }),
+  // 52 — "And no waxing over skin using tretinoin. It can thin the skin so much that it [tears]." : a wax strip lies pressed on the surface; it rips up, tearing the thinned top layer away and leaving a raw red wound
+  i => ({ at: (f, w) => SKS(f, i, FC(-2.4, 4.05, 3.8, 2.4, { up: 0.75 }), FC(-2.4, 4.2, 3.4, 2.4, { up: 0.6, side: 0.12 }), VK(f, LANDS[i], NX(i)), { wax: ramp(f, F(507), 8), tear: f > F(507) + 2, collagen: 0.6 }) }),
   // ===== BATH, morning: the weeks =====
   // 53 — "Week six, the flaking [fades]." : WEEK 6 on the calendar, then her calmer face
   i => ({ at: (f, w) => ({ cam: C(f, i, [lerp(1.0, 0.3, ramp(f, F(511), 12)), 1.6, lerp(-1.4, -0.7, ramp(f, F(511), 12))], f < F(511) ? CAL : [MS[0], 1.55, MS[2]], 44, 0.5, 0.42),
@@ -262,12 +260,11 @@ const DEFS = [
       state: { ...PARTY, confetti: F(546), sparkle: [[RU - 0.15, 1.75, -3.4, F(544)], [RU + 0.15, 1.65, -3.4, F(547)]] }, chars: { mina: mina('mina_party', [RU, 0, -3.6], [RU + 0.5, -2.3], { e: be(f, [[0, { happy: 1 }], [F(545), { smug: 0.75, happy: 0.25 }]]), a: ['down', 'hip'], talk: [545, 549], faceCam: 0.95, wink: f > F(549) && f < F(549) + 14, hl: hop(f, F(544), 0.05) }) },
       opts: O(1.4, 2), sun: [RU, 0, -3.6, 4] }) }),
   // ===== SKIN: patience =====
-  // 59 — "And here's what nobody tells you. Full results take months, not [weeks]." : a slow wide orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.3, 25, 5, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.4 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
-  // 60 — "Collagen builds slowly, and many people keep improving for six months, even a [year]." : down to the dermis; the collagen thickens, slowly
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK + 1.2, SK + 0.4, VK(f, LANDS[i], NX(i))), 2.4, 5.4], DERM, 46),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.4 + 0.6 * ramp(f, F(562), NX(i) - F(562)) } }, chars: {}, opts: O(3.4, 4), sun: [SK, 0, 2, 5] }) }),
+  // 59 — "And here's what nobody tells you. Full results take months, not [weeks]." : a slow wide front orbit of the slice
+  i => ({ at: (f, w) => { const a = lerp(16, -6, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(0, 2.9, 8.6, 5.2, { up: 0.3 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.4];
+      return SKS(f, i, A, A, 0, { collagen: 0.4 }); } }),
+  // 60 — "Collagen builds slowly, and many people keep improving for six months, even a [year]." : down in the dermis the collagen ropes grow and thicken, slowly
+  i => ({ at: (f, w) => SKS(f, i, FC(0, 2.4, 5.6, 3.2, { up: 0.3 }), FC(0, 1.85, 4.4, 2.4, { up: 0.2 }), VK(f, LANDS[i], NX(i)), { collagen: 0.4 + 0.6 * ramp(f, F(562), NX(i) - F(562)) }) }),
   // ===== BATH, morning: the end =====
   // 61 — "It doesn't work on skin you give up on at week [three]." : the bin with its lid open, the calendar back at WEEK 3
   i => ({ at: (f, w) => ({ cam: C(f, i, [1.6, 1.3, -0.9], [1.45, 0.9, -2.4], 44, 0.5, 0.45),

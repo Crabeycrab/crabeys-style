@@ -4,6 +4,9 @@
 import * as THREE from 'three';
 import { K, E, S, clamp, lerp, bounce, nod, blink, FPS } from './lib/anim.js';
 import { BATH, CLINIC, SKIN, FIELD, LIVING, REUNION, MIRROR, COUNTER, BIN } from './sets/world.js';
+import { creamX, PX } from './sets/skin.js';
+const QS = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
+export const ASP = (+QS.get('w') || 1080) / (+QS.get('h') || 1920);   // frame aspect: 0.5625 tall (9:16), 1.78 wide (16:9)
 
 const WS = [0.0, 0.38, 0.76, 1.26, 1.88, 2.72, 2.92, 3.08, 3.4, 3.62, 4.02, 4.3, 5.58, 5.86, 6.76, 6.94, 7.88, 8.06, 8.32, 9.04, 9.2, 9.4, 9.64, 10.06, 10.76, 10.9, 11.5, 12.2, 12.38, 13.02, 13.18, 13.3, 13.62, 13.9, 14.28, 14.5, 14.72, 15.9, 16.1, 16.36, 16.52, 16.66, 16.92, 17.24, 17.58, 17.76, 17.98, 18.32, 19.08, 19.24, 19.42, 19.8, 20.0, 20.2, 21.66, 21.8, 22.12, 22.38, 22.54, 22.68, 22.96, 23.22, 23.46, 24.36, 24.56, 24.82, 25.12, 26.36, 26.58, 27.06, 27.92, 28.06, 28.26, 28.86, 29.18, 29.58, 30.96, 31.2, 32.04, 32.3, 32.64, 33.6, 33.76, 34.04, 34.42, 34.66, 34.8, 36.24, 36.66, 36.82, 36.98, 37.14, 37.38, 37.66, 38.3, 38.52, 38.64, 38.76, 38.9, 39.08, 39.5, 39.88, 40.38, 40.68, 41.94, 42.08, 42.44, 42.82, 43.08, 43.42, 43.72, 44.12, 44.32, 44.58, 44.8, 45.26, 45.5, 45.64, 46.08, 46.82, 47.04, 47.24, 47.96, 48.12, 48.4, 48.7, 49.72, 49.88, 50.18, 50.5, 51.22, 51.42, 52.14, 52.4, 52.68, 52.98, 53.24, 53.44, 54.48, 55.08, 55.46, 55.66, 55.86, 56.12, 56.78, 56.96, 57.24, 57.5, 58.44, 58.64, 58.92, 59.54, 59.78, 59.98, 60.28, 60.48, 60.68, 60.86, 61.08, 61.28, 61.46, 61.68, 62.96, 63.28, 63.46, 63.82, 64.12, 64.36, 64.52, 64.84, 65.7, 66.24, 66.44, 66.8, 67.16, 67.32, 68.36, 68.88, 69.12, 69.48, 70.02, 70.22, 70.52, 70.72, 70.98, 71.2, 72.08, 72.24, 72.54, 73.0, 73.24, 73.52, 73.74, 74.16, 74.52, 75.82, 76.0, 76.2, 76.52, 77.2, 77.54, 78.26, 78.54, 78.86, 79.16, 79.52, 79.86, 80.28, 80.54, 80.84, 81.68, 82.0, 82.54, 82.76, 83.58, 84.34, 84.42, 84.8, 85.04, 85.82, 86.56, 87.02, 87.36, 88.16, 88.28, 88.6, 88.76, 89.08, 89.26, 89.38, 89.6, 90.46, 91.0, 91.2, 92.3, 92.56, 92.82, 93.08, 93.3, 93.94, 94.08, 94.26, 94.46, 95.64, 95.8, 96.14, 97.02, 97.14, 97.36, 97.66, 98.24, 98.46, 98.68, 98.98, 99.92, 100.18, 100.3, 100.54, 101.68, 101.96, 102.8, 103.06, 103.24, 103.4, 103.58, 104.72, 104.92, 105.04, 105.3, 106.12, 106.3, 106.44, 107.2, 107.36, 107.62, 107.9, 108.78, 108.92, 110.08, 110.32, 110.74, 111.88, 112.42, 112.7, 113.6, 113.82, 114.22, 114.44, 114.62, 114.88, 115.56, 115.68, 115.86, 116.1, 116.36, 116.54, 116.74, 117.82, 118.02, 118.3, 118.52, 118.76, 118.96, 119.2, 119.46, 120.22, 120.38, 120.64, 122.04, 122.58, 122.78, 122.94, 123.12, 123.4, 123.7, 123.86, 124.1, 125.28, 125.5, 125.68, 125.98, 127.08, 127.58, 127.88, 128.12, 128.32, 128.92, 129.12, 129.48, 129.8, 130.2, 130.46, 130.64, 130.8, 131.5, 131.64, 131.9, 132.14, 132.38, 132.56, 133.34, 133.56, 133.94, 134.12, 134.38, 135.56, 135.82, 136.04, 136.3, 136.6, 137.38, 137.52, 137.76, 138.4, 138.56, 138.82, 139.12, 139.28, 139.44, 139.7, 139.88, 140.06, 140.2, 140.38, 140.72, 141.14, 141.26, 141.46, 141.68, 141.9, 142.2, 142.4, 142.78, 143.48, 143.84, 143.96, 144.16, 144.84, 145.1, 146.46, 146.56, 146.8, 146.96, 147.12, 147.28, 147.42, 148.6, 148.8, 149.0, 149.34, 150.0, 150.16, 150.44, 151.3, 151.42, 151.8, 152.08, 152.42, 153.4, 153.66, 154.56, 154.72, 155.62, 155.76, 156.1, 156.38, 156.76, 157.04, 158.1, 158.22, 158.44, 159.06, 159.2, 160.06, 160.94, 161.48, 161.7, 161.92, 162.5, 162.7, 162.94, 163.2, 164.08, 164.52, 164.76, 165.0, 165.24, 165.58, 165.82, 166.02, 166.38, 166.6, 166.94, 167.54, 167.96, 168.48, 168.72, 168.9, 170.08, 170.56, 170.78, 170.94, 171.08, 171.8, 172.22, 172.38, 173.54, 173.64, 173.96, 174.22, 174.36, 174.54, 174.72, 174.88, 175.08, 175.22, 175.36, 175.96, 176.1, 176.34, 177.0, 177.24, 177.4, 177.72, 178.24, 178.38, 178.98, 179.16, 179.36, 179.88, 180.12, 181.14, 181.36, 181.58, 182.44, 182.92, 183.14, 183.74, 183.84, 184.06, 184.38, 184.66, 185.54, 185.78, 185.92, 186.12, 186.32, 187.1, 187.24, 187.4, 187.58, 187.84, 188.64, 188.86, 189.1, 189.62, 189.82, 190.16, 190.5, 191.8, 192.0, 192.2, 192.34, 192.52, 192.68, 192.98, 193.22, 193.4, 193.58, 193.96, 194.94, 195.8, 195.92, 196.28, 197.22, 197.32, 198.2, 198.28, 198.56, 198.84, 199.04, 199.78, 199.86, 200.02, 200.26, 200.56, 201.48, 201.62, 202.82, 202.98, 203.26, 203.52, 203.68, 204.48, 204.56, 204.7, 204.92, 205.34, 205.64, 206.98, 207.1, 207.26, 207.38, 208.68, 208.94, 209.88, 210.06, 210.28, 210.56, 211.04, 212.48, 212.62, 212.88, 213.04, 213.42, 213.78, 214.48, 214.7, 215.22, 215.6, 216.32, 216.76, 218.1, 218.44, 218.76, 219.3, 219.84, 220.1, 220.4, 220.64, 221.1, 221.38, 221.62, 222.32, 222.62, 222.86, 223.06, 223.62, 223.98, 224.16, 224.38, 224.66, 224.88, 225.04, 225.24, 225.4, 225.58, 225.7, 226.9, 227.02, 227.36, 227.72, 228.12, 228.5, 229.12, 230.14, 230.28, 230.94, 231.24, 231.78, 232.08, 232.28, 233.36, 233.52, 233.72, 234.02, 234.74, 234.82, 235.18, 236.14, 236.54, 236.7, 236.84, 237.24, 238.18, 238.28, 238.56, 238.72, 238.88, 239.52, 239.82, 240.1, 240.28, 240.46];
 const WE_ = [0.38, 0.76, 1.26, 1.88, 2.38, 2.92, 3.08, 3.4, 3.62, 4.02, 4.3, 4.74, 5.86, 6.32, 6.94, 7.44, 8.06, 8.32, 8.56, 9.2, 9.4, 9.64, 10.06, 10.46, 10.9, 11.24, 11.78, 12.38, 12.76, 13.18, 13.3, 13.62, 13.9, 14.28, 14.5, 14.72, 15.08, 16.1, 16.36, 16.52, 16.66, 16.92, 17.24, 17.58, 17.76, 17.98, 18.32, 18.68, 19.24, 19.42, 19.8, 20.0, 20.2, 20.88, 21.8, 22.12, 22.38, 22.54, 22.68, 22.96, 23.22, 23.46, 24.0, 24.56, 24.82, 25.12, 25.74, 26.58, 27.06, 27.46, 28.06, 28.26, 28.86, 29.18, 29.58, 30.46, 31.2, 31.46, 32.3, 32.64, 33.06, 33.76, 34.04, 34.42, 34.66, 34.8, 35.3, 36.66, 36.82, 36.98, 37.14, 37.38, 37.66, 38.0, 38.52, 38.64, 38.76, 38.9, 39.08, 39.5, 39.88, 40.38, 40.68, 41.12, 42.08, 42.44, 42.82, 43.08, 43.42, 43.72, 44.12, 44.32, 44.58, 44.8, 45.12, 45.5, 45.64, 46.08, 46.3, 47.04, 47.24, 47.58, 48.12, 48.4, 48.7, 49.16, 49.88, 50.18, 50.5, 50.98, 51.42, 51.86, 52.4, 52.68, 52.98, 53.24, 53.44, 53.76, 55.08, 55.46, 55.66, 55.86, 56.12, 56.46, 56.96, 57.24, 57.5, 58.1, 58.64, 58.92, 59.34, 59.78, 59.98, 60.28, 60.48, 60.68, 60.86, 61.08, 61.28, 61.46, 61.68, 62.14, 63.28, 63.46, 63.82, 64.12, 64.36, 64.52, 64.84, 65.28, 66.02, 66.44, 66.8, 67.16, 67.32, 67.72, 68.88, 69.12, 69.48, 70.02, 70.22, 70.52, 70.72, 70.98, 71.2, 71.56, 72.24, 72.54, 73.0, 73.24, 73.52, 73.74, 74.16, 74.52, 75.16, 76.0, 76.2, 76.52, 77.2, 77.54, 77.98, 78.54, 78.86, 79.16, 79.52, 79.86, 80.28, 80.54, 80.84, 81.22, 82.0, 82.28, 82.76, 83.58, 83.94, 84.42, 84.8, 85.04, 85.38, 86.1, 87.02, 87.36, 87.74, 88.28, 88.6, 88.76, 89.08, 89.26, 89.38, 89.6, 90.04, 91.0, 91.2, 91.52, 92.56, 92.82, 93.08, 93.3, 93.52, 94.08, 94.26, 94.46, 94.98, 95.8, 96.14, 96.6, 97.14, 97.36, 97.66, 98.04, 98.46, 98.68, 98.98, 99.52, 100.18, 100.3, 100.54, 101.0, 101.96, 102.66, 103.06, 103.24, 103.4, 103.58, 103.98, 104.92, 105.04, 105.3, 105.72, 106.3, 106.44, 106.8, 107.36, 107.62, 107.9, 108.28, 108.92, 109.26, 110.32, 110.74, 111.32, 112.18, 112.7, 113.18, 113.82, 114.22, 114.44, 114.62, 114.88, 115.22, 115.68, 115.86, 116.1, 116.36, 116.54, 116.74, 117.02, 118.02, 118.3, 118.52, 118.76, 118.96, 119.2, 119.46, 119.82, 120.38, 120.64, 121.1, 122.22, 122.78, 122.94, 123.12, 123.4, 123.7, 123.86, 124.1, 124.44, 125.5, 125.68, 125.98, 126.54, 127.58, 127.88, 128.12, 128.32, 128.56, 129.12, 129.48, 129.8, 130.2, 130.46, 130.64, 130.8, 131.1, 131.64, 131.9, 132.14, 132.38, 132.56, 132.88, 133.56, 133.94, 134.12, 134.38, 134.84, 135.82, 136.04, 136.3, 136.6, 137.0, 137.52, 137.76, 138.1, 138.56, 138.82, 139.12, 139.28, 139.44, 139.7, 139.88, 140.06, 140.2, 140.38, 140.72, 141.14, 141.26, 141.46, 141.68, 141.9, 142.2, 142.4, 142.78, 143.16, 143.84, 143.96, 144.16, 144.46, 145.1, 145.62, 146.56, 146.8, 146.96, 147.12, 147.28, 147.42, 147.78, 148.8, 149.0, 149.34, 149.58, 150.16, 150.44, 150.9, 151.42, 151.8, 152.08, 152.42, 152.9, 153.66, 154.24, 154.72, 155.22, 155.76, 156.1, 156.38, 156.76, 157.04, 157.34, 158.22, 158.44, 158.8, 159.2, 159.62, 160.5, 161.48, 161.7, 161.92, 162.2, 162.7, 162.94, 163.2, 163.62, 164.52, 164.76, 165.0, 165.24, 165.58, 165.82, 166.02, 166.22, 166.6, 166.94, 167.54, 167.96, 168.48, 168.72, 168.9, 169.34, 170.56, 170.78, 170.94, 171.08, 171.36, 172.22, 172.38, 172.72, 173.64, 173.96, 174.22, 174.36, 174.54, 174.72, 174.88, 175.08, 175.22, 175.36, 175.66, 176.1, 176.34, 176.76, 177.24, 177.4, 177.72, 178.24, 178.38, 178.7, 179.16, 179.36, 179.88, 180.12, 180.48, 181.36, 181.58, 182.0, 182.92, 183.14, 183.74, 183.84, 184.06, 184.38, 184.66, 185.2, 185.78, 185.92, 186.12, 186.32, 186.76, 187.24, 187.4, 187.58, 187.84, 188.3, 188.86, 189.1, 189.62, 189.82, 190.16, 190.5, 191.2, 192.0, 192.2, 192.34, 192.52, 192.68, 192.98, 193.22, 193.4, 193.58, 193.96, 194.94, 195.36, 195.92, 196.28, 196.78, 197.32, 197.76, 198.28, 198.56, 198.84, 199.04, 199.4, 199.86, 200.02, 200.26, 200.56, 201.0, 201.62, 202.02, 202.98, 203.26, 203.52, 203.68, 204.06, 204.56, 204.7, 204.92, 205.34, 205.64, 206.18, 207.1, 207.26, 207.38, 207.88, 208.94, 209.46, 210.06, 210.28, 210.56, 211.04, 211.72, 212.62, 212.88, 213.04, 213.42, 213.78, 214.08, 214.7, 215.22, 215.6, 216.1, 216.76, 217.2, 218.44, 218.76, 219.3, 219.84, 220.1, 220.4, 220.64, 221.1, 221.38, 221.62, 222.04, 222.62, 222.86, 223.06, 223.62, 223.98, 224.16, 224.38, 224.66, 224.88, 225.04, 225.24, 225.4, 225.58, 225.7, 226.18, 227.02, 227.36, 227.72, 228.12, 228.5, 229.12, 229.68, 230.28, 230.74, 231.24, 231.78, 232.08, 232.28, 232.64, 233.52, 233.72, 234.02, 234.56, 234.82, 235.18, 235.64, 236.54, 236.7, 236.84, 237.24, 237.72, 238.28, 238.56, 238.72, 238.88, 239.52, 239.82, 240.1, 240.28, 240.46, 240.68];
@@ -49,7 +52,7 @@ function camera(f, land, next, hold, inn = {}, out = {}, extra = {}) {
   return { pos, tgt, fov, roll: hold.roll || 0, near: extra.near ?? hold.near };
 }
 function aim(sub, pos, fov, sx = 0.5, sy = 0.38) { const Sv = new THREE.Vector3(...sub), P = new THREE.Vector3(...pos); const d = Sv.clone().sub(P); const dist = d.length(); const fwd = d.normalize();
-  const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize(); const up = new THREE.Vector3().crossVectors(right, fwd); const th = Math.tan(fov * Math.PI / 360), tw = th * 1080 / 1920;
+  const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize(); const up = new THREE.Vector3().crossVectors(right, fwd); const th = Math.tan(fov * Math.PI / 360), tw = th * ASP;
   return Sv.sub(right.multiplyScalar((2 * sx - 1) * tw * dist)).sub(up.multiplyScalar((1 - 2 * sy) * th * dist)).toArray(); }
 const ch = (c, pos, face, o = {}) => ({ c, pos, face, ...o });
 const steps = (f, period = 10, phase = 0) => 'walk@' + (Math.round((((f + phase) / (2 * period)) % 1) * 8) % 8) / 8;   // a continuous 8-phase gait
@@ -72,7 +75,7 @@ const CAL = [2.05, 1.62, -2.6], NOTE = [2.05, 1.32, -2.3];     // the week calen
 const CL = CLINIC.x, SK = SKIN.x, FD = FIELD.x, LV = LIVING.x, RU = REUNION.x;
 const COUCH = [CL - 1.0, 0.7, -2.5], SEAT = [CL - 0.91, 0.71, -2.22],   /* SEAT: the couch's front edge, where a patient sits */
       OS = [CL + 0.45, 0, -1.9], DESK = [CL + 1.0, 0, -2.9];
-const BELT = [SK - 1.6, 2.6, 2.1], PORE = [SK + 1.5, 3.7, 1.7], DERM = [SK, 2.0, 2.0], TOP = [SK + 0.5, 4.15, 0.6];
+const PORE = [SK + 1.5, 3.7, 1.7], DERM = [SK, 2.0, 2.0], TOP = [SK + 0.5, 4.15, 0.6];
 // an orbit around a point while the narrator explains (degrees a0 -> a1 over the shot, voice-paced)
 const orbit = (c, r, h, a0, a1, f, f0, f1) => { const a = (a0 + (a1 - a0) * VK(f, f0, f1)) * Math.PI / 180; return [c[0] + r * Math.sin(a), h, c[2] + r * Math.cos(a)]; };
 let _i = 0;
@@ -83,6 +86,19 @@ const C = (f, i, pos, sub, fov = 50, sx = 0.5, sy = 0.42, inn = {}, extra = {}) 
 const CO = (f, i, pos, tgt, fov = 50, extra = {}) => camera(f, LANDS[i], NX(i), { pos, tgt, fov }, {}, {}, { noPush: true, still: true, ...extra });
 const be = beat;                                                 // expression keys over time: [[frame, {expr: weight}], ...]
 const mina = (c, pos, face, o = {}) => ch(c, pos, face, o);
+/* ---- the skin cutaway (sets/skin.js): cameras in front of the cut face (z = 2) that frame a w x h region at any frame
+   aspect; one belt-speed timeline for the whole video so the cells never jump; SKS builds a whole cutaway shot */
+const FZ = 2.0, FOL = ASP < 1 ? 0.85 : 0.35;                     // how much a tall frame pans to follow the fingertip
+const FC = (x, y, wd, ht, o = {}) => { const fov = o.fov ?? 40, th = Math.tan(fov * PI / 360), d = Math.min(o.dmax ?? 14, Math.max(ht / (2 * th), wd / (2 * th * ASP)));
+  const side = o.side ?? 0, up = o.up ?? 0.35; return { pos: [SK + x + side * d, y + up * d, FZ + d * Math.sqrt(Math.max(0.2, 1 - side * side))], tgt: [SK + x, y, FZ], fov }; };
+const SPKEYS = () => [[F(87), 0.5], [F(104), 0.75], [F(122), 0.75], [F(122) + 30, 0.1], [F(139), 0.1], [F(139) + 14, 1.6], [F(151), 1.1], [F(186), 0.8], [F(308), 0.6], [F(322), 0.6], [F(322) + 10, 1.8], [F(340), 1.0], [F(422), 0.8]];
+let _spk = null; const BELTF = f => { const K = _spk || (_spk = SPKEYS()); let ph = K[0][1] * K[0][0] / 30, sp = K[0][1]; if (f <= K[0][0]) return { ph: K[0][1] * f / 30, speed: sp };
+  for (let j = 1; j < K.length; j++) { const [a, sa] = K[j - 1], [b, sb] = K[j], e = Math.min(f, b); if (e > a) { const se = sa + (sb - sa) * (e - a) / (b - a); ph += (sa + se) / 2 * (e - a) / 30; sp = se; } if (f <= b) return { ph, speed: sp }; }
+  const [a, sa] = K[K.length - 1]; return { ph: ph + sa * (f - a) / 30, speed: sa }; };
+const lvS = (a, b, t) => a.map((x, j) => x + (b[j] - x) * t);
+const SKS = (f, i, A, B, k, skin, extra = {}) => { const pos = lvS(A.pos, B.pos, k), tgt = lvS(A.tgt, B.tgt, k), fov = A.fov + (B.fov - A.fov) * k, dd = Math.hypot(pos[0] - tgt[0], pos[1] - tgt[1], pos[2] - tgt[2]);
+  return { cam: CO(f, i, pos, tgt, fov), state: { ...STUDIO, ...(extra.state || {}), skin: { ...BELTF(f), ...skin } }, chars: {}, opts: O(dd, Math.max(3, dd)), sun: [tgt[0], 0, 1.2, 7] }; };
+
 
 const DEFS = [
   // ===== BATH, night: the 17 products =====
@@ -136,44 +152,35 @@ const DEFS = [
       state: { ...DAY }, chars: { osei: ch('osei', OS, [CL + 0.6, -0.5], { e: be(f, [[0, { neutral: 1 }], [F(80), { smug: 0.75, neutral: 0.25 }]]), a: ['down', f < F(81) ? 'hold' : 'point'], p: { R: 'rx_pad' }, talk: [81, 86], faceCam: 0.85, hl: hop(f, F(80), -0.04) + hop(f, F(80) + 8, 0.03) }) },
       opts: O(1.7, 3), sun: [OS[0], 0, OS[2], 4] }) }),
   // ===== SKIN: tretinoin and the conveyor belt =====
-  // 13 — "Tretinoin is a form of vitamin A, and one of the most studied skin ingredients ever [made]." : the whole cutaway, teal drops falling, a slow orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.2, -25, 10, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.4, drops: 'tret', collagen: 0.3 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
-  // 14 — "Your skin builds new cells deep down and pushes them up, like a conveyor [belt]." : the camera flies to the belt and rides up with a cell
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 1.6 + 0.6, lerp(1.6, 3.8, VK(f, LANDS[i], NX(i))), 4.4], [SK - 1.6, lerp(1.4, 3.6, VK(f, LANDS[i], NX(i))), 2.1], 46),
-      state: { ...STUDIO, skin: { speed: 0.6, collagen: 0.3 } }, chars: {}, opts: O(2.4, 3), sun: [SK - 1.6, 0, 2, 5] }) }),
-  // 15 — "As you age, that belt slows [down]." : the belt crawls; the camera drifts back, slow
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 1.0, 3.4, 5.6], [SK - 1.4, 2.8, 2.0], 48),
-      state: { ...STUDIO, skin: { speed: lerp(0.6, 0.12, ramp(f, F(122), 30)), collagen: 0.25 } }, chars: {}, opts: O(3.8, 4), sun: [SK - 1.4, 0, 2, 5] }) }),
-  // 16 — "Dead cells pile up, pores clog, and skin gets dull and [rough]." : grey flakes stack on the surface, the pore plugs; the camera travels to the pore
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK - 0.5, PORE[0] + 0.6, VK(f, F(128), F(133))), 4.6, 4.6], [lerp(SK - 1, PORE[0], VK(f, F(128), F(133))), 3.8, 1.4], 48),
-      state: { ...STUDIO, skin: { speed: 0.12, pile: ramp(f, F(126), 40), clog: 0.35 * ramp(f, F(130), 20), collagen: 0.25 } }, chars: {}, opts: O(3.4, 4), sun: [SK, 0, 1, 6] }) }),
-  // 17 — "Tretinoin speeds the belt back [up]." : FAST: teal drops rain in, the belt races, a quick whip back to it
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK - 0.6, 3.6, 4.8], [SK - 1.6, 3.0, 2.0], 50),
-      state: { ...STUDIO, skin: { speed: lerp(0.12, 1.4, ramp(f, F(139), 10)), drops: 'tret', pile: 1 - ramp(f, F(141), 20), clog: 0.35, collagen: 0.3 } }, chars: {}, opts: O(3.0, 4), sun: [SK - 1.6, 0, 2, 5] }) }),
-  // 18 — "Dead cells shed [faster], pores stay clear," : flakes lift off and float away, the plug drops back out of sight
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0.8], 6.5, 5.8, -10, 15, f, LANDS[i], NX(i)), [SK + 0.3, 4.0, 0.8], 50),
-      state: { ...STUDIO, skin: { speed: 1.2, shed: true, clog: 0.35 * (1 - ramp(f, F(148), 20)), collagen: 0.3 } }, chars: {}, opts: O(6.5, 6), sun: [SK, 0, 1, 6] }) }),
-  // 19 — "and over months it tells your skin to build more [collagen]." : the camera dives to the dermis; collagen ropes multiply and glow
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK + 1.5, SK + 0.6, VK(f, LANDS[i], NX(i))), lerp(3.4, 2.3, VK(f, LANDS[i], NX(i))), 5.2], DERM, 46),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.3 + 0.7 * ramp(f, F(157), 40) } }, chars: {}, opts: O(3.2, 4), sun: [SK, 0, 2, 5] }) }),
-  // 20 — "That's why one cream can go after acne, texture, and fine lines at [once]." : a wide orbit of the whole healthy cutaway, sparkles
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10.5, 6.6, 10, 30, f, LANDS[i], NX(i)), [SK, 2.8, 0.4], 50),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 1 }, sparkle: [[SK - 2, 4.4, 1.5, F(169)], [SK + 1, 4.4, 1.5, F(171)], [SK + 2.5, 4.4, 0.5, F(173)]] }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
+  // 13 — "Tretinoin is a form of vitamin A, and one of the most studied skin ingredients ever [made]." : a giant fingertip brings a teal pea of cream and smears it across the skin's surface; the camera follows it
+  i => ({ at: (f, w) => { const p = ramp(f, F(88), F(102) - F(88)), fx = creamX(p) * FOL;
+      return SKS(f, i, FC(fx + 0.5, 4.0, 8, 4.6, { side: 0.3, up: 0.55 }), FC(fx, 3.9, 5.5, 3.2, { side: 0.12, up: 0.5 }), VK(f, LANDS[i], NX(i)), { cream: { c: 'tret', p }, collagen: 0.3, pile: 0.3 }); } }),
+  // 14 — "Your skin builds new cells deep down and pushes them up, like a conveyor [belt]." : close on the columns: plump pink cells are born at the base and ride their belts up, flattening; the camera rises with them
+  i => ({ at: (f, w) => SKS(f, i, FC(-1.6, 2.95, 3.4, 2.2, { up: 0.12 }), FC(-1.6, 3.75, 3.4, 2.2, { up: 0.3, side: -0.1 }), VK(f, LANDS[i], NX(i)), { collagen: 0.3 }) }),
+  // 15 — "As you age, that belt slows [down]." : the belts crawl, the cells barely move; the camera drifts back, slow
+  i => ({ at: (f, w) => SKS(f, i, FC(-1.4, 3.5, 3.6, 2.4, { up: 0.3 }), FC(-1.0, 3.45, 5.2, 3.0, { up: 0.35, side: 0.1 }), VK(f, LANDS[i], NX(i)), { collagen: 0.25 }) }),
+  // 16 — "Dead cells pile up, pores clog, and skin gets dull and [rough]." : grey dead cells stack up on the surface and it dulls; the camera travels to the pore as the plug swells inside it
+  i => ({ at: (f, w) => SKS(f, i, FC(-1.6, 4.0, 3.8, 2.4, { up: 0.75 }), FC(PX, 3.55, 3.0, 2.4, { up: 0.4 }), VK(f, F(129), F(131)), { pile: ramp(f, F(126), 40), clog: 0.45 * ramp(f, F(130), 24), collagen: 0.25 }) }),
+  // 17 — "Tretinoin speeds the belt back [up]." : FAST: the teal cream on top soaks down in glowing beads; where they land the belts race and the cells rush up; a quick whip to the columns
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.55, 3.0, 2.4, { up: 0.4 }), FC(-1.0, 3.45, 4.4, 2.8, { up: 0.3 }), clamp((f - LANDS[i]) / 14), { cream: { c: 'tret', p: 1, soak: ramp(f, LANDS[i], 26) }, pile: 1 - ramp(f, F(141), 30), clog: 0.45, collagen: 0.3 }) }),
+  // 18 — "Dead cells shed [faster], pores stay clear," : the dead cells lift off and float away; the plug sinks back and the pore opens clean
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.6, 4.0, 5.2, 3.2, { up: 0.75, side: -0.15 }), FC(PX - 0.3, 3.7, 4.0, 2.8, { up: 0.5, side: 0.1 }), VK(f, F(146), F(149)), { shed: true, pile: 0.6 * (1 - ramp(f, LANDS[i], 30)), clog: 0.45 * (1 - ramp(f, F(148), 20)), collagen: 0.3 }) }),
+  // 19 — "and over months it tells your skin to build more [collagen]." : the camera dives to the dermis; new collagen ropes grow across it, thicken and glow
+  i => ({ at: (f, w) => SKS(f, i, FC(0.4, 3.2, 4.4, 2.6, { up: 0.3 }), FC(0, 1.85, 4.6, 2.4, { up: 0.2 }), VK(f, LANDS[i], F(156)), { collagen: 0.3 + 0.7 * ramp(f, F(157), NX(i) - F(157) - 6) }) }),
+  // 20 — "That's why one cream can go after acne, texture, and fine lines at [once]." : the whole healthy slice, a wide front orbit; sparkles on acne (the pore), texture (the surface), fine lines (the collagen)
+  i => ({ at: (f, w) => { const a = lerp(-18, 16, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(0, 2.9, 8.6, 5.2, { up: 0.3 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.4];
+      return SKS(f, i, A, A, 0, { collagen: 1 }, { state: { sparkle: [[SK + PX, 4.4, 2.1, F(169)], [SK - 1.6, 4.3, 2.1, F(170)], [SK + 0.4, 2.0, 2.2, F(172)]] } }); } }),
   // ===== FIELD =====
   // 21 — "Azelaic acid occurs naturally in grains like wheat and [barley]." : low through the swaying grain, sun on the heads, gliding forward
   i => ({ at: (f, w) => ({ cam: CO(f, i, [FD + 0.4, 1.15, lerp(1.5, -3.0, VK(f, LANDS[i], NX(i)))], [FD - 0.4, 1.25, -9], 52),
       state: { ...DAY, sparkle: [[FD - 0.2, 1.3, -4, F(183)], [FD + 0.6, 1.3, -5, F(185)]] }, chars: {}, opts: O(5, 10), sun: [FD, 0, -4, 12] }) }),
   // ===== SKIN: azelaic acid =====
-  // 22 — "It calms redness and fights the bacteria behind [breakouts]." : gold drops fall on the pore; the green bacteria shrink away
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [PORE[0] + 0.9, 4.3, 4.6], [PORE[0], 3.3, 1.7], 46),
-      state: { ...STUDIO, skin: { speed: 0.8, drops: 'aze', bugs: 1 - 0.8 * ramp(f, F(190), 30), collagen: 0.6 } }, chars: {}, opts: O(3.0, 4), sun: [PORE[0], 0, 1.7, 5] }) }),
-  // 23 — "And it slows overactive pigment cells, so dark marks fade without bleaching your normal [skin]." : the camera travels to the pigment cells; their brown spray thins
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(PORE[0], SK + 0.4, VK(f, LANDS[i], F(200))), 3.9, 4.2], [SK + 0.4, 3.4, 2.0], 46),
-      state: { ...STUDIO, skin: { speed: 0.8, drops: 'aze', pigment: 1 - 0.75 * ramp(f, F(203), 40), collagen: 0.6 } }, chars: {}, opts: O(2.4, 3), sun: [SK, 0, 2, 5] }) }),
-  // 24 — "It's gentle, [too]." : a soft slow pull back, everything calm
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 9.5, 6.0, 10, 0, f, LANDS[i], NX(i)), [SK, 2.9, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.8, pigment: 0.25, collagen: 0.6 } }, chars: {}, opts: O(9.5, 10), sun: [SK, 0, 0, 8] }) }),
+  // 22 — "It calms redness and fights the bacteria behind [breakouts]." : the inflamed pore with green bacteria wriggling round it; the gold gel soaks down, the red fades and the bacteria shrink grey
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.45, 3.4, 2.6, { up: 0.45, side: 0.1 }), FC(PX, 3.35, 2.8, 2.2, { up: 0.3, side: -0.05 }), VK(f, LANDS[i], NX(i)), { cream: { c: 'aze', p: 1, soak: ramp(f, LANDS[i], 30) }, bugs: 1, red: 1 - 0.85 * ramp(f, F(187), 30), kill: ramp(f, F(190), 34), clog: 0.3, collagen: 0.6 }) }),
+  // 23 — "And it slows overactive pigment cells, so dark marks fade without bleaching your normal [skin]." : the brown pigment cells spray dark grains up into a dark mark; the spray slows and the mark fades back to her own skin tone
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.3, 3.2, 3.2, 2.4, { up: 0.3 }), FC(-0.3, 3.95, 3.6, 2.4, { up: 1.0 }), VK(f, F(201), F(204)), { pigment: 1 - 0.8 * ramp(f, F(197), 40), spot: 1 - 0.85 * ramp(f, F(202), 50), collagen: 0.6 }) }),
+  // 24 — "It's gentle, [too]." : a soft slow pull back over the calm, even surface
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.3, 3.9, 3.8, 2.4, { up: 0.9 }), FC(0, 3.4, 7.5, 4.4, { up: 0.5 }), VK(f, LANDS[i], NX(i)), { pigment: 0.2, spot: 0.15, collagen: 0.6 }) }),
   // ===== BATH, night: following the rules =====
   // 25 — "That night, she follows the [rules]." : wide, the new tube in her hand, a determined little nod
   i => ({ at: (f, w) => ({ cam: C(f, i, [1.5, 1.6, 0.8], [MS[0], 1.3, MS[2]], 52, 0.5, 0.45, { pos: [1, 0.5, 1.5] }),
@@ -229,24 +236,20 @@ const DEFS = [
       state: { ...NIGHT, bin: ramp(f, F(299), 10) }, chars: { mina: mina('mina_purge', BINP, [1.35, -2.5], { e: be(f, [[0, { angry: 0.5, sad: 0.5 }], [F(305), { scared: 0.75, sad: 0.25 }]]), a: ['down', 'over'], p: { R: 'tube' }, faceCam: 0.55, look: [0.2, 0.1] }) },
       opts: O(2.0, 3), sun: [1.2, 0, -2.3, 4] }) }),
   // ===== SKIN: purging =====
-  // 37 — "Wait, why would a treatment make her skin [worse]?" : the cutaway, waiting, a slow circle
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.2, -20, -5, f, LANDS[i], NX(i)), [SK, 2.9, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.6, clog: 0.2, collagen: 0.4 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
-  // 38 — "This is called [purging]." : the camera flies down to the pore
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [PORE[0] + 0.8, 3.9, 4.4], [PORE[0], 3.3, 1.7], 46),
-      state: { ...STUDIO, skin: { speed: 0.6, clog: 0.2, collagen: 0.4 } }, chars: {}, opts: O(2.8, 3), sun: [PORE[0], 0, 1.7, 5] }) }),
-  // 39 — "Tretinoin speeds up the belt, so clogs already forming deep in the pores get pushed up all at [once]." : FAST belt; the plug rides up the pore and pops out red
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([PORE[0], 0, PORE[2]], 3.0, lerp(3.6, 4.3, VK(f, LANDS[i], NX(i))), -10, 25, f, LANDS[i], NX(i)), [PORE[0], 3.6, PORE[2]], 46),
-      state: { ...STUDIO, skin: { speed: 1.4, drops: 'tret', clog: 0.2 + 0.8 * ramp(f, F(334), 22), collagen: 0.4 } }, chars: {}, opts: O(3.0, 3), sun: [PORE[0], 0, PORE[2], 5] }) }),
-  // 40 — "These pimples were coming anyway. Now they just arrive [early]." : the red pimple sits on the surface; pull back
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [PORE[0] + 1.6, 4.8, 4.8], [PORE[0], 4.1, PORE[2]], 48),
-      state: { ...STUDIO, skin: { speed: 1.0, clog: 1, collagen: 0.4 } }, chars: {}, opts: O(3.4, 4), sun: [PORE[0], 0, PORE[2], 5] }) }),
-  // 41 — "For most people, it settles within a few weeks to a couple of [months]." : the pimple shrinks away, the surface calms; a slow orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 9, 6.0, 5, 25, f, LANDS[i], NX(i)), [SK + 0.5, 3.2, 0.6], 50),
-      state: { ...STUDIO, skin: { speed: 1.0, clog: 1 - ramp(f, F(354), 50), collagen: 0.5 } }, chars: {}, opts: O(9, 10), sun: [SK, 0, 0, 8] }) }),
-  // 42 — "But if your skin is burning or peeling badly, that's not a purge. That's [irritation]." : the surface flushes angry red, flakes curl up
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [TOP[0] + 1.5, 5.4, 4.2], [TOP[0], 4.15, TOP[2]], 48),
-      state: { ...STUDIO, skin: { speed: 0.8, irritate: ramp(f, F(368), 20), shed: f > F(371), collagen: 0.4 } }, chars: {}, opts: O(4, 5), sun: [TOP[0], 0, TOP[2], 6] }) }),
+  // 37 — "Wait, why would a treatment make her skin [worse]?" : the slice waits, a slow front circle; a plug already sits deep in the pore
+  i => ({ at: (f, w) => { const a = lerp(-14, 6, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(0.4, 3.0, 8, 4.8, { up: 0.3 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + 0.4 + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.4];
+      return SKS(f, i, A, A, 0, { clog: 0.3, collagen: 0.4 }); } }),
+  // 38 — "This is called [purging]." : the camera flies down to the pore and the plug waiting in it
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.4, 3.2, 2.6, { up: 0.35 }), FC(PX, 3.35, 2.6, 2.2, { up: 0.3 }), VK(f, LANDS[i], NX(i)), { clog: 0.3 + 0.03 * Math.sin(f * 0.5), collagen: 0.4 }) }),
+  // 39 — "Tretinoin speeds up the belt, so clogs already forming deep in the pores get pushed up all at [once]." : FAST belts; the plug is shoved up the pore and a red pimple swells out of the surface
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 3.35, 2.8, 2.3, { up: 0.3, side: -0.12 }), FC(PX, 3.75, 2.9, 2.4, { up: 0.55, side: 0.15 }), VK(f, F(334), F(339)), { cream: { c: 'tret', p: 1, soak: ramp(f, LANDS[i], 20) }, clog: 0.3 + 0.7 * ramp(f, F(334), F(339) - F(334)), collagen: 0.4 }) }),
+  // 40 — "These pimples were coming anyway. Now they just arrive [early]." : the pimple sits red on the surface, then pops with a burst of white bits
+  i => ({ at: (f, w) => SKS(f, i, FC(PX, 4.05, 2.8, 2.0, { up: 0.6 }), FC(PX, 4.15, 3.6, 2.4, { up: 0.7, side: 0.1 }), VK(f, LANDS[i], NX(i)), { clog: 1, pop: clamp((f - F(347)) / 16), collagen: 0.4 }) }),
+  // 41 — "For most people, it settles within a few weeks to a couple of [months]." : the popped pimple shrinks away and the redness calms; a slow orbit
+  i => ({ at: (f, w) => { const a = lerp(-10, 14, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(PX - 0.4, 3.9, 4.4, 2.8, { up: 0.6 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + PX - 0.4 + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.3];
+      return SKS(f, i, A, A, 0, { clog: 1, pop: 1, heal: ramp(f, F(354), NX(i) - F(354) - 10), collagen: 0.5 }); } }),
+  // 42 — "But if your skin is burning or peeling badly, that's not a purge. That's [irritation]." : the whole surface flushes angry red and peels in curls
+  i => ({ at: (f, w) => SKS(f, i, FC(0, 4.0, 6, 3.4, { up: 0.8 }), FC(-0.6, 4.05, 4.2, 2.6, { up: 0.9, side: -0.1 }), VK(f, F(368), F(378)), { irritate: ramp(f, F(368), 20), shed: f > F(371), collagen: 0.4 }) }),
   // ===== CLINIC: talk to your doctor =====
   // 43 — "Back off and talk to your [doctor]." : Dr. Osei, a calm open hand
   i => ({ at: (f, w) => ({ cam: C(f, i, [CL + 0.7, 1.6, -0.3], [OS[0], 1.55, OS[2]], 44, 0.5, 0.4),
@@ -271,9 +274,8 @@ const DEFS = [
       state: { ...MORN, week: 4, sparkle: [[MS[0] + 0.35, 1.9, MS[2] + 0.1, F(413)]] }, chars: { mina: mina('mina_purge', MS, [1.2, -0.4], { e: be(f, [[0, { happy: 0.5, determined: 0.5 }], [F(413), { smug: 0.5, happy: 0.5 }]]), a: ['down', f < F(415) ? 'up' : 'cheek'], p: { R: 'sunscreen' }, faceCam: 0.75, hl: hop(f, F(413), 0.05) }) },
       opts: O(2.2, 3), sun: [-0.3, 0, -2.4, 4] }) }),
   // ===== SKIN: UV =====
-  // 48 — "Tretinoin makes skin more sensitive to the sun, and skipping sunscreen undoes everything the cream [builds]." : violet UV rays rain on the surface; the golden shield blocks them, then vanishes and the collagen fades
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0.5], 8.5, 6.4, -15, 15, f, LANDS[i], NX(i)), [SK, 3.6, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 0.8, uv: true, shield: f > F(431) ? 0 : 1, collagen: f > F(433) ? 1 - 0.7 * ramp(f, F(433), 30) : 1 } }, chars: {}, opts: O(8.5, 10), sun: [SK, 0, 0.5, 8] }) }),
+  // 48 — "Tretinoin makes skin more sensitive to the sun, and skipping sunscreen undoes everything the cream [builds]." : violet UV bolts hit the golden sunscreen shield; it vanishes, the bolts strike down into the dermis and the collagen breaks away
+  i => ({ at: (f, w) => SKS(f, i, FC(-0.5, 4.2, 6.5, 4.4, { up: 0.4 }), FC(-0.3, 2.9, 6.0, 4.6, { up: 0.3 }), VK(f, F(431), F(436)), { uv: true, shield: f > F(431) ? 0 : 1, collagen: f > F(433) ? 1 - 0.75 * ramp(f, F(433), 30) : 1 }) }),
   // ===== BATH, morning: the order =====
   // 49 — "Azelaic acid in the morning, tretinoin at [night]." : she holds up the gel in one hand, the tube in the other
   i => ({ at: (f, w) => ({ cam: C(f, i, [0.4, 1.55, -0.6], [MS[0], 1.5, MS[2]], 44, 0.5, 0.42),
@@ -289,9 +291,8 @@ const DEFS = [
       state: { ...DAY }, chars: { osei: ch('osei', DESK, [CL + 0.4, -0.8], { e: be(f, [[0, { stern: 0.5, neutral: 0.5 }], [F(478), { stern: 1 }], [F(487), { neutral: 0.5, happy: 0.5 }]]), a: ['down', 'up'], talk: [471, 491], faceCam: 0.9 }) },
       opts: O(1.5, 2), sun: [DESK[0], 0, DESK[2], 4] }) }),
   // ===== SKIN: waxing =====
-  // 52 — "And no waxing over skin using tretinoin. It can thin the skin so much that it [tears]." : a wax strip on the surface rips up; a raw tear under it
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [SK + 4.4, 5.2, 3.4], [SK + 3.1, 4.2, 0.6], 46),
-      state: { ...STUDIO, skin: { speed: 0.8, wax: ramp(f, F(506), 8), tear: f > F(507), collagen: 0.6 } }, chars: {}, opts: O(3.6, 4), sun: [SK + 3, 0, 0.6, 5] }) }),
+  // 52 — "And no waxing over skin using tretinoin. It can thin the skin so much that it [tears]." : a wax strip lies pressed on the surface; it rips up, tearing the thinned top layer away and leaving a raw red wound
+  i => ({ at: (f, w) => SKS(f, i, FC(-2.4, 4.05, 3.8, 2.4, { up: 0.75 }), FC(-2.4, 4.2, 3.4, 2.4, { up: 0.6, side: 0.12 }), VK(f, LANDS[i], NX(i)), { wax: ramp(f, F(507), 8), tear: f > F(507) + 2, collagen: 0.6 }) }),
   // ===== BATH, morning: the weeks =====
   // 53 — "Week six, the flaking [fades]." : WEEK 6 on the calendar, then her calmer face
   i => ({ at: (f, w) => ({ cam: C(f, i, [lerp(1.0, 0.3, ramp(f, F(511), 12)), 1.6, lerp(-1.4, -0.7, ramp(f, F(511), 12))], f < F(511) ? CAL : [MS[0], 1.55, MS[2]], 44, 0.5, 0.42),
@@ -322,12 +323,11 @@ const DEFS = [
       state: { ...PARTY, confetti: F(546), sparkle: [[RU - 0.15, 1.75, -3.4, F(544)], [RU + 0.15, 1.65, -3.4, F(547)]] }, chars: { mina: mina('mina_party', [RU, 0, -3.6], [RU + 0.5, -2.3], { e: be(f, [[0, { happy: 1 }], [F(545), { smug: 0.75, happy: 0.25 }]]), a: ['down', 'hip'], talk: [545, 549], faceCam: 0.95, wink: f > F(549) && f < F(549) + 14, hl: hop(f, F(544), 0.05) }) },
       opts: O(1.4, 2), sun: [RU, 0, -3.6, 4] }) }),
   // ===== SKIN: patience =====
-  // 59 — "And here's what nobody tells you. Full results take months, not [weeks]." : a slow wide orbit
-  i => ({ at: (f, w) => ({ cam: CO(f, i, orbit([SK, 0, 0], 10, 6.3, 25, 5, f, LANDS[i], NX(i)), [SK, 2.8, 0.5], 50),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.4 } }, chars: {}, opts: O(10, 10), sun: [SK, 0, 0, 8] }) }),
-  // 60 — "Collagen builds slowly, and many people keep improving for six months, even a [year]." : down to the dermis; the collagen thickens, slowly
-  i => ({ at: (f, w) => ({ cam: CO(f, i, [lerp(SK + 1.2, SK + 0.4, VK(f, LANDS[i], NX(i))), 2.4, 5.4], DERM, 46),
-      state: { ...STUDIO, skin: { speed: 1.0, collagen: 0.4 + 0.6 * ramp(f, F(562), NX(i) - F(562)) } }, chars: {}, opts: O(3.4, 4), sun: [SK, 0, 2, 5] }) }),
+  // 59 — "And here's what nobody tells you. Full results take months, not [weeks]." : a slow wide front orbit of the slice
+  i => ({ at: (f, w) => { const a = lerp(16, -6, VK(f, LANDS[i], NX(i))) * PI / 180, A = FC(0, 2.9, 8.6, 5.2, { up: 0.3 }), d = Math.hypot(A.pos[0] - A.tgt[0], A.pos[2] - A.tgt[2]); A.pos = [SK + Math.sin(a) * d, A.pos[1], FZ + Math.cos(a) * d - 0.4];
+      return SKS(f, i, A, A, 0, { collagen: 0.4 }); } }),
+  // 60 — "Collagen builds slowly, and many people keep improving for six months, even a [year]." : down in the dermis the collagen ropes grow and thicken, slowly
+  i => ({ at: (f, w) => SKS(f, i, FC(0, 2.4, 5.6, 3.2, { up: 0.3 }), FC(0, 1.85, 4.4, 2.4, { up: 0.2 }), VK(f, LANDS[i], NX(i)), { collagen: 0.4 + 0.6 * ramp(f, F(562), NX(i) - F(562)) }) }),
   // ===== BATH, morning: the end =====
   // 61 — "It doesn't work on skin you give up on at week [three]." : the bin with its lid open, the calendar back at WEEK 3
   i => ({ at: (f, w) => ({ cam: C(f, i, [1.6, 1.3, -0.9], [1.45, 0.9, -2.4], 44, 0.5, 0.45),

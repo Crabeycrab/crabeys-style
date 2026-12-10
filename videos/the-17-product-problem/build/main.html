@@ -69,7 +69,7 @@ function request(name, cs, f) {
   if (cs.puff) e._puff = q(cs.puff, 0.25);
   // size on screen -> sprite height
   const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd); const d = Math.max(0.3, new THREE.Vector3().subVectors(pos.clone().add(new THREE.Vector3(0, HEIGHT[cs.c] * 0.6, 0)), cam.position).dot(fwd));
-  const px = HEIGHT[cs.c] * 1.25 / (2 * d * Math.tan(cam.fov * Math.PI / 360)) * 1920; const h = [300, 450, 650, 900, 1250, 1600, 2200, 3000].find(x => x >= px * 1.1) || 3000;
+  const px = HEIGHT[cs.c] * 1.25 / (2 * d * Math.tan(cam.fov * Math.PI / 360)) * (+new URLSearchParams(location.search).get('h') || 1920); const h = [300, 450, 650, 900, 1250, 1600, 2200, 3000].find(x => x >= px * 1.1) || 3000;
   const idle = cs.ln === undefined ? 1.4 * Math.sin((f + SEED(name) * 7) / 46) : 0; // a slow idle sway at the hips, never a freeze
   const r = { c: cs.c, e, a: cs.a || ['down', 'down'], l: cs.l || 'stand', ln: q((cs.ln || 0) + idle, 0.5), tl: q(cs.tl || 0, 1), hl: +q(cs.hl || 0, 0.01).toFixed(2), hs: +q(cs.hs || 1, 0.01).toFixed(2), f: facing, lt, h };
   if (cs.p) r.p = cs.p;
