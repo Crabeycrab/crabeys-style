@@ -73,6 +73,10 @@ Everything is made for THE story and voiceover being worked on: no poses, casts 
 - ALWAYS `python3 tools/verify_frames.py out/frames TOTAL` before encoding: missing, truncated and black frames
   (a render process can lose its GPU context and write every 3rd frame black with no error). Re-render the listed
   frames and verify again until clean.
+- Long unattended runs: a job started with `nohup … &` dies when the cloud container is reclaimed while the session
+  is idle (it happened twice in one evening). Run long work as a harness-tracked background command (Bash
+  run_in_background, at most 2 h) and make it restartable (`pipeline_newlook.sh` skips finished steps); relaunch it
+  on each completion notice, with a send_later check-in as a fallback.
 - One browser must not render more than ~250 frames: after 500–1000 frames its WebGL context is lost and every later
   frame is black (17-Product Problem, even with nothing else running). Render with `render_chunk.sh A B` (batches of
   250, fresh browser each; render.js stops on a black frame and the batch is retried).
