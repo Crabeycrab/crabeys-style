@@ -230,14 +230,47 @@ def _head(self, img, rnd):
     yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); lx, ly = self.light
     cx, cy = hx + lx * a * 0.35, hy + ly * b * 0.35
     dd = np.sqrt(((xx - cx) / a) ** 2 + ((yy - cy) / b) ** 2)
-    sh = np.clip((dd - 0.92) / 0.05, 0, 1) * 0.35
+    sh = np.clip((dd - 0.25) / 1.0, 0, 1) ** 1.4 * 0.32 + np.clip((dd - 0.9) / 0.08, 0, 1) * 0.12
     base = np.array(self.skin[:3], np.float32)
     white = base.mean() > 235 and base.std() < 6
     dark = np.array([138, 146, 178], np.float32) if white else base * np.array([0.78, 0.66, 0.62], np.float32)
     col = base[None, None] * (1 - sh[..., None]) + dark[None, None] * sh[..., None]
+    hi = np.clip(1 - np.sqrt(((xx - (hx + lx * a * 0.45)) / a) ** 2 + ((yy - (hy + ly * b * 0.5)) / b) ** 2) / 0.55, 0, 1) ** 2 * 0.12   # a soft lit spot
+    col = col * (1 - hi[..., None]) + 255 * hi[..., None]
     patch = Image.fromarray(np.concatenate([col.clip(0, 255), np.full(sh.shape + (1,), 255, np.float32)], -1).astype(np.uint8))
     img.paste(patch, (x0, y0), hm.crop((x0, y0, x1, y1)))
 CC.Crabey._head = _head
+
+# the reference's outlines are pure near-black, not brown
+CC.INK = (16, 14, 18, 255); CC.KIT = (18, 16, 22, 255)
+import crabey_wardrobe as _cw; _cw.INK = CC.INK; _cw.KIT = CC.KIT
+
+# a glossy sheen band across every hair volume (the reference's hair catches the light in a soft stripe)
+_ohs = CC.Crabey._hair_shape
+def _hair_shape2(self, img, P, rnd, strands='down', dark=1.0, clip=False):
+    _ohs(self, img, P, rnd, strands, dark, clip)
+    if strands == 'curls': return
+    a, b, hx, hy = self.a, self.b, self.hx, self.hy; lx, ly = self.light
+    xs = [p[0] for p in P]; ys = [p[1] for p in P]; bx0, by0 = int(min(xs)) - 8, int(min(ys)) - 8; bx1, by1 = int(max(xs)) + 8, int(max(ys)) + 8
+    m = Image.new('L', img.size, 0); ImageDraw.Draw(m).polygon(P, fill=255); m = m.crop((bx0, by0, bx1, by1)).filter(ImageFilter.MinFilter(int(self.ink_w * 2) | 1)); mm = Image.new('L', img.size, 0); mm.paste(m, (bx0, by0)); m = mm
+    band = Image.new('L', img.size, 0); bd = ImageDraw.Draw(band)
+    pts = [(hx + a * 1.0 * math.cos(t), hy - b * 0.35 + b * 0.72 * math.sin(t)) for t in np.linspace(math.pi * 1.12, math.pi * 1.62, 20)]
+    bd.line(pts, fill=140, width=int(a * 0.12)); band = band.filter(ImageFilter.GaussianBlur(a * 0.05))
+    band = ImageChops.multiply(band, m); L = Image.new('RGBA', img.size, (255, 248, 236, 255)); L.putalpha(band); img.alpha_composite(L)
+CC.Crabey._hair_shape = _hair_shape2
+
+# small hoop earrings (worn by the women, like the reference)
+_ohf2 = CC.Crabey._hair_front
+def _hair_front2(self, img, d, rnd):
+    _ohf2(self, img, d, rnd)
+    if getattr(self, 'earrings', False):
+        a, b, hx, hy, f = self.a, self.b, self.hx, self.hy, self.facing; dd = ImageDraw.Draw(img); r = a * 0.075
+        for s_ in (-1, 1):
+            if f * s_ < -0.5: continue
+            x = hx + s_ * a * (0.98 - 0.3 * max(0, f * s_)); y = hy + b * 0.42
+            dd.ellipse((x - r, y - r * 1.2, x + r, y + r * 1.2), outline=(16, 14, 18, 255), width=max(3, int(a * 0.03)))
+            dd.ellipse((x - r * 0.72, y - r * 0.92, x + r * 0.72, y + r * 0.92), outline=(250, 246, 236, 255), width=max(2, int(a * 0.018)))
+CC.Crabey._hair_front = _hair_front2
 
 # ------------------------------------------------------------------------------------------------ turning bodies
 # a person is wide seen from the front and narrow seen from the side (user, 2026-12-11): as the character turns
@@ -264,3 +297,16 @@ def _legs_turn(self, img, d, pose, rnd):
     try: return _olegs2(self, img, d, pose, rnd)
     finally: m.stroke = orig_stroke
 CC.Crabey._legs = _legs_turn
+
+# make the near-black ink reach the functions that bound the old brown INK as a default argument
+for _fn in list(vars(CC).values()) + list(vars(_cw).values()):
+    if callable(_fn) and getattr(_fn, '__defaults__', None):
+        _fn.__defaults__ = tuple(CC.INK if d == (42, 28, 20, 255) else CC.KIT if d == (36, 23, 38, 255) else d for d in _fn.__defaults__)
+
+# the reference's heads are ovals a little taller than wide (the tool's default is a little wider than tall)
+_osetup = CC.Crabey._setup
+def _setup(self, k):
+    _osetup(self, k); a = self.a; b = 1.12 * a; Hh = 2 * b
+    self.b, self.Hh = b, Hh; self.hy = 0.75 * a + b
+    self.btop = self.hy + b - 0.14 * Hh; self.bbot = self.btop + self.body_h * Hh; self.fy = self.hy - b + self.height * Hh; self.H = int(self.fy + 0.16 * Hh)
+CC.Crabey._setup = _setup

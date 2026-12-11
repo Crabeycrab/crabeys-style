@@ -22,9 +22,12 @@ CLEAN = dict(cheeks=False, freckles=False, teeth=None, marks=[], lashes=False, c
 REF = dict(body_h=1.6, height=3.65, body_w=1.22)
 # every person gets their OWN body (user: "in that video every character looks different, ours are the same"):
 # chubby, tall and lanky, big and stocky, small and compact, round and short
-BODY = {'Howard Pell': dict(body_w=1.0, body_h=1.55, height=3.45, head_w=520), 'Priya Raman': dict(body_w=0.74, body_h=1.7, height=3.9, head_w=470),
-        'Dale Okafor': dict(body_w=1.08, body_h=1.75, height=3.6, head_w=520), 'Lin Zhao': dict(body_w=0.78, body_h=1.35, height=3.0, head_w=480),
-        'Kenji Ito': dict(body_w=0.7, body_h=1.85, height=4.1, head_w=450), 'Rosa Alvarez': dict(body_w=0.98, body_h=1.45, height=3.1, head_w=500)}
+# measured on the reference's characters (2026-12-11): the head is an oval a little TALLER than wide and about 0.31 of
+# the whole height; the body is about as tall as the head (1.0-1.2 head heights) and 0.85-0.9 of its width; the legs are
+# 1.15-1.3 head heights. Everyone keeps that harmony; they differ by small amounts (a rounder, a taller, a smaller one).
+BODY = {'Howard Pell': dict(body_w=1.12, body_h=1.1, height=3.1, head_w=470), 'Priya Raman': dict(body_w=0.95, body_h=1.15, height=3.35, head_w=440),
+        'Dale Okafor': dict(body_w=1.15, body_h=1.22, height=3.3, head_w=480), 'Lin Zhao': dict(body_w=0.96, body_h=1.0, height=3.0, head_w=440),
+        'Kenji Ito': dict(body_w=0.92, body_h=1.2, height=3.45, head_w=430), 'Rosa Alvarez': dict(body_w=1.12, body_h=1.05, height=3.0, head_w=460)}
 PEOPLE = [
   ('Priya Raman', 'business', dict(CLEAN, **REF, skin='#e8b48c', body='#9aa0aa', hair='#3a2418', hair_style='long', part=1, hat=None, glasses=None, mustache=None, beard=None,
       eyes='heavy', brows='thin', head_w=470, crown=0.14, jaw=0.05, chin=0.16, square=2.04, outfit=[('heather', '#a4a8b0'), ('denim', '#2e5a8a'), ('lanyard',)], head_extras=[], props={'R': 'phone'}, shoes='#f2f2ee')),
@@ -56,6 +59,7 @@ def build(name):
         seed = json.load(open(SEEDS))[n]; role, over = next((r, o) for nm, r, o in PEOPLE if nm == n)
         c = make(role, seed=seed, **{**over, **BODY.get(n, {})})
         if n in JEANS: c.jeans = JEANS[n]
+        c.earrings = n in ('Priya Raman', 'Lin Zhao', 'Rosa Alvarez')
         _cache[name] = c
     return _cache[name], HEIGHT[n]
 if __name__ == '__main__':
