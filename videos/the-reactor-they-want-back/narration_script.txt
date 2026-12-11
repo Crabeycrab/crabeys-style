@@ -1,0 +1,109 @@
+The Reactor They Want Back
+
+The biggest tech companies on Earth are spending billions to wake up the one place America feared most.
+A nuclear power plant on a quiet river. Two giant cooling towers. A gate locked shut. The town next to it has spent forty-five years trying to forget it exists.
+And now, the richest companies in the world are lining up to plug in.
+Kenji used to work there. Thirty-one years in the control room, watching dials, walking the turbine hall, eating lunch at the same diner every single day. When the plant shut down in 2019, they gave him a retirement party, a cake shaped like a cooling tower, and a gold key on a keychain with a radiation symbol on it.
+He still carries that key. Every morning, coffee, cereal, newspaper, key on the table.
+His neighbor Rosa thinks it's creepy.
+"You know you can throw that away, right?"
+He shrugs. "Never know."
+Then one morning, his phone rings. A number he doesn't recognize.
+"Hello, Mr. Ito? We're calling about the reactor. We'd like it back."
+He nearly drops his coffee.
+Wait. Why would anyone want a shut-down nuclear plant? And why this one?
+To understand that, you have to go back to a spring morning in 1979.
+This river had two reactors. Unit One, and Unit Two, right next to it. On March 28th, a pump in Unit Two stopped. That alone is normal. Plants are built for that. But a pressure valve opened to let off steam, and then it got stuck open. A light in the control room told the operators it had closed. It hadn't.
+So cooling water kept leaking out, and the people in the control room, reading the instruments in front of them, thought the reactor had too much water, not too little. They turned down the emergency cooling.
+Within hours, the top of the reactor core was sitting uncovered. Without water, the fuel got so hot that about half of it melted.
+It became the worst accident in the history of American commercial nuclear power.
+Rosa was eleven. She remembers the sirens, the radio, the governor telling pregnant women and small children to leave the area. Her mom packed the car in twenty minutes. They drove to her aunt's house and watched the news for days.
+Here's the strange part. The steel container around the reactor held. A small amount of radioactive gas escaped, and years of studies found no clear rise in cancer in the area. But the damage to trust was enormous. Construction on new reactors across the country slowed to a crawl. For decades, almost no new plants were ordered. The words "Three Mile Island" became a warning.
+Unit Two never ran again. It was cleaned up, sealed, and left standing.
+But Unit One, the reactor next door, was fine. It went back to work in 1985 and ran for another thirty-four years. Kenji spent his whole career there. Clean, quiet, boring. Exactly what you want from a nuclear plant.
+Then in 2019, it shut down anyway. Not because it was broken. Because it was losing money. Cheap natural gas and cheap wind and solar made it too expensive to keep running. The lights went off, the staff went home, and the town got used to the silence.
+So that's the plant they want back.
+But who wants it, and why now?
+The answer is in your pocket.
+Every time you ask an AI a question, a computer somewhere does the math. Not one computer. Thousands of special chips, packed into giant buildings called data centers. They sit in rows and rows of tall racks, blinking, humming, and getting hot. Each rack can draw as much power as dozens of homes. And a big AI data center can use as much electricity as a hundred thousand households, all day, all night, every day of the year.
+Kenji's granddaughter Lin works in one. She explains it to him at the diner, drawing on a napkin.
+"Training a big AI model is like making a student read the whole internet, over and over, for months. Thousands of chips, all running at full speed at the same time. Then, once it's trained, millions of people start asking it questions. Every answer burns a little more power."
+Kenji frowns. "So it's a very expensive student."
+"The most expensive student in history."
+And the hunger is growing fast. Energy experts at the International Energy Agency expect data centers around the world to use more than twice as much electricity by 2030 as they did in 2024. That's about as much as the entire country of Japan uses today.
+So the tech companies have a problem. They're building data centers faster than anyone can build power plants.
+But it gets weirder. They don't just need a lot of power. They need it every second.
+Lin draws two lines on the napkin. One wiggles. One is flat.
+"This is solar and wind," she says, pointing at the wiggly one. "When the sun goes down or the wind stops, it drops. This is what a data center needs." She taps the flat one. "Same amount. All the time. A cloud can't shut down the internet."
+Batteries help, but storing enough electricity to run a giant data center through a long, calm, cloudy week is still incredibly expensive.
+Natural gas can run all the time, but it burns fuel and releases carbon, and the tech companies have promised the world they'll cut their emissions.
+Which leaves one kind of power plant that runs day and night, rain or shine, and releases almost no carbon while it runs.
+Nuclear.
+You see, a nuclear plant is basically a very fancy kettle. Inside the reactor are fuel rods filled with uranium. When a uranium atom gets hit by a tiny particle called a neutron, it splits in two, and that releases a burst of heat, plus more neutrons, which split more atoms. That chain reaction is controlled with rods that soak up neutrons, like a dimmer switch for heat.
+The heat boils water. The steam spins a giant turbine. The turbine spins a generator. Electricity comes out.
+And those huge cooling towers everyone is scared of? They're not chimneys. That white cloud coming out of the top isn't smoke. It's water vapor. Basically, the plant is breathing out steam.
+A well-run nuclear plant can produce power more than ninety percent of the time. A single reactor like Unit One can power hundreds of thousands of homes. Or one very hungry data center.
+So the obvious question is, why don't the tech companies just build new reactors?
+Kenji laughs so hard he spills his coffee.
+Because building a new nuclear plant in America can take a decade or more. The last big one, in Georgia, opened two new reactors in 2023 and 2024. They were years late and billions of dollars over budget. Every bolt has to be inspected, every weld documented, every design approved by federal regulators.
+There's a newer idea called small modular reactors. Smaller reactors built in factories, shipped by truck, and snapped together like building blocks. They could be cheaper and faster. But right now, none of them are running in the United States. The first ones are still being designed and licensed.
+The tech companies can't wait that long. Their data centers are going up now.
+So the fastest reactor isn't a new one. It's one that's already built.
+Starting in 2024, the deals pile up, and the whole town follows them like a sports season.
+Amazon buys a data center campus sitting right next to a nuclear plant in Pennsylvania, so its computers can plug almost straight into the reactor next door.
+Google signs a deal with a company building small modular reactors. A whole fleet of them, with the first one planned to switch on around 2030.
+Amazon answers by investing in small reactors too.
+Meta signs a twenty-year deal to keep an existing nuclear plant in Illinois running.
+But the deal that stops the town cold comes in September 2024. Microsoft signs a twenty-year deal to restart Unit One. The reactor next to the one that melted down. Kenji's reactor.
+Rosa reads the headline out loud at the diner and nearly falls out of her chair.
+"Twenty years? They're turning it back ON?"
+The plant gets a new name, the Crane Clean Energy Center, after a former head of the company that runs it. The plan is to have it running again within a few years, with every bit of its power going to Microsoft's data centers.
+Rosa makes a sign. Big red letters. NOT AGAIN.
+She stands on Main Street every Saturday morning, and a handful of people stand with her. Some honk to support her. Some honk to tell her to go home.
+And honestly, she has fair questions. What if something goes wrong again? Where does the used fuel go? Why should a small river town carry the risk, so people around the world can ask a chatbot for dinner ideas?
+Kenji doesn't argue with her. He brings her coffee.
+"Ask them," he says. "That's your right."
+So she does. At a packed town meeting in the high school gym, she grabs the microphone.
+"What's different this time?"
+The engineers give her a long answer, so here's the short version.
+After 1979, the whole industry changed. Federal regulators rewrote the rules. Control rooms were redesigned so operators could see clearly what the reactor was actually doing. Operators now train for years on full-size simulators that copy the real control room down to the last switch, practicing disasters again and again until the right moves become automatic. Every plant has inspectors from the government living nearby and checking in constantly.
+In fact, the lessons from Unit Two are a big reason American nuclear plants have such a strong safety record today.
+And the used fuel? It's real, and it doesn't go away. Spent fuel is very radioactive and stays dangerous for thousands of years. Right now, America still doesn't have a permanent place to bury it. So it sits at each plant. First in deep pools of water that cool it and block its radiation, then sealed inside thick steel and concrete casks on a guarded pad.
+Rosa doesn't love that answer. Neither do a lot of people. That's still one of the biggest unsolved problems in nuclear power.
+But a reactor that's been sleeping for five years doesn't just wake up.
+Dale runs the restart crew, and he says it's like reopening a house that's been locked up for years, except the house is the size of a small city and everything has to be perfect.
+Pipes get inspected inch by inch. Huge parts get replaced, including the giant transformer that sends the power out to the grid. Pumps, valves, motors, cables. Thousands of jobs, each one checked and signed off.
+And then there's the hardest part. People.
+A nuclear plant needs hundreds of trained workers, and many of the old ones retired or moved away when it closed. So the company starts hiring again. New engineers, new technicians, new security guards. Some of them weren't even born when the plant first turned on.
+Lin applies. She gets in.
+On her first day, Kenji walks her to the gate. He takes the gold key off his keychain and puts it in her hand.
+"For luck," he says.
+She looks at it. "Grandpa, this doesn't open anything, does it?"
+He grins. "Not anymore."
+Meanwhile, every few months, the federal regulators come back and check everything again. Nothing turns on until they say so. That's not paperwork for fun. That's the system that grew out of 1979.
+And this isn't just happening in one town.
+Across the country, old plants that were about to close are getting new life. A reactor in Michigan, which shut down in 2022, is being brought back too. Plants that were losing money are suddenly signing long deals with tech companies. And for the first time in decades, the nuclear industry is talking about growth instead of closing.
+To be fair, not everyone thinks this is a great idea.
+Some people point out that if tech companies buy up the power from existing plants, there's less of it left for everyone else, and electricity bills in some areas could go up.
+Others say the money would be better spent on more wind, solar and batteries, which are faster and cheaper to build.
+And some worry that one bad accident anywhere could undo everything, just like in 1979.
+Supporters answer that the world needs clean power that never stops, and that keeping old reactors running is one of the cheapest and fastest ways to get it.
+Both sides agree on one thing. The demand from AI isn't slowing down.
+So here's how the deal actually works.
+The plant doesn't run a cable straight into Microsoft's buildings. It sends its electricity into the regular power grid, just like before. Microsoft agrees to buy that amount of electricity for twenty years at a set price. In return, the plant's owner gets the guaranteed money it needs to pay for the restart.
+Think of it like a fan paying for a concert ticket years in advance, so the band can afford to get back together.
+For the town, that means hundreds of jobs, contractors filling the motels, and tax money flowing back into the schools. The diner is packed again. Howard, who owns it, says he hasn't sold this much coffee since the nineties.
+Even Rosa notices. Her nephew gets a job on the restart crew.
+"Doesn't mean I trust them," she says.
+"Good," Kenji says. "Don't. Keep asking. That's how it stays safe."
+Rosa keeps her sign. But she starts going to the plant's public safety meetings too, sitting in the front row with a notebook full of questions.
+Then, one morning, Lin's phone buzzes in the control room.
+Final checks complete. Approval granted.
+The operators go through the startup step by step. The control rods slowly come out. The chain reaction begins again. The water heats. The steam builds. And the turbine that had been silent for years starts to spin.
+Out by the river, Kenji and Rosa stand by the fence, watching the cooling towers.
+A thin white cloud drifts up from one of them.
+Rosa squints. "Is that smoke?"
+"Steam," Kenji says. "It's breathing again."
+Somewhere far away, in a building full of blinking racks, millions of people are typing questions into their phones, with no idea that part of the answer is coming from a quiet river town that spent forty-five years trying to forget its reactor.
+For decades, this was the place America feared most.
+Now it's the place AI needs most.
