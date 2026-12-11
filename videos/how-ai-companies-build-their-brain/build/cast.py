@@ -5,6 +5,8 @@
 #   Lin Zhao     - data-hall technician; calm, precise; ear defenders against the hum, a torch for the racks
 #   Kenji Ito    - ecologist; patient, worried about the river; sun hat, field strap, magnifier
 #   Rosa Alvarez - the neighbour; warm, tired of the hum; cardigan, a mug of tea on the porch at night
+#   Howard Pell  - the HOST: the narrator walks through every scene (the user's reference style), pear-shaped, navy suit,
+#                  cyan tie, slick hair, handlebar moustache, round glasses; points, reacts, stands tiny beside giant things
 import os, sys, json
 TOOLS = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../.claude/skills/crabeys-style/tools'))
 sys.path.insert(0, TOOLS)
@@ -22,13 +24,16 @@ PEOPLE = [
       eyes='heavy', brows='wedge', head_w=440, crown=0.16, jaw=0.04, chin=0.18, square=2.1, outfit=[('collar',), ('pocket', -0.45, 0.35), ('pocket', 0.45, 0.35), ('strap', '#7a4a24')], head_extras=[], props={'R': 'magnifier'}, shoes='#4a2e1c')),
   ('Rosa Alvarez', 'grandma', dict(CLEAN, build='round', body='#e8508a', hair='#d9dbe2', hair_style='bun', hat=None, glasses=None, mustache=None, beard=None,
       eyes='round', brows='short', head_w=490, crown=0.1, jaw=0.1, chin=0.1, square=1.95, outfit=[('dots', '#f6f2ec'), ('jacket', '#7a3fd0')], head_extras=[], props={'R': 'mug'}, shoes='#2a1c14', age='old')),
+  ('Howard Pell', 'business', dict(CLEAN, build='pear', body='#f6f4ee', hair='#4a2a18', hair_style='slick', hat=None, glasses='round', glasses_color='#1a1a1e', mustache='handlebar', beard=None,
+      eyes='round', brows='wedge', head_w=500, crown=0.12, jaw=0.08, chin=0.12, square=1.98, outfit=[('tie', '#18b8c8'), ('jacket', '#22305a')], head_extras=[], props={}, shoes='#1a1a1e')),
 ]
-HEIGHT = {'Priya Raman': 1.7, 'Dale Okafor': 1.84, 'Lin Zhao': 1.62, 'Kenji Ito': 1.68, 'Rosa Alvarez': 1.55}
-KEY = {'priya': 'Priya Raman', 'dale': 'Dale Okafor', 'lin': 'Lin Zhao', 'kenji': 'Kenji Ito', 'rosa': 'Rosa Alvarez'}
+HEIGHT = {'Howard Pell': 1.72, 'Priya Raman': 1.7, 'Dale Okafor': 1.84, 'Lin Zhao': 1.62, 'Kenji Ito': 1.68, 'Rosa Alvarez': 1.55}
+KEY = {'host': 'Howard Pell', 'priya': 'Priya Raman', 'dale': 'Dale Okafor', 'lin': 'Lin Zhao', 'kenji': 'Kenji Ito', 'rosa': 'Rosa Alvarez'}
 SEEDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cast_seeds.json')
 def record():
-    c = new_cast(STORY, PEOPLE, record=True)
     from crabey_wardrobe import _load_log
+    have = {e['name'] for e in _load_log() if e['story'] == STORY}
+    c = new_cast(STORY, [p for p in PEOPLE if p[0] not in have], record=True)
     seeds = {e['name']: e['seed'] for e in _load_log() if e['story'] == STORY}
     json.dump(seeds, open(SEEDS, 'w'), indent=1); return c
 _cache = {}

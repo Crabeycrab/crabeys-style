@@ -592,5 +592,59 @@
   "seed": 907220,
   "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'skinny', 'body': '#4a78b8', 'hair': '#2a1a12', 'hair_style': 'side', 'hat': 'beret', 'hat_color': '#7a1e3a', 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'heavy', 'brows': 'bushy', 'head_w': 440, 'crown': 0.16, 'jaw': 0.04, 'chin': 0.18, 'square': 2.1, 'outfit': [('denim_patch', '#4a78b8')], 'head_extras': [], 'props': {}, 'shoes': '#1a1a1e'}",
   "signature": "#4a78b8|beret|#7a1e3a|#2a1a12|side|('denim_patch', '#4a78b8')||None|None||None|None|bushy|heavy|None|0.8"
+ },
+ {
+  "story": "How AI Companies Build Their Brain",
+  "date": "2026-12-11",
+  "name": "Priya Raman",
+  "role": "business",
+  "seed": 763494,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'tall', 'body': '#f6f2ea', 'hair': '#1a1210', 'hair_style': 'bun', 'hat': None, 'glasses': 'round', 'glasses_color': '#1f6a72', 'mustache': None, 'beard': None, 'eyes': 'narrow', 'brows': 'thin', 'head_w': 455, 'crown': 0.14, 'jaw': 0.05, 'chin': 0.16, 'square': 2.04, 'outfit': [('tie', '#e8a030'), ('jacket', '#1f8a8a')], 'head_extras': [], 'props': {'R': 'clipboard'}, 'shoes': '#2a2a30'}",
+  "signature": "#f6f2ea|None|None|#1a1210|bun|('jacket', '#1f8a8a'),('tie', '#e8a030')|clipboard|None|None||None|None|thin|narrow|None|0.9"
+ },
+ {
+  "story": "How AI Companies Build Their Brain",
+  "date": "2026-12-11",
+  "name": "Dale Okafor",
+  "role": "builder",
+  "seed": 817019,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'stocky', 'body': '#3a5fa0', 'hair': '#1a1210', 'hair_style': 'buzz', 'hat': 'hardhat', 'hat_color': '#f2c23a', 'glasses': None, 'mustache': None, 'beard': 'full', 'beard_color': '#2a1c14', 'eyes': 'round', 'brows': 'bushy', 'head_w': 500, 'crown': 0.08, 'jaw': 0.12, 'chin': 0.1, 'square': 1.95, 'outfit': [('vest', '#ff7a1a'), ('reflective', '#f2f2ee'), ('toolbelt',)], 'head_extras': [], 'props': {'R': 'hammer'}, 'shoes': '#4a2e1c'}",
+  "signature": "#3a5fa0|hardhat|#f2c23a|#1a1210|buzz|('reflective', '#f2f2ee'),('toolbelt',),('vest', '#ff7a1a')|hammer|full|None||None|None|bushy|round|None|1.4"
+ },
+ {
+  "story": "How AI Companies Build Their Brain",
+  "date": "2026-12-11",
+  "name": "Lin Zhao",
+  "role": "teacher",
+  "seed": 148400,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'skinny', 'body': '#2c5fd6', 'hair': '#2a1a12', 'hair_style': 'bob', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'big', 'brows': 'short', 'head_w': 470, 'crown': 0.12, 'jaw': 0.06, 'chin': 0.14, 'square': 1.98, 'outfit': [('collar', '#2c5fd6'), ('lanyard',)], 'head_extras': ['headphones'], 'props': {'R': 'flashlight'}, 'shoes': '#2b2b33'}",
+  "signature": "#2c5fd6|None|None|#2a1a12|bob|('collar', '#2c5fd6'),('lanyard',)|flashlight|None|None|headphones|None|None|short|big|None|0.8"
+ },
+ {
+  "story": "How AI Companies Build Their Brain",
+  "date": "2026-12-11",
+  "name": "Kenji Ito",
+  "role": "explorer",
+  "seed": 777341,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'bean', 'body': '#c8b080', 'hair': '#1a1210', 'hair_style': 'side', 'hat': 'sunhat', 'hat_color': '#6a8a50', 'glasses': 'round', 'glasses_color': '#5a3a22', 'mustache': 'thin', 'beard': None, 'eyes': 'heavy', 'brows': 'wedge', 'head_w': 440, 'crown': 0.16, 'jaw': 0.04, 'chin': 0.18, 'square': 2.1, 'outfit': [('collar',), ('pocket', -0.45, 0.35), ('pocket', 0.45, 0.35), ('strap', '#7a4a24')], 'head_extras': [], 'props': {'R': 'magnifier'}, 'shoes': '#4a2e1c'}",
+  "signature": "#c8b080|sunhat|#6a8a50|#1a1210|side|('collar',),('pocket', -0.45, 0.35),('pocket', 0.45, 0.35),('strap', '#7a4a24')|magnifier|None|thin||None|None|wedge|heavy|None|1.0"
+ },
+ {
+  "story": "How AI Companies Build Their Brain",
+  "date": "2026-12-11",
+  "name": "Rosa Alvarez",
+  "role": "grandma",
+  "seed": 712146,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'round', 'body': '#e8508a', 'hair': '#d9dbe2', 'hair_style': 'bun', 'hat': None, 'glasses': None, 'mustache': None, 'beard': None, 'eyes': 'round', 'brows': 'short', 'head_w': 490, 'crown': 0.1, 'jaw': 0.1, 'chin': 0.1, 'square': 1.95, 'outfit': [('dots', '#f6f2ec'), ('jacket', '#7a3fd0')], 'head_extras': [], 'props': {'R': 'mug'}, 'shoes': '#2a1c14', 'age': 'old'}",
+  "signature": "#e8508a|None|None|#d9dbe2|bun|('dots', '#f6f2ec'),('jacket', '#7a3fd0')|mug|None|None||None|None|short|round|None|1.3"
+ },
+ {
+  "story": "How AI Companies Build Their Brain",
+  "date": "2026-12-11",
+  "name": "Howard Pell",
+  "role": "business",
+  "seed": 823388,
+  "overrides": "{'cheeks': False, 'freckles': False, 'teeth': None, 'marks': [], 'lashes': False, 'clean': True, 'tuft': False, 'build': 'pear', 'body': '#f6f4ee', 'hair': '#4a2a18', 'hair_style': 'slick', 'hat': None, 'glasses': 'round', 'glasses_color': '#1a1a1e', 'mustache': 'handlebar', 'beard': None, 'eyes': 'round', 'brows': 'wedge', 'head_w': 500, 'crown': 0.12, 'jaw': 0.08, 'chin': 0.12, 'square': 1.98, 'outfit': [('tie', '#18b8c8'), ('jacket', '#22305a')], 'head_extras': [], 'props': {}, 'shoes': '#1a1a1e'}",
+  "signature": "#f6f4ee|None|None|#4a2a18|slick|('jacket', '#22305a'),('tie', '#18b8c8')||None|handlebar||None|None|wedge|round|None|1.1"
  }
 ]
