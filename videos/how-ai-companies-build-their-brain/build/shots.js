@@ -6,7 +6,7 @@ export const words = () => [];
 const S = (id, at) => ({ id, from: id, to: id, at });
 export const SHOTS = [
   // 0 the plant at sunset: three of the cast lined up in front of the fence, towers steaming behind
-  S(0, () => ({ cam: { pos: P(PLANT, 0.8, 1.0, -12.4), tgt: P(PLANT, 0.2, 2.6, -30), fov: 50 }, state: { time: 'dusk' }, sun: [0, 0, -16, 14], wide: true, opts: { focus: 7, focusRange: 30, bloom: 0.3, ink: 0 },
+  S(0, () => ({ cam: { pos: P(PLANT, 0.6, 1.05, -12.9), tgt: P(PLANT, 0.2, 1.6, -22), fov: 46 }, state: { time: 'day' }, sun: [0, 0, -17, 8], opts: { focus: 4.6, focusRange: 5, bloom: 0.25, ink: 0, dof: 1, grade: { tint: [0.99, 1.0, 1.03], sat: 1.25, contrast: 1.08, lift: [0.02, 0.02, 0.03], vig: 0.6 } },
     chars: { dale: { c: 'dale', pos: P(PLANT, -1.9, 0, -17.5), face: [1.2, -9.6], e: { happy: 0.6, neutral: 0.4 }, a: ['down', 'hip'] },
       host: { c: 'host', pos: P(PLANT, 0.2, 0, -17.2), face: [1.2, -9.6], e: 'smug', a: ['hip', 'point'] },
       priya: { c: 'priya', pos: P(PLANT, 2.2, 0, -17.6), face: [0.2, -17.2], e: 'suspicious', a: ['down', 'cross'] } } })),

@@ -22,24 +22,24 @@ CLEAN = dict(cheeks=False, freckles=False, teeth=None, marks=[], lashes=False, c
 REF = dict(body_h=1.6, height=3.65, body_w=1.22)
 # every person gets their OWN body (user: "in that video every character looks different, ours are the same"):
 # chubby, tall and lanky, big and stocky, small and compact, round and short
-BODY = {'Howard Pell': dict(body_w=1.55, body_h=1.5, height=3.25, head_w=520), 'Priya Raman': dict(body_w=0.98, body_h=1.65, height=4.3, head_w=440),
-        'Dale Okafor': dict(body_w=1.62, body_h=1.8, height=3.7, head_w=540), 'Lin Zhao': dict(body_w=1.05, body_h=1.25, height=2.9, head_w=470),
-        'Kenji Ito': dict(body_w=0.92, body_h=2.0, height=4.45, head_w=420), 'Rosa Alvarez': dict(body_w=1.6, body_h=1.4, height=3.0, head_w=500)}
+BODY = {'Howard Pell': dict(body_w=1.0, body_h=1.55, height=3.45, head_w=520), 'Priya Raman': dict(body_w=0.74, body_h=1.7, height=3.9, head_w=470),
+        'Dale Okafor': dict(body_w=1.08, body_h=1.75, height=3.6, head_w=520), 'Lin Zhao': dict(body_w=0.78, body_h=1.35, height=3.0, head_w=480),
+        'Kenji Ito': dict(body_w=0.7, body_h=1.85, height=4.1, head_w=450), 'Rosa Alvarez': dict(body_w=0.98, body_h=1.45, height=3.1, head_w=500)}
 PEOPLE = [
-  ('Priya Raman', 'business', dict(CLEAN, **REF, skin='#c98f68', body='#9aa0aa', hair='#3a2418', hair_style='long', part=1, hat=None, glasses=None, mustache=None, beard=None,
+  ('Priya Raman', 'business', dict(CLEAN, **REF, skin='#e8b48c', body='#9aa0aa', hair='#3a2418', hair_style='long', part=1, hat=None, glasses=None, mustache=None, beard=None,
       eyes='heavy', brows='thin', head_w=470, crown=0.14, jaw=0.05, chin=0.16, square=2.04, outfit=[('heather', '#a4a8b0'), ('denim', '#2e5a8a'), ('lanyard',)], head_extras=[], props={'R': 'phone'}, shoes='#f2f2ee')),
-  ('Dale Okafor', 'builder', dict(CLEAN, **REF, skin='#a8714a', body='#3a3a40', hair='#1a1210', hair_style='crop', hat='hardhat', hat_color='#f2c23a', glasses=None, mustache=None, beard='full', beard_color='#2a1c14',
+  ('Dale Okafor', 'builder', dict(CLEAN, **REF, skin='#c8925e', body='#3a3a40', hair='#1a1210', hair_style='crop', hat='hardhat', hat_color='#f2c23a', glasses=None, mustache=None, beard='full', beard_color='#2a1c14',
       eyes='heavy', brows='bushy', head_w=500, crown=0.08, jaw=0.12, chin=0.1, square=1.95, outfit=[('buffalo', '#c43a2e', '#1e1a1c'), ('hivis', '#ff8a1e')], head_extras=[], props={}, shoes='#4a2e1c')),
-  ('Lin Zhao', 'teacher', dict(CLEAN, **REF, skin='#f4dcbf', body='#f2f0ea', hair='#24160e', hair_style='bunback', hat=None, glasses=None, mustache=None, beard=None,
+  ('Lin Zhao', 'teacher', dict(CLEAN, **REF, skin='#fbe8d2', body='#f2f0ea', hair='#24160e', hair_style='bunback', hat=None, glasses=None, mustache=None, beard=None,
       eyes='heavy', brows='short', head_w=480, crown=0.12, jaw=0.06, chin=0.14, square=1.98, outfit=[('gingham', '#3a6ab8'), ('denim', '#1e2a3e'), ('lanyard',)], head_extras=[], props={}, shoes='#2b2b33')),
-  ('Kenji Ito', 'explorer', dict(CLEAN, **REF, skin='#eccaa4', body='#c43a2e', hair='#1a1210', hair_style='crop', hat='cap', hat_color='#22305a', glasses='round', glasses_color='#2a2a30', mustache=None, beard=None,
+  ('Kenji Ito', 'explorer', dict(CLEAN, **REF, skin='#f6dcbc', body='#c43a2e', hair='#1a1210', hair_style='crop', hat='cap', hat_color='#22305a', glasses='round', glasses_color='#2a2a30', mustache=None, beard=None,
       eyes='heavy', brows='wedge', head_w=470, crown=0.16, jaw=0.04, chin=0.18, square=2.1, outfit=[('buffalo', '#c43a2e', '#1e1a1c'), ('quilted', '#6e7a3c'), ('pocket', -0.45, 0.32), ('lanyard',)], head_extras=[], props={}, shoes='#4a2e1c')),
-  ('Rosa Alvarez', 'grandma', dict(CLEAN, **REF, skin='#e2b48c', body='#c8407a', hair='#b8bac2', hair_style='curls', hat=None, headband='#c8602e', glasses=None, mustache=None, beard=None,
+  ('Rosa Alvarez', 'grandma', dict(CLEAN, **REF, skin='#f2d0ac', body='#c8407a', hair='#b8bac2', hair_style='curls', hat=None, headband='#c8602e', glasses=None, mustache=None, beard=None,
       eyes='heavy', brows='short', head_w=490, crown=0.1, jaw=0.1, chin=0.1, square=1.95, outfit=[('dots', '#f6f2ec'), ('apron', '#f2ece0'), ('necklace', '#e8b84a')], head_extras=[], props={'R': 'mug'}, shoes='#2a1c14', age='old')),
-  ('Howard Pell', 'business', dict(CLEAN, **REF, skin='#f2d2b0', body='#8a8e98', hair='#2a1a10', hair_style='curls', hat=None, glasses=None, mustache='handlebar', beard=None,
+  ('Howard Pell', 'business', dict(CLEAN, **REF, skin='#f8e0c4', body='#8a8e98', hair='#2a1a10', hair_style='curls', hat=None, glasses=None, mustache='handlebar', beard=None,
       eyes='heavy', brows='wedge', head_w=500, crown=0.12, jaw=0.08, chin=0.12, square=1.98, outfit=[('heather', '#7e8490'), ('necklace', '#e8b84a')], head_extras=[], props={}, shoes='#1a1a1e')),
 ]
-JEANS = {'Priya Raman': '#9ab8dc', 'Lin Zhao': '#7a9cc8'}
+JEANS = {'Priya Raman': '#c8b48a', 'Lin Zhao': '#7a9cc8', 'Howard Pell': '#3a3e4a', 'Dale Okafor': '#4a5a7a', 'Kenji Ito': '#c8b48a', 'Rosa Alvarez': '#6a4a5a'}
 HEIGHT = {'Howard Pell': 1.62, 'Priya Raman': 1.82, 'Dale Okafor': 1.9, 'Lin Zhao': 1.45, 'Kenji Ito': 1.95, 'Rosa Alvarez': 1.5}
 KEY = {'host': 'Howard Pell', 'priya': 'Priya Raman', 'dale': 'Dale Okafor', 'lin': 'Lin Zhao', 'kenji': 'Kenji Ito', 'rosa': 'Rosa Alvarez'}
 SEEDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cast_seeds.json')

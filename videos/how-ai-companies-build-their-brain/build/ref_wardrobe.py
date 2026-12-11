@@ -230,12 +230,11 @@ def _head(self, img, rnd):
     yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); lx, ly = self.light
     cx, cy = hx + lx * a * 0.35, hy + ly * b * 0.35
     dd = np.sqrt(((xx - cx) / a) ** 2 + ((yy - cy) / b) ** 2)
-    sh = np.clip((dd - 0.78) / 0.07, 0, 1) * 0.55 + np.clip(dd / 1.4, 0, 1) * 0.08
+    sh = np.clip((dd - 0.92) / 0.05, 0, 1) * 0.35
     base = np.array(self.skin[:3], np.float32)
     white = base.mean() > 235 and base.std() < 6
     dark = np.array([138, 146, 178], np.float32) if white else base * np.array([0.78, 0.66, 0.62], np.float32)
     col = base[None, None] * (1 - sh[..., None]) + dark[None, None] * sh[..., None]
-    hi = np.clip(1 - dd / 0.5, 0, 1)[..., None] * 0.08; col = col * (1 - hi) + 255 * hi
     patch = Image.fromarray(np.concatenate([col.clip(0, 255), np.full(sh.shape + (1,), 255, np.float32)], -1).astype(np.uint8))
     img.paste(patch, (x0, y0), hm.crop((x0, y0, x1, y1)))
 CC.Crabey._head = _head

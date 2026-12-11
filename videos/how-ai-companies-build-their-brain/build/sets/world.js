@@ -58,7 +58,7 @@ export async function buildWorld() {
   }
   // many grass clumps as instances (real scanned grass)
   function grass(pointsFn, n, seed, parent) {
-    const parts = []; kits.grass_medium_01.traverse(o => { if (o.isMesh && /tall|mid/.test(o.name)) parts.push(o); }); parts.forEach(p => { p.material = p.material.clone(); p.material.color = new THREE.Color('#b8e07a'); });
+    const parts = []; kits.grass_medium_01.traverse(o => { if (o.isMesh && /tall|mid/.test(o.name)) parts.push(o); }); parts.forEach(p => { p.material = p.material.clone(); p.material.color = new THREE.Color('#e4ff9a'); });
     const r = rng(seed); const per = Math.ceil(n / parts.length); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
     parts.forEach((p, k) => { const geo = p.geometry.clone(); geo.computeBoundingBox(); const bb = geo.boundingBox; geo.translate(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
       const im = new THREE.InstancedMesh(geo, p.material, per); im.castShadow = false; im.receiveShadow = true; im.userData.ink = false;
@@ -94,12 +94,12 @@ export async function buildWorld() {
       for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) { const x = i * w / 16, y = j * h / 16; c.fillStyle = cols[Math.floor(r() * cols.length)]; c.fillRect(x, y, w / 16, h / 16); c.strokeStyle = 'rgba(30,40,20,0.12)'; c.lineWidth = 2; for (let k = 0; k < 24; k++) { c.beginPath(); c.moveTo(x, y + k * h / 384); c.lineTo(x + w / 16, y + k * h / 384); c.stroke(); } }
       c.strokeStyle = 'rgba(110,96,70,0.6)'; c.lineWidth = 5; for (let k = 0; k <= 16; k++) { c.beginPath(); c.moveTo(k * w / 16, 0); c.lineTo(k * w / 16, h); c.stroke(); c.beginPath(); c.moveTo(0, k * h / 16); c.lineTo(w, k * h / 16); c.stroke(); } });
     g.add(mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshStandardMaterial({ map: fieldTex, roughness: 1 }), 0, -0.06, -600, { rot: [-Math.PI / 2, 0, 0], cast: false }));
-    g.add(mesh(tiled(new THREE.PlaneGeometry(220, 120), 220, 120, 6), pbr('aerial_grass_rock', { color: '#c8d0b0' }), 0, -0.02, -40, { rot: [-Math.PI / 2, 0, 0], cast: false }));
+    g.add(mesh(tiled(new THREE.PlaneGeometry(220, 120), 220, 120, 6), pbr('aerial_grass_rock', { color: '#9cc860' }), 0, -0.02, -40, { rot: [-Math.PI / 2, 0, 0], cast: false }));
     g.add(mesh(new THREE.PlaneGeometry(1400, 34), new THREE.MeshStandardMaterial({ color: '#4a6e80', roughness: 0.04, metalness: 0.2, envMapIntensity: 1.6 }), 0, 0.03, -150, { rot: [-Math.PI / 2, 0, 0], cast: false }));
     // concrete yard behind the fence
     g.add(mesh(tiled(new THREE.PlaneGeometry(150, 46), 150, 46, 4), pbr('concrete_floor_02'), 0, 0.0, -48, { rot: [-Math.PI / 2, 0, 0], cast: false }));
     // cooling towers: hyperboloid concrete shells (real weathered concrete), a rim, the open base on legs
-    const conc = pbr('concrete_wall_008', { side: THREE.DoubleSide, color: '#e0d8cc' });
+    const conc = pbr('concrete_wall_008', { side: THREE.DoubleSide, color: '#f4ece2', normal: 2.5 });
     for (const [x, z] of [[-30, -86], [30, -96]]) {
       const pts = []; for (let i = 0; i <= 30; i++) { const t = i / 30, y = t * 62; const rad = 15 - 7.2 * Math.sin(Math.min(1, t * 1.25) * Math.PI * 0.62) + (t > 0.8 ? (t - 0.8) * 10 : 0); pts.push(new THREE.Vector2(rad, y)); }
       const lg = new THREE.LatheGeometry(pts, 96); const uv = lg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 18, uv.getY(i) * 12);
@@ -138,8 +138,9 @@ export async function buildWorld() {
     // a big cable drum by the fence
     const drum = new THREE.Group(); drum.position.set(6, 0, -19.2); g.add(drum); const dw = pbox(0.1, 0.1, 0.1, paint('#b88a4a', 0.8), 1, 0, 0, 0); drum.remove(dw);
     for (const dz of [-0.6, 0.6]) drum.add(mesh(tiled(new THREE.CylinderGeometry(1.2, 1.2, 0.1, 40), 2.4, 2.4, 0.8), pbr('brushed_concrete', { color: '#c8945a' }), 0, 1.2, dz, { rot: [Math.PI / 2, 0, 0] })); drum.add(mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.1, 40), paint('#1c1c20', 0.45), 0, 1.2, 0, { rot: [Math.PI / 2, 0, 0] }));
+    g.add(mesh(tiled(new THREE.PlaneGeometry(120, 6), 120, 6, 2.5), pbr('concrete_pavement'), 0, 0.012, -13.2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
     // grass: real clumps all along the verge in front of the fence
-    grass(r => { let x, z; do { x = (r() - 0.5) * 80; z = -21.6 + r() * 24; } while (Math.abs(x - 6) < 1.6 && z < -17.5); return [x, z]; }, 9000, 5, g);
+    grass(r => { let x, z; do { x = (r() - 0.5) * 80; z = -21.6 + r() * 5.2; } while (Math.abs(x - 6) < 1.6 && z < -17.5); return [x, z]; }, 9000, 5, g);
     L(PLANT.x + 0, 2.2, -21.5, '#fff2d8', 1.4, 10);
   }
 
