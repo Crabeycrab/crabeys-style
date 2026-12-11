@@ -19,7 +19,7 @@ POSES = {   # name: (character, expression, (far arm, near arm), facing)
   'kenji_river': ('kenji', 'sad', ('down', 'hold'), -0.3),
 }
 if __name__ == '__main__':
-    from toon2d import CAST   # the reference-style characters (user, 2026-12-11)
+    from toon3 import CAST   # matched to the user's reference clip, frame by frame (2026-12-11)
     os.makedirs(OUT, exist_ok=True); meta = {}
     for name, (who, e, arms, f) in POSES.items():
         im = CAST[who].render(e, arms, f, out_h=1000)

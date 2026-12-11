@@ -7,7 +7,7 @@ import os, math, random, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__)); PV = os.path.join(HERE, 'out', 'pv'); OUT = os.path.join(HERE, 'out', 'pv2')
-W, H = 1920, 1080; INK = (28, 22, 24, 255)
+W, H = 1920, 1080; INK = (40, 28, 30, 255)
 FB = os.path.join(HERE, 'fonts', 'Montserrat-ExtraBold.ttf'); FD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 R = random.Random(7)
 def C(h, a=255): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
@@ -15,6 +15,7 @@ def new(): return Image.new('RGBA', (W, H), (0, 0, 0, 0))
 
 # ---------- hand-drawn shapes ----------
 def wob(pts, amp=2.5, step=18, closed=True, seed=None):
+    amp *= 0.12   # the clip's lines are clean and smooth
     r = random.Random(seed if seed is not None else R.random()); out = []
     P = pts + ([pts[0]] if closed else [])
     for (x0, y0), (x1, y1) in zip(P[:-1], P[1:]):
@@ -70,6 +71,7 @@ def _dil(a, px):
     while px > 0: k = min(px, 6); out = out.filter(ImageFilter.MaxFilter(2 * k + 1)); px -= k
     return out
 def sticker(base, lay, border=6, ink=5, ca=6, shadow=14):
+    border, ca, shadow = 0, 0, min(shadow, 6)   # the clip has clean cut-outs: no white rim or colour fringe
     bb = lay.getchannel('A').getbbox()
     if not bb: return
     m = border + ink + ca + shadow + 30; x0, y0, x1, y1 = max(0, bb[0] - m), max(0, bb[1] - m), min(W, bb[2] + m), min(H, bb[3] + m)
@@ -87,8 +89,8 @@ def person(img, name, x, feet, h, flip=False, ca=5):
     if name not in SPR: SPR[name] = Image.open(os.path.join(PV, name + '.png')).convert('RGBA')
     s = SPR[name]; s = s.resize((int(s.width * h / s.height), h), Image.LANCZOS)
     if flip: s = s.transpose(Image.FLIP_LEFT_RIGHT)
-    lay = new(); lay.alpha_composite(s, (int(x - s.width / 2), int(feet - s.height))); sticker(img, lay, border=4, ink=4, ca=ca, shadow=10)
-
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((x - s.width * 0.42, feet - h * 0.035, x + s.width * 0.42, feet + h * 0.035), fill=(40, 20, 30, 90))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(h * 0.012))); img.alpha_composite(s, (int(x - s.width / 2), int(feet - s.height)))
 # ---------- paper, grain, vignette ----------
 _PAPER = None
 def paper():
@@ -99,11 +101,12 @@ def paper():
         for _ in range(2600): x, y = rr.uniform(0, W), rr.uniform(0, H); a = rr.uniform(0, 6.3); l = rr.uniform(8, 40); d.line((x, y, x + math.cos(a) * l, y + math.sin(a) * l), fill=rr.choice([108, 150]), width=1)
         _PAPER = ((n - 128) * 0.5 + g + (np.array(fib, float) - 128) * 0.35)
     return _PAPER
-def finish(img, vig=0.55, warm=(1.0, 0.98, 0.92)):
-    a = np.array(img.convert('RGB'), float); a = a + paper()[..., None] * 0.42
-    yy, xx = np.mgrid[0:H, 0:W]; d = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)); v = 1 - vig * np.clip(d - 0.55, 0, 1) ** 1.5
+def finish(img, vig=0.45, warm=(1.02, 0.99, 0.95)):
+    a = np.array(img.convert('RGB'), float)
+    br = np.clip(a.mean(-1) - 200, 0, 55)[..., None] / 55 * a; bl = np.array(Image.fromarray(br.clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18)), float)   # soft bloom
+    a = a + bl * 0.45
+    yy, xx = np.mgrid[0:H, 0:W]; d = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)); v = 1 - vig * np.clip(d - 0.5, 0, 1) ** 1.6
     a = a * v[..., None] * np.array(warm)[None, None, :]
-    a[:, :, 0] = np.roll(a[:, :, 0], 2, axis=1) * 0.25 + a[:, :, 0] * 0.75; a[:, :, 2] = np.roll(a[:, :, 2], -2, axis=1) * 0.25 + a[:, :, 2] * 0.75   # slight print misregistration
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 # ---------- props ----------
