@@ -238,3 +238,29 @@ def _head(self, img, rnd):
     patch = Image.fromarray(np.concatenate([col.clip(0, 255), np.full(sh.shape + (1,), 255, np.float32)], -1).astype(np.uint8))
     img.paste(patch, (x0, y0), hm.crop((x0, y0, x1, y1)))
 CC.Crabey._head = _head
+
+# ------------------------------------------------------------------------------------------------ turning bodies
+# a person is wide seen from the front and narrow seen from the side (user, 2026-12-11): as the character turns
+# (facing -1..1) the bean narrows, the legs close together and overlap, the face slides toward the turn
+TURN_BODY, TURN_LEGS = 0.42, 0.7
+_orender = CC.Crabey.render
+def render(self, *a, **k):
+    f = abs(self.facing); bw = self.body_w
+    self.body_w = bw * (1 - TURN_BODY * min(1, f / 0.85)); self._legk = 1 - TURN_LEGS * min(1, f / 0.85)
+    try: return _orender(self, *a, **k)
+    finally: self.body_w = bw; self._legk = 1.0
+CC.Crabey.render = render
+_olegs2 = CC.Crabey._legs
+def _legs_turn(self, img, d, pose, rnd):
+    k = getattr(self, '_legk', 1.0)
+    if k >= 0.999: return _olegs2(self, img, d, pose, rnd)
+    hx0 = self.hx; a0 = self.a
+    import crabey_character as m
+    old = m.Crabey._gait
+    # squeeze every leg x offset toward the centre by drawing with a narrower 'a' for the leg spread only
+    orig_stroke = m.stroke
+    def sq(dd, pts, w, rnd_, **kw): return orig_stroke(dd, [(hx0 + (x - hx0) * k, y) for x, y in pts], w, rnd_, **kw)
+    m.stroke = sq
+    try: return _olegs2(self, img, d, pose, rnd)
+    finally: m.stroke = orig_stroke
+CC.Crabey._legs = _legs_turn
