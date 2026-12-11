@@ -20,6 +20,11 @@ CLEAN = dict(cheeks=False, freckles=False, teeth=None, marks=[], lashes=False, c
 # denim) with the layers worn over it (open jacket, vest, hi-vis vest, apron) and accessories worn on the body
 # (lanyard ID badge, pocket with pens, necklace, patch, cap, hard hat).
 REF = dict(body_h=1.6, height=3.65, body_w=1.22)
+# every person gets their OWN body (user: "in that video every character looks different, ours are the same"):
+# chubby, tall and lanky, big and stocky, small and compact, round and short
+BODY = {'Howard Pell': dict(body_w=1.55, body_h=1.5, height=3.25, head_w=520), 'Priya Raman': dict(body_w=0.98, body_h=1.65, height=4.3, head_w=440),
+        'Dale Okafor': dict(body_w=1.62, body_h=1.8, height=3.7, head_w=540), 'Lin Zhao': dict(body_w=1.05, body_h=1.25, height=2.9, head_w=470),
+        'Kenji Ito': dict(body_w=0.92, body_h=2.0, height=4.45, head_w=420), 'Rosa Alvarez': dict(body_w=1.6, body_h=1.4, height=3.0, head_w=500)}
 PEOPLE = [
   ('Priya Raman', 'business', dict(CLEAN, **REF, skin='#c98f68', body='#9aa0aa', hair='#3a2418', hair_style='long', part=1, hat=None, glasses=None, mustache=None, beard=None,
       eyes='heavy', brows='thin', head_w=470, crown=0.14, jaw=0.05, chin=0.16, square=2.04, outfit=[('heather', '#a4a8b0'), ('denim', '#2e5a8a'), ('lanyard',)], head_extras=[], props={'R': 'phone'}, shoes='#f2f2ee')),
@@ -35,7 +40,7 @@ PEOPLE = [
       eyes='heavy', brows='wedge', head_w=500, crown=0.12, jaw=0.08, chin=0.12, square=1.98, outfit=[('heather', '#7e8490'), ('necklace', '#e8b84a')], head_extras=[], props={}, shoes='#1a1a1e')),
 ]
 JEANS = {'Priya Raman': '#9ab8dc', 'Lin Zhao': '#7a9cc8'}
-HEIGHT = {'Howard Pell': 1.72, 'Priya Raman': 1.7, 'Dale Okafor': 1.84, 'Lin Zhao': 1.62, 'Kenji Ito': 1.68, 'Rosa Alvarez': 1.55}
+HEIGHT = {'Howard Pell': 1.62, 'Priya Raman': 1.82, 'Dale Okafor': 1.9, 'Lin Zhao': 1.45, 'Kenji Ito': 1.95, 'Rosa Alvarez': 1.5}
 KEY = {'host': 'Howard Pell', 'priya': 'Priya Raman', 'dale': 'Dale Okafor', 'lin': 'Lin Zhao', 'kenji': 'Kenji Ito', 'rosa': 'Rosa Alvarez'}
 SEEDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cast_seeds.json')
 def record():
@@ -49,7 +54,7 @@ def build(name):
     n = KEY[name]
     if name not in _cache:
         seed = json.load(open(SEEDS))[n]; role, over = next((r, o) for nm, r, o in PEOPLE if nm == n)
-        c = make(role, seed=seed, **over)
+        c = make(role, seed=seed, **{**over, **BODY.get(n, {})})
         if n in JEANS: c.jeans = JEANS[n]
         _cache[name] = c
     return _cache[name], HEIGHT[n]
