@@ -2,278 +2,266 @@ The Reactor They Want Back
 
 (Read slowly. <break time="…" /> marks a pause of that length; the words in [brackets] are how to say the next line. Blank lines are a breath between beats.)
 
-[calm, curious] In 1979, a nuclear reactor in a small American town started to melt down. <break time="1.0s" />
-The whole country watched. <break time="0.6s" /> Families packed their cars and drove away. <break time="1.0s" />
-And for the next forty-five years, the town did everything it could to forget it. <break time="1.2s" />
+[calm, curious] In 1979, a nuclear reactor in a small American town started to melt down. <break time="0.7s" />
+The whole country watched. <break time="0.4s" /> Families packed their cars and drove away. <break time="0.7s" />
+And for the next forty-five years, the town did everything it could to forget it. <break time="0.8s" />
 
-[slower] Now, some of the biggest tech companies on Earth are paying billions of dollars… <break time="0.6s" /> to turn that same nuclear plant back on. <break time="1.5s" />
+[slower] Now, some of the biggest tech companies on Earth are paying billions of dollars… <break time="0.4s" /> to turn that same nuclear plant back on. <break time="1.0s" />
 
-[warm, explaining] In this video, we're going to walk through the whole story, step by step. <break time="0.8s" />
-What really happened at Three Mile Island in 1979. <break time="0.5s" />
-Why the reactor next door kept running for decades… <break time="0.4s" /> and then shut down anyway. <break time="0.6s" />
-Why artificial intelligence is so hungry for electricity. <break time="0.5s" />
-How a nuclear power plant actually works. <break time="0.5s" />
-Why the tech giants can't just build new ones. <break time="0.5s" />
-What the people who live next to the plant think about all this. <break time="0.6s" />
-And what it takes to wake up a reactor that's been asleep for five years. <break time="1.5s" />
+[warm, explaining] In this video, we're going to walk through the whole story, step by step. <break time="0.6s" />
+What really happened at Three Mile Island in 1979. <break time="0.3s" />
+Why the reactor next door kept running for decades… <break time="0.3s" /> and then shut down anyway. <break time="0.4s" />
+Why artificial intelligence is so hungry for electricity. <break time="0.3s" />
+How a nuclear power plant actually works. <break time="0.3s" />
+Why the tech giants can't just build new ones. <break time="0.3s" />
+What the people who live next to the plant think about all this. <break time="0.4s" />
+And what it takes to wake up a reactor that's been asleep for five years. <break time="1.0s" />
 
-[storytelling] Let's start with the man who still has the key. <break time="1.5s" />
-
-
-[calm] Kenji used to work at the plant. <break time="0.6s" />
-Thirty-one years in the control room. <break time="0.4s" /> Watching dials. <break time="0.4s" /> Walking the turbine hall. <break time="0.4s" /> Eating lunch at the same diner, every single day. <break time="1.0s" />
-When the plant shut down in 2019, they threw him a retirement party. <break time="0.5s" /> A cake shaped like a cooling tower. <break time="0.5s" /> And a little gold key on a keychain, with a radiation symbol on it. <break time="1.0s" />
-He still carries that key. <break time="0.6s" />
-Every morning. <break time="0.3s" /> Coffee. <break time="0.3s" /> Cereal. <break time="0.3s" /> Newspaper. <break time="0.3s" /> Key on the table. <break time="1.0s" />
-
-His neighbor, Rosa, thinks it's a little creepy. <break time="0.5s" />
-[teasing] "You know you can throw that away, right?" <break time="0.8s" />
-[dry] He shrugs. "Never know." <break time="1.5s" />
-
-[slower] Then one morning, his phone rings. <break time="0.6s" /> A number he doesn't recognize. <break time="0.8s" />
-[polite, businesslike] "Hello, Mr. Ito? We're calling about the reactor." <break time="0.6s" /> "We'd like it back." <break time="1.2s" />
-He nearly drops his coffee. <break time="1.5s" />
-
-[curious] Wait. <break time="0.6s" /> Why would anyone want a shut-down nuclear plant? <break time="0.6s" /> And why this one? <break time="1.2s" />
-To understand that, we have to go back to a spring morning… <break time="0.5s" /> in 1979. <break time="2.0s" />
+[storytelling] Let's start with the man who still has the key. <break time="1.0s" />
 
 
-[serious, measured] This river had two reactors. <break time="0.5s" /> Unit One. <break time="0.4s" /> And Unit Two, right next to it. <break time="1.0s" />
-On March 28th, at four in the morning, a pump in Unit Two stopped. <break time="0.8s" />
-That alone is normal. Plants are built for that. <break time="1.0s" />
-But a pressure valve opened to let off steam… <break time="0.6s" /> and then it got stuck open. <break time="1.0s" />
-A light in the control room told the operators it had closed. <break time="0.8s" />
-[quietly] It hadn't. <break time="1.5s" />
+[calm] Kenji used to work at the plant. <break time="0.4s" />
+Thirty-one years in the control room. <break time="0.3s" /> Watching dials. <break time="0.3s" /> Walking the turbine hall. <break time="0.3s" /> Eating lunch at the same diner, every single day. <break time="0.7s" />
+When the plant shut down in 2019, they threw him a retirement party. <break time="0.3s" /> A cake shaped like a cooling tower. <break time="0.3s" /> And a little gold key on a keychain, with a radiation symbol on it. <break time="0.7s" />
+He still carries that key. <break time="0.4s" />
+Every morning. <break time="0.3s" /> Coffee. <break time="0.3s" /> Cereal. <break time="0.3s" /> Newspaper. <break time="0.3s" /> Key on the table. <break time="0.7s" />
 
-So cooling water kept leaking out. <break time="0.6s" />
-And the people in the control room, reading the instruments in front of them, believed the reactor had too much water. <break time="0.6s" /> Not too little. <break time="0.8s" />
-So they turned down the emergency cooling. <break time="1.5s" />
+His neighbor, Rosa, thinks it's a little creepy. <break time="0.3s" />
+[teasing] "You know you can throw that away, right?" <break time="0.6s" />
+[dry] He shrugs. "Never know." <break time="1.0s" />
 
-Within hours, the top of the reactor core was sitting uncovered. <break time="0.8s" />
-Without water to carry the heat away, the fuel got so hot… <break time="0.6s" /> that about half of it melted. <break time="1.5s" />
-It became the worst accident in the history of American commercial nuclear power. <break time="2.0s" />
+[slower] Then one morning, his phone rings. <break time="0.4s" /> A number he doesn't recognize. <break time="0.6s" />
+[polite, businesslike] "Hello, Mr. Ito? We're calling about the reactor." <break time="0.4s" /> "We'd like it back." <break time="0.8s" />
+He nearly drops his coffee. <break time="1.0s" />
 
-[softer, remembering] Rosa was eleven. <break time="0.8s" />
-She remembers the sirens. <break time="0.4s" /> The radio. <break time="0.4s" /> The governor telling pregnant women and small children to leave the area. <break time="1.0s" />
-Her mom packed the car in twenty minutes. <break time="0.6s" />
-They drove to her aunt's house, and watched the news for days. <break time="2.0s" />
-
-[thoughtful] Here's the strange part. <break time="0.8s" />
-The thick steel container around the reactor held. <break time="0.6s" />
-A small amount of radioactive gas escaped, and years of studies found no clear rise in cancer in the area. <break time="1.0s" />
-But the damage to trust was enormous. <break time="1.0s" />
-Across the country, building new reactors slowed to a crawl. <break time="0.6s" /> For decades, almost no new plants were ordered. <break time="0.8s" />
-And the words "Three Mile Island" became a warning. <break time="2.0s" />
-
-Unit Two never ran again. <break time="0.6s" /> It was cleaned up, sealed, and left standing. <break time="1.5s" />
-
-[lighter] But Unit One, the reactor next door… <break time="0.6s" /> was fine. <break time="1.0s" />
-It went back to work in 1985, and ran for another thirty-four years. <break time="0.8s" />
-Kenji spent his whole career there. <break time="0.6s" />
-Clean. <break time="0.3s" /> Quiet. <break time="0.3s" /> Boring. <break time="0.6s" /> [smiling] Exactly what you want from a nuclear plant. <break time="1.5s" />
-
-[matter-of-fact] Then, in 2019, it shut down anyway. <break time="0.8s" />
-Not because it was broken. <break time="0.5s" /> Because it was losing money. <break time="1.0s" />
-Cheap natural gas, and cheaper wind and solar, made it too expensive to keep running. <break time="0.8s" />
-The lights went off. <break time="0.4s" /> The staff went home. <break time="0.4s" /> And the town got used to the silence. <break time="2.0s" />
-
-So that's the plant they want back. <break time="1.0s" />
-[curious] But who wants it? <break time="0.5s" /> And why now? <break time="1.2s" />
-[playful] The answer is in your pocket. <break time="2.0s" />
+[curious] Wait. <break time="0.4s" /> Why would anyone want a shut-down nuclear plant? <break time="0.4s" /> And why this one? <break time="0.8s" />
+To understand that, we have to go back to a spring morning… <break time="0.3s" /> in 1979. <break time="1.4s" />
 
 
-[explaining] Every time you ask an AI a question, a computer somewhere does the math. <break time="0.8s" />
-Not one computer. <break time="0.5s" /> Thousands of special chips, packed into giant buildings called data centers. <break time="1.0s" />
-They sit in rows and rows of tall racks. <break time="0.4s" /> Blinking. <break time="0.3s" /> Humming. <break time="0.3s" /> And getting very, very hot. <break time="1.0s" />
-A single rack can draw as much power as dozens of homes. <break time="0.8s" />
-And one big AI data center can use as much electricity as a hundred thousand households. <break time="0.6s" /> All day. <break time="0.3s" /> All night. <break time="0.3s" /> Every day of the year. <break time="1.5s" />
+[serious, measured] This river had two reactors. <break time="0.3s" /> Unit One. <break time="0.3s" /> And Unit Two, right next to it. <break time="0.7s" />
+On March 28th, at four in the morning, a pump in Unit Two stopped. <break time="0.6s" />
+That alone is normal. Plants are built for that. <break time="0.7s" />
+But a pressure valve opened to let off steam… <break time="0.4s" /> and then it got stuck open. <break time="0.7s" />
+A light in the control room told the operators it had closed. <break time="0.6s" />
+[quietly] It hadn't. <break time="1.0s" />
 
-Kenji's granddaughter, Lin, works in one. <break time="0.6s" />
-She explains it to him at the diner, drawing on a napkin. <break time="1.0s" />
-[patient] "Training a big AI model is like making a student read the whole internet. <break time="0.5s" /> Over and over. <break time="0.4s" /> For months. <break time="0.8s" /> Thousands of chips, all running at full speed, at the same time." <break time="1.0s" />
-"Then, once it's trained, millions of people start asking it questions. <break time="0.5s" /> And every answer burns a little more power." <break time="1.0s" />
-[dry] Kenji frowns. "So it's a very expensive student." <break time="0.8s" />
-[laughing] "The most expensive student in history." <break time="2.0s" />
+So cooling water kept leaking out. <break time="0.4s" />
+And the people in the control room, reading the instruments in front of them, believed the reactor had too much water. <break time="0.4s" /> Not too little. <break time="0.6s" />
+So they turned down the emergency cooling. <break time="1.0s" />
 
-[serious] And the hunger is growing fast. <break time="0.8s" />
-Energy experts at the International Energy Agency expect data centers around the world to use more than twice as much electricity by 2030 as they did in 2024. <break time="1.0s" />
-That's about as much as the entire country of Japan uses today. <break time="1.5s" />
-So the tech companies have a problem. <break time="0.6s" />
-They're building data centers faster than anyone can build power plants. <break time="2.0s" />
+Within hours, the top of the reactor core was sitting uncovered. <break time="0.6s" />
+Without water to carry the heat away, the fuel got so hot… <break time="0.4s" /> that about half of it melted. <break time="1.0s" />
+It became the worst accident in the history of American commercial nuclear power. <break time="1.4s" />
 
-[leaning in] But it gets weirder. <break time="0.8s" />
-They don't just need a lot of power. <break time="0.6s" /> They need it every single second. <break time="1.5s" />
+[softer, remembering] Rosa was eleven. <break time="0.6s" />
+She remembers the sirens. <break time="0.3s" /> The radio. <break time="0.3s" /> The governor telling pregnant women and small children to leave the area. <break time="0.7s" />
+Her mom packed the car in twenty minutes. <break time="0.4s" />
+They drove to her aunt's house, and watched the news for days. <break time="1.4s" />
 
-Lin draws two lines on the napkin. <break time="0.5s" /> One wiggles. <break time="0.4s" /> One is flat. <break time="1.0s" />
-"This is solar and wind," she says, pointing at the wiggly one. <break time="0.6s" /> "When the sun goes down, or the wind stops, it drops." <break time="0.8s" />
-She taps the flat line. <break time="0.5s" /> "This is what a data center needs. <break time="0.4s" /> Same amount. <break time="0.3s" /> All the time." <break time="0.8s" />
-"A cloud can't shut down the internet." <break time="1.5s" />
+[thoughtful] Here's the strange part. <break time="0.6s" />
+The thick steel container around the reactor held. <break time="0.4s" />
+A small amount of radioactive gas escaped, and years of studies found no clear rise in cancer in the area. <break time="0.7s" />
+But the damage to trust was enormous. <break time="0.7s" />
+Across the country, building new reactors slowed to a crawl. <break time="0.4s" /> For decades, almost no new plants were ordered. <break time="0.6s" />
+And the words "Three Mile Island" became a warning. <break time="1.4s" />
 
-[explaining] Batteries help. <break time="0.5s" /> But storing enough electricity to run a giant data center through a long, calm, cloudy week is still incredibly expensive. <break time="1.0s" />
-Natural gas can run all the time. <break time="0.5s" /> But it burns fuel and releases carbon, and the tech companies have promised the world they'll cut their emissions. <break time="1.2s" />
-[slower] Which leaves one kind of power plant that runs day and night, <break time="0.4s" /> rain or shine, <break time="0.4s" /> and releases almost no carbon while it runs. <break time="1.0s" />
-Nuclear. <break time="2.0s" />
+Unit Two never ran again. <break time="0.4s" /> It was cleaned up, sealed, and left standing. <break time="1.0s" />
 
+[lighter] But Unit One, the reactor next door… <break time="0.4s" /> was fine. <break time="0.7s" />
+It went back to work in 1985, and ran for another thirty-four years. <break time="0.6s" />
+Kenji spent his whole career there. <break time="0.4s" />
+Clean. <break time="0.3s" /> Quiet. <break time="0.3s" /> Boring. <break time="0.4s" /> [smiling] Exactly what you want from a nuclear plant. <break time="1.0s" />
 
-[friendly, explaining] You see, a nuclear plant is basically a very fancy kettle. <break time="1.0s" />
-Inside the reactor are fuel rods, filled with uranium. <break time="0.8s" />
-When a uranium atom gets hit by a tiny particle called a neutron, it splits in two. <break time="0.6s" />
-That releases a burst of heat… <break time="0.4s" /> plus more neutrons… <break time="0.4s" /> which split more atoms. <break time="1.0s" />
-That's the chain reaction. <break time="0.6s" /> And it's controlled with rods that soak up neutrons, like a dimmer switch for heat. <break time="1.5s" />
-The heat boils water. <break time="0.5s" />
-The steam spins a giant turbine. <break time="0.5s" />
-The turbine spins a generator. <break time="0.5s" />
-And electricity comes out. <break time="1.5s" />
+[matter-of-fact] Then, in 2019, it shut down anyway. <break time="0.6s" />
+Not because it was broken. <break time="0.3s" /> Because it was losing money. <break time="0.7s" />
+Cheap natural gas, and cheaper wind and solar, made it too expensive to keep running. <break time="0.6s" />
+The lights went off. <break time="0.3s" /> The staff went home. <break time="0.3s" /> And the town got used to the silence. <break time="1.4s" />
 
-[playful] And those huge cooling towers everyone is scared of? <break time="0.8s" />
-They're not chimneys. <break time="0.6s" />
-That white cloud coming out of the top isn't smoke. <break time="0.5s" /> It's water vapor. <break time="0.8s" />
-The plant is basically breathing out steam. <break time="1.5s" />
-
-[impressed] A well-run nuclear plant can make power more than ninety percent of the time. <break time="0.8s" />
-A single reactor like Unit One can power hundreds of thousands of homes. <break time="0.6s" />
-[dry] Or one very hungry data center. <break time="2.0s" />
+So that's the plant they want back. <break time="0.7s" />
+[curious] But who wants it? <break time="0.3s" /> And why now? <break time="0.8s" />
+[playful] The answer is in your pocket. <break time="1.4s" />
 
 
-[curious] So the obvious question is… <break time="0.6s" /> why don't the tech companies just build new reactors? <break time="1.2s" />
-[amused] Kenji laughs so hard he spills his coffee. <break time="1.5s" />
-[explaining] Because building a new nuclear plant in America can take a decade or more. <break time="1.0s" />
-The last big one, in Georgia, switched on two new reactors in 2023 and 2024. <break time="0.6s" />
-They were years late. <break time="0.4s" /> And billions of dollars over budget. <break time="1.0s" />
-Every bolt has to be inspected. <break time="0.4s" /> Every weld documented. <break time="0.4s" /> Every design approved by federal regulators. <break time="1.5s" />
+[explaining] Every time you ask an AI a question, a computer somewhere does the math. <break time="0.6s" />
+Not one computer. <break time="0.3s" /> Thousands of special chips, packed into giant buildings called data centers. <break time="0.7s" />
+They sit in rows and rows of tall racks. <break time="0.3s" /> Blinking. <break time="0.3s" /> Humming. <break time="0.3s" /> And getting very, very hot. <break time="0.7s" />
+And one big AI data center can use as much electricity as a hundred thousand households. <break time="0.4s" /> All day. <break time="0.3s" /> All night. <break time="0.3s" /> Every day of the year. <break time="1.0s" />
 
-There's a newer idea, called small modular reactors. <break time="0.6s" />
-Smaller reactors, built in factories, shipped by truck, and snapped together like building blocks. <break time="0.8s" />
-They could be cheaper. <break time="0.4s" /> And faster. <break time="0.8s" />
-But right now, none of them are running in the United States. <break time="0.6s" /> The first ones are still being designed and licensed. <break time="1.5s" />
-And the tech companies can't wait that long. <break time="0.6s" /> Their data centers are going up now. <break time="1.2s" />
-[slower] So the fastest reactor… <break time="0.6s" /> isn't a new one. <break time="0.6s" />
-It's one that's already built. <break time="2.0s" />
+Kenji's granddaughter, Lin, works in one. <break time="0.4s" />
+She explains it to him at the diner, drawing on a napkin. <break time="0.7s" />
+[patient] "Training a big AI model is like making a student read the whole internet. <break time="0.3s" /> Over and over. <break time="0.3s" /> For months. <break time="0.6s" /> Thousands of chips, all running at full speed, at the same time." <break time="0.7s" />
+"Then, once it's trained, millions of people start asking it questions. <break time="0.3s" /> And every answer burns a little more power." <break time="0.7s" />
+[dry] Kenji frowns. "So it's a very expensive student." <break time="0.6s" />
+[laughing] "The most expensive student in history." <break time="1.4s" />
 
+[serious] And the hunger is growing fast. <break time="0.6s" />
+Energy experts at the International Energy Agency expect data centers around the world to use more than twice as much electricity by 2030 as they did in 2024. <break time="0.7s" />
+That's about as much as the entire country of Japan uses today. <break time="1.0s" />
+So the tech companies have a problem. <break time="0.4s" />
+They're building data centers faster than anyone can build power plants. <break time="1.4s" />
 
-[building excitement] Starting in 2024, the deals pile up. <break time="0.6s" /> And the whole town follows them like a sports season. <break time="1.0s" />
-Amazon buys a data center campus sitting right next to a nuclear plant in Pennsylvania, so its computers can plug almost straight into the reactor next door. <break time="1.0s" />
-Google signs a deal with a company building small modular reactors. <break time="0.5s" /> A whole fleet of them, with the first one planned to switch on around 2030. <break time="1.0s" />
-Amazon answers by investing in small reactors too. <break time="0.8s" />
-Meta signs a twenty-year deal to keep an existing nuclear plant in Illinois running. <break time="1.5s" />
+[leaning in] But it gets weirder. <break time="0.6s" />
+They don't just need a lot of power. <break time="0.4s" /> They need it every single second. <break time="1.0s" />
 
-[slower, dramatic] But the deal that stops the town cold comes in September 2024. <break time="1.0s" />
-Microsoft signs a twenty-year deal… <break time="0.6s" /> to restart Unit One. <break time="1.0s" />
-The reactor next to the one that melted down. <break time="0.8s" />
-[quietly] Kenji's reactor. <break time="2.0s" />
+Lin draws two lines on the napkin. <break time="0.3s" /> One wiggles. <break time="0.3s" /> One is flat. <break time="0.7s" />
+"This is solar and wind," she says, pointing at the wiggly one. <break time="0.4s" /> "When the sun goes down, or the wind stops, it drops." <break time="0.6s" />
+She taps the flat line. <break time="0.3s" /> "This is what a data center needs. <break time="0.3s" /> Same amount. <break time="0.3s" /> All the time." <break time="0.6s" />
+"A cloud can't shut down the internet." <break time="1.0s" />
 
-[shocked] Rosa reads the headline out loud at the diner, and nearly falls out of her chair. <break time="0.6s" />
-"Twenty years? <break time="0.3s" /> They're turning it back ON?" <break time="1.5s" />
-[explaining] The plant even gets a new name: <break time="0.4s" /> the Crane Clean Energy Center, after a former head of the company that runs it. <break time="0.8s" />
-The plan is to have it running again within a few years, with its power going to Microsoft's data centers. <break time="2.0s" />
+[slower] Which leaves one kind of power plant that runs day and night, <break time="0.3s" /> rain or shine, <break time="0.3s" /> and releases almost no carbon while it runs. <break time="0.7s" />
+Nuclear. <break time="1.4s" />
 
 
-[determined] Rosa makes a sign. <break time="0.5s" /> Big red letters. <break time="0.6s" />
-NOT AGAIN. <break time="1.2s" />
-She stands on Main Street every Saturday morning, and a handful of people stand with her. <break time="0.8s" />
-Some cars honk to support her. <break time="0.5s" /> Some honk to tell her to go home. <break time="1.5s" />
+[friendly, explaining] You see, a nuclear plant is basically a very fancy kettle. <break time="0.7s" />
+Inside the reactor are fuel rods, filled with uranium. <break time="0.6s" />
+When a uranium atom gets hit by a tiny particle called a neutron, it splits in two. <break time="0.4s" />
+That releases a burst of heat… <break time="0.3s" /> plus more neutrons… <break time="0.3s" /> which split more atoms. <break time="0.7s" />
+That's the chain reaction. <break time="0.4s" /> And it's controlled with rods that soak up neutrons, like a dimmer switch for heat. <break time="1.0s" />
+The heat boils water. <break time="0.3s" />
+The steam spins a giant turbine. <break time="0.3s" />
+The turbine spins a generator. <break time="0.3s" />
+And electricity comes out. <break time="1.0s" />
 
-[fair, thoughtful] And honestly… <break time="0.5s" /> she has fair questions. <break time="0.8s" />
-What if something goes wrong again? <break time="0.6s" />
-Where does the used fuel go? <break time="0.6s" />
-And why should a small river town carry the risk, so people around the world can ask a chatbot for dinner ideas? <break time="1.5s" />
+[playful] And those huge cooling towers everyone is scared of? <break time="0.6s" />
+They're not chimneys. <break time="0.4s" />
+That white cloud coming out of the top isn't smoke. <break time="0.3s" /> It's water vapor. <break time="0.6s" />
+The plant is basically breathing out steam. <break time="1.0s" />
 
-[warm] Kenji doesn't argue with her. <break time="0.5s" /> He brings her coffee. <break time="0.8s" />
-"Ask them," he says. <break time="0.5s" /> "That's your right." <break time="1.5s" />
-
-So she does. <break time="0.6s" /> At a packed town meeting in the high school gym, she grabs the microphone. <break time="0.8s" />
-[firm] "What's different this time?" <break time="1.5s" />
-[explaining] The engineers give her a long answer. <break time="0.5s" /> So here's the short version. <break time="1.0s" />
-After 1979, the whole industry changed. <break time="0.6s" />
-Federal regulators rewrote the rules. <break time="0.6s" />
-Control rooms were redesigned, so operators could see clearly what the reactor was actually doing. <break time="0.8s" />
-Operators now train for years on full-size simulators that copy the real control room down to the last switch. <break time="0.6s" /> They practice disasters again and again, until the right moves become automatic. <break time="0.8s" />
-And every plant has government inspectors living nearby, checking in constantly. <break time="1.2s" />
-In fact, the lessons from Unit Two are a big reason American nuclear plants have such a strong safety record today. <break time="2.0s" />
-
-[honest] And the used fuel? <break time="0.6s" /> That's real. <break time="0.4s" /> And it doesn't go away. <break time="1.0s" />
-Spent fuel is very radioactive, and it stays dangerous for thousands of years. <break time="0.8s" />
-Right now, America still doesn't have a permanent place to bury it. <break time="0.6s" />
-So it stays at each plant. <break time="0.6s" /> First in deep pools of water that cool it and block its radiation. <break time="0.5s" /> Then sealed inside thick steel-and-concrete casks, on a guarded pad. <break time="1.2s" />
-Rosa doesn't love that answer. <break time="0.5s" /> Neither do a lot of people. <break time="0.6s" />
-It's still one of the biggest unsolved problems in nuclear power. <break time="2.0s" />
+[impressed] A well-run nuclear plant can make power more than ninety percent of the time. <break time="0.6s" />
+A single reactor like Unit One can power hundreds of thousands of homes. <break time="0.4s" />
+[dry] Or one very hungry data center. <break time="1.4s" />
 
 
-[slower] But a reactor that's been sleeping for five years… <break time="0.6s" /> doesn't just wake up. <break time="1.5s" />
-Dale runs the restart crew. <break time="0.6s" />
-[gruff, friendly] He says it's like reopening a house that's been locked up for years. <break time="0.6s" /> Except the house is the size of a small city, and everything has to be perfect. <break time="1.2s" />
-Pipes get inspected, inch by inch. <break time="0.6s" />
-Huge parts get replaced, including the giant transformer that sends the power out to the grid. <break time="0.6s" />
-Pumps. <break time="0.3s" /> Valves. <break time="0.3s" /> Motors. <break time="0.3s" /> Cables. <break time="0.6s" />
-Thousands of jobs, each one checked and signed off. <break time="1.5s" />
+[curious] So the obvious question is… <break time="0.4s" /> why don't the tech companies just build new reactors? <break time="0.8s" />
+[amused] Kenji laughs so hard he spills his coffee. <break time="1.0s" />
+[explaining] Because building a new nuclear plant in America can take a decade or more. <break time="0.7s" />
+The last big one, in Georgia, switched on two new reactors in 2023 and 2024. <break time="0.4s" />
+They were years late. <break time="0.3s" /> And billions of dollars over budget. <break time="0.7s" />
 
-[thoughtful] And then there's the hardest part. <break time="0.6s" />
-People. <break time="1.0s" />
-A nuclear plant needs hundreds of trained workers. <break time="0.6s" /> And many of the old ones retired, or moved away, when it closed. <break time="0.8s" />
-So the company starts hiring again. <break time="0.5s" /> New engineers. <break time="0.3s" /> New technicians. <break time="0.3s" /> New security guards. <break time="0.8s" />
-Some of them weren't even born when the plant first turned on. <break time="1.5s" />
-
-Lin applies. <break time="0.8s" /> She gets in. <break time="1.5s" />
-
-[tender] On her first day, Kenji walks her to the gate. <break time="0.8s" />
-He takes the gold key off his keychain… <break time="0.6s" /> and puts it in her hand. <break time="1.0s" />
-"For luck," he says. <break time="1.0s" />
-[smiling] She looks at it. <break time="0.5s" /> "Grandpa… <break time="0.3s" /> this doesn't open anything, does it?" <break time="1.0s" />
-[grinning] He grins. <break time="0.5s" /> "Not anymore." <break time="2.0s" />
-
-[explaining] Meanwhile, every few months, the federal regulators come back and check everything again. <break time="0.8s" />
-Nothing turns on until they say so. <break time="0.8s" />
-That's not paperwork for fun. <break time="0.5s" /> That's the system that grew out of 1979. <break time="2.0s" />
+There's a newer idea, called small modular reactors. <break time="0.4s" />
+Built in factories, and snapped together like building blocks. <break time="0.4s" />
+But none of them are running in the United States yet. <break time="0.8s" />
+And the tech companies can't wait that long. <break time="0.4s" /> Their data centers are going up now. <break time="0.8s" />
+[slower] So the fastest reactor… <break time="0.4s" /> isn't a new one. <break time="0.4s" />
+It's one that's already built. <break time="1.4s" />
 
 
-[wider view] And this isn't just happening in one town. <break time="1.0s" />
-Across the country, old plants that were about to close are getting new life. <break time="0.8s" />
-A reactor in Michigan, which shut down in 2022, is being brought back too. <break time="0.8s" />
-Plants that were losing money are suddenly signing long deals with tech companies. <break time="0.8s" />
-And for the first time in decades, the nuclear industry is talking about growing… <break time="0.5s" /> instead of closing. <break time="2.0s" />
+[building excitement] Starting in 2024, the deals pile up. <break time="0.4s" /> And the whole town follows them like a sports season. <break time="0.7s" />
+Amazon buys a data center campus sitting right next to a nuclear plant in Pennsylvania, so its computers can plug almost straight into the reactor next door. <break time="0.7s" />
+Google signs a deal with a company building small modular reactors. <break time="0.3s" /> A whole fleet of them, with the first one planned to switch on around 2030. <break time="0.7s" />
+Amazon answers by investing in small reactors too. <break time="0.6s" />
+Meta signs a twenty-year deal to keep an existing nuclear plant in Illinois running. <break time="1.0s" />
 
-[balanced] To be fair, not everyone thinks this is a great idea. <break time="1.0s" />
-Some people point out that if tech companies buy up the power from existing plants, there's less of it left for everyone else. <break time="0.6s" /> And electricity bills in some areas could go up. <break time="1.0s" />
-Others say the money would be better spent on more wind, solar, and batteries, which are faster and cheaper to build. <break time="1.0s" />
-And some worry that one bad accident, anywhere, could undo everything. <break time="0.5s" /> Just like in 1979. <break time="1.5s" />
-Supporters answer that the world needs clean power that never stops, and that keeping old reactors running is one of the cheapest and fastest ways to get it. <break time="1.2s" />
-Both sides agree on one thing. <break time="0.6s" />
-The demand from AI isn't slowing down. <break time="2.0s" />
+[slower, dramatic] But the deal that stops the town cold comes in September 2024. <break time="0.7s" />
+Microsoft signs a twenty-year deal… <break time="0.4s" /> to restart Unit One. <break time="0.7s" />
+The reactor next to the one that melted down. <break time="0.6s" />
+[quietly] Kenji's reactor. <break time="1.4s" />
 
-
-[explaining] So here's how the deal actually works. <break time="1.0s" />
-The plant doesn't run a cable straight into Microsoft's buildings. <break time="0.6s" />
-It sends its electricity into the regular power grid, just like before. <break time="0.8s" />
-Microsoft agrees to buy that amount of electricity for twenty years, at a set price. <break time="0.6s" />
-And in return, the plant's owner gets the guaranteed money it needs to pay for the restart. <break time="1.2s" />
-[playful] Think of it like a fan buying a concert ticket years in advance… <break time="0.5s" /> so the band can afford to get back together. <break time="2.0s" />
-
-[warm] For the town, that means hundreds of jobs. <break time="0.5s" /> Contractors filling the motels. <break time="0.5s" /> Tax money flowing back into the schools. <break time="1.0s" />
-The diner is packed again. <break time="0.6s" />
-Howard, who owns it, says he hasn't sold this much coffee since the nineties. <break time="1.5s" />
-
-Even Rosa notices. <break time="0.5s" /> Her nephew gets a job on the restart crew. <break time="1.0s" />
-[stubborn] "Doesn't mean I trust them," she says. <break time="0.8s" />
-[gentle] "Good," Kenji says. <break time="0.5s" /> "Don't. <break time="0.4s" /> Keep asking. <break time="0.5s" /> That's how it stays safe." <break time="1.5s" />
-Rosa keeps her sign. <break time="0.6s" />
-But she starts going to the plant's public safety meetings too. <break time="0.5s" /> Front row. <break time="0.3s" /> Notebook full of questions. <break time="2.0s" />
+[shocked] Rosa reads the headline out loud at the diner, and nearly falls out of her chair. <break time="0.4s" />
+"Twenty years? <break time="0.3s" /> They're turning it back ON?" <break time="1.0s" />
+[explaining] The plant even gets a new name: <break time="0.3s" /> the Crane Clean Energy Center, after a former head of the company that runs it. <break time="0.6s" />
+The plan is to have it running again within a few years, with its power going to Microsoft's data centers. <break time="1.4s" />
 
 
-[slow, building] Then, one morning, Lin's phone buzzes in the control room. <break time="1.0s" />
-Final checks complete. <break time="0.6s" /> Approval granted. <break time="1.5s" />
-The operators go through the startup, step by step. <break time="0.8s" />
-The control rods slowly come out. <break time="0.8s" />
-The chain reaction begins again. <break time="0.8s" />
-The water heats. <break time="0.6s" /> The steam builds. <break time="0.8s" />
-And the turbine that had been silent for years… <break time="0.6s" /> starts to spin. <break time="2.0s" />
+[determined] Rosa makes a sign. <break time="0.3s" /> Big red letters. <break time="0.4s" />
+NOT AGAIN. <break time="0.8s" />
+She stands on Main Street every Saturday morning, and a handful of people stand with her. <break time="0.6s" />
+Some cars honk to support her. <break time="0.3s" /> Some honk to tell her to go home. <break time="1.0s" />
 
-[quiet, warm] Out by the river, Kenji and Rosa stand by the fence, watching the cooling towers. <break time="1.2s" />
-A thin white cloud drifts up from one of them. <break time="1.2s" />
-[squinting] Rosa squints. <break time="0.4s" /> "Is that smoke?" <break time="1.0s" />
-[soft] "Steam," Kenji says. <break time="0.8s" /> "It's breathing again." <break time="2.0s" />
+[fair, thoughtful] And honestly… <break time="0.3s" /> she has fair questions. <break time="0.6s" />
+What if something goes wrong again? <break time="0.4s" />
+Where does the used fuel go? <break time="0.4s" />
+And why should a small river town carry the risk, so people around the world can ask a chatbot for dinner ideas? <break time="1.0s" />
 
-[reflective] Somewhere far away, in a building full of blinking racks, millions of people are typing questions into their phones. <break time="0.8s" />
-With no idea that part of the answer is coming from a quiet river town… <break time="0.6s" /> that spent forty-five years trying to forget its reactor. <break time="2.0s" />
+[warm] Kenji doesn't argue with her. <break time="0.3s" /> He brings her coffee. <break time="0.6s" />
+"Ask them," he says. <break time="0.3s" /> "That's your right." <break time="1.0s" />
 
-[slow, final] For decades, this was the place America feared most. <break time="1.5s" />
-Now… <break time="0.8s" /> it's the place AI needs most.
+So she does. <break time="0.4s" /> At a packed town meeting in the high school gym, she grabs the microphone. <break time="0.6s" />
+[firm] "What's different this time?" <break time="1.0s" />
+[explaining] The engineers give her a long answer. <break time="0.3s" /> So here's the short version. <break time="0.7s" />
+After 1979, the whole industry changed. <break time="0.4s" />
+Federal regulators rewrote the rules. <break time="0.4s" />
+Control rooms were redesigned, so operators can see what the reactor is really doing. <break time="0.4s" />
+Operators now train for years on full-size copies of the control room, practicing disasters until the right moves are automatic. <break time="0.6s" />
+And government inspectors check every plant constantly. <break time="0.8s" />
+In fact, the lessons from Unit Two are a big reason American nuclear plants have such a strong safety record today. <break time="1.4s" />
+
+[honest] And the used fuel? <break time="0.4s" /> That's real. <break time="0.3s" /> And it doesn't go away. <break time="0.7s" />
+Spent fuel is very radioactive, and it stays dangerous for thousands of years. <break time="0.6s" />
+Right now, America still doesn't have a permanent place to bury it. <break time="0.4s" />
+So it stays at each plant. <break time="0.4s" /> First in deep pools of water that cool it and block its radiation. <break time="0.3s" /> Then sealed inside thick steel-and-concrete casks, on a guarded pad. <break time="0.8s" />
+Rosa doesn't love that answer. <break time="0.3s" /> Neither do a lot of people. <break time="0.4s" />
+It's still one of the biggest unsolved problems in nuclear power. <break time="1.4s" />
+
+
+[slower] But a reactor that's been sleeping for five years… <break time="0.4s" /> doesn't just wake up. <break time="1.0s" />
+Dale runs the restart crew. <break time="0.4s" />
+[gruff, friendly] He says it's like reopening a house that's been locked up for years. <break time="0.4s" /> Except the house is the size of a small city, and everything has to be perfect. <break time="0.8s" />
+Pipes get inspected, inch by inch. <break time="0.4s" />
+Huge parts get replaced, including the giant transformer that sends the power out to the grid. <break time="0.4s" />
+Pumps. <break time="0.3s" /> Valves. <break time="0.3s" /> Motors. <break time="0.3s" /> Cables. <break time="0.4s" />
+Thousands of jobs, each one checked and signed off. <break time="1.0s" />
+
+[thoughtful] And then there's the hardest part. <break time="0.4s" />
+People. <break time="0.7s" />
+A nuclear plant needs hundreds of trained workers. <break time="0.4s" /> And many of the old ones retired, or moved away, when it closed. <break time="0.6s" />
+So the company starts hiring again. <break time="0.3s" /> New engineers. <break time="0.3s" /> New technicians. <break time="0.3s" /> New security guards. <break time="0.6s" />
+Some of them weren't even born when the plant first turned on. <break time="1.0s" />
+
+Lin applies. <break time="0.6s" /> She gets in. <break time="1.0s" />
+
+[tender] On her first day, Kenji walks her to the gate. <break time="0.6s" />
+He takes the gold key off his keychain… <break time="0.4s" /> and puts it in her hand. <break time="0.7s" />
+"For luck," he says. <break time="0.7s" />
+[smiling] She looks at it. <break time="0.3s" /> "Grandpa… <break time="0.3s" /> this doesn't open anything, does it?" <break time="0.7s" />
+[grinning] He grins. <break time="0.3s" /> "Not anymore." <break time="1.4s" />
+
+
+
+[wider view] And this isn't just happening in one town. <break time="0.7s" />
+A reactor in Michigan that shut down in 2022 is being brought back too. <break time="0.4s" />
+And for the first time in decades, the nuclear industry is talking about growing… <break time="0.3s" /> instead of closing. <break time="1.4s" />
+
+[balanced] To be fair, not everyone thinks this is a great idea. <break time="0.7s" />
+Some people point out that if tech companies buy up the power from existing plants, there's less of it left for everyone else. <break time="0.4s" /> And electricity bills in some areas could go up. <break time="0.7s" />
+Others say the money should go to wind, solar, and batteries instead. <break time="0.7s" />
+Supporters answer that keeping old reactors running is one of the fastest ways to get clean power that never stops. <break time="0.8s" />
+Both sides agree on one thing. <break time="0.4s" />
+The demand from AI isn't slowing down. <break time="1.4s" />
+
+
+[explaining] So here's how the deal actually works. <break time="0.7s" />
+The plant sends its electricity into the regular power grid, just like before. <break time="0.4s" />
+Microsoft agrees to buy that much electricity for twenty years, at a set price. <break time="0.4s" />
+And that guaranteed money pays for the restart. <break time="0.8s" />
+[playful] Think of it like a fan buying a concert ticket years in advance… <break time="0.3s" /> so the band can afford to get back together. <break time="1.4s" />
+
+[warm] For the town, that means hundreds of jobs. <break time="0.3s" /> Contractors filling the motels. <break time="0.3s" /> Tax money flowing back into the schools. <break time="0.7s" />
+The diner is packed again. <break time="0.4s" />
+Howard, who owns it, says he hasn't sold this much coffee since the nineties. <break time="1.0s" />
+
+Even Rosa notices. <break time="0.3s" /> Her nephew gets a job on the restart crew. <break time="0.7s" />
+[stubborn] "Doesn't mean I trust them," she says. <break time="0.6s" />
+[gentle] "Good," Kenji says. <break time="0.3s" /> "Don't. <break time="0.3s" /> Keep asking. <break time="0.3s" /> That's how it stays safe." <break time="1.0s" />
+Rosa keeps her sign. <break time="0.4s" />
+But she starts going to the plant's public safety meetings too. <break time="0.3s" /> Front row. <break time="0.3s" /> Notebook full of questions. <break time="1.4s" />
+
+
+[slow, building] Then, one morning, Lin's phone buzzes in the control room. <break time="0.7s" />
+Final checks complete. <break time="0.4s" /> Approval granted. <break time="1.0s" />
+The operators go through the startup, step by step. <break time="0.6s" />
+The control rods slowly come out. <break time="0.6s" />
+The chain reaction begins again. <break time="0.6s" />
+The water heats. <break time="0.4s" /> The steam builds. <break time="0.6s" />
+And the turbine that had been silent for years… <break time="0.4s" /> starts to spin. <break time="1.4s" />
+
+[quiet, warm] Out by the river, Kenji and Rosa stand by the fence, watching the cooling towers. <break time="0.8s" />
+A thin white cloud drifts up from one of them. <break time="0.8s" />
+[squinting] Rosa squints. <break time="0.3s" /> "Is that smoke?" <break time="0.7s" />
+[soft] "Steam," Kenji says. <break time="0.6s" /> "It's breathing again." <break time="1.4s" />
+
+[reflective] Somewhere far away, in a building full of blinking racks, millions of people are typing questions into their phones. <break time="0.6s" />
+With no idea that part of the answer is coming from a quiet river town… <break time="0.4s" /> that spent forty-five years trying to forget its reactor. <break time="1.4s" />
+
+[slow, final] For decades, this was the place America feared most. <break time="1.0s" />
+Now… <break time="0.6s" /> it's the place AI needs most.

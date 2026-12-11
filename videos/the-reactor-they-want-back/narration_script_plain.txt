@@ -83,7 +83,6 @@ So that's the plant they want back.
  Every time you ask an AI a question, a computer somewhere does the math. 
 Not one computer. Thousands of special chips, packed into giant buildings called data centers. 
 They sit in rows and rows of tall racks. Blinking. Humming. And getting very, very hot. 
-A single rack can draw as much power as dozens of homes. 
 And one big AI data center can use as much electricity as a hundred thousand households. All day. All night. Every day of the year. 
 
 Kenji's granddaughter, Lin, works in one. 
@@ -107,8 +106,6 @@ Lin draws two lines on the napkin. One wiggles. One is flat.
 She taps the flat line. "This is what a data center needs. Same amount. All the time." 
 "A cloud can't shut down the internet." 
 
- Batteries help. But storing enough electricity to run a giant data center through a long, calm, cloudy week is still incredibly expensive. 
-Natural gas can run all the time. But it burns fuel and releases carbon, and the tech companies have promised the world they'll cut their emissions. 
  Which leaves one kind of power plant that runs day and night, rain or shine, and releases almost no carbon while it runs. 
 Nuclear. 
 
@@ -138,12 +135,10 @@ A single reactor like Unit One can power hundreds of thousands of homes.
  Because building a new nuclear plant in America can take a decade or more. 
 The last big one, in Georgia, switched on two new reactors in 2023 and 2024. 
 They were years late. And billions of dollars over budget. 
-Every bolt has to be inspected. Every weld documented. Every design approved by federal regulators. 
 
 There's a newer idea, called small modular reactors. 
-Smaller reactors, built in factories, shipped by truck, and snapped together like building blocks. 
-They could be cheaper. And faster. 
-But right now, none of them are running in the United States. The first ones are still being designed and licensed. 
+Built in factories, and snapped together like building blocks. 
+But none of them are running in the United States yet. 
 And the tech companies can't wait that long. Their data centers are going up now. 
  So the fastest reactor… isn't a new one. 
 It's one that's already built. 
@@ -184,9 +179,9 @@ So she does. At a packed town meeting in the high school gym, she grabs the micr
  The engineers give her a long answer. So here's the short version. 
 After 1979, the whole industry changed. 
 Federal regulators rewrote the rules. 
-Control rooms were redesigned, so operators could see clearly what the reactor was actually doing. 
-Operators now train for years on full-size simulators that copy the real control room down to the last switch. They practice disasters again and again, until the right moves become automatic. 
-And every plant has government inspectors living nearby, checking in constantly. 
+Control rooms were redesigned, so operators can see what the reactor is really doing. 
+Operators now train for years on full-size copies of the control room, practicing disasters until the right moves are automatic. 
+And government inspectors check every plant constantly. 
 In fact, the lessons from Unit Two are a big reason American nuclear plants have such a strong safety record today. 
 
  And the used fuel? That's real. And it doesn't go away. 
@@ -219,31 +214,24 @@ He takes the gold key off his keychain… and puts it in her hand.
  She looks at it. "Grandpa… this doesn't open anything, does it?" 
  He grins. "Not anymore." 
 
- Meanwhile, every few months, the federal regulators come back and check everything again. 
-Nothing turns on until they say so. 
-That's not paperwork for fun. That's the system that grew out of 1979. 
 
 
  And this isn't just happening in one town. 
-Across the country, old plants that were about to close are getting new life. 
-A reactor in Michigan, which shut down in 2022, is being brought back too. 
-Plants that were losing money are suddenly signing long deals with tech companies. 
+A reactor in Michigan that shut down in 2022 is being brought back too. 
 And for the first time in decades, the nuclear industry is talking about growing… instead of closing. 
 
  To be fair, not everyone thinks this is a great idea. 
 Some people point out that if tech companies buy up the power from existing plants, there's less of it left for everyone else. And electricity bills in some areas could go up. 
-Others say the money would be better spent on more wind, solar, and batteries, which are faster and cheaper to build. 
-And some worry that one bad accident, anywhere, could undo everything. Just like in 1979. 
-Supporters answer that the world needs clean power that never stops, and that keeping old reactors running is one of the cheapest and fastest ways to get it. 
+Others say the money should go to wind, solar, and batteries instead. 
+Supporters answer that keeping old reactors running is one of the fastest ways to get clean power that never stops. 
 Both sides agree on one thing. 
 The demand from AI isn't slowing down. 
 
 
  So here's how the deal actually works. 
-The plant doesn't run a cable straight into Microsoft's buildings. 
-It sends its electricity into the regular power grid, just like before. 
-Microsoft agrees to buy that amount of electricity for twenty years, at a set price. 
-And in return, the plant's owner gets the guaranteed money it needs to pay for the restart. 
+The plant sends its electricity into the regular power grid, just like before. 
+Microsoft agrees to buy that much electricity for twenty years, at a set price. 
+And that guaranteed money pays for the restart. 
  Think of it like a fan buying a concert ticket years in advance… so the band can afford to get back together. 
 
  For the town, that means hundreds of jobs. Contractors filling the motels. Tax money flowing back into the schools. 
