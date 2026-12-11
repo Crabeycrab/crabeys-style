@@ -19,7 +19,7 @@ CLEAN = dict(cheeks=False, freckles=False, teeth=None, marks=[], lashes=False, c
 # thin arms, heavy-lidded eyes; the whole bean is the outfit, drawn in a clear pattern (plaid, polka dots, stripes,
 # denim) with the layers worn over it (open jacket, vest, hi-vis vest, apron) and accessories worn on the body
 # (lanyard ID badge, pocket with pens, necklace, patch, cap, hard hat).
-REF = dict(body_h=1.75, height=4.05, body_w=1.12)
+REF = dict(body_h=1.6, height=3.65, body_w=1.22)
 PEOPLE = [
   ('Priya Raman', 'business', dict(CLEAN, **REF, skin='#c98f68', body='#9aa0aa', hair='#3a2418', hair_style='long', part=1, hat=None, glasses=None, mustache=None, beard=None,
       eyes='heavy', brows='thin', head_w=470, crown=0.14, jaw=0.05, chin=0.16, square=2.04, outfit=[('heather', '#a4a8b0'), ('denim', '#2e5a8a'), ('lanyard',)], head_extras=[], props={'R': 'phone'}, shoes='#f2f2ee')),

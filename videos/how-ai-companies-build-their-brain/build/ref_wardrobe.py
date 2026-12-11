@@ -40,14 +40,14 @@ def garment(w, kind, args):
             if j % 2 == 0: gd.polygon(band(-1.4, 1.4, v0, v0 + 1 / 9, 24), fill=c2[:3] + (150,))
         for i in range(-n, n + 1):   # thin crossing lines
             u = i / n * 1.3 + 0.65 / n; gd.line([wrap(u, v) for v in np.linspace(0, 1, 20)], fill=shade(c1, 1.35)[:3] + (110,), width=A(0.01))
-        grain(G, a, 0.06, diag=True); put(G, shade=True, ink=0.0, auto_ink=False, roll=0.18, shadow=False); return True
+        grain(G, a, 0.06, diag=True); put(G, shade=True, ink=0.0, auto_ink=False, roll=0.08, shadow=False); return True
     if kind == 'heather':          # speckled knit
         c = col or (150, 154, 162, 255); G, gd = new(); gd.polygon(band(-1.4, 1.4, 0, 1.02), fill=c)
         r = random.Random(3)
         for _ in range(int(9000 * (a / 220) ** 2)):
             u, v = r.uniform(-1.3, 1.3), r.uniform(0, 1); x, y = wrap(u, v); s_ = a * 0.012
             gd.ellipse((x - s_, y - s_ * 0.6, x + s_, y + s_ * 0.6), fill=shade(c, r.choice([0.6, 0.75, 1.3, 1.45]))[:3] + (200,))
-        put(G, shade=True, auto_ink=False, roll=0.16, shadow=False); return True
+        put(G, shade=True, auto_ink=False, roll=0.08, shadow=False); return True
     if kind == 'gingham':
         c = col or (70, 120, 200, 255); G, gd = new(); gd.polygon(band(-1.4, 1.4, 0, 1.02), fill=(246, 246, 244, 255))
         n = 16
@@ -55,7 +55,7 @@ def garment(w, kind, args):
             if i % 2 == 0: gd.polygon(band(i / n * 1.3, (i + 1) / n * 1.3, 0, 1.02, 2), fill=c[:3] + (130,))
         for j in range(22):
             if j % 2 == 0: gd.polygon(band(-1.4, 1.4, j / 22, (j + 1) / 22, 20), fill=c[:3] + (130,))
-        grain(G, a, 0.04); put(G, shade=True, auto_ink=False, roll=0.16, shadow=False); return True
+        grain(G, a, 0.04); put(G, shade=True, auto_ink=False, roll=0.08, shadow=False); return True
     if kind in ('quilted', 'denim', 'hivis'):
         c = col or {'quilted': (110, 122, 60, 255), 'denim': (52, 92, 132, 255), 'hivis': (255, 132, 26, 255)}[kind]
         inner = 0.2 if kind != 'hivis' else 0.2
@@ -216,3 +216,26 @@ def _legs(self, img, d, pose, rnd):
     def blue(dd, pts, w, rnd_, **kw): kw['color'] = c; return old_stroke(dd, pts, w, rnd_, **kw)
     m.stroke = blue; _olegs(self, img, d, pose, rnd); m.stroke = old_stroke; self.lw = lw0
 CC.Crabey._legs = _legs
+
+# ------------------------------------------------------------------------------------------------ warm skin
+# the reference's peach faces shade to a darker WARM peach on the side away from the light (never grey-blue), with a
+# crisp cel edge, so the faces stay bright and alive
+def _head(self, img, rnd):
+    a, b, hx, hy = self.a, self.b, self.hx, self.hy
+    P = self._head_pts(hx, hy)
+    outer, inner = CC.brush_ring(P, self.ink_w, self.light, rnd)
+    self._head_outer, self._head_inner = outer, inner
+    hm = CC.poly_mask(img.size, inner); self._hm = hm
+    x0, y0 = int(hx - a * 1.1), int(hy - b * 1.2); x1, y1 = int(hx + a * 1.1), int(hy + b * 1.1)
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); lx, ly = self.light
+    cx, cy = hx + lx * a * 0.35, hy + ly * b * 0.35
+    dd = np.sqrt(((xx - cx) / a) ** 2 + ((yy - cy) / b) ** 2)
+    sh = np.clip((dd - 0.78) / 0.07, 0, 1) * 0.55 + np.clip(dd / 1.4, 0, 1) * 0.08
+    base = np.array(self.skin[:3], np.float32)
+    white = base.mean() > 235 and base.std() < 6
+    dark = np.array([138, 146, 178], np.float32) if white else base * np.array([0.78, 0.66, 0.62], np.float32)
+    col = base[None, None] * (1 - sh[..., None]) + dark[None, None] * sh[..., None]
+    hi = np.clip(1 - dd / 0.5, 0, 1)[..., None] * 0.08; col = col * (1 - hi) + 255 * hi
+    patch = Image.fromarray(np.concatenate([col.clip(0, 255), np.full(sh.shape + (1,), 255, np.float32)], -1).astype(np.uint8))
+    img.paste(patch, (x0, y0), hm.crop((x0, y0, x1, y1)))
+CC.Crabey._head = _head
