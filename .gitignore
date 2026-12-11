@@ -1,3 +1,4 @@
 videos/*/final/*.mp4
 videos/*/final/*.wav
 videos/*/final/*.capframes/
+videos/*/preview/ai_test/*.mp4
