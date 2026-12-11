@@ -369,5 +369,9 @@ function continuous(i, at) {
 export const SHOTS = LIST.map((s, i) => ({ id: String(i + 1).padStart(2, '0'), ...s, at: withBeat(continuous(i, s.at)), land: LANDS[i],
   from: i === 0 ? 0 : (PLACE[i] === PLACE[i - 1] ? LANDS[i] - 10 : LANDS[i] - 9),
   to: i === LIST.length - 1 ? TOTAL - 1 : (PLACE[i + 1] === PLACE[i] ? LANDS[i + 1] - 11 : LANDS[i + 1] - 2) }));
-export const THUMB = null;
+// the thumbnail (user, 2026-12-11): Mina, panicked, among the 17 products on the counter at night; text is added in thumb.py
+export const THUMB = { id: 'thumb', from: 0, to: 0, at: (f, w) => ({ cam: ASP < 1 ? { pos: [0.1, 1.38, 0.45], tgt: [-0.6, 1.25, -2.3], fov: 52 } : { pos: [0.75, 1.36, -0.05], tgt: [-0.2, 1.18, -2.5], fov: 46 },
+  state: { ...NIGHT, week: 0, sparkle: [[-1.25, 1.1, -2.95, -20], [-0.6, 1.12, -2.9, -10], [0.2, 1.1, -2.9, -5]] },
+  chars: { mina: mina('mina', [-0.65, 0, -1.7], [0.8, 0.5], { e: { scared: 1 }, grit: 1, a: ['scratch', 'hold'], p: { R: 'serum' }, faceCam: 1, blink: 0, look: [0, 0] }) },
+  opts: O(2.6, 3, { bloom: 0.12 }), sun: [-0.3, 0, -2.4, 4] }) };
 export { WS, WE_, TEXT, words };

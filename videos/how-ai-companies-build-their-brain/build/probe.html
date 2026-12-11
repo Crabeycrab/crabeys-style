@@ -1,0 +1,7 @@
+<!doctype html><html><body><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const names = await (await fetch('assets/ph/models.json')).json(); const out = {}; const L = new GLTFLoader();
+for (const n of names) { try { const g = await L.loadAsync(`assets/ph/models/${n}/${n}.gltf`); const b = new THREE.Box3().setFromObject(g.scene); const s = b.getSize(new THREE.Vector3()); out[n] = { size: s.toArray().map(v => +v.toFixed(2)), min: b.min.toArray().map(v => +v.toFixed(2)), meshes: g.scene.children.length, names: g.scene.children.slice(0, 12).map(c => c.name) }; } catch (e) { out[n] = 'ERR ' + e.message; } }
+window.OUT = out; window.DONE = true;
+</script></body></html>
