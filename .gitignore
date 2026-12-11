@@ -2,3 +2,7 @@ videos/*/final/*.mp4
 videos/*/final/*.wav
 videos/*/final/*.capframes/
 videos/*/preview/ai_test/*.mp4
+videos/reference_study2/
+videos/style_refs2/out3d/
+videos/style_refs2/bg/
+videos/style_refs2/build/node_modules

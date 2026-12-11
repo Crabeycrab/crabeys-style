@@ -1,0 +1,26 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Background plates for the style reference pictures (2026-12-11): this castle world at dusk, no characters, through the
+// usual pipeline (ink, AO, DOF, bloom, grade). renderFrame(i) renders preset camera i.
+import * as THREE from 'three';
+import { Pipeline, W, H } from './lib/engine.js';
+import { buildWorld } from './sets/world.js';
+const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
+const pipe = new Pipeline(canvas); const cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 6000);
+const w = buildWorld(); const scene = w.scene;
+const P = [
+  { pos: [4.5, 0.55, 13], tgt: [-1.5, 2.6, 1], fov: 50, focus: 6, range: 12, sun: [0, 0, 8, 22] },     // 0 low angle in the garden toward the palace
+  { pos: [1.2, 1.6, 9.0], tgt: [-2.5, 1.9, 1.5], fov: 34, focus: 1.2, range: 1.5, sun: [0, 0, 6, 16] }, // 1 close-up plate: palace soft behind
+  { pos: [-14, 2.2, 26], tgt: [3, 1.2, 6], fov: 46, focus: 18, range: 24, sun: [-2, 0, 12, 26] },       // 2 wide: the garden and the palace
+];
+window.renderFrame = async (i, jpg) => {
+  const p = P[i]; w.reset(); w.apply({ time: Q.get('time') || 'dusk' }, 0); if (w.update) w.update(0);
+  cam.fov = p.fov; cam.position.set(...p.pos); cam.lookAt(new THREE.Vector3(...p.tgt)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  if (w.onCam) w.onCam(cam, 0); w.aimSun(p.sun.slice(0, 3), p.sun[3]); scene.updateMatrixWorld(true);
+  pipe.render(scene, cam, { focus: p.focus, focusRange: p.range, bloom: 0.45, grade: { tint: [1.04, 0.97, 1.02], sat: 1.05, contrast: 0.98, lift: [0.05, 0.035, 0.06], vig: 0.7 } }, null);
+  return canvas.toDataURL(jpg ? 'image/jpeg' : 'image/png', 0.95);
+};
+const Q = new URLSearchParams(location.search);
+window.READY = true;
+</script></body></html>
