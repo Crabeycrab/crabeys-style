@@ -100,7 +100,7 @@ export async function buildWorld() {
     g.add(mesh(tiled(new THREE.PlaneGeometry(150, 46), 150, 46, 4), pbr('concrete_floor_02'), 0, 0.0, -48, { rot: [-Math.PI / 2, 0, 0], cast: false }));
     // cooling towers: hyperboloid concrete shells (real weathered concrete), a rim, the open base on legs
     const conc = pbr('concrete_wall_008', { side: THREE.DoubleSide, color: '#f4ece2', normal: 2.5 });
-    for (const [x, z] of [[-30, -86], [30, -96]]) {
+    for (const [x, z] of [[-34, -150], [26, -168]]) {   // far back so the tops and steam sit in frame over the characters
       const pts = []; for (let i = 0; i <= 30; i++) { const t = i / 30, y = t * 62; const rad = 15 - 7.2 * Math.sin(Math.min(1, t * 1.25) * Math.PI * 0.62) + (t > 0.8 ? (t - 0.8) * 10 : 0); pts.push(new THREE.Vector2(rad, y)); }
       const lg = new THREE.LatheGeometry(pts, 96); const uv = lg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 18, uv.getY(i) * 12);
       g.add(mesh(lg, conc, x, 6, z));
@@ -110,7 +110,7 @@ export async function buildWorld() {
     }
     // reactor containment dome and the turbine hall with lit windows, ducts, a stack of pipes
     const domeM = pbr('concrete_wall_008', { color: '#efe6da' });
-    g.add(mesh(tiled(new THREE.CylinderGeometry(13, 13, 18, 64, 1, true), 82, 18, 4), domeM, 2, 9, -62)); g.add(mesh(new THREE.SphereGeometry(13, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), pbr('brushed_concrete', { color: '#f2eadf' }), 2, 18, -62));
+    g.add(mesh(tiled(new THREE.CylinderGeometry(13, 13, 18, 64, 1, true), 82, 18, 4), domeM, -52, 9, -82)); g.add(mesh(new THREE.SphereGeometry(13, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), pbr('brushed_concrete', { color: '#f2eadf' }), -52, 18, -82));
     const hall = new THREE.Group(); hall.position.set(42, 0, -52); g.add(hall); hall.add(pbox(46, 16, 18, pbr('brushed_concrete', { color: '#d6cec0' }), 5, 0, 0, 0)); hall.add(pbox(47, 1, 19, metal('#6a6e72', 0.6), 1, 0, 16, 0));
     for (let k = 0; k < 10; k++) { const wdw = box(2.6, 4.2, 0.12, glowM('#ffd9a8', 1.2), -20 + k * 4.4, 9, 9.03); wdw.userData.ink = false; hall.add(wdw); }
     for (let k = 0; k < 5; k++) hall.add(mesh(new THREE.CylinderGeometry(0.7, 0.7, 40, 20), metal('#b8bcc0', 0.3), 0, 4 + k * 1.6, 9.8, { rot: [0, 0, Math.PI / 2] }));
@@ -132,7 +132,7 @@ export async function buildWorld() {
     for (const [x, z] of [[17, -25], [17.9, -25.1]]) prop('wooden_crate_01', { x, z, ry: 0.2, s: 1.6, parent: g }); prop('wooden_crate_01', { x: 17.4, y: 0.56, z: -25.05, ry: -0.3, s: 1.6, parent: g });
     prop('concrete_road_barrier', { x: -3, z: -24.8, ry: 0.1, s: 1.1, parent: g }); prop('concrete_road_barrier', { x: -1.2, z: -24.9, ry: -0.05, s: 1.1, parent: g });
     prop('small_lpg_tank', { x: 20, z: -25.6, parent: g }); prop('small_lpg_tank', { x: 20.5, z: -25.9, parent: g }); prop('hand_truck', { x: 21.5, z: -25.3, ry: -0.6, parent: g });
-    prop('security_light', { x: 0, y: 2.4, z: -21.9, ry: Math.PI, s: 1.4, parent: g }); prop('cement_bag', { x: 8.5, z: -19.6, ry: 0.4, parent: g }); prop('cement_bag', { x: 8.8, y: 0.17, z: -19.5, ry: 1.0, parent: g });
+    prop('cement_bag', { x: 8.5, z: -19.6, ry: 0.4, parent: g }); prop('cement_bag', { x: 8.8, y: 0.17, z: -19.5, ry: 1.0, parent: g });
     for (const [x, z, s] of [[-24, -18, 1.4], [26, -17, 1.2], [-36, -19, 1.6]]) prop('shrub_02', { pick: ['shrub_02_a'], x, z, s, parent: g });
     prop('tree_small_02', { x: -20, z: -14, s: 1.8, parent: g }); prop('island_tree_01', { x: 30, z: -12, s: 1.5, parent: g }); prop('tree_small_02', { x: 44, z: -16, s: 2.1, parent: g });
     // a big cable drum by the fence

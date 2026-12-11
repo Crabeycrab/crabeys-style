@@ -308,7 +308,7 @@ for _fn in list(vars(CC).values()) + list(vars(_cw).values()):
 _osetup = CC.Crabey._setup
 def _setup(self, k):
     _osetup(self, k); a = self.a; b = 1.12 * a; Hh = 2 * b
-    self.b, self.Hh = b, Hh; self.hy = 0.75 * a + b
+    self.b, self.Hh = b, Hh; self.hy = (0.75 + (0.75 if getattr(self, 'hat', None) == 'chef' else 0.25 if getattr(self, 'hat', None) == 'hardhat' else 0)) * a + b   # room for tall hats (the chef hat was clipped)
     self.btop = self.hy + b - 0.14 * Hh; self.bbot = self.btop + self.body_h * Hh; self.fy = self.hy - b + self.height * Hh; self.H = int(self.fy + 0.16 * Hh)
 CC.Crabey._setup = _setup
 
@@ -334,8 +334,10 @@ def _drape(self, img, before):
     diff = (np.abs(after.astype(np.int16) - before.astype(np.int16)).sum(2) > 6)
     y0, y1 = int(self.btop - a * 0.1), int(self.bbot + a * 0.05); diff[:max(0, y0)] = False; diff[y1:] = False
     if diff.sum() < 100: return
-    m = Image.fromarray((diff * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(int(self.ink_w * 2.4) | 1)).filter(ImageFilter.GaussianBlur(a * 0.02))
     ys = np.where(diff.any(1))[0]; t, bt = ys[0], ys[-1]; H = bt - t
+    xs_ = np.where(diff.any(0))[0]; bx0, bx1 = max(0, xs_[0] - 8), xs_[-1] + 9; by0, by1 = max(0, t - 8), bt + 9
+    mc = Image.fromarray((diff[by0:by1, bx0:bx1] * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(int(self.ink_w * 2.4) | 1)).filter(ImageFilter.GaussianBlur(a * 0.02))
+    m = Image.new('L', img.size, 0); m.paste(mc, (bx0, by0))
     row = lambda v: np.where(diff[int(t + v * H)])[0]
     def edges(v):
         xs = row(v); return (xs[0], xs[-1]) if len(xs) else (self.hx - a * 0.5, self.hx + a * 0.5)
@@ -362,5 +364,5 @@ def _drape(self, img, before):
     Sh = ImageChops.multiply(Sh.filter(bl), m); Hi = ImageChops.multiply(Hi.filter(ImageFilter.GaussianBlur(a * 0.02)), m)
     arr = np.array(img).astype(np.float32)
     sh = np.array(Sh, np.float32)[..., None] / 255.0; hi = np.array(Hi, np.float32)[..., None] / 255.0
-    arr[..., :3] = arr[..., :3] * (1 - 0.3 * sh) + (255 - arr[..., :3]) * 0.16 * hi
+    arr[..., :3] = arr[..., :3] * (1 - 0.36 * sh) + (255 - arr[..., :3]) * 0.16 * hi
     img.paste(Image.fromarray(arr.clip(0, 255).astype(np.uint8)), (0, 0))
