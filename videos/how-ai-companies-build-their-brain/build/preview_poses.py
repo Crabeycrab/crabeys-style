@@ -19,10 +19,9 @@ POSES = {   # name: (character, expression, (far arm, near arm), facing)
   'kenji_river': ('kenji', 'sad', ('down', 'hold'), -0.3),
 }
 if __name__ == '__main__':
+    from toon2d import CAST   # the reference-style characters (user, 2026-12-11)
     os.makedirs(OUT, exist_ok=True); meta = {}
     for name, (who, e, arms, f) in POSES.items():
-        c, _ = cast.build(who); c.cel = True; c.facing = f; c.light = (-0.6, -0.8)
-        im = c.render(None, e, arms, out_h=1100)
-        bb = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox(); im = im.crop(bb)
+        im = CAST[who].render(e, arms, f, out_h=1000)
         im.save(os.path.join(OUT, name + '.png')); meta[name] = [im.width, im.height]; print(name, im.size)
     json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'))
