@@ -26,6 +26,7 @@ const LIGHTS = {   // faces stay bright: shade is a light cool tint, never a mud
   dusk: { key: [1.08, 0.96, 0.86], shade: [0.82, 0.8, 0.94], rim: [255, 176, 110], rk: 0.85, grad: 0.55 },
   party: { key: [1.04, 0.96, 0.96], shade: [0.82, 0.8, 0.98], rim: [255, 190, 220], rk: 0.9, grad: 0.5 },
   studio: { key: [1.06, 1.0, 0.98], shade: [0.88, 0.86, 0.96], rim: [255, 200, 225], rk: 0.8, grad: 0.5 },
+  indoor: { key: [1.06, 1.0, 0.92], shade: [0.82, 0.8, 0.86], rim: [255, 224, 180], rk: 0.6, grad: 0.85 },
 };
 const LT = () => LIGHTS[w.state && w.state.time] || LIGHTS.day;
 const KEY = new THREE.Color(), SHADE = new THREE.Color();
@@ -144,7 +145,9 @@ async function prepare(shot, f, withSprites) {
     cd.mesh.scale.y *= 1 + 0.008 * Math.sin((f + SEED(key) * 13) / 17); // breathing
     { const pc = (shot.at(f - 1, w).chars || {})[key]; const v = (cs.hl || 0) - ((pc && pc.hl) || 0); const k = Math.min(0.045, Math.abs(v) * 0.7); cd.mesh.scale.y *= 1 + k; cd.mesh.scale.x *= 1 - k * 0.6; }   // a fast hop stretches the body a little, the landing settles it
     cd.group.updateMatrixWorld(true); placed[key] = { cs, r, cd, meta };
-    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); lampLight(cd, meta, key); { const s2 = w.sunDir.clone().transformDirection(cam.matrixWorldInverse); const vis = sunVis([cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5)]); cd.grad(s2.x, s2.y, vis * (LT().grad ?? 0.5)); } }
+    if (MODE === 'render') { scene.updateMatrixWorld(true); KEY.setRGB(...LT().key); SHADE.setRGB(...LT().shade); cd.light(sunVis([cd.worldPoint(meta.hx, meta.hy), cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5), cd.worldPoint(meta.hx, meta.feet - 0.08)]), KEY, SHADE); lampLight(cd, meta, key); { const s2 = w.sunDir.clone().transformDirection(cam.matrixWorldInverse); const vis = sunVis([cd.worldPoint(meta.hx, (meta.hy + meta.feet) * 0.5)]); cd.grad(s2.x, s2.y, Math.max(0.55, vis) * Math.min(1, (LT().grad ?? 0.5) * 1.6));
+      /* the card takes the scene's own light colours: warm side = the sun, cool side = the sky (user: characters never match the background) */
+      cd.gu.uWarm.value.copy(w.sun.color).multiplyScalar(0.5).addScalar(0.55); cd.gu.uCool.value.copy(scene.environment ? new THREE.Color(0.78, 0.8, 0.92) : new THREE.Color(0.8, 0.84, 0.97)); } }
     const hand = s => cd.worldPoint(meta.hands[s][0], meta.hands[s][1]);
     if (cs.reins) { const cart = typeof cs.reins.cart === 'number' ? w.carts[cs.reins.cart] : w.stall; cart.userData.setReins([hand('L'), hand('R')], cs.reins.taut || 0); }
     if (cs.holds && cs.holds.obj === 'loose') { const a = hand('far'), b = hand('near'); const lo = w.loose; lo.visible = true; const dir = b.clone().sub(a); const mid = a.clone().add(b).multiplyScalar(0.5);

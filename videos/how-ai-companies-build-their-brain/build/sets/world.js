@@ -58,11 +58,11 @@ export async function buildWorld() {
   }
   // many grass clumps as instances (real scanned grass)
   function grass(pointsFn, n, seed, parent) {
-    const parts = []; kits.grass_medium_01.traverse(o => { if (o.isMesh && /tall|mid|large/.test(o.name)) parts.push(o); });
+    const parts = []; kits.grass_medium_01.traverse(o => { if (o.isMesh && /tall|mid/.test(o.name)) parts.push(o); }); parts.forEach(p => { p.material = p.material.clone(); p.material.color = new THREE.Color('#b8e07a'); });
     const r = rng(seed); const per = Math.ceil(n / parts.length); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
     parts.forEach((p, k) => { const geo = p.geometry.clone(); geo.computeBoundingBox(); const bb = geo.boundingBox; geo.translate(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
       const im = new THREE.InstancedMesh(geo, p.material, per); im.castShadow = false; im.receiveShadow = true; im.userData.ink = false;
-      for (let i = 0; i < per; i++) { const [x, z] = pointsFn(r); q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * 6.28); const s = 2.0 + r() * 2.2; m4.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(s, s * (0.9 + r() * 0.8), s)); im.setMatrixAt(i, m4); }
+      for (let i = 0; i < per; i++) { const [x, z] = pointsFn(r); q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * 6.28); const s = 1.0 + r() * 0.9; m4.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(s, s * (0.9 + r() * 0.8), s)); im.setMatrixAt(i, m4); }
       parent.add(im); });
   }
 
@@ -71,8 +71,8 @@ export async function buildWorld() {
   for (const [k, f] of [['dusk', 'belfast_sunset_puresky'], ['day', 'kloofendal_48d_partly_cloudy_puresky']]) { const t = await RG.loadAsync(`${PH}hdri/${f}.hdr`); t.mapping = THREE.EquirectangularReflectionMapping; hdr[k] = t; }
   const TIMES = {
     day: { dir: [-0.45, 0.62, 0.62], col: '#fff3e2', int: 3.4, hemi: ['#cfe0f6', '#8a7a60', 0.35], env: 0.9, bgI: 0.95, sky: 'day', fog: ['#dfe8f0', 160, 1400] },
-    dusk: { dir: [0.7, 0.24, 0.66], col: '#ffc890', int: 3.8, hemi: ['#d0b0c8', '#5a4a40', 0.3], env: 0.85, bgI: 1.0, sky: 'dusk', fog: ['#e8c0a8', 200, 1600] },
-    indoor: { dir: [0.75, 0.42, 0.5], col: '#fff0dc', int: 3.0, hemi: ['#f0e6d8', '#7a6a58', 0.45], env: 0.75, bgI: 0.9, sky: 'day', fog: ['#e6ecf0', 160, 1400] },
+    dusk: { dir: [0.92, 0.3, 0.25], col: '#ffc890', int: 4.0, hemi: ['#d0b0c8', '#5a4a40', 0.3], env: 0.85, bgI: 1.0, sky: 'dusk', fog: ['#e8c0a8', 200, 1600] },
+    indoor: { dir: [0.75, 0.42, 0.5], col: '#fff0dc', int: 3.0, hemi: ['#f6efe6', '#8a7a68', 0.9], env: 1.1, bgI: 0.9, sky: 'day', fog: ['#e6ecf0', 160, 1400] },
   };
   S.fog = new THREE.Fog('#dfe8f0', 160, 1400);
   const sun = new THREE.DirectionalLight('#fff3e2', 3.4); add(sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
@@ -147,7 +147,7 @@ export async function buildWorld() {
   { const g = new THREE.Group(); g.position.copy(DINER); add(g); const W = 9, D = 7, H = 3.2;
     const fl = checker(91, { a: '#7aa88c', b: '#efe6cf', n: 12 }); fl.repeat.set(1.5, 1.2);
     g.add(mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: fl, roughness: 0.22, envMapIntensity: 0.9, normalMap: pbr('concrete_floor_02').normalMap }), 0, 0, -D / 2, { rot: [-Math.PI / 2, 0, 0], cast: false }));
-    const plaster = pbr('clay_plaster', { color: '#fff2e0' }), wain = pbr('clay_plaster', { color: '#3f6e52', rough: 0.6 });
+    const plaster = pbr('clay_plaster', { color: '#ffffff' }), wain = pbr('clay_plaster', { color: '#3f6e52', rough: 0.6 });
     g.add(pbox(W, 1.1, 0.12, wain, 1.5, 0, 0, -D)); g.add(pbox(W, H - 1.1, 0.12, plaster, 1.5, 0, 1.1, -D)); g.add(box(W, 0.08, 0.16, paint('#efe6cf', 0.4), 0, 1.1, -D + 0.06));
     g.add(pbox(0.12, 1.1, D, wain, 1.5, -W / 2, 0, -D / 2)); g.add(pbox(0.12, H - 1.1, D, plaster, 1.5, -W / 2, 1.1, -D / 2));
     // the right wall is built around the window opening (z -5.4..-1.0, y 1.1..2.9) so the view really shows through

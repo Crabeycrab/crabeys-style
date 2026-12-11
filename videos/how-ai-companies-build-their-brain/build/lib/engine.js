@@ -144,7 +144,8 @@ export class SpriteCard {
         #ifdef USE_MAP
         { vec2 q = (vMapUv - .5) * vec2(2. * uAsp, 2.); float t = clamp(.5 + .5 * dot(q, uDir) * 1.6, 0., 1.); t = t * t * (3. - 2. * t);
           vec2 hd = (vMapUv - uHead.xy) * vec2(uAsp, 1.); float face = 1. - smoothstep(uHead.z * .8, uHead.z * 1.05, length(hd));
-          vec3 g = mix(uCool * .8, uWarm, t); diffuseColor.rgb *= mix(vec3(1.), g, uGrad * (1. - .85 * face)); }
+          vec3 g = mix(uCool * .8, uWarm, t); diffuseColor.rgb *= mix(vec3(1.), g, uGrad * (1. - .6 * face));
+          float occ = mix(.8, 1., smoothstep(.0, .3, vMapUv.y)); diffuseColor.rgb *= mix(1., occ, uGrad); }   /* darker toward the ground: the body sits in the scene's ambient occlusion */
         #endif`); };
     this.mat.customProgramCacheKey = () => 'cardgrad';
     this.mesh = new THREE.Mesh(this.geo, this.mat); this.mesh.castShadow = false; this.mesh.receiveShadow = false;
