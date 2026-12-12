@@ -9,7 +9,7 @@ import { Pipeline, loadSprite, SpriteCard, W, H } from './lib/engine.js';
 const _SM = await import('./' + (new URLSearchParams(location.search).get('shots') || 'shots.js'));   // ?shots=shots_x.js: a test shot file (set builders)
 const { SHOTS: SHOTS0, THUMB, TOTAL, words } = _SM;
 import { buildWorld } from './sets/world.js';
-import { blink, viseme, clamp } from './lib/anim.js';
+import { blink, viseme, clamp, FPS } from './lib/anim.js';
 const Q = new URLSearchParams(location.search); const MODE = Q.get('mode') || 'render'; const SHOTS = Q.has('thumb') ? [THUMB] : SHOTS0;
 const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
 const pipe = MODE === 'render' ? new Pipeline(canvas) : null;
@@ -129,7 +129,7 @@ function applyState(st, f) { w.apply(st, f); }
 // pose the shot: camera, world state, characters (as requests, or as lit cards with their sprites)
 async function prepare(shot, f, withSprites) {
   w.reset(); Object.values(cards).forEach(c => (c.group.visible = false)); Object.values(discs).forEach(d => (d.visible = false));
-  const st = shot.at(f, w); if (Q.has('nochars')) st.chars = {}; setCam(st.cam); applyState(st.state || {}, f); w.update(f / 30); if (w.onCam) w.onCam(cam, f); glowLights(f);
+  const st = shot.at(f, w); if (Q.has('nochars')) st.chars = {}; setCam(st.cam); applyState(st.state || {}, f); w.update(f / FPS); if (w.onCam) w.onCam(cam, f); glowLights(f);
   if (st.sun) w.aimSun(st.sun.slice(0, 3), st.wide ? st.sun[3] : Math.max(40, st.sun[3])); scene.updateMatrixWorld(true);
   // lanterns carried by characters become real lights before anyone is lit or posed
   { const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); right.y = 0; right.normalize(); const held = [];

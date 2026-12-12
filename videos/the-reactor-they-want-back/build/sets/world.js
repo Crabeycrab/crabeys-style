@@ -22,7 +22,7 @@ export const PLANT = new THREE.Vector3(0, 0, 0), DINER = new THREE.Vector3(120, 
 // extra places, each built by its own module sets/<file>.js (export async function build(K, O) -> { apply(st, f)?, update(t)? })
 export const KITCHEN = new THREE.Vector3(360, 0, 0), CONTROL = new THREE.Vector3(480, 0, 0), DATAHALL = new THREE.Vector3(600, 0, 0),
   GYM = new THREE.Vector3(720, 0, 0), TURBINE = new THREE.Vector3(840, 0, 0), EXPLAIN = new THREE.Vector3(960, 0, 0), DIORAMA = new THREE.Vector3(1080, 0, 0);
-const MODULES = [['dressing', new THREE.Vector3(0, 0, 0)], ['kitchen', KITCHEN], ['control', CONTROL], ['datahall', DATAHALL], ['gym', GYM], ['turbine', TURBINE], ['explain', EXPLAIN], ['diorama', DIORAMA]];
+const MODULES = [['dressing', new THREE.Vector3(0, 0, 0)], ['town', STREET], ['kitchen', KITCHEN], ['control', CONTROL], ['datahall', DATAHALL], ['gym', GYM], ['turbine', TURBINE], ['explain', EXPLAIN], ['diorama', DIORAMA]];
 export function ground() { return 0; }
 const hash = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 const PH = 'assets/ph/';
@@ -242,7 +242,7 @@ export async function buildWorld() {
     get sunDir() { return state.sunDir; },
     groundAt() { return 0; },
     reset() { this.practicals = []; },
-    apply(st, f) { if (st.time) setTime(st.time); const t = f / 30;
+    apply(st, f) { if (st.time) setTime(st.time); const t = f / 24;
       steams.forEach(s => { const big = s.userData.big ? 2 : 1; const u = ((t * 0.06 + s.userData.k / 18) % 1); const x0 = s.userData.big ? s.userData.x - STREET.x : s.userData.x;
         s.position.set(x0 + Math.sin(s.userData.k * 2.1 + t * 0.3) * (2 + u * 10) * big + u * 16 * big, (s.userData.big ? 120 : 68) + u * 50 * big, s.userData.z + Math.cos(s.userData.k * 1.7) * 3 * big); const sc = (16 + u * 34) * big; s.scale.set(sc, sc * 0.85, 1); s.material.opacity = 0.92 * (1 - u * 0.75); }); mods.forEach(m => m.apply && m.apply(st, f)); },
     setHeld() {},

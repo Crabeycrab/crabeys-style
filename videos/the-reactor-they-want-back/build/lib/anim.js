@@ -1,6 +1,6 @@
 // Animation helpers (SKILL.md §4-6): named easing per track, damped springs, bouncy head reactions,
 // blinks, talking mouths from word timings, walk cycle. Everything in frames at 30 fps; seeded randomness.
-export const FPS = 30;
+export const FPS = 24;   // this video renders at 24 fps (long story video; 13 h of CPU render at 30 fps was too slow)
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const E = {
