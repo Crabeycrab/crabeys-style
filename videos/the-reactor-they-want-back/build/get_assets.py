@@ -16,6 +16,24 @@ def get(url, path):
     with _open(url, 120) as r, open(tmp, 'wb') as f: f.write(r.read())
     os.replace(tmp, path)
 def files(aid): return json.load(_open(f'https://api.polyhaven.com/files/{aid}', 60))
+if __name__ == '__main__' and len(sys.argv) > 1:   # python3 get_assets.py model_a model_b tex:texture_name hdri:name  (fetch just these)
+    for a in sys.argv[1:]:
+        if a.startswith('tex:'): TEXTURES[:] = [a[4:]]; MODELS[:] = []; HDRIS.clear()
+        elif a.startswith('hdri:'): HDRIS.clear(); HDRIS[a[5:]] = '2k'; TEXTURES[:] = []; MODELS[:] = []
+        else: TEXTURES[:] = []; MODELS[:] = [a]; HDRIS.clear()
+        for h, res in HDRIS.items(): get(files(h)['hdri'][res]['hdr']['url'], os.path.join(OUT, 'hdri', h + '.hdr')); print('hdri', h, flush=True)
+        for t in TEXTURES:
+            f = files(t)
+            for key, name in (('Diffuse', 'diff'), ('nor_gl', 'nor'), ('Rough', 'rough'), ('AO', 'ao')):
+                if key in f and '1k' in f[key]:
+                    fm = f[key]['1k'].get('jpg') or f[key]['1k'].get('png'); ext = fm['url'].rsplit('.', 1)[1]; get(fm['url'], os.path.join(OUT, 'tex', t, f'{name}.{ext}'))
+            print('tex', t, flush=True)
+        for m in MODELS:
+            g = files(m)['gltf']['1k']['gltf']; base = os.path.join(OUT, 'models', m)
+            get(g['url'], os.path.join(base, m + '.gltf'))
+            for rel, inc in g.get('include', {}).items(): get(inc['url'], os.path.join(base, rel))
+            print('model', m, flush=True)
+    sys.exit(0)
 if __name__ == '__main__':
     for h, res in HDRIS.items():
         get(files(h)['hdri'][res]['hdr']['url'], os.path.join(OUT, 'hdri', h + '.hdr')); print('hdri', h, flush=True)

@@ -19,6 +19,10 @@ import { canvasTex, rng, checker } from '../lib/paint.js';
 import { uTime } from './nature.js';
 
 export const PLANT = new THREE.Vector3(0, 0, 0), DINER = new THREE.Vector3(120, 0, 0), STREET = new THREE.Vector3(240, 0, 0);
+// extra places, each built by its own module sets/<file>.js (export async function build(K, O) -> { apply(st, f)?, update(t)? })
+export const KITCHEN = new THREE.Vector3(360, 0, 0), CONTROL = new THREE.Vector3(480, 0, 0), DATAHALL = new THREE.Vector3(600, 0, 0),
+  GYM = new THREE.Vector3(720, 0, 0), TURBINE = new THREE.Vector3(840, 0, 0), EXPLAIN = new THREE.Vector3(960, 0, 0), DIORAMA = new THREE.Vector3(1080, 0, 0);
+const MODULES = [['dressing', new THREE.Vector3(0, 0, 0)], ['kitchen', KITCHEN], ['control', CONTROL], ['datahall', DATAHALL], ['gym', GYM], ['turbine', TURBINE], ['explain', EXPLAIN], ['diorama', DIORAMA]];
 export function ground() { return 0; }
 const hash = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 const PH = 'assets/ph/';
@@ -56,6 +60,8 @@ export async function buildWorld() {
     const b = new THREE.Box3().setFromObject(g); const c = b.getCenter(new THREE.Vector3()); g.children.forEach(m => { m.position.x -= c.x; m.position.z -= c.z; m.position.y -= b.min.y; });
     const w = new THREE.Group(); w.add(g); w.position.set(x, y, z); w.rotation.y = ry; w.scale.setScalar(s); parent.add(w); return w;
   }
+  // load more Poly Haven props on demand (modules call this before prop())
+  async function need(list) { await Promise.all(list.filter(n => !kits[n]).map(async n => { kits[n] = (await GL.loadAsync(`${PH}models/${n}/${n}.gltf`)).scene; kits[n].updateMatrixWorld(true); })); }
   // many grass clumps as instances (real scanned grass)
   function grass(pointsFn, n, seed, parent) {
     const parts = []; kits.grass_medium_01.traverse(o => { if (o.isMesh && /tall|mid/.test(o.name)) parts.push(o); }); parts.forEach(p => { p.material = p.material.clone(); p.material.color = new THREE.Color('#e4ff9a'); });
@@ -228,18 +234,22 @@ export async function buildWorld() {
 
   const pool = [0, 1, 2].map(() => { const l = new THREE.PointLight('#fff4e0', 0, 9, 1.6); add(l); return l; });
   function aimSun(target, size) { sun.target.position.set(...target); sun.position.copy(sun.target.position).add(state.sunDir.clone().multiplyScalar(200)); Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 10, far: 600 }); sun.shadow.camera.updateProjectionMatrix(); }
+  // ---------- the extra places (one module each; a missing or broken module only leaves its place empty) ----------
+  const K = { THREE, S, add, prop, need, grass, pbr, tiled, pbox, mesh, box, boxB, cyl, sph, plane, M, glowM, glass, paint, metal, canvasTex, rng, checker, L, steams, steamTex, kits, hash, uTime, PH, TL };
+  const mods = [];
+  for (const [file, O] of MODULES) { try { const mod = await import(`./${file}.js`); const r = await mod.build(K, O); if (r) mods.push(r); } catch (e) { if (!String(e).includes('Failed to fetch')) console.log('set module', file, 'failed:', e && e.stack || e); } }
   const world = { scene: S, sun, state, setTime, aimSun, ground, practicals: [],
     get sunDir() { return state.sunDir; },
     groundAt() { return 0; },
     reset() { this.practicals = []; },
     apply(st, f) { if (st.time) setTime(st.time); const t = f / 30;
       steams.forEach(s => { const big = s.userData.big ? 2 : 1; const u = ((t * 0.06 + s.userData.k / 18) % 1); const x0 = s.userData.big ? s.userData.x - STREET.x : s.userData.x;
-        s.position.set(x0 + Math.sin(s.userData.k * 2.1 + t * 0.3) * (2 + u * 10) * big + u * 16 * big, (s.userData.big ? 120 : 68) + u * 50 * big, s.userData.z + Math.cos(s.userData.k * 1.7) * 3 * big); const sc = (16 + u * 34) * big; s.scale.set(sc, sc * 0.85, 1); s.material.opacity = 0.92 * (1 - u * 0.75); }); },
+        s.position.set(x0 + Math.sin(s.userData.k * 2.1 + t * 0.3) * (2 + u * 10) * big + u * 16 * big, (s.userData.big ? 120 : 68) + u * 50 * big, s.userData.z + Math.cos(s.userData.k * 1.7) * 3 * big); const sc = (16 + u * 34) * big; s.scale.set(sc, sc * 0.85, 1); s.material.opacity = 0.92 * (1 - u * 0.75); }); mods.forEach(m => m.apply && m.apply(st, f)); },
     setHeld() {},
     lightsNow() { const out = []; pool.forEach(pl => { if (pl.intensity > 0.01) out.push({ p: pl.position.clone(), col: pl.color.clone(), i: pl.intensity, r: pl.distance }); }); return out; },
     onCam(cam, f) { const c = cam.position; const near = lampPos.map(l => ({ l, d: l.p.distanceTo(c) })).sort((a, b) => a.d - b.d).slice(0, pool.length);
       pool.forEach((pl, i) => { const n = near[i]; if (!n) { pl.intensity = 0; return; } pl.position.copy(n.l.p); pl.color.set(n.l.col); pl.distance = n.l.r; pl.intensity = n.l.i; }); this.practicals = []; },
-    update(t) { uTime.value = t; },
+    update(t) { uTime.value = t; mods.forEach(m => m.update && m.update(t)); },
   };
   setTime('day'); world.reset(); aimSun([0, 0, -10], 30);
   return world;

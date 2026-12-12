@@ -6,7 +6,8 @@
 //        (default)   -> window.renderFrame(f): the frame
 import * as THREE from 'three';
 import { Pipeline, loadSprite, SpriteCard, W, H } from './lib/engine.js';
-import { SHOTS as SHOTS0, THUMB, TOTAL, words } from './shots.js';
+const _SM = await import('./' + (new URLSearchParams(location.search).get('shots') || 'shots.js'));   // ?shots=shots_x.js: a test shot file (set builders)
+const { SHOTS: SHOTS0, THUMB, TOTAL, words } = _SM;
 import { buildWorld } from './sets/world.js';
 import { blink, viseme, clamp } from './lib/anim.js';
 const Q = new URLSearchParams(location.search); const MODE = Q.get('mode') || 'render'; const SHOTS = Q.has('thumb') ? [THUMB] : SHOTS0;
