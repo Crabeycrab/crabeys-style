@@ -317,7 +317,21 @@ CC.Crabey._setup = _setup
 import inspect, textwrap
 _src = textwrap.dedent(inspect.getsource(_obody))
 _src = _src.replace("wt, wb = a * 0.58 * self.body_w, a * 0.84 * self.body_w", "wt, wb = a * 0.8 * self.body_w, a * 0.86 * self.body_w")
-_ns = dict(CC.__dict__); exec(_src, _ns); _obody_caps = _ns['_body']
+# a true capsule: round shoulders sloping out from under the head, straight sides, a round bottom; a slight
+# asymmetry (one hip a touch fuller) so it never reads as a machine-made pill
+_i0 = _src.index("    pts = [(cx0 - wt, ct + Hh * 0.05)"); _i1 = _src.index("    P = smooth(pts, closed=True, n=12)")
+_src = _src[:_i0] + """    _as = getattr(self, 'asym', 0.03)
+    pts = [(cx0, ct - Hh * 0.05), (cx0 + wt * 0.6, ct - Hh * 0.01), (cx0 + wt * 0.92, ct + Hh * 0.1), (cx0 + wt, ct + Hh * 0.26),
+           (cx0 + wb * (1 + _as), ct + (cb - ct) * 0.66), (cx0 + wb * 0.9, cb - Hh * 0.1), (cx0 + wb * 0.5, cb - Hh * 0.005), (cx0 + a * _as, cb + Hh * 0.012),
+           (cx0 - wb * 0.5, cb - Hh * 0.01), (cx0 - wb * 0.9, cb - Hh * 0.1), (cx0 - wb * (1 - _as), ct + (cb - ct) * 0.66), (cx0 - wt, ct + Hh * 0.26),
+           (cx0 - wt * 0.92, ct + Hh * 0.1), (cx0 - wt * 0.6, ct - Hh * 0.01)]
+""" + _src[_i1:]
+# the reference's body light (replaces the tool's volume light + its hard two-tone cel split): see _ref_light below
+_i0 = _src.index("    dark = 0.26 * np.clip"); _i1 = _src.index("    arr[..., 3] = np.where(m, arr[..., 3], 0)")
+_src = _src[:_i0] + "    arr = _REF_LIGHT(self, base, u, v, lit, cx0, ct, Hh, size, a)\n" + _src[_i1:]
+# compiled against the tool's LIVE module globals (a copied dict froze CLEAN/CEL at import time, so the body was
+# always drawn in the old noisy mode)
+_ns = {}; exec(compile(_src, CC.__file__, 'exec'), CC.__dict__, _ns); _obody_caps = _ns['_body']
 def _body_caps(self, img, rnd):
     if self.hair and self.hair_style == 'long' and not self.hat: _long_back(self, img, rnd)
     before = np.array(img)
@@ -366,3 +380,362 @@ def _drape(self, img, before):
     sh = np.array(Sh, np.float32)[..., None] / 255.0; hi = np.array(Hi, np.float32)[..., None] / 255.0
     arr[..., :3] = arr[..., :3] * (1 - 0.36 * sh) + (255 - arr[..., :3]) * 0.16 * hi
     img.paste(Image.fromarray(arr.clip(0, 255).astype(np.uint8)), (0, 0))
+
+# ================================================================================================ round 2 (2026-12-12)
+# Studied frame by frame from the reference (out/chars/NOTES.md). What changes here:
+#   * body light like the reference: a smooth cylinder gradient (bright lit side -> soft warm-grey shade side), a cool
+#     bounce/rim band just inside the shade-side edge, the round bottom falling off, a soft occlusion under the chin,
+#     a broad satin sheen; no hard two-tone split
+#   * faces like the reference: big WHITE eyes with a thick dark outline, a round pupil with a glint, heavy lids that
+#     cover the top of the eye in skin with a bold lid line; eyes nearly touching, at mid-head; brows bold and rounded;
+#     the mouth higher and bigger, grins open with a row of teeth; stronger expression presets
+def _ref_light(self, base, u, v, lit, cx0, ct, Hh, size, a):
+    arr = np.array(base).astype(np.float32)
+    s = u * lit                                                   # +1 = edge facing the light, -1 = edge away
+    t = np.clip((0.35 - s) / 1.25, 0, 1); t = t * t * (3 - 2 * t)  # smooth turn into shade
+    dark = 0.3 * t + 0.1 * np.clip((np.abs(u) - 0.78) / 0.22, 0, 1) ** 1.5   # cylinder roll at both edges
+    dark += 0.2 * np.clip((v - 0.8) / 0.2, 0, 1) ** 1.6                       # round bottom turns away
+    cs = Image.new('L', size, 0)                                              # occlusion under the head
+    ImageDraw.Draw(cs).ellipse((cx0 - a * 0.85, ct - Hh * 0.3, cx0 + a * 0.85, ct + Hh * 0.1), fill=150)
+    dark = dark + np.array(cs.filter(ImageFilter.GaussianBlur(a * 0.09)), np.float32) / 255.0 * 0.5
+    warm = np.array([1.0, 0.97, 0.93], np.float32)                            # shade is a warm grey, never mud
+    arr[..., :3] *= (1 - np.clip(dark, 0, 0.75))[..., None] * (1 - (1 - warm) * t[..., None])
+    rim = np.clip((-s - 0.8) / 0.12, 0, 1) * np.clip(1 - (-s - 0.94) / 0.05, 0, 1) * np.clip((v - 0.06) / 0.1, 0, 1) * np.clip((0.97 - v) / 0.1, 0, 1)
+    sky = np.array([196, 210, 236], np.float32)
+    arr[..., :3] += (sky - arr[..., :3]) * (rim * 0.42)[..., None]            # sky bounce on the shade-side edge
+    spec = np.exp(-((s - 0.5) / 0.28) ** 2) * np.clip(np.sin(np.pi * np.clip((v - 0.04) / 0.9, 0, 1)), 0, 1)
+    arr[..., :3] += (255 - arr[..., :3]) * (spec * 0.13)[..., None]           # broad satin sheen on the lit side
+    return arr
+CC._REF_LIGHT = _ref_light
+
+INKC = (16, 14, 18, 255)
+def _face(self, img, d, e, rnd):
+    a, b, hx, hy, f = self.a, self.b, self.hx, self.hy, self.facing
+    cx, cy = hx + f * a * 0.4, hy - b * 0.04
+    eg = a * 0.52 * (1 - 0.22 * abs(f)); re = a * 0.2 * getattr(self, 'eye_k', 1.0)
+    skin_here = img.getpixel((int(cx), int(cy + b * 0.2)))
+    self._eyes = []
+    for i, (ex, side) in enumerate(((cx - eg / 2, -1), (cx + eg / 2, 1))):
+        far = (i == 0 and f > 0.2) or (i == 1 and f < -0.2)
+        s = (1 - 0.18 * min(1, abs(f))) if far else 1.0
+        op, rs = (e['ol'], e['rl']) if i == 0 else (e['orr'], e['rr'])
+        if self.eyes in ('heavy', 'sleepy') and op > 0.12: op = min(op, 0.62)
+        s *= {'big': 1.15, 'narrow': 0.9, 'small': 0.82}.get(self.eyes, 1.0)
+        inner = 1 if i == 0 else -1
+        self._eye(img, d, ex, cy, re * s, op, e['es'], e['px'] + f * 0.35, e['py'], e['ps'], e['lc'], e['lt'], inner, skin_here, rnd)
+        self._eyes.append((ex, cy, re * s * e['es'] * 0.9, inner, rs, e['bl'] if i == 0 else e['br'], op))
+    mx, my = cx + e['mk'] * a * 0.05, hy + b * (0.44 if not (self.beard and self.beard != 'stubble') else 0.47)
+    self._mouth(img, d, mx, my, e, rnd)
+    if e['sweat'] > 0.3:
+        sx, sy, r = hx + a * 0.78, hy - b * 0.3, a * 0.07
+        P = [(sx, sy - r * 2.2)] + [(sx + r * math.cos(t), sy + r * math.sin(t)) for t in np.linspace(-0.3, math.pi + 0.3, 14)]
+        d.polygon(P, fill=(170, 214, 240, 255)); d.line(P + [P[0]], fill=INKC, width=int(self.ink_w * 0.5))
+        d.ellipse((sx - r * 0.45, sy - r * 0.2, sx - r * 0.05, sy + r * 0.3), fill=(255, 255, 255, 230))
+
+def _eye(self, img, d, ex, ey, re, op, es, px, py, ps, lc, lt, inner, skin, rnd):
+    a = self.a; w = max(2, re * 0.2)
+    if op < 0.12:                                                 # closed: one bold stroke
+        if lc > 0.3: pts = [(ex - re * 0.95, ey + re * 0.25), (ex, ey - re * 0.45), (ex + re * 0.95, ey + re * 0.25)]      # ^ happy
+        elif lc < -0.3: pts = [(ex - inner * re * 0.85, ey - re * 0.5), (ex + inner * re * 0.65, ey), (ex - inner * re * 0.85, ey + re * 0.5)]
+        else: pts = [(ex - re * 0.95, ey - re * 0.05), (ex, ey + re * 0.3), (ex + re * 0.95, ey - re * 0.05)]
+        CC.stroke(d, pts, re * 0.32, rnd, taper=False, sm=(lc >= -0.3), color=INKC); return
+    rx = re * es; ry = rx * (0.8 if self.eyes == 'narrow' else 1.06)
+    pad = int(rx * 2.4); ox, oy = int(ex) - pad, int(ey) - pad
+    p = Image.new('RGBA', (2 * pad, 2 * pad), (0, 0, 0, 0)); pd = ImageDraw.Draw(p); lx, ly = ex - ox, ey - oy
+    pd.ellipse((lx - rx, ly - ry, lx + rx, ly + ry), fill=(252, 251, 248, 255))
+    # the eyeball is a ball too: a faint shade under the lid and toward the far side
+    sh = Image.new('L', p.size, 0); ImageDraw.Draw(sh).ellipse((lx - rx * 1.1, ly - ry * 1.6, lx + rx * 1.1, ly - ry * 0.1), fill=60)
+    em = Image.new('L', p.size, 0); ImageDraw.Draw(em).ellipse((lx - rx, ly - ry, lx + rx, ly + ry), fill=255)
+    p.paste(Image.new('RGBA', p.size, (170, 176, 196, 255)), (0, 0), ImageChops.multiply(sh.filter(ImageFilter.GaussianBlur(rx * 0.25)), em))
+    rp = rx * 0.47 * ps; qx = lx + max(-1, min(1, px)) * rx * 0.36; qy = ly + py * ry * 0.36 + ry * 0.06
+    pd.ellipse((qx - rp, qy - rp, qx + rp, qy + rp), fill=INKC)
+    g = rp * 0.36; pd.ellipse((qx - rp * 0.4 - g, qy - rp * 0.42 - g, qx - rp * 0.4 + g, qy - rp * 0.42 + g), fill=(255, 255, 255, 245))
+    pd.ellipse((lx - rx, ly - ry, lx + rx, ly + ry), outline=INKC, width=int(w))
+    if op < 0.97:                                                 # the lid: skin over the top, a bold lid line
+        y0 = ly - ry + 2 * ry * (1 - op); tn = math.tan(math.radians(lt)); yl = lambda x: y0 + tn * (x - lx) * inner
+        cover = [(lx - rx * 2, yl(lx - rx * 2)), (lx + rx * 2, yl(lx + rx * 2)), (lx + rx * 2, 0), (lx - rx * 2, 0)]
+        m = Image.new('L', p.size, 0); ImageDraw.Draw(m).ellipse((lx - rx - w, ly - ry - w, lx + rx + w, ly + ry + w), fill=255)
+        cm = ImageChops.multiply(m, CC.poly_mask(p.size, cover))
+        lid = tuple(int(c * 0.93) for c in skin[:3]) + (255,)
+        p.paste(Image.new('RGBA', p.size, lid), (0, 0), cm)
+        pd.arc((lx - rx, ly - ry, lx + rx, ly + ry), 180, 360, fill=INKC, width=int(w))   # keep the eye's rim over the lid
+        xs = [lx - rx * 1.08 + 2 * rx * 1.08 * k / 10 for k in range(11)]
+        lp = [(x, yl(x) - ry * 0.06 * math.sin(math.pi * k / 10)) for k, x in enumerate(xs)]
+        lm = Image.new('L', p.size, 0); ImageDraw.Draw(lm).ellipse((lx - rx - w * 0.5, ly - ry - w * 0.5, lx + rx + w * 0.5, ly + ry + w * 0.5), fill=255)
+        L = Image.new('RGBA', p.size, (0, 0, 0, 0)); CC.stroke(ImageDraw.Draw(L), lp, w * 1.25, rnd, taper=False, color=INKC)
+        L.putalpha(ImageChops.multiply(L.getchannel('A'), lm)); p.alpha_composite(L)
+    img.alpha_composite(p, (ox, oy))
+    if self.eyes in ('bags', 'sleepy') or getattr(self, 'bags', False):
+        CC.stroke(d, [(ex - rx * 0.7, ey + ry * 1.25), (ex, ey + ry * 1.45), (ex + rx * 0.7, ey + ry * 1.25)], re * 0.1, rnd, color=shade(skin, 0.72))
+CC.Crabey._face, CC.Crabey._eye = _face, _eye
+
+# bolder, livelier presets (the reference acts with big grins full of teeth, half-lidded smirks, wide shocked eyes)
+CC.EXPR.update({
+    'happy': dict(bl=8, br=8, ol=.6, orr=.6, mc=.8, mo=.42, mw=.46, teeth=.9),
+    'smug': dict(bl=2, br=-16, ol=.4, orr=.4, px=.3, mc=.5, mk=.7, mw=.36, lt=4),
+    'suspicious': dict(bl=-24, br=8, rr=.08, ol=.34, orr=.55, px=.6, mc=-.2, mk=.5, mw=.24, lt=8),
+    'surprised': dict(bl=12, br=12, rl=.26, rr=.26, ol=1, orr=1, es=1.12, ps=.75, mo=.7, mw=.2),
+    'angry': dict(bl=-34, br=-34, rl=-.05, rr=-.05, ol=.55, orr=.55, mc=-.5, mo=.3, mw=.36, lt=16, teeth=.8),
+    'sad': dict(bl=30, br=30, rl=.05, rr=.05, ol=.6, orr=.6, py=.4, mc=-.7, mw=.26, lt=-12),
+    'delighted': dict(bl=14, br=14, rl=.12, rr=.12, ol=0, orr=0, lc=1, mc=.95, mo=.62, mw=.5, teeth=1),
+})
+
+_omouth = CC.Crabey._mouth
+def _mouth(self, img, d, mx, my, e, rnd):
+    """open mouths like the reference: a dark, deep mouth with a bold rim, a row of separate top teeth that reads
+    even small, a tongue at the bottom; closed mouths keep the tool's bold curve"""
+    if e.get('grit', 0) > 0.5 or e['mo'] < 0.08: return _omouth(self, img, d, mx, my, e, rnd)
+    a = self.a; mw = a * e['mw'] * 1.35; mh = a * 0.13 * e['mc']; sk = e['mk'] * a * 0.05; depth = a * 0.38 * e['mo']
+    self._mouth_geo = (mx, my, mw, mh, e['mo'], e['teeth'])
+    N = 28; T = np.linspace(0, 1, N); q = 1 - (2 * T - 1) ** 2
+    up = [(mx - mw / 2 + mw * t, my - mh * 0.6 + mh * 0.6 * qq + sk * (1 - 2 * t) - depth * 0.22 * qq ** 0.8) for t, qq in zip(T, q)]
+    lo = [(x, y + depth * 1.3 * qq ** 0.65) for (x, y), qq in zip(up, q)]
+    P = up + lo[::-1]
+    x0 = int(min(p[0] for p in P)) - 20; y0 = int(min(p[1] for p in P)) - 20; x1 = int(max(p[0] for p in P)) + 20; y1 = int(max(p[1] for p in P)) + 20
+    pm = Image.new('RGBA', (x1 - x0, y1 - y0), (0, 0, 0, 0)); pd = ImageDraw.Draw(pm); L = [(x - x0, y - y0) for x, y in P]
+    pd.polygon(L, fill=(62, 18, 26, 255)); m = CC.poly_mask(pm.size, L)
+    t = Image.new('RGBA', pm.size, (0, 0, 0, 0)); td = ImageDraw.Draw(t)
+    bx, by = mx - x0, my - y0 + depth * 0.95
+    td.ellipse((bx - mw * 0.3, by - depth * 0.28, bx + mw * 0.3, by + depth * 0.5), fill=(214, 92, 98, 255))
+    if e['teeth'] > 0.3:
+        th = max(a * 0.07, depth * 0.42) * min(1, e['teeth'] + 0.1); Lu = [(x - x0, y - y0) for x, y in up]
+        td.polygon(Lu + [(x, y + th * (0.75 + 0.25 * qq)) for (x, y), qq in zip(Lu[::-1], q[::-1])], fill=(252, 250, 244, 255))
+        nT = 6 if mw > a * 0.4 else 4
+        for k in range(1, nT):
+            i = int(k / nT * (N - 1)); x, y = Lu[i]
+            td.line((x, y, x, y + th * 0.85), fill=(150, 140, 140, 255), width=max(2, int(a * 0.018)))
+    t.putalpha(ImageChops.multiply(t.getchannel('A'), m)); pm.alpha_composite(t)
+    pd.line(L + [L[0]], fill=INKC, width=max(3, int(a * 0.055)), joint='curve')
+    img.alpha_composite(pm, (x0, y0))
+CC.Crabey._mouth = _mouth
+
+# ------------------------------------------------------------------------------------------------ round-2 garments
+# Every piece is a separate worn layer (its own fill + texture, roll-off shading, lit lip, brush ink on its free edge,
+# a soft shadow on what is under it) with real construction: collars, plackets, rib bands, zips, pockets, linings,
+# buttons, stitching - and never perfectly symmetric (one front hangs a little lower/wider than the other).
+def _tex(G, mask, a, kind, col, seed=1):
+    """fabric surface inside a mask: 'twill' diagonal weave, 'rib' knit columns, 'fleece' soft mottling,
+    'mesh' hi-vis knit holes, 'chambray' fine slub"""
+    W_, H_ = G.size; r = random.Random(seed)
+    arr = np.asarray(G).astype(np.float32); mk = np.asarray(mask, np.float32) / 255.0
+    if kind == 'fleece':
+        n = np.asarray(Image.effect_noise((max(2, W_ // 6), max(2, H_ // 6)), 60).resize((W_, H_), Image.BICUBIC), np.float32)
+        t = (n - 128) / 128 * 0.07
+    elif kind == 'mesh':
+        L = Image.new('L', (W_, H_), 128); d = ImageDraw.Draw(L); s = max(4, int(a * 0.05))
+        for y in range(0, H_, s):
+            for x in range((y // s) % 2 * s // 2, W_, s): d.ellipse((x - s * 0.18, y - s * 0.18, x + s * 0.18, y + s * 0.18), fill=70)
+        t = (np.asarray(L.filter(ImageFilter.GaussianBlur(0.7)), np.float32) - 128) / 128 * 0.25
+    else:
+        L = Image.new('L', (W_, H_), 128); d = ImageDraw.Draw(L)
+        if kind == 'rib':
+            s = max(4, int(a * 0.045))
+            for x in range(0, W_, s): d.line((x, 0, x, H_), fill=96, width=max(1, s // 3)); d.line((x + s // 2, 0, x + s // 2, H_), fill=158, width=max(1, s // 4))
+            t = (np.asarray(L.filter(ImageFilter.GaussianBlur(0.8)), np.float32) - 128) / 128 * 0.16
+        else:
+            s = max(3, int(a * (0.03 if kind == 'twill' else 0.022)))
+            for x in range(-H_, W_, s): d.line((x, 0, x + H_, H_), fill=r.choice([108, 120, 140, 146]), width=max(1, s // 3))
+            if kind == 'chambray':
+                for _ in range(int(W_ * H_ / (a * a) * 60)):
+                    x, y = r.uniform(0, W_), r.uniform(0, H_); d.line((x, y, x + a * 0.06, y), fill=r.choice([95, 165]), width=1)
+            t = (np.asarray(L.filter(ImageFilter.GaussianBlur(0.6)), np.float32) - 128) / 128 * (0.09 if kind == 'twill' else 0.07)
+    arr[..., :3] *= (1 + t * mk)[..., None]
+    G.paste(Image.fromarray(arr.clip(0, 255).astype(np.uint8)), (0, 0))
+
+def _mask(size, poly):
+    m = Image.new('L', size, 0); ImageDraw.Draw(m).polygon(poly, fill=255); return m
+
+def _pens(w, u, v, cols=('#2c5fc8', '#c8302c')):
+    a, wrap = w.a, w.wrap
+    for k, c in enumerate(cols):
+        G, gd = w.new(); x, y = wrap(u - 0.07 + 0.11 * k, v); x += a * 0.01 * k; c = hexc(c)
+        gd.rounded_rectangle((x - a * 0.025, y - a * 0.2, x + a * 0.025, y + a * 0.02), radius=a * 0.02, fill=c, outline=INKC, width=max(2, int(a * 0.012)))
+        gd.line((x + a * 0.03, y - a * 0.18, x + a * 0.03, y - a * 0.05), fill=(200, 204, 214, 255), width=max(2, int(a * 0.014)))
+        gd.ellipse((x - a * 0.025, y - a * 0.22, x + a * 0.025, y - a * 0.18), fill=shade(c, 1.3))
+        w.put(G, shade=False, dist=0.02, blur=0.012, k=0.5, clip=False)
+
+def _idcard(w, u, v, rot=-5, col='#f6f4ee', stripe='#2a5aa8', clip=True):
+    a, wrap = w.a, w.wrap; x, y = wrap(u, v); cw, chh = a * 0.22, a * 0.3
+    tag = Image.new('RGBA', (int(cw * 2.6), int(chh * 2.8)), (0, 0, 0, 0)); td = ImageDraw.Draw(tag); ox, oy = cw * 0.3, chh * 0.4
+    td.rounded_rectangle((ox, oy, ox + cw * 2, oy + chh * 2), radius=a * 0.025, fill=hexc(col), outline=INKC, width=max(2, int(a * 0.014)))
+    td.rectangle((ox + a * 0.012, oy + a * 0.012, ox + cw * 2 - a * 0.012, oy + chh * 0.45), fill=hexc(stripe))
+    td.rectangle((ox + cw * 0.2, oy + chh * 0.65, ox + cw * 0.85, oy + chh * 1.45), fill=(190, 160, 130, 255))
+    td.ellipse((ox + cw * 0.35, oy + chh * 0.72, ox + cw * 0.7, oy + chh * 1.05), fill=(120, 90, 70, 255))
+    for k in range(3): td.line((ox + cw * 1.05, oy + chh * (0.75 + 0.25 * k), ox + cw * (1.8 - 0.25 * (k % 2)), oy + chh * (0.75 + 0.25 * k)), fill=(110, 110, 120, 255), width=max(1, int(a * 0.012)))
+    if clip: td.rounded_rectangle((ox + cw * 0.75, oy - chh * 0.28, ox + cw * 1.25, oy + chh * 0.12), radius=a * 0.01, fill=(196, 200, 210, 255), outline=INKC, width=max(1, int(a * 0.01)))
+    tag = tag.rotate(rot, resample=Image.BICUBIC, expand=True)
+    G, gd = w.new(); G.alpha_composite(tag, (int(x - tag.width / 2), int(y - tag.height * 0.3)))
+    w.put(G, shade=True, roll=0.12, lip=0.3, auto_ink=False, dist=0.03, blur=0.015, k=0.5, clip=False)
+
+_og2 = CW.garment
+def garment2(w, kind, args):
+    a, wrap, band, put, new, A, lt = w.a, w.wrap, w.band, w.put, w.new, w.A, w.light
+    col = hexc(args[0]) if args and isinstance(args[0], str) and args[0].startswith('#') else None
+    R = random.Random(int(w.ch.seed) + len(kind))
+    if kind == 'shirtfront':          # a button shirt's front: placket with buttons, a chest pocket (args: col, pocket u, pens?)
+        c = col or w.body; pu = args[1] if len(args) > 1 else 0.45
+        G, gd = new(); gd.polygon(band(-1.4, 1.4, -0.05, 1.05), fill=c); m = _mask(w.size, band(-1.4, 1.4, -0.05, 1.05))
+        _tex(G, m, a, args[3] if len(args) > 3 else 'chambray', c, w.ch.seed); put(G, shade=False, shadow=False, auto_ink=False)
+        G, gd = new(); pl = band(-0.075, 0.075, 0.0, 1.02, 4); gd.polygon(pl, fill=shade(c, 1.03)); put(G, edge=pl + [pl[0]], ink=0.35, dist=0.012, roll=0.1)
+        w.stitches(ImageDraw.Draw(w.base), [wrap(-0.06, v) for v in np.linspace(0.02, 1.0, 40)], col=shade(c, 0.65))
+        for v in (0.12, 0.34, 0.56, 0.78): x, y = wrap(0, v); w.dome(None, x, y, a * 0.042, (238, 236, 228, 255))
+        if pu:
+            G, gd = new(); pk = band(pu - 0.2, pu + 0.2, 0.26, 0.5, 8); gd.polygon(pk, fill=shade(c, 0.98))
+            put(G, edge=pk + [pk[0]], ink=0.45, dist=0.02, roll=0.15)
+            w.stitches(ImageDraw.Draw(w.base), band(pu - 0.17, pu + 0.17, 0.3, 0.3, 8)[:9], col=shade(c, 0.6))
+            if len(args) > 2 and args[2]: _pens(w, pu, 0.28)
+        return True
+    if kind == 'collarpts':           # shirt collar points lying over whatever is worn on top
+        c = col or w.body
+        for sgn in (-1, 1):
+            G, gd = new(); tri = smooth([wrap(sgn * 0.04, 0.0), wrap(sgn * (0.5 + 0.04 * sgn), -0.03), wrap(sgn * 0.22, 0.24 + 0.02 * sgn)], closed=True, n=3)
+            gd.polygon(tri, fill=shade(c, 1.06)); _tex(G, _mask(w.size, tri), a, 'chambray', c)
+            put(G, edge=tri + [tri[0]], ink=0.75, dist=0.05, blur=0.03, k=0.55, clip=False)
+        return True
+    if kind in ('harrington', 'cardigan', 'canvas'):   # open front jackets
+        c = col; lining = hexc(args[1]) if len(args) > 1 else None
+        inner = {'harrington': (0.2, 0.3), 'cardigan': (0.17, 0.36), 'canvas': (0.16, 0.24)}[kind]
+        tex = {'harrington': 'twill', 'cardigan': 'rib', 'canvas': 'twill'}[kind]
+        for sgn in (-1, 1):
+            G, gd = new(); hem = 1.03 + (0.025 if sgn > 0 else 0)
+            i0, i1 = inner[0] + (0.03 if sgn > 0 else 0), inner[1] + (0.04 if sgn < 0 else 0)
+            o_ = [wrap(sgn * 1.34, v) for v in np.linspace(-0.04, hem, 24)]
+            in_ = [wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4), v) for v in np.linspace(hem, -0.04, 24)]
+            poly = o_ + in_; gd.polygon(poly, fill=c); m = _mask(w.size, poly)
+            _tex(G, m, a, tex, c, w.ch.seed + sgn)
+            if kind == 'cardigan':          # rib button bands along the opening, buttons on one side, holes on the other
+                bb = [wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4 + 0.1), v) for v in np.linspace(-0.04, hem, 24)]
+                gd.polygon(bb + in_, fill=shade(c, 0.9))
+                for v in np.linspace(0.0, hem, 34):
+                    p0 = wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4), v); p1 = wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4 + 0.1), v)
+                    gd.line([p0, p1], fill=shade(c, 0.72), width=max(1, A(0.01)))
+                gd.polygon(band(sgn * 1.34, sgn * (i1 + 0.02), 0.9, hem, 8), fill=shade(c, 0.88))
+                for u in np.linspace(sgn * (i1 + 0.04), sgn * 1.3, 14): gd.line([wrap(u, 0.9), wrap(u, hem)], fill=shade(c, 0.7), width=max(1, A(0.01)))
+                if sgn > 0:
+                    for v in (0.2, 0.4, 0.6, 0.8):
+                        x, y = wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4 + 0.05), v); gd.ellipse((x - a * 0.035, y - a * 0.012, x + a * 0.035, y + a * 0.012), fill=shade(c, 0.5))
+                pk = band(sgn * 0.42, sgn * 0.88, 0.62, 0.84, 8); gd.polygon(pk, fill=shade(c, 0.97))
+                gd.polygon(band(sgn * 0.42, sgn * 0.88, 0.62, 0.67, 8), fill=shade(c, 0.86)); gd.line(pk + [pk[0]], fill=INKC, width=max(2, A(0.016)))
+            if kind == 'harrington':        # check lining at the opening, rib hem, slanted welt pockets, zip tape
+                ln_ = [wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4 + 0.07), v) for v in np.linspace(-0.04, hem, 24)]
+                L = Image.new('RGBA', w.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(L); ld.polygon(ln_ + in_, fill=lining)
+                for v in np.linspace(0, hem, 14): ld.line([wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4), v), wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4 + 0.08), v)], fill=(245, 240, 220, 200), width=max(1, A(0.012)))
+                for v in np.linspace(0, hem, 6): ld.line([wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4), v), wrap(sgn * (i0 + (i1 - i0) * (v / hem) ** 1.4 + 0.08), v)], fill=(30, 30, 40, 220), width=max(2, A(0.02)))
+                G.alpha_composite(L)
+                gd.line(ln_, fill=shade(c, 0.6), width=max(2, A(0.012)))
+                gd.polygon(band(sgn * 1.34, sgn * (i1 + 0.08), 0.88, hem, 8), fill=shade(c, 0.86))
+                for u in np.linspace(sgn * (i1 + 0.1), sgn * 1.3, 12): gd.line([wrap(u, 0.885), wrap(u, hem)], fill=shade(c, 0.68), width=max(1, A(0.012)))
+                p0, p1 = wrap(sgn * 0.48, 0.58), wrap(sgn * 0.72, 0.78)
+                gd.line([p0, p1], fill=shade(c, 0.45), width=max(3, A(0.035))); gd.line([(p0[0] + a * 0.02, p0[1] - a * 0.025), (p1[0] + a * 0.02, p1[1] - a * 0.025)], fill=shade(c, 1.25), width=max(2, A(0.014)))
+            if kind == 'canvas':            # duck canvas: worn paler at the edges, bar-tacked pocket
+                ed = Image.new('L', w.size, 0); ImageDraw.Draw(ed).line(in_, fill=160, width=max(3, A(0.08)))
+                ed = ImageChops.multiply(ed.filter(ImageFilter.GaussianBlur(a * 0.03)), m)
+                G.paste(Image.new('RGBA', w.size, shade(c, 1.28)), (0, 0), ed.point(lambda p: p // 2))
+            put(G, edge=in_, ink=0.95, dist=0.07, blur=0.045, k=0.55)
+            w.stitches(ImageDraw.Draw(w.base), [(x - sgn * a * 0.045, y) for x, y in in_[2:-2]], col=shade(c, 0.6 if kind != 'harrington' else 1.3)[:3] + (200,), dash=0.04)
+        if kind in ('harrington', 'canvas'):   # the collar: folded flaps round the neck, corduroy on the canvas jacket
+            cc = hexc(args[2]) if len(args) > 2 else shade(c, 0.9)
+            for sgn in (-1, 1):
+                G, gd = new()
+                fl = smooth([wrap(sgn * 0.14, -0.04), wrap(sgn * 0.75, -0.05), wrap(sgn * 0.82, 0.04), wrap(sgn * 0.48, 0.13 + 0.01 * sgn), wrap(sgn * 0.24, 0.2)], closed=True, n=4)
+                gd.polygon(fl, fill=cc)
+                if kind == 'canvas':
+                    for k in range(9): t = k / 8; gd.line([wrap(sgn * (0.18 + 0.55 * t), -0.04), wrap(sgn * (0.2 + 0.35 * t), 0.15)], fill=shade(cc, 0.75), width=max(1, A(0.012)))
+                put(G, edge=fl + [fl[0]], ink=0.8, dist=0.05, blur=0.03, k=0.55, clip=False, roll=0.3)
+        w.folds.extend([[wrap(-0.8, 0.22), wrap(-0.6, 0.42)], [wrap(0.78, 0.3), wrap(0.62, 0.48)]])
+        return True
+    if kind == 'floral':              # a printed blouse: small flowers + leaves wrapping round the bean
+        c = col or w.body; f1 = hexc(args[1]) if len(args) > 1 else (240, 120, 100, 255); f2 = hexc(args[2]) if len(args) > 2 else (250, 236, 200, 255)
+        G, gd = new(); gd.polygon(band(-1.4, 1.4, -0.05, 1.05), fill=c)
+        rr = random.Random(7)
+        for k in range(90):
+            u, v = rr.uniform(-1.25, 1.25), rr.uniform(0, 1); x, y = wrap(u, v); q = w.sq(u); r = a * rr.uniform(0.045, 0.06)
+            ang = rr.uniform(0, 6.3)
+            gd.ellipse((x + math.cos(ang) * r * 1.6 * q - r * 0.5 * q, y + math.sin(ang) * r * 1.6 - r * 0.3, x + math.cos(ang) * r * 1.6 * q + r * 0.5 * q, y + math.sin(ang) * r * 1.6 + r * 0.3), fill=(70, 130, 90, 255))
+            fc = f1 if k % 3 else f2
+            for j in range(5):
+                t = ang + j * 2 * math.pi / 5; gd.ellipse((x + math.cos(t) * r * 0.7 * q - r * 0.55 * q, y + math.sin(t) * r * 0.7 - r * 0.55, x + math.cos(t) * r * 0.7 * q + r * 0.55 * q, y + math.sin(t) * r * 0.7 + r * 0.55), fill=fc)
+            gd.ellipse((x - r * 0.3 * q, y - r * 0.3, x + r * 0.3 * q, y + r * 0.3), fill=(250, 210, 80, 255))
+        put(G, shade=False, shadow=False, auto_ink=False)
+        G, gd = new(); nk = smooth([wrap(-0.3, -0.05), wrap(0, 0.17), wrap(0.3, -0.05)], n=6)   # a soft scoop neck with a facing
+        gd.line(nk, fill=shade(c, 0.75), width=max(3, A(0.05))); put(G, shade=False, dist=0.015, k=0.4)
+        return True
+    if kind == 'fleece':              # quarter-zip fleece: half-open zip, folded stand collar, a tee at the V
+        c = col; tee = hexc(args[1]) if len(args) > 1 else (246, 244, 238, 255); zv = 0.36
+        G, gd = new(); P = band(-1.4, 1.4, -0.05, 1.05); gd.polygon(P, fill=c); m = _mask(w.size, P); _tex(G, m, a, 'fleece', c, 5)
+        gd.polygon(band(-1.4, 1.4, 0.9, 1.05, 24), fill=shade(c, 0.88))                       # hem band
+        put(G, shade=False, shadow=False, auto_ink=False)
+        G, gd = new(); V = [wrap(-0.34, -0.05), wrap(0.34, -0.05), wrap(0.02, zv)]; gd.polygon(V, fill=tee)   # the tee in the V
+        gd.line([wrap(-0.3, -0.02), wrap(0, 0.06), wrap(0.3, -0.02)], fill=shade(tee, 0.8), width=max(3, A(0.035)))
+        put(G, shade=True, roll=0.3, auto_ink=False, shadow=False)
+        for sgn in (-1, 1):                                                                 # the two folded collar flaps
+            G, gd = new(); fl = [wrap(sgn * 0.0, zv + 0.01), wrap(sgn * 0.36, -0.06), wrap(sgn * 0.66, -0.03), wrap(sgn * 0.5, 0.12), wrap(sgn * 0.12, zv - 0.05)]
+            gd.polygon(fl, fill=shade(c, 1.07)); _tex(G, _mask(w.size, fl), a, 'fleece', c, 9 + sgn)
+            gd.line([fl[0], fl[1]], fill=(176, 180, 190, 255), width=max(2, A(0.022)))
+            put(G, edge=fl + [fl[0]], ink=0.8, dist=0.05, blur=0.03, k=0.55, clip=False, roll=0.25)
+        G, gd = new(); zp = [wrap(0.02, v) for v in np.linspace(zv, 0.9, 40)]                   # the zip
+        gd.line(zp, fill=(60, 62, 72, 255), width=max(3, A(0.04)))
+        for x, y in zp[::2]: gd.line((x - a * 0.022, y, x + a * 0.022, y), fill=(190, 194, 204, 255), width=max(1, A(0.01)))
+        x, y = wrap(0.02, zv); gd.rounded_rectangle((x - a * 0.035, y, x + a * 0.035, y + a * 0.16), radius=a * 0.015, fill=(206, 210, 220, 255), outline=INKC, width=max(2, A(0.012)))
+        put(G, shade=False, dist=0.015, k=0.45)
+        for sgn in (-1, 1):                                                                 # zipped hand pockets
+            G, gd = new(); p0, p1 = wrap(sgn * 0.46, 0.55), wrap(sgn * 0.64, 0.85)
+            gd.line([p0, p1], fill=(50, 52, 60, 255), width=max(3, A(0.03))); put(G, shade=False, dist=0.012, k=0.4)
+        if len(args) > 2 and args[2]:                                                       # small embroidered logo
+            G, gd = new(); x, y = wrap(-0.5, 0.26); r = a * 0.075; hx_ = [(x + r * math.cos(math.pi / 6 + k * math.pi / 3), y + r * math.sin(math.pi / 6 + k * math.pi / 3)) for k in range(6)]
+            gd.polygon(hx_, fill=hexc(args[2])); gd.line(hx_ + [hx_[0]], fill=(240, 240, 236, 255), width=max(2, A(0.014)))
+            put(G, shade=False, dist=0.012, k=0.4)
+        w.folds.extend([[wrap(-0.2, 0.55), wrap(-0.1, 0.75)], [wrap(0.3, 0.6), wrap(0.22, 0.8)]])
+        return True
+    if kind == 'hivis2':              # open hi-vis vest: mesh, binding, two silver bands up the fronts, one round the waist
+        c = col or (255, 118, 26, 255)
+        for sgn in (-1, 1):
+            G, gd = new(); i0 = 0.26 + (0.02 if sgn > 0 else 0)
+            o_ = [wrap(sgn * (1.0 - 0.1 * (1 - v)), v) for v in np.linspace(0.02, 1.02, 22)]
+            in_ = [wrap(sgn * (i0 + 0.12 * (1 - v) ** 2), v) for v in np.linspace(1.02, -0.04, 22)]
+            poly = o_ + in_; gd.polygon(poly, fill=c); m = _mask(w.size, poly); _tex(G, m, a, 'mesh', c, 3 + sgn)
+            for u in (0.55,):
+                bp = [wrap(sgn * (u - 0.07), v) for v in np.linspace(-0.04, 1.02, 18)] + [wrap(sgn * (u + 0.07), v) for v in np.linspace(1.02, -0.04, 18)]
+                L = Image.new('RGBA', w.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(L); ld.polygon(bp, fill=(212, 216, 222, 255))
+                cp = [wrap(sgn * (u - 0.025), v) for v in np.linspace(-0.04, 1.02, 18)] + [wrap(sgn * (u + 0.025), v) for v in np.linspace(1.02, -0.04, 18)]
+                ld.polygon(cp, fill=(160, 166, 176, 255))
+                hb = band(sgn * 0.2, sgn * 1.4, 0.7, 0.8, 10); ld.polygon(hb, fill=(212, 216, 222, 255)); ld.polygon(band(sgn * 0.2, sgn * 1.4, 0.735, 0.765, 10), fill=(160, 166, 176, 255))
+                L.putalpha(ImageChops.multiply(L.getchannel('A'), m)); G.alpha_composite(L)
+            gd.line(in_, fill=shade(c, 0.7), width=max(3, A(0.045)))                    # binding
+            put(G, edge=in_, ink=0.95, dist=0.07, blur=0.045, k=0.55)
+        G, gd = new(); x, y = wrap(-0.6, 0.38); pw, ph = a * 0.13, a * 0.15             # radio pocket
+        gd.rectangle((x - pw, y - ph, x + pw, y + ph), fill=shade(c, 0.95)); gd.rectangle((x - pw, y - ph, x + pw, y - ph * 0.5), fill=shade(c, 0.85))
+        put(G, edge=[(x - pw, y - ph), (x + pw, y - ph), (x + pw, y + ph), (x - pw, y + ph), (x - pw, y - ph)], ink=0.5, dist=0.02)
+        w.folds.extend([[wrap(-0.7, 0.2), wrap(-0.5, 0.4)], [wrap(0.7, 0.25), wrap(0.55, 0.45)]])
+        return True
+    if kind == 'snaps':               # metal snaps down a placket (args: u)
+        u = args[0] if args else 0.0
+        for v in (0.1, 0.32, 0.54, 0.76): x, y = wrap(u, v); w.dome(None, x, y, a * 0.045, (196, 176, 120, 255), metal=True, holes=False)
+        return True
+    if kind == 'idclip':               # a photo ID clipped on (args: u, v, stripe colour)
+        _idcard(w, args[0], args[1], rot=args[3] if len(args) > 3 else -6, stripe=args[2] if len(args) > 2 else '#2a5aa8'); return True
+    if kind == 'badgereel':           # a badge on a retractable reel at the hip
+        u, v = args[0], args[1]; x, y = wrap(u, v)
+        G, gd = new(); CW._dome(gd, x, y, a * 0.06, '#30343c', lt, hi=200); put(G, shade=False, dist=0.02, clip=False)
+        G, gd = new(); gd.line([(x, y + a * 0.05), (x + a * 0.02, y + a * 0.2)], fill=(30, 30, 36, 255), width=max(2, A(0.01))); put(G, shade=False, dist=0.01, clip=False)
+        _idcard(w, u + 0.03, v + 0.17, rot=8, stripe=args[2] if len(args) > 2 else '#6a4a9a', clip=False); return True
+    if kind == 'pens': _pens(w, args[0], args[1]); return True
+    if kind == 'towel':               # a striped cloth over one shoulder, hanging down the front
+        c = col or (200, 50, 46, 255); u = args[1] if len(args) > 1 else 0.6
+        G, gd = new(); P = [wrap(u - 0.17, -0.06), wrap(u + 0.2, -0.06), wrap(u + 0.24, 0.5), wrap(u + 0.18, 0.56), wrap(u - 0.13, 0.52), wrap(u - 0.16, 0.46)]
+        gd.polygon(P, fill=(246, 244, 238, 255))
+        for v in (0.12, 0.2, 0.34, 0.42): gd.polygon([wrap(u - 0.17, v), wrap(u + 0.22, v), wrap(u + 0.22, v + 0.035), wrap(u - 0.17, v + 0.035)], fill=c)
+        put(G, edge=P + [P[0]], ink=0.75, dist=0.05, blur=0.03, k=0.55, clip=False, roll=0.3)
+        return True
+    if kind == 'ringer':              # a ringer tee: contrast neck rib, an iron-on rainbow
+        c = col or w.body; rc = hexc(args[1]) if len(args) > 1 else (240, 240, 236, 255)
+        G, gd = new(); gd.polygon(band(-1.4, 1.4, -0.05, 1.05), fill=c); put(G, shade=False, shadow=False, auto_ink=False)
+        G, gd = new(); nk = smooth([wrap(-0.34, -0.04), wrap(0, 0.12), wrap(0.34, -0.04)], n=6); gd.line(nk, fill=rc, width=max(4, A(0.07)))
+        put(G, shade=False, dist=0.015, k=0.4)
+        G, gd = new(); x, y = wrap(0.0, 0.48)
+        for k, cc in enumerate(((230, 60, 60), (245, 150, 40), (245, 210, 60), (70, 170, 90), (60, 120, 210))):
+            r = a * (0.36 - 0.05 * k); gd.arc((x - r, y - r, x + r, y + r), 180, 360, fill=cc + (255,), width=max(3, A(0.05)))
+        put(G, shade=False, dist=0.012, k=0.35)
+        return True
+    return _og2(w, kind, args)
+CW.garment = garment2
